@@ -33,6 +33,7 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | column | meaning |
 |---|---|
 | `benchmark`, `part`, `variant`, `selected_O3` | as above |
+| `source` | `base flow` = the base design flow; `ncf` = the study of the smallest designs (round ncf) |
 | `n_rules_O3` | how many of the selection rules (R01–R24, R25 = smallest s) pick the design (`../fpga_designs/how_variants_are_selected.md`) |
 | `T_compute_cycles` | compute cycles of the accelerator from the design-space search |
 | `soc_cycles_100MHz` | cycles of the whole SoC run at 100 MHz (start → done, with the path to the processor) |
@@ -92,3 +93,20 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | `T_soc_e2e_us`, `E_soc_e2e_low_uJ` | SoC + the CPU reading the result from DRAM |
 | `T_cpu_e2e_us`, `E_cpu_e2e_uJ` | CPU + reading the result from its cache |
 | `faster_than_cpu_e2e` | `yes` when the SoC end to end is faster |
+
+## `multi_design_ncf.csv` (one row per set of benchmarks × policy × α × basis)
+
+| column | meaning |
+|---|---|
+| `scenario` | `coresident` (all designs at once) or `reprogram` (one at a time) |
+| `k`, `subset` | number of benchmarks in the set, and which |
+| `policy` | `best_sustainable`, `min_fabric` or `min_ncf` (README) |
+| `alpha`, `basis` | α, and `fw` (fixed work, energy) or `ft` (fixed time, power) |
+| `variants` | the design of each benchmark, in the order of `subset` |
+| `s_set` | shared fabric share of the set (README) |
+| `A_fpga_mm2`, `A_cpu_mm2`, `A_die_mm2` | `s_set × A_die`, CPU area, XC7K70T die area |
+| `E_soc_uJ`, `T_soc_us` | energy and time of the set on the SoC |
+| `E_cpu_uJ`, `T_cpu_us` | the same benchmarks on the CPU alone, one after another |
+| `NCF` | the NCF of the set on the chosen basis |
+| `T_cfg_us`, `P_cfg_W` | reprogramming time and extra power (0 for now) |
+| `part` | FPGA |

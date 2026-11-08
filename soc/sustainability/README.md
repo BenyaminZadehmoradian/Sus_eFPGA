@@ -10,6 +10,8 @@ Two tables and their figures, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7
 | `figures/ncf_single_<benchmark>.png` | benchmark | NCF of every design with power results, fixed work / fixed time × α |
 | `figures/ncf_single_best.png` | — | lowest NCF per benchmark among the designs faster than the CPU |
 | `figures/implementation_<benchmark>.png` | benchmark | resources (%), WNS at 100 MHz and the SoC energy split of every routed design |
+| `multi_design_ncf.csv` | set × policy × α × basis | NCF when SEVERAL benchmarks use the FPGA (all at once, or one at a time) |
+| `figures/multi_coresident.png`, `figures/multi_reprogram.png` | — | lowest NCF of a set and its shared fabric, by number of benchmarks |
 
 The column guide of both tables is `csv_columns.md`.
 
@@ -69,6 +71,28 @@ Among the designs faster than the CPU:
   6.8 · s to the area ratio. Only designs with small s stay below 1, and only at α = 0.2 (and aes at α = 0.5).
 - Several designs that are slower than the CPU have a lower NCF (e.g. gemm_blocked V261, stencil2d V198): they are
   small, but they do not accelerate.
+
+## Several benchmarks on one FPGA
+
+`multi_design_ncf.csv` uses the same model for a SET of benchmarks that share the FPGA, with only designs that are
+faster than the CPU. The CPU alone runs the same benchmarks one after another (energy and time summed), and the CPU area
+is counted once.
+
+- **co-resident**: all designs are on the FPGA at the same time. The shared fabric is
+  s_set = the largest, over LUT / FF / BRAM / DSP, of the SUM of the designs' utilizations; time = the slowest design;
+  energy = the designs' dynamic energy + device static × s_set × time.
+- **reprogrammed**: one design at a time, the FPGA is reprogrammed between them (reprogramming time and energy taken
+  as 0). s_set = the largest s of the designs; time and energy are summed.
+- **Policies**: `best_sustainable` = each benchmark keeps its own lowest-NCF design; `min_fabric` = the combination
+  with the smallest s_set; `min_ncf` = the combination with the lowest NCF (exhaustive search, the optimum).
+
+![co-resident](figures/multi_coresident.png)
+![reprogrammed](figures/multi_reprogram.png)
+
+Result (policy `min_ncf`, fixed work): adding benchmarks makes NCF worse, because every new design adds fabric while
+the CPU area stays the same. Co-resident at α = 0.2: aes 0.38, aes + gemm 0.60, + gemm_blocked 1.05; reprogrammed
+at α = 0.2: 0.38, 0.56, 0.76, + stencil2d 1.32. Reprogramming is better because the fabric is only as large as the
+largest design (aes + gemm co-resident s_set 24.1 %, reprogrammed 20.7 %).
 
 ## Status (2026-11-08)
 
