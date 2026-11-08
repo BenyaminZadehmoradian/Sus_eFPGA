@@ -2,16 +2,17 @@
 
 This folder holds the CPU simulation of the eight benchmarks for one case: **at the start nothing is in any cache; the
 inputs are in DRAM**. It is the CPU half of the worst-case comparison of the project (on the SoC side the FPGA reads the
-inputs from DRAM and writes the result to DRAM). Two further measurements give the cost of **bringing the result to
-the CPU** after the computation.
+inputs from DRAM and writes the result to DRAM). A second measurement gives the cost of **bringing the result to the
+CPU** after the computation. (The same measurement with the result in DRAM, which is the CPU's part of the SoC case,
+is in `../soc/`.)
 
 ## Files
 
 | file | content |
 |---|---|
-| `cpu_dram_case.csv` | the results, one row per benchmark x measurement x compiler level (main columns, explained below) |
+| `cpu_dram_case.csv` | the results, one row per benchmark x measurement x compiler level (main columns, explained below; power before energy) |
 | `cpu_dram_case_all_columns.csv` | the same rows with every column of the simulation output (energy of every McPAT component, provenance) |
-| `cpu_dram_case_end_to_end.csv` | per benchmark (-O2): kernel + reading the result, the CPU-alone total; reading the result from DRAM for the SoC side |
+| `cpu_dram_case_end_to_end.csv` | per benchmark (-O2): kernel + reading the result = the CPU-alone total |
 | `config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU (sha256 `02b5948c...`, the same file in every run) |
 | `harness/` | the C++ program that runs each benchmark in the simulator (`cpu_harness.cpp` + one `spec_<benchmark>.h` per benchmark) |
 | `data_used/<benchmark>/` | `input.data` / `check.data` these runs used (their sha1 is in the CSV, column `data_sha1`) |
@@ -50,25 +51,18 @@ Command (one run):
 `setarch x86_64 -R run-sniper -n 1 -c config/cortex-a510-FSC.cfg -g power/technology_node=28 -g power/vdd=1.0
 --roi -s markers:stats --trace-args="-sniper:flowff 1000" [--no-cache-warming] -- ./<benchmark>_cpu input.data check.data <mode>`
 
-## The three measurements
+## The two measurements
 
 | `case` | cache state before the region | what the region does | harness mode |
 |---|---|---|---|
 | `cold` | nothing in any cache: `--no-cache-warming` (Sniper only fast-forwards up to the region, no cache is simulated before it) | the kernel: inputs come from DRAM; the result stays in the CPU cache (no DRAM write inside the region) | `k_warm` with `--no-cache-warming` |
 | `consume_cached` | the result is in the CPU cache (the CPU just computed it) | the CPU reads every 32-bit word of the result once | `c_cached` |
-| `consume_dram` | the result is in DRAM: written, then pushed out of both caches by reading 4 MiB of other data (more than L1 + L2 = 576 KiB; Sniper does not model a cache-flush instruction) | the CPU reads every 32-bit word of the result once | `c_dram` |
 
 "Reading the result once" is the least work any user of the result does. It is how the cost of **bringing the result
 to the CPU** is obtained: it is not computed by hand from the cache latencies, it is simulated with the latencies of
-the table above (L1, L2 and DRAM access times, the DRAM queue, the stride prefetcher overlapping misses). Two uses:
-
-- **CPU alone (end to end):** `cold` + `consume_cached`: the CPU computes the result and then uses it from its own cache.
-- **SoC side:** `consume_dram` is added to the FPGA time and energy: the FPGA wrote the result to DRAM, the CPU then
-  reads it from there.
-
-Example, gemm (-O2): the result is 4096 words = 256 lines of 64 B. From the cache it takes 6.2145 µs (0 DRAM reads);
-from DRAM 12.987 µs (257 DRAM reads). [calculation] (12.987 - 6.2145) µs / 257 = 26.4 ns more per line than from the
-cache: less than the 45 ns DRAM latency because the prefetcher keeps several line reads in flight.
+the table above (L1, L2 and DRAM access times, the DRAM queue, the stride prefetcher overlapping misses). **CPU alone, end to end** = `cold` + `consume_cached`: the CPU computes the result and then uses it from its
+own cache. Example, gemm (-O2): the result is 4096 words = 256 lines of 64 B; reading it from the cache takes 6.2145 µs
+with 0 DRAM reads. (On the SoC the result is in DRAM: `../soc/`.)
 
 ## Technology node and voltage: 28 nm, 1.0 V
 
@@ -118,18 +112,18 @@ Limits of this choice (to keep in mind when reading the energies):
 
 ## Results (-O2)
 
-| benchmark | kernel time (µs) | kernel energy dynamic / static / total (µJ) | read result from cache: time (µs) / energy (µJ) | CPU alone end to end: time (µs) / energy (µJ) | read result from DRAM (SoC side): time (µs) / energy (µJ) |
-|---|---:|---|---|---|---|
-| gemm | 811.579 | 482.31 / 697.72 / 1180.03 | 6.2145 / 9.607 | 817.794 / 1189.635 | 12.987 / 16.401 |
-| gemm_blocked | 1127.087 | 633.42 / 968.97 / 1602.38 | 6.2145 / 9.538 | 1133.301 / 1611.921 | 12.987 / 16.401 |
-| stencil2d | 285.257 | 158.31 / 245.24 / 403.55 | 12.5455 / 19.270 | 297.803 / 422.823 | 25.799 / 32.694 |
-| stencil3d | 189.832 | 101.06 / 163.20 / 264.26 | 27.5155 / 40.686 | 217.348 / 304.950 | 51.632 / 65.361 |
-| fft | 59.597 | 58.17 / 51.24 / 109.40 | 3.2255 / 4.893 | 62.822 / 114.296 | 6.691 / 8.421 |
-| viterbi | 2042.882 | 1243.46 / 1756.28 / 2999.75 | 0.1925 / 0.244 | 2043.074 / 2999.989 | 0.298 / 0.308 |
-| knn | 65.890 | 33.98 / 56.65 / 90.63 | 1.3595 / 1.942 | 67.250 / 92.571 | 3.606 / 4.108 |
-| aes | 4.287 | 2.48 / 3.69 / 6.17 | 0.083 / 0.080 | 4.370 / 6.248 | 0.136 / 0.126 |
+| benchmark | kernel time (µs) | kernel power total (W) | kernel energy dynamic / static / total (µJ) | read result from cache: time (µs) / energy (µJ) | CPU alone end to end: time (µs) / energy (µJ) |
+|---|---:|---:|---|---|---|
+| gemm | 811.579 | 1.454 | 482.31 / 697.72 / 1180.03 | 6.2145 / 9.607 | 817.794 / 1189.635 |
+| gemm_blocked | 1127.087 | 1.422 | 633.42 / 968.97 / 1602.38 | 6.2145 / 9.538 | 1133.301 / 1611.921 |
+| stencil2d | 285.257 | 1.415 | 158.31 / 245.24 / 403.55 | 12.5455 / 19.270 | 297.803 / 422.823 |
+| stencil3d | 189.832 | 1.392 | 101.06 / 163.20 / 264.26 | 27.5155 / 40.686 | 217.348 / 304.950 |
+| fft | 59.597 | 1.836 | 58.17 / 51.24 / 109.40 | 3.2255 / 4.893 | 62.822 / 114.296 |
+| viterbi | 2042.882 | 1.468 | 1243.46 / 1756.28 / 2999.75 | 0.1925 / 0.244 | 2043.074 / 2999.989 |
+| knn | 65.890 | 1.375 | 33.98 / 56.65 / 90.63 | 1.3595 / 1.942 | 67.250 / 92.571 |
+| aes | 4.287 | 1.439 | 2.48 / 3.69 / 6.17 | 0.083 / 0.080 | 4.370 / 6.248 |
 
-Very short regions (viterbi and aes result reads: 140 bytes and 16 bytes, tens of instructions) are reliable for time;
+Very short regions (viterbi and aes result reads: 140 bytes and 16 bytes, tens to hundreds of instructions) are reliable for time;
 their energies are small and less certain (McPAT works on Sniper's 100 ns global time steps).
 
 ## Columns of `cpu_dram_case.csv`
@@ -137,6 +131,6 @@ their energies are small and less certain (McPAT works on Sniper's 100 ns global
 `benchmark`, `case` (table above), `what_is_measured`, `opt` (-O2 / -O3), `used_in_comparison`, `check` (result vs
 `check.data`), `instructions`, `core_cycles`, `time_us`, `IPC` (instructions per cycle), `L1D_loads` /
 `L1D_load_misses` / `L1D_stores` / `L1D_store_misses`, `L2_loads` / `L2_load_misses` / `L2_stores` / `L2_store_misses`,
-`DRAM_reads` / `DRAM_writes` (64-byte lines), `E_dynamic_uJ`, `E_static_uJ`, `E_total_uJ`, `E_dynamic_dram_uJ`,
-`E_static_dram_uJ` (part of the two before), `P_dynamic_W`, `P_static_W`, `P_total_W`, `technology_nm`, `vdd_V`,
-`frequency_GHz`, `data_files`.
+`DRAM_reads` / `DRAM_writes` (64-byte lines), then power `P_dynamic_W`, `P_static_W`, `P_total_W`, then energy
+`E_dynamic_uJ`, `E_static_uJ`, `E_total_uJ`, `E_dynamic_dram_uJ`, `E_static_dram_uJ` (DRAM part of the two before),
+`technology_nm`, `vdd_V`, `frequency_GHz`, `data_files`.
