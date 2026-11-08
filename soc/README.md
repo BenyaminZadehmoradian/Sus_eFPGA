@@ -10,6 +10,7 @@ interconnect, DRAM); for now it holds the CPU's part: **the CPU reading the resu
 |---|---|
 | `soc_cpu_reads_result.csv` | the CPU reading the result from DRAM, one row per benchmark x compiler level (main columns; power before energy) |
 | `soc_cpu_reads_result_all_columns.csv` | the same rows with every column of the simulation output |
+| `METHOD_dram_case.md` | how every SoC number of the "everything in DRAM" scenario is estimated, step by step (latency model, simulation of the path, timing, power, energy) |
 
 ## How it is measured
 

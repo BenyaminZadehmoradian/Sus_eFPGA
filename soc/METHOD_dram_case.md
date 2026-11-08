@@ -1,0 +1,197 @@
+# How the SoC numbers are estimated: the "everything in DRAM" scenario
+
+This file explains, step by step, how the time, power and energy of the SoC (CPU + FPGA accelerator) are obtained for
+the scenario **everything in DRAM**. The CPU-alone side of the same comparison is explained in `../cpu/README.md`;
+the CPU's own part of the SoC (reading the result from DRAM) in `README.md` of this folder.
+
+Tags used below: **[quote]** = exact text of a document, **[calculation]** = arithmetic shown here,
+**[assumption Mx]** = a modelling choice of the project (numbered, with its reason).
+
+## 1. The scenario
+
+| | state |
+|---|---|
+| inputs | in DRAM only; no copy in any CPU cache |
+| result buffer | an old copy of each result line is in the CPU's L2 cache (Exclusive / Modified): the CPU used that buffer before |
+| what the FPGA does | reads every input line from DRAM, computes, writes every result line through the processor's coherent port |
+| end of the run | the result is in DRAM; the CPU then reads it once from DRAM |
+
+This is the worst case for the FPGA: every read goes to DRAM, and every write must first remove the old copy from the
+CPU cache and then reach DRAM. In the project it is the case named `R-U__W-full-EM-dw`
+(read scenario `R-U`, write scenario `W-full-EM-dw`).
+
+## 2. The modelled system
+
+```
+ FPGA (100 MHz)                                    processor side (2 GHz)
+ +-------------+    +----------+    +-----------+    +-----------+    +----------------------------------+
+ | accelerator | -> | AXI      | -> | AXI clock | -> | AXI4 ->   | -> | ACP of the Arm DSU-110            |
+ | (Vitis HLS) |    | crossbar |    | converter |    | ACE5-Lite |    | (directory, L2 of the CPU, DRAM)  |
+ +-------------+    | 2:1      |    | (async)   |    | adapter   |    | = latency model, section 3        |
+                    +----------+    +-----------+    +-----------+    +----------------------------------+
+ |<---- FPGA part: implemented, timed, power measured ---->|<- hard logic of the processor: cycles simulated,
+                                                              power only estimated on FPGA fabric (section 7) ->|
+```
+
+- **CPU:** the same Arm Cortex-A510 / DSU-110 configuration as the CPU-alone runs (`../cpu/config/cortex-a510-FSC.cfg`):
+  2 GHz, L2 512 KiB, no L3, DRAM 45 ns, 50 GB/s.
+- **FPGA:** AMD Zynq-7000 xc7z020, accelerator at 100 MHz.
+- **Port:** the accelerator reaches memory through the Accelerator Coherency Port (ACP) of the DSU, so its reads and
+  writes are coherent with the CPU caches.
+- Nothing outside the FPGA (directory, caches, DRAM) is simulated at gate or cycle level: its latency and energy come
+  only from the CPU configuration file (sections 3 and 6).
+
+## 3. Latency of one memory transaction (from the configuration)
+
+Every transaction moves one 64-byte line (two beats of 256 bits). Its latency is built from the configuration values:
+
+| term | configuration value | time |
+|---|---|---|
+| CPU clock period `t_cpu` | `frequency = 2.00` (GHz) | 0.5 ns |
+| directory lookup `dir` | `directory_cache_access_time = 10` (cycles) | 10 x 0.5 = 5 ns |
+| L2 data access `L2` | L2 `data_access_time = 12` (cycles) | 12 x 0.5 = 6 ns |
+| DRAM access `DRAM` | `latency = 45` (ns), `per_controller_bandwidth = 50` (GB/s) | 45 + 64 B / 50 GB/s = 45 + 1.28 = 46.28 ns |
+
+The two transactions of this scenario:
+
+| scenario | measured from | path | latency | FPGA cycles at 100 MHz |
+|---|---|---|---:|---:|
+| `R-U` (read, line in no cache) | read address (AR) to first read data (R) | dir + DRAM | 5 + 46.28 = 51.28 ns | ceil(51.28 / 10) = **6** |
+| `W-full-EM-dw` (full-line write, old copy E/M in L2, written to DRAM) | last write data (WLAST) to write response (B) | dir + L2 + dir (flush of the old copy) + DRAM write | 5 + 6 + 5 + 46.28 = 62.28 ns | ceil(62.28 / 10) = **7** |
+
+[calculation] all four lines above. All other AXI channels add 0 cycles.
+
+Why the write waits for DRAM: the Arm document says when the write response comes back. [quote] Arm DSU-110 TRM §10.2
+(ACP protocol subset): "Barriers are not supported. The BRESPS[1:0] response for any write transaction indicates
+global observability for the transaction." Where the line becomes globally observable in a DSU without L3 is not
+written in the document, so the project takes the slowest choice: the response comes only after the line is written to
+DRAM **[assumption M30]**, and the DRAM write takes as long as a DRAM read (46.28 ns). The case without the DRAM write
+(`W-full-EM`, 16 ns, 2 cycles) is the lower bound.
+
+Simplifications **[assumption]**:
+- **M4:** no queueing in DRAM. [calculation] The FPGA sends at most one 64-byte request per 10 ns, and each needs
+  1.28 ns of DRAM transfer: about 13 % load. Competition with the CPU is not modelled.
+- **M13:** the FPGA enters at the directory, so no on-chip network hops are added.
+
+## 4. Stage 1: the accelerator alone, with these latencies (C/RTL co-simulation)
+
+- The benchmark kernel (`../benchmarks/<b>/`, unchanged) is compiled to RTL by AMD Vitis HLS 2025.2.1, inside a wrapper
+  with one AXI master port: 64-byte bursts (`max_*_burst_length=2` x 256 bits), 64-bit addresses, 32 outstanding reads
+  and 32 outstanding writes ("mode B"). Only the speed pragmas change between design variants; the interface is the
+  same for all.
+- The RTL is simulated with the benchmark's own test bench (C/RTL co-simulation). The memory delays of section 3 are
+  inserted with the Vitis co-simulation stall feature: read latency 6 on the read-address channel, write latency 7 on
+  the write-response channel, all other channels 0.
+- The output of the RTL must equal `check.data` exactly.
+- Result: the number of 100 MHz cycles from start to done, and the number of read and write transactions.
+
+## 5. Stage 2: the full path to the processor (cycle simulation)
+
+Stage 1 puts the delay directly on the accelerator's port. Stage 2 simulates the real blocks between the accelerator
+and the processor, in one RTL simulation (Vivado simulator):
+
+1. **AXI Crossbar 2:1** (AMD IP, the FPGA's arbiter), acceptance and issuing 32.
+2. **AXI Clock Converter** (AMD IP), asynchronous mode, 100 MHz to 2 GHz. Asynchronous because the ratio 1:20 is outside
+   the synchronous range of the IP. [quote] AMD PG059 Table 3-12, `ACLK_RATIO`: "String ("16:1"…"2:1", "1:2"…"1:16")".
+   The Zynq itself also crosses clocks asynchronously between FPGA and processor. [quote] AMD UG585: "Asynchronous clock
+   frequency domain crossing for all AXI interfaces between the PL and PS".
+3. **AXI4 to ACE5-Lite adapter** (written in this project, combinational, **[assumption M29]**). It gives every open
+   transaction its own ID and reorders responses per ID (a reorder buffer), because the ACP accepts only one open
+   transaction per ID and does not order responses between IDs.
+4. **ACP memory model** (written in this project): answers each request after the latency of section 3, counted in
+   2 GHz cycles as ceil(latency / 0.5 ns) **[assumption M28]**, and serves the data of the benchmark from a memory image
+   of the test bench. It also checks the protocol rules (ID rule, tie-offs, full write strobes); every error counter
+   must be 0.
+
+Two runs per design:
+- **chain0:** the accelerator with the delays directly on its port. It must give exactly the stage-1 cycle count (a
+  check of the test bench).
+- **chain1:** the accelerator through the four blocks above. This is the SoC time.
+
+`T_soc_compute` = chain1 cycles x 10 ns. The output written through the path must again equal `check.data`.
+
+## 6. Is the design faster than the CPU?
+
+Only designs that beat the CPU in this scenario go on to timing and power:
+
+- **SoC end to end** = `T_soc_compute` (section 5) + the CPU reading the result once from DRAM (`consume_dram`,
+  `soc_cpu_reads_result.csv` of this folder).
+- **CPU alone end to end** = the kernel with cold caches (`cold`) + the CPU reading the result from its own cache
+  (`consume_cached`), both -O3 (`../cpu/cpu_dram_case_end_to_end.csv`).
+
+A design is kept when SoC end to end < CPU alone end to end. (Stage 2 only adds cycles to stage 1, so a design that is
+not faster already after stage 1 is not simulated in stage 2.) Among the faster designs, the project picks the ones
+chosen by 24 selection rules (all 4! priority orders of speed, BRAM, DSP and LUT).
+
+## 7. Timing check of the FPGA part
+
+The accelerator and the crossbar are synthesized, placed and routed together by Vivado 2025.2.1 for xc7z020, with one
+100 MHz clock. The design is used only if worst setup slack (WNS) >= 0 and worst hold slack (WHS) >= 0.
+
+The clock converter and the adapter are processor-side hard logic in a real SoC **[assumption M42]**. Each is
+implemented alone on the same FPGA only to obtain a power estimate; its 2 GHz timing cannot be met by FPGA fabric and
+is only reported.
+
+## 8. Power of the FPGA part (Vivado, measured activity)
+
+1. The three routed netlists (FPGA part, clock converter, adapter) replace the RTL in the stage-2 test bench
+   (functional simulation of the routed netlist, real clocks). Its output is compared with the RTL run edge by edge.
+2. The switching activity of the whole run, from start to done, is written to one SAIF file.
+3. Vivado `report_power` reads the SAIF for each of the three designs, at typical process, typical supply
+   (VCCINT 1.0 V) and 25 °C ambient **[assumption M23]**.
+
+Limit: functional simulation has no glitches. [quote] AMD UG907: "Functional simulations do not capture glitch
+activity." Every FPGA power number therefore excludes glitch power.
+
+From the reports:
+- **FPGA dynamic power** = the accelerator (`dut`) + the crossbar (`u_xbar`) rows.
+- **FPGA static power** = `P_PL_static` of the report x the largest utilization of the routed FPGA part (the highest of
+  LUT %, FF %, BRAM tile %, DSP %) **[assumption M43]**. Vivado reports the static power of the whole programmable
+  logic of the chip; scaling it by the used share is a modelling choice without a document. The static power of the
+  Zynq's own processor (`P_PS_static`) is not used.
+- **clock converter, adapter:** their dynamic power + their own scaled static power, as above. Reported separately
+  (an FPGA-fabric estimate of logic that would be hard logic in a real SoC).
+
+## 9. Energy
+
+All energies are time x power, over the time `T_soc_compute` of section 5.
+
+| part | how |
+|---|---|
+| FPGA | `T_soc_compute` x (FPGA dynamic + FPGA scaled static) |
+| memory (L2, DRAM) | (number of read transactions x E_read) + (number of write transactions x E_write), the same energy model as the CPU run (fork of Sniper): 4.096 nJ per 64-byte DRAM read or write, 0.255 nJ per L2 data access |
+| clock converter + adapter | `T_soc_compute` x (their dynamic + scaled static) |
+| CPU reading the result from DRAM | measured, `soc_cpu_reads_result.csv` (dynamic + static) |
+
+Energy per transaction in this scenario:
+- `R-U`: one DRAM read = **4.096 nJ**.
+- `W-full-EM-dw`: one L2 data access (the old copy is flushed) + one DRAM write = 0.255 + 4.096 = **4.351 nJ**.
+
+[calculation] Example, gemm: 512 input lines and 256 result lines:
+512 x 4.096 + 256 x 4.351 = 2097.152 + 1113.856 = 3211.0 nJ = **3.211 µJ** of memory energy.
+
+Two SoC totals are given:
+- **SoC low** = FPGA + memory.
+- **SoC high** = SoC low + clock converter + adapter.
+
+End to end, the CPU reading the result from DRAM is added to both. The static power of the CPU while the FPGA runs is
+**not** counted on the SoC side (project owner's decision); the CPU-alone side keeps its own static energy.
+
+The CPU and the FPGA are compared on dynamic energy and, separately, on total (dynamic + static) energy; both columns
+are kept.
+
+## 10. Summary of what is measured and what is modelled
+
+| quantity | source |
+|---|---|
+| cycles of the accelerator and of the whole path | simulated (Vitis co-simulation, Vivado simulator) |
+| latency of directory / L2 / DRAM | CPU configuration file + assumptions M4, M13, M28, M30 |
+| timing of the FPGA part | Vivado, routed design at 100 MHz |
+| FPGA dynamic power | Vivado `report_power` with the activity of the whole run (no glitches) |
+| FPGA static power | Vivado `P_PL_static` scaled by utilization (M43) |
+| clock converter, adapter | cycles simulated; power = FPGA-fabric estimate (M42) |
+| L2 / DRAM energy | the simulator's energy model per access |
+| CPU reading the result | Sniper simulation (`README.md`) |
+
+The SoC results of the eight benchmarks will be added to this folder after the runs with the data of
+`../benchmarks/` and the -O3 CPU numbers.
