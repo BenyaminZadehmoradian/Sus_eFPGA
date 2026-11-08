@@ -1,7 +1,7 @@
 # How time, power and energy of the CPU are obtained
 
 - **Time** (`time_us`): core cycles of the marked region / 2 GHz.
-- **Power:** McPAT [1], run by Sniper's own [2] `tools/mcpat.py` on the statistics of the marked region, at 28 nm / 1.0 V / 2 GHz.
+- **Power:** McPAT [1], run by Sniper's own [2] `tools/mcpat.py` on the statistics of the marked region, at 28 nm / 1.0 V / 2 GHz. McPAT has no 28 nm data: it interpolates linearly between its 32 nm (weight 0.6) and 22 nm (weight 0.4) tables, after rescaling each node to 1.0 V (`cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V").
   It gives, per component, the **dynamic power** (switching while the region runs, from the activity counts: instructions,
   cache and DRAM accesses) and the **static power** (leakage: subthreshold leakage with power gating + gate leakage).
   `P_dynamic_W`, `P_static_W`, `P_total_W` = energy / time over all components.

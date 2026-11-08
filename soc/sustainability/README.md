@@ -40,6 +40,8 @@ A_fpga = s · A_die
   full silicon.
 - **A_cpu = 8.52 mm²**, the area McPAT reports [3] for the CPU system ("Processor: Area") of the CPU-alone run
   (`../../cpu_alone/`).
+  McPAT has no 28 nm data: this area is its linear interpolation between the 32 nm and 22 nm tables (weights 0.6 and
+  0.4), see `../../cpu_alone/cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V".
 - **E_soc** = SoC energy of the kernel, "low" estimate: FPGA dynamic energy (accelerator + crossbar, from Vivado
   `report_power` with the switching activity of a simulation of the routed netlist) + FPGA static power × s × time +
   the L2 / DRAM events of the transfers. The clock converter and the ACE5-Lite adapter are processor-side logic and are

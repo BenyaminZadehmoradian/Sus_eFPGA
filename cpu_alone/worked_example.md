@@ -88,7 +88,7 @@ at the edges of the region of interest (switch to detailed mode), which would di
 python3 $SNIPER/tools/mcpat.py -d out -t total -o out/power --partial=marker-1-0:marker-2-0 --no-graph
 ```
 
-McPAT gives, per component (core, L1, L2, network, DRAM), a dynamic and a static power for the region. Summed over all
+McPAT gives, per component (core, L1, L2, network, DRAM), a dynamic and a static power for the region. With `-g power/technology_node=28` it has no 28 nm data and interpolates between 32 nm and 22 nm (`cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V"). Summed over all
 components:
 
 | | power (W) | × time (µs) | energy (µJ) | column |

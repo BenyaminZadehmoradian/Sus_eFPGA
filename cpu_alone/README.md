@@ -16,7 +16,7 @@ is in `../soc/`.)
 | `config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU [2] (sha256 `02b5948c...`, the same file in every run) |
 | `harness/` | the C++ program that runs each benchmark in the simulator (`cpu_harness.cpp` + one `spec_<benchmark>.h` per benchmark) |
 | `worked_example.md` | one run (gemm, `cold`, -O3) step by step with the exact commands, from the files here to the numbers in the CSV, and what changes for another benchmark |
-| `cpu_model_and_technology.md` | the simulated CPU (Sniper, caches, DRAM, program, what is measured, command) and why 28 nm / 1.0 V |
+| `cpu_model_and_technology.md` | the simulated CPU (Sniper, caches, DRAM, program, what is measured, command), why 28 nm / 1.0 V, and how McPAT estimates 28 nm although it has no 28 nm data (linear interpolation 0.6 × 32 nm + 0.4 × 22 nm, each rescaled to 1.0 V) |
 | `time_power_energy_method.md` | how time, power and energy are computed (McPAT, DRAM model) |
 | `csv_columns.md` | every column of the CSV files |
 | `data_used/<benchmark>/` | `input.data` / `check.data` these runs used (their sha1 is in `cpu_dram_case_all_columns.csv`, column `data_sha1`) |
