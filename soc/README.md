@@ -22,23 +22,23 @@ Same simulator, configuration, technology (28 nm, 1.0 V, 2 GHz), program and pow
 - **the region:** the CPU reads every 32-bit word of the result once (the least work any user of the result does).
 
 The time is simulated with the cache and DRAM model of the configuration (DRAM 45 ns plus queueing, the L1 stride
-prefetcher overlapping misses), not computed by hand. Example, gemm (-O2): 4096 words = 256 lines of 64 B, 12.987 µs and
+prefetcher overlapping misses), not computed by hand. Example, gemm (-O3): 4096 words = 256 lines of 64 B, 12.987 µs and
 257 DRAM reads; from the CPU cache (`../cpu/`) the same read takes 6.2145 µs with 0 DRAM reads. [calculation]
 (12.987 - 6.2145) µs / 257 = 26.4 ns more per line: less than the 45 ns DRAM latency because the prefetcher keeps
 several line reads in flight.
 
-## Results (-O2)
+## Results (-O3, used in the comparison; -O2 rows are in the CSV)
 
 | benchmark | result size | time (µs) | DRAM reads | power total (W) | energy dynamic / static / total (µJ) |
 |---|---|---:|---:|---:|---|
-| gemm | 4096 words | 12.987 | 257 | 1.263 | 5.24 / 11.17 / 16.40 |
-| gemm_blocked | 4096 words | 12.987 | 257 | 1.263 | 5.24 / 11.17 / 16.40 |
+| gemm | 4096 words | 12.987 | 257 | 1.263 | 5.24 / 11.16 / 16.40 |
+| gemm_blocked | 4096 words | 12.987 | 257 | 1.263 | 5.24 / 11.16 / 16.40 |
 | stencil2d | 8192 words | 25.799 | 512 | 1.267 | 10.52 / 22.18 / 32.69 |
 | stencil3d | 16384 words | 51.632 | 1026 | 1.266 | 20.97 / 44.39 / 65.36 |
-| fft | 2 x 1024 words | 6.691 | 131 | 1.259 | 2.67 / 5.75 / 8.42 |
-| viterbi | 140 bytes | 0.298 | 4 | 1.036 | 0.05 / 0.26 / 0.31 |
+| fft | 2 x 1024 words | 6.691 | 131 | 1.253 | 2.63 / 5.75 / 8.38 |
+| viterbi | 140 bytes | 0.228 | 4 | 1.124 | 0.06 / 0.20 / 0.26 |
 | knn | 3 x 256 words | 3.606 | 52 | 1.139 | 1.01 / 3.10 / 4.11 |
-| aes | 16 bytes | 0.136 | 2 | 0.931 | 0.01 / 0.12 / 0.13 |
+| aes | 16 bytes | 0.145 | 1 | 0.932 | 0.01 / 0.12 / 0.14 |
 
 The data are those of `../cpu/data_used/` (the earlier data set); runs with the coverage data of `../benchmarks/` are
 still to be made.

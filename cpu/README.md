@@ -12,7 +12,7 @@ is in `../soc/`.)
 |---|---|
 | `cpu_dram_case.csv` | the results, one row per benchmark x measurement x compiler level (main columns, explained below; power before energy) |
 | `cpu_dram_case_all_columns.csv` | the same rows with every column of the simulation output (energy of every McPAT component, provenance) |
-| `cpu_dram_case_end_to_end.csv` | per benchmark (-O2): kernel + reading the result = the CPU-alone total |
+| `cpu_dram_case_end_to_end.csv` | per benchmark (-O3): kernel + reading the result = the CPU-alone total |
 | `config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU (sha256 `02b5948c...`, the same file in every run) |
 | `harness/` | the C++ program that runs each benchmark in the simulator (`cpu_harness.cpp` + one `spec_<benchmark>.h` per benchmark) |
 | `data_used/<benchmark>/` | `input.data` / `check.data` these runs used (their sha1 is in the CSV, column `data_sha1`) |
@@ -40,7 +40,8 @@ still to be made.
 
 - **Program:** `harness/cpu_harness.cpp` reads `input.data`, runs the UNCHANGED integer kernel and compares the result
   with `check.data` (column `check`: every row is `PASS (0 / N mismatches)`). Compiled with g++ `-O2` and `-O3` (column
-  `opt`); **the comparison uses -O2**, -O3 is listed for reference.
+  `opt`); **the comparison uses -O3** (the faster level for stencil2d, stencil3d and gemm_blocked, equal for
+  gemm, fft, viterbi, knn; aes is 0.77 µs slower at -O3); -O2 is listed for reference.
 - **What is measured:** only the marked region around the kernel call (or the result read), between
   `SimMarker(1,0)` and `SimMarker(2,0)` inside Sniper's region of interest (`--roi`, `-s markers:stats`). The fixed
   cost Sniper adds at the edges of the region of interest is therefore not counted. Time = the core's own cycles in the
@@ -61,7 +62,7 @@ Command (one run):
 "Reading the result once" is the least work any user of the result does. It is how the cost of **bringing the result
 to the CPU** is obtained: it is not computed by hand from the cache latencies, it is simulated with the latencies of
 the table above (L1, L2 and DRAM access times, the DRAM queue, the stride prefetcher overlapping misses). **CPU alone, end to end** = `cold` + `consume_cached`: the CPU computes the result and then uses it from its
-own cache. Example, gemm (-O2): the result is 4096 words = 256 lines of 64 B; reading it from the cache takes 6.2145 µs
+own cache. Example, gemm (-O3): the result is 4096 words = 256 lines of 64 B; reading it from the cache takes 6.2145 µs
 with 0 DRAM reads. (On the SoC the result is in DRAM: `../soc/`.)
 
 ## Technology node and voltage: 28 nm, 1.0 V
@@ -104,24 +105,26 @@ Limits of this choice (to keep in mind when reading the energies):
   `energy_reads = nread * 8 * 1e-12 * 512 #8 pJ / bit * 512 bit / cache-line` and `static_power = 0.5`, i.e. 4.096 nJ
   per 64-byte line read or written (`E_dynamic_dram_uJ`) and 0.5 W static (`E_static_dram_uJ` = 0.5 W x time). These
   constants are model numbers of the simulator (its code says they are extrapolated from 2 pJ/bit at 18 nm), not a
-  datasheet value. Check, gemm `cold`: 774 DRAM reads x 4.096 nJ = 3.170 µJ = `E_dynamic_dram_uJ`; 0.5 W x 811.579 µs =
+  datasheet value. Check, gemm `cold` (-O2 and -O3 give the same code here): 774 DRAM reads x 4.096 nJ = 3.170 µJ = `E_dynamic_dram_uJ`; 0.5 W x 811.579 µs =
   405.79 µJ = `E_static_dram_uJ`.
 - The static energy is large because it grows with time for the whole system, DRAM included (gemm `cold`: 697.7 of
   1180.0 µJ, of which 405.8 µJ is DRAM). The project compares CPU and FPGA on dynamic energy and, separately, on total
   energy; both columns are given.
 
-## Results (-O2)
+## Results (-O3, used in the comparison)
 
 | benchmark | kernel time (µs) | kernel power total (W) | kernel energy dynamic / static / total (µJ) | read result from cache: time (µs) / energy (µJ) | CPU alone end to end: time (µs) / energy (µJ) |
 |---|---:|---:|---|---|---|
-| gemm | 811.579 | 1.454 | 482.31 / 697.72 / 1180.03 | 6.2145 / 9.607 | 817.794 / 1189.635 |
-| gemm_blocked | 1127.087 | 1.422 | 633.42 / 968.97 / 1602.38 | 6.2145 / 9.538 | 1133.301 / 1611.921 |
-| stencil2d | 285.257 | 1.415 | 158.31 / 245.24 / 403.55 | 12.5455 / 19.270 | 297.803 / 422.823 |
-| stencil3d | 189.832 | 1.392 | 101.06 / 163.20 / 264.26 | 27.5155 / 40.686 | 217.348 / 304.950 |
-| fft | 59.597 | 1.836 | 58.17 / 51.24 / 109.40 | 3.2255 / 4.893 | 62.822 / 114.296 |
-| viterbi | 2042.882 | 1.468 | 1243.46 / 1756.28 / 2999.75 | 0.1925 / 0.244 | 2043.074 / 2999.989 |
-| knn | 65.890 | 1.375 | 33.98 / 56.65 / 90.63 | 1.3595 / 1.942 | 67.250 / 92.571 |
-| aes | 4.287 | 1.439 | 2.48 / 3.69 / 6.17 | 0.083 / 0.080 | 4.370 / 6.248 |
+| gemm | 811.579 | 1.454 | 482.31 / 697.72 / 1180.03 | 6.2145 / 9.538 | 817.793 / 1189.567 |
+| gemm_blocked | 837.066 | 1.462 | 504.49 / 719.63 / 1224.12 | 6.2145 / 9.538 | 843.280 / 1233.658 |
+| stencil2d | 80.572 | 1.464 | 48.67 / 69.27 / 117.94 | 12.5455 / 19.270 | 93.118 / 137.213 |
+| stencil3d | 116.553 | 1.339 | 55.86 / 100.20 / 156.07 | 27.5155 / 40.748 | 144.069 / 196.813 |
+| fft | 59.596 | 1.836 | 58.17 / 51.24 / 109.40 | 3.2255 / 4.893 | 62.822 / 114.296 |
+| viterbi | 2042.897 | 1.468 | 1243.44 / 1756.30 / 2999.74 | 0.1230 / 0.156 | 2043.020 / 2999.897 |
+| knn | 65.950 | 1.364 | 33.26 / 56.70 / 89.96 | 1.3595 / 2.002 | 67.309 / 91.959 |
+| aes | 5.058 | 1.350 | 2.48 / 4.35 / 6.83 | 0.1450 / 0.129 | 5.202 / 6.958 |
+
+The -O2 rows are in the CSV files (column `opt`).
 
 Very short regions (viterbi and aes result reads: 140 bytes and 16 bytes, tens to hundreds of instructions) are reliable for time;
 their energies are small and less certain (McPAT works on Sniper's 100 ns global time steps).
