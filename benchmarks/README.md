@@ -19,11 +19,13 @@ Files in each folder:
 
 - `<kernel>.c`, `<kernel>.h`, `support.h` — the kernel exactly as it was run (MachSuite file names kept, so the
   `#include`s work unchanged; `LICENSE.MachSuite` is the MachSuite license).
-- `input.data`, `check.data` — MachSuite data format (`%%` sections). The inputs cover the whole range of values for
-  which no intermediate result overflows `int32_t` (every integer in `[-LIM, LIM]`, exactly uniform, MachSuite PRNG
-  seed 1); `report.txt` gives `LIM` and the proof (the all-`LIM` input fits, `LIM+1` overflows). Problem constants
-  are kept (stencil3d `C`, fft twiddles). For knn every force is 0 with this data (`1/r2` of an integer distance
-  above 1 is 0).
+- `input.data`, `check.data` — MachSuite data format (`%%` sections). Each input value is drawn exactly uniformly
+  (MachSuite PRNG, seed 1) from the whole range `[-LIM, LIM]` for which no intermediate result overflows `int32_t`;
+  `report.txt` gives `LIM` and the proof (the all-`LIM` input fits, `LIM+1` overflows). The arrays have the fixed
+  MachSuite sizes, so a data set does NOT contain every integer of the range, and `-LIM` / `LIM` themselves need not
+  appear (e.g. gemm: 8192 values over 11585 integers, about 30 % of them; stencil3d: 16384 values over 3.6e8).
+  Problem constants are kept (stencil3d `C`, fft twiddles). For knn every force is 0 with this data (`1/r2` of an
+  integer distance above 1 is 0).
 - `gen_data.c` — the generator of the two data files (needs `common/fullrange.h` and the original eFPGA-CPU tree for
   the reference kernels; see its header comment).
 
