@@ -12,7 +12,7 @@ is in `../soc/`.)
 |---|---|
 | `cpu_dram_case.csv` | the results, one row per benchmark x measurement x compiler level (main columns, explained below; power before energy) |
 | `cpu_dram_case_all_columns.csv` | the same rows with every column of the simulation output (energy of every McPAT component, provenance) |
-| `cpu_dram_case_end_to_end.csv` | per benchmark (-O3): kernel + reading the result = the CPU-alone total |
+| `cpu_dram_case_end_to_end.csv` | per benchmark (-O3): time, power and energy of the kernel, of reading the result, and of both together (the CPU-alone total; end-to-end power = end-to-end energy / end-to-end time) |
 | `config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU (sha256 `02b5948c...`, the same file in every run) |
 | `harness/` | the C++ program that runs each benchmark in the simulator (`cpu_harness.cpp` + one `spec_<benchmark>.h` per benchmark) |
 | `data_used/<benchmark>/` | `input.data` / `check.data` these runs used (their sha1 is in the CSV, column `data_sha1`) |
