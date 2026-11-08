@@ -1,7 +1,10 @@
 # Columns of `dse/<benchmark>_dse.csv`
 
-One row per design. Every design was run through C simulation, HLS synthesis and C/RTL co-simulation (with the
-memory delays of the project's main scenario), and its AXI ports were recorded in the co-simulation waveform.
+One row per design. Every design was run through C simulation, HLS synthesis and C/RTL co-simulation, and its AXI
+ports were recorded in the co-simulation waveform. The DSE co-simulation uses one outstanding read and one outstanding
+write and the memory delays of the project's main scenario (inputs and old output copy in the CPU's L2: 2 cycles per
+read, 2 cycles per write); `T_compute` does not depend on these settings, `T_read` / `T_write` do (the SoC numbers use
+32 outstanding transactions and the everything-in-DRAM delays, `../soc/estimation_method_dram_case.md`).
 Units: cycles of the 100 MHz accelerator clock; resources = HLS estimate after synthesis.
 
 ## Identity
@@ -41,8 +44,9 @@ Units: cycles of the 100 MHz accelerator clock; resources = HLS estimate after s
 
 ## Resources (HLS estimate)
 
-`BRAM`, `DSP`, `FF`, `LUT`, `URAM` and the share of the part in % (`*_pct`); `est_slack_ns` = HLS estimate of the
-timing slack at 100 MHz (only an estimate: Vivado decides, see `vivado_rejected`).
+`BRAM` (number of 18-Kbit block RAMs), `DSP`, `FF`, `LUT`, `URAM` and the share of the part in % (`*_pct`);
+`est_slack_ns` = HLS estimate of the timing slack at 100 MHz (0.00 = no violation estimated; only an estimate:
+Vivado decides, see `vivado_rejected`).
 
 ## Comparison with the CPU (added for this folder)
 
