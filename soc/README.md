@@ -40,5 +40,5 @@ several line reads in flight.
 | knn | 3 x 256 words | 3.606 | 52 | 1.139 | 1.01 / 3.10 / 4.11 |
 | aes | 16 bytes | 0.145 | 1 | 0.932 | 0.01 / 0.12 / 0.14 |
 
-The data are those of `../cpu/data_used/` (the earlier data set); runs with the coverage data of `../benchmarks/` are
-still to be made.
+The data are those of `../cpu/data_used/` (the earlier data set); the runs with the data of `../benchmarks/` are
+running and will replace these results.

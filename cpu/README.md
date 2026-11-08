@@ -15,11 +15,11 @@ is in `../soc/`.)
 | `cpu_dram_case_end_to_end.csv` | per benchmark (-O3): time, power and energy of the kernel, of reading the result, and of both together (the CPU-alone total; end-to-end power = end-to-end energy / end-to-end time) |
 | `config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU (sha256 `02b5948c...`, the same file in every run) |
 | `harness/` | the C++ program that runs each benchmark in the simulator (`cpu_harness.cpp` + one `spec_<benchmark>.h` per benchmark) |
-| `data_used/<benchmark>/` | `input.data` / `check.data` these runs used (their sha1 is in the CSV, column `data_sha1`) |
+| `data_used/<benchmark>/` | `input.data` / `check.data` these runs used (their sha1 is in `cpu_dram_case_all_columns.csv`, column `data_sha1`) |
 
 The CPU runs were made with the earlier data set of each benchmark (same `[-LIM, LIM]` range, values drawn with
-repetition), which is in `data_used/`. The files in `../benchmarks/` are the newer coverage data; runs with them are
-still to be made.
+repetition), which is in `data_used/`. The files in `../benchmarks/` are the newer coverage data; the runs with them
+are running and will replace these results.
 
 ## The simulated CPU
 
@@ -39,9 +39,9 @@ still to be made.
   | DRAM | | | | 45 ns + queueing | 50 GB/s per controller, `history_list` queue model |
 
 - **Program:** `harness/cpu_harness.cpp` reads `input.data`, runs the UNCHANGED integer kernel and compares the result
-  with `check.data` (column `check`: every row is `PASS (0 / N mismatches)`). Compiled with g++ `-O2` and `-O3` (column
-  `opt`); **the comparison uses -O3** (the faster level for stencil2d, stencil3d and gemm_blocked, equal for
-  gemm, fft, viterbi, knn; aes is 0.77 µs slower at -O3); -O2 is listed for reference.
+  with `check.data` (column `check`: every row is `PASS (0 / N mismatches)`). Compiled with gcc / g++ `-O2` and `-O3` (column
+  `opt`); **the comparison uses -O3** (faster than -O2 for stencil2d, stencil3d and gemm_blocked, within 0.1 % for
+  gemm, fft, viterbi and knn, 0.77 µs slower for aes); -O2 is listed for reference.
 - **What is measured:** only the marked region around the kernel call (or the result read), between
   `SimMarker(1,0)` and `SimMarker(2,0)` inside Sniper's region of interest (`--roi`, `-s markers:stats`). The fixed
   cost Sniper adds at the edges of the region of interest is therefore not counted. Time = the core's own cycles in the
@@ -105,7 +105,7 @@ Limits of this choice (to keep in mind when reading the energies):
   `energy_reads = nread * 8 * 1e-12 * 512 #8 pJ / bit * 512 bit / cache-line` and `static_power = 0.5`, i.e. 4.096 nJ
   per 64-byte line read or written (`E_dynamic_dram_uJ`) and 0.5 W static (`E_static_dram_uJ` = 0.5 W x time). These
   constants are model numbers of the simulator (its code says they are extrapolated from 2 pJ/bit at 18 nm), not a
-  datasheet value. Check, gemm `cold` (-O2 and -O3 give the same code here): 774 DRAM reads x 4.096 nJ = 3.170 µJ = `E_dynamic_dram_uJ`; 0.5 W x 811.579 µs =
+  datasheet value. Check, gemm `cold` (-O2 and -O3 give the same numbers here): 774 DRAM reads x 4.096 nJ = 3.170 µJ = `E_dynamic_dram_uJ`; 0.5 W x 811.579 µs =
   405.79 µJ = `E_static_dram_uJ`.
 - The static energy is large because it grows with time for the whole system, DRAM included (gemm `cold`: 697.7 of
   1180.0 µJ, of which 405.8 µJ is DRAM). The project compares CPU and FPGA on dynamic energy and, separately, on total

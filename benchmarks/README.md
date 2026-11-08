@@ -36,8 +36,9 @@ range is as large as possible ("tight") and still safe.
 | `aes` | key, text | bytes, no arithmetic overflow possible | 0 .. 255 | — |
 
 Values that are constants of the problem are NOT replaced by random values and are not part of the range: the stencil3d
-coefficients `C = {6, -1}` (3-D Laplacian), the fft twiddle factors (cos / -sin, rounded to -1, 0, 1 in the integer
-version), and the viterbi observations, which are token indices in `[0, 63]`.
+coefficients `C = {6, -1}` (3-D Laplacian) and the fft twiddle factors (cos / -sin, rounded to -1, 0, 1 in the integer
+version). The viterbi observations are token numbers, so their range is simply all tokens, `[0, 63]`; the knn neighbour
+list is computed from the positions (the 16 nearest atoms), not drawn.
 
 ## Files in each folder
 
@@ -78,9 +79,40 @@ version), and the viterbi observations, which are token indices in `[0, 63]`.
 - `gen_data.c` — the program that made the files above (uses `common/fullrange.h`). It is built inside the eFPGA-CPU
   project, which also has the upstream reference kernels: `flow/data/make_cover.sh` compiles every generator with gcc and
   the undefined-behaviour sanitizer (an int32 overflow stops it) and writes every data set.
-- `cover/set_<k>/` (gemm, gemm_blocked, stencil2d, knn, aes) — further data sets, same four files (`input.data`,
-  `check.data`, `ref.data`, `report.txt`). Together with the main set they contain EVERY value of the range. They are for
-  checking that the output is correct for every input value; time, power and energy are measured with the main set only.
+- `cover/set_<k>/` (only gemm, gemm_blocked, stencil2d, knn, aes) — extra data sets, see the next section.
+
+## The `cover/` folder: extra data sets so that every input value is tested
+
+**The problem.** An input array has a fixed number of places, and the range of allowed values can be larger than that.
+Example, gemm: every input may be any whole number from -5,792 to 5,792, which is 11,585 different values, but the two
+input matrices together have only 64 x 64 x 2 = 8,192 places. One run therefore cannot contain every allowed value.
+
+**The solution.** The values are split over several data sets:
+- the **main set** is `input.data` in the benchmark folder itself (for gemm: 8,192 different values of the 11,585);
+- the **extra sets** are `cover/set_1/`, `cover/set_2/`, ... (for gemm one extra set with the 3,393 values that did not
+  fit, filled up with values from the main set).
+
+All sets together contain every allowed value at least once. Running the kernel on every set therefore tests it on
+every possible input value.
+
+| folder | sets needed (main + extra) | extra sets in `cover/` |
+|---|---:|---|
+| `gemm`, `gemm_blocked` | 2 | `set_1` |
+| `stencil2d` | 4 | `set_1` .. `set_3` |
+| `aes` | 6 | `set_1` .. `set_5` |
+| `knn` | 35 | `set_1` .. `set_34` |
+
+Each extra set has the same four files as the main set (`input.data`, `check.data`, `ref.data`, `report.txt`).
+
+**What they are used for.** Only to check that the output is correct: on every set the kernel output must equal that
+set's `check.data` exactly (done for all 52 sets, every one correct). Time, power and energy are measured with the main
+set only: in this model the time does not depend on the values, and a full simulation of every set would cost many
+times more.
+
+**Why fft, stencil3d and viterbi have no `cover/` folder.** Their range has millions of values (fft 1,267,699, stencil3d
+357,913,941, viterbi costs 15,339,169) for a few thousand places; covering it would need about 620, 21,846 and 1,859
+sets. There the main set is spread evenly over the whole range and always contains both ends. (The viterbi observations,
+64 token numbers in 140 places, are all in the main set.)
 
 ## Coverage of the input range
 
@@ -103,5 +135,6 @@ and one value is drawn in each piece. Counted on the files:
 
 Covering fft, stencil3d and the viterbi costs completely would need about 620, 21,846 and 1,859 data sets.
 
-Status: the results of eFPGA-CPU made so far used the earlier data of the same range drawn WITH repetition
-(`variants/int32_full` there); the runs with these data (study `data_cover`) are still to be made.
+Status: the CPU results now in `../cpu/` and `../soc/` were made with the earlier data set of the same range, whose
+values were drawn WITH repetition (in `../cpu/data_used/`). The runs with the data of this folder are running and will
+replace them.
