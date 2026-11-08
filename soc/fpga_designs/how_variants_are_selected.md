@@ -33,6 +33,16 @@ fast ones the fewest BRAM; then the fewest DSP; then the fewest LUT. With 4 numb
 R24. Each rule picks one design among those of step 2; the selected designs are all designs picked by at least one
 rule (often one design is picked by several rules).
 
+## 4. Rule R25: the smallest design (for the carbon footprint)
+
+The 24 rules care about speed and about each resource separately. The carbon footprint of a design
+(`../sustainability/`) depends instead on **s = the largest of the four utilizations** (LUT %, FF %, BRAM %, DSP %),
+because the design is charged that share of the FPGA's area. So R25 adds the 3 designs with the smallest s, again ONLY
+among the designs of step 2: the FPGA is an accelerator, so a design slower than the CPU is never taken, however small.
+Ties are broken by the faster `T_compute`. Three designs, not one, because the HLS estimate of s can differ a lot from
+the routed design (Vivado decides, `../sustainability/implementation_results.csv`). In `rules` it appears as
+`R25 (min s = max(LUT%, FF%, BRAM%, DSP%) = 16 %, rank 1)`.
+
 ## Columns of `selected_variants.csv`
 
 One row per selected design. The column "example" is the row of gemm, design V1000.
@@ -43,7 +53,7 @@ One row per selected design. The column "example" is the row of gemm, design V10
 | `part` | FPGA part | `xc7k70tfbg676-1` |
 | `variant` | design name (the same row is in `dse/<benchmark>_dse.csv`) | `V1000` |
 | `round` | group of designs it comes from (`dse_csv_columns.md`) | `extra_int32_guided` |
-| `n_rules` | how many of the 24 rules pick this design | `6` |
+| `n_rules` | how many of the 25 rules (R01–R24, R25) pick this design | `6` |
 | `rules` | which rules, each with its priority order | `R01 (speed > BRAM > DSP > LUT); R02 (...); ...` |
 | `T_compute_cycles` | cycles of the computation of the design | `8229` |
 | `io_cycles` | cycles of moving all data through the whole path to the processor (same for every design of the benchmark) | `2884` |

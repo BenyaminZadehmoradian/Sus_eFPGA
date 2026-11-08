@@ -74,7 +74,9 @@ Among the designs faster than the CPU:
 
 - Power is measured for every design that passed timing at 100 MHz on this FPGA: aes 4, gemm 6, gemm_blocked 6,
   stencil2d 7, stencil3d 5. Every selected design with power results is in the tables.
-- Still running, added when done: gemm_blocked V210 V246 V275 V1127, stencil2d V194 V243 V1012 V1013 V1109 V1501,
+- Still running, added when done: the designs of rule R25 (smallest s among those faster than the CPU: gemm V1015
+  V1017 V1128, gemm_blocked V127 V178 V281, stencil2d V276 V1121, aes V1215), a round of new directive sets made
+  for the smallest s, and gemm_blocked V210 V246 V275 V1127, stencil2d V194 V243 V1012 V1013 V1109 V1501,
   aes V156 (the designs the `-O3` selection added).
 - fft: no design reached the power step (none is faster than the CPU, `../why_stencil3d_and_fft_are_not_faster.md`).
 - The FPGA power of these runs comes from three activity files per run (read, compute, write phases) summed; the

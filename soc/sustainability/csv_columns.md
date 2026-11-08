@@ -33,7 +33,7 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | column | meaning |
 |---|---|
 | `benchmark`, `part`, `variant`, `selected_O3` | as above |
-| `n_rules_O3` | how many of the 24 selection rules pick the design (`../fpga_designs/how_variants_are_selected.md`) |
+| `n_rules_O3` | how many of the selection rules (R01–R24, R25 = smallest s) pick the design (`../fpga_designs/how_variants_are_selected.md`) |
 | `T_compute_cycles` | compute cycles of the accelerator from the design-space search |
 | `soc_cycles_100MHz` | cycles of the whole SoC run at 100 MHz (start → done, with the path to the processor) |
 
