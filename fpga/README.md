@@ -1,0 +1,52 @@
+# FPGA side: the accelerator designs of each benchmark
+
+Every benchmark kernel (`../benchmarks/`, unchanged) is turned into a hardware accelerator by AMD Vitis HLS. Many
+designs are made of the same kernel, each with a different set of HLS directives (pipelining, unrolling, splitting
+arrays into banks, memory type, ...). This search is the design-space exploration (DSE). From it, the designs that
+are faster than the CPU are chosen and simulated with the whole path to the processor (`../soc/`).
+
+- **FPGA:** AMD Kintex-7 **xc7k70tfbg676-1** (28 nm, speed grade -1, package FBG676; die 5.99 x 9.68 mm = 57.98 mm²,
+  AMD UG475 v1.20, Figure 4-26).
+- **Tools:** Vitis HLS and Vivado 2025.2.1; accelerator clock 100 MHz.
+- **Fixed for every design:** the data interface (one AXI master port, 64-byte bursts, 32 outstanding reads and 32
+  outstanding writes) and the C code. Only the directives of the computation change, so every design moves the same
+  data in the same AXI transactions.
+
+## Files
+
+| file | content |
+|---|---|
+| `dse/<benchmark>_dse.csv` | every design of the search of one benchmark: its directives, the correctness checks, cycles, HLS resource estimate, and whether it is predicted faster than the CPU and selected |
+| `selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
+| `dse_csv_columns.md` | what every column of `dse/<benchmark>_dse.csv` means |
+| `how_variants_are_selected.md` | the selection rule step by step, and the columns of `selected_variants.csv` |
+| `make_tables.py` | the program that builds the CSV files of this folder from the project's result files |
+
+## Status per benchmark (xc7k70tfbg676-1, CPU times -O3)
+
+| benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
+|---|---:|---:|---:|---:|---:|---:|
+| gemm | 263 | 193 | 5 | 51 | 6 | 6 |
+| gemm_blocked | 271 | 243 | 3 | 108 | 8 | 4 |
+| stencil2d | 258 | 235 | 21 | 50 | 7 | 1 |
+| stencil3d | 255 | 237 | 25 | 0 | 0 | — |
+| fft | 253 | 159 | 0 | 0 | 0 | — |
+| aes | 231 | 231 | 0 | 29 | 5 | 4 |
+| viterbi | not yet | | | | | |
+| knn | not yet | | | | | |
+
+- **stencil3d, fft:** no design is faster than the CPU in the everything-in-DRAM scenario. [calculation] Fastest
+  stencil3d design that Vivado accepted (V801, 1953 cycles): (1953 + 8263) x 10 ns + 51.632 µs = 153.79 µs > CPU
+  144.07 µs. Of these 153.79 µs, the computation is only 19.53 µs; moving the data through the path (8263 cycles =
+  82.63 µs) and the CPU reading the result from DRAM (51.632 µs) take the rest. fft: the fastest design (V1114) needs
+  169.13 µs already without the path to the processor, CPU 62.82 µs.
+- **Designs marked "not run yet on this part"** in `selected_variants.csv` (gemm_blocked 4, stencil2d 6, aes 1): the
+  selection now uses the -O3 CPU times (the earlier selection used -O2: gemm_blocked 1133.30 µs, stencil2d 297.80 µs,
+  aes 4.37 µs; -O3: 843.28, 93.12, 5.20 µs). This changed which designs are faster than the CPU, and these designs
+  have not yet gone through the simulation of the path, timing and power on this FPGA.
+- **viterbi:** on this FPGA the reference design V0 did not finish in HLS within the time limit, so the check "same
+  interface as V0" fails for every design; a further round of designs is running. The table will be added after that.
+- **knn:** the designs are being run again with the integer kernel of `../benchmarks/knn/` (the earlier run used a
+  kernel with a floating-point division).
+- The DSE used the earlier data set (`../cpu/data_used/`); the cycle count of a design does not depend on the input
+  values.

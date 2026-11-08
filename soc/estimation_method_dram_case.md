@@ -2,7 +2,8 @@
 
 This file explains, step by step, how the time, power and energy of the SoC (CPU + FPGA accelerator) are obtained for
 the scenario **everything in DRAM**. The CPU-alone side of the same comparison is explained in `../cpu/README.md`;
-the CPU's own part of the SoC (reading the result from DRAM) in `README.md` of this folder.
+the CPU's own part of the SoC (reading the result from DRAM) in `cpu_reads_result_from_dram.md`; the FPGA designs
+in `../fpga/`.
 
 Tags used below: **[quote]** = exact text of a document, **[calculation]** = arithmetic shown here,
 **[assumption Mx]** = a modelling choice of the project (numbered, with its reason).
@@ -35,7 +36,7 @@ CPU cache and then reach DRAM. In the project it is the case named `R-U__W-full-
 
 - **CPU:** the same Arm Cortex-A510 / DSU-110 configuration as the CPU-alone runs (`../cpu/config/cortex-a510-FSC.cfg`):
   2 GHz, L2 512 KiB, no L3, DRAM 45 ns, 50 GB/s.
-- **FPGA:** AMD Zynq-7000 xc7z020, accelerator at 100 MHz.
+- **FPGA:** AMD Kintex-7 xc7k70tfbg676-1 (28 nm), accelerator at 100 MHz.
 - **Port:** the accelerator reaches memory through the Accelerator Coherency Port (ACP) of the DSU, so its reads and
   writes are coherent with the CPU caches.
 - Nothing outside the FPGA (directory, caches, DRAM) is simulated at gate or cycle level: its latency and energy come
@@ -104,8 +105,6 @@ and the processor, in one RTL simulation (Vivado simulator):
 1. **AXI Crossbar 2:1** (AMD IP, the FPGA's arbiter), acceptance and issuing 32.
 2. **AXI Clock Converter** (AMD IP), asynchronous mode, 100 MHz to 2 GHz. Asynchronous because the ratio 1:20 is outside
    the synchronous range of the IP. [quote] AMD PG059 Table 3-12, `ACLK_RATIO`: "String ("16:1"…"2:1", "1:2"…"1:16")".
-   The Zynq itself also crosses clocks asynchronously between FPGA and processor. [quote] AMD UG585: "Asynchronous clock
-   frequency domain crossing for all AXI interfaces between the PL and PS".
 3. **AXI4 to ACE5-Lite adapter** (written in this project, combinational, **[assumption M29]**). It gives every open
    transaction its own ID and reorders responses per ID (a reorder buffer), because the ACP accepts only one open
    transaction per ID and does not order responses between IDs.
@@ -130,13 +129,19 @@ Only designs that beat the CPU in this scenario go on to timing and power:
 - **CPU alone end to end** = the kernel with cold caches (`cold`) + the CPU reading the result from its own cache
   (`consume_cached`), both -O3 (`../cpu/cpu_dram_case_end_to_end.csv`).
 
-A design is kept when SoC end to end < CPU alone end to end. (Stage 2 only adds cycles to stage 1, so a design that is
-not faster already after stage 1 is not simulated in stage 2.) Among the faster designs, the project picks the ones
-chosen by 24 selection rules (all 4! priority orders of speed, BRAM, DSP and LUT).
+A design is kept when SoC end to end < CPU alone end to end. This is used twice:
+- **to choose the designs** (before any Vivado run): the SoC time is predicted for every design of the search as
+  (`T_compute` of the design + `IO`) x 10 ns + `consume_dram`, where `IO` = the extra cycles of moving the data
+  through the whole path, measured in stage 2 and the same for every design of a benchmark. Among the designs predicted
+  faster, 24 selection rules pick the ones that go on (`../fpga/how_variants_are_selected.md`,
+  `../fpga/selected_variants.csv`);
+- **to check each chosen design** after its own stage-2 simulation, with its simulated `T_soc_compute`.
+
+Stage 2 only adds cycles to stage 1, so a design that is not faster already after stage 1 is not simulated in stage 2.
 
 ## 7. Timing check of the FPGA part
 
-The accelerator and the crossbar are synthesized, placed and routed together by Vivado 2025.2.1 for xc7z020, with one
+The accelerator and the crossbar are synthesized, placed and routed together by Vivado 2025.2.1 for xc7k70tfbg676-1, with one
 100 MHz clock. The design is used only if worst setup slack (WNS) >= 0 and worst hold slack (WHS) >= 0.
 
 The clock converter and the adapter are processor-side hard logic in a real SoC **[assumption M42]**. Each is
@@ -158,8 +163,7 @@ From the reports:
 - **FPGA dynamic power** = the accelerator (`dut`) + the crossbar (`u_xbar`) rows.
 - **FPGA static power** = `P_PL_static` of the report x the largest utilization of the routed FPGA part (the highest of
   LUT %, FF %, BRAM tile %, DSP %) **[assumption M43]**. Vivado reports the static power of the whole programmable
-  logic of the chip; scaling it by the used share is a modelling choice without a document. The static power of the
-  Zynq's own processor (`P_PS_static`) is not used.
+  logic of the chip; scaling it by the used share is a modelling choice without a document.
 - **clock converter, adapter:** their dynamic power + their own scaled static power, as above. Reported separately
   (an FPGA-fabric estimate of logic that would be hard logic in a real SoC).
 
@@ -202,7 +206,7 @@ are kept.
 | FPGA static power | Vivado `P_PL_static` scaled by utilization (M43) |
 | clock converter, adapter | cycles simulated; power = FPGA-fabric estimate (M42) |
 | L2 / DRAM energy | the simulator's energy model per access |
-| CPU reading the result | Sniper simulation (`README.md`) |
+| CPU reading the result | Sniper simulation (`cpu_reads_result_from_dram.md`) |
 
-The SoC results of the eight benchmarks will be added to this folder after the runs with the data of
-`../benchmarks/` and the -O3 CPU numbers.
+The SoC results of the benchmarks on xc7k70tfbg676-1 will be added to this folder once every selected design of
+`../fpga/selected_variants.csv` has run through timing and power on that part (status in `../fpga/README.md`).

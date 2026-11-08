@@ -1,0 +1,55 @@
+# The `cover/` folders: extra data sets so that every input value is tested
+
+**The problem.** An input array has a fixed number of places, and the range of allowed values can be larger than that.
+Example, gemm: every input may be any whole number from -5,792 to 5,792, which is 11,585 different values, but the two
+input matrices together have only 64 x 64 x 2 = 8,192 places. One run therefore cannot contain every allowed value.
+
+**The solution.** The values are split over several data sets:
+- the **main set** is `input.data` in the benchmark folder itself (for gemm: 8,192 different values of the 11,585);
+- the **extra sets** are `cover/set_1/`, `cover/set_2/`, ... (for gemm one extra set with the 3,393 values that did not
+  fit, filled up with values from the main set).
+
+All sets together contain every allowed value at least once. Running the kernel on every set therefore tests it on
+every possible input value.
+
+| folder | sets needed (main + extra) | extra sets in `cover/` |
+|---|---:|---|
+| `gemm`, `gemm_blocked` | 2 | `set_1` |
+| `stencil2d` | 4 | `set_1` .. `set_3` |
+| `aes` | 6 | `set_1` .. `set_5` |
+| `knn` | 35 | `set_1` .. `set_34` |
+
+Each extra set has the same four files as the main set (`input.data`, `check.data`, `ref.data`, `report.txt`).
+
+**What they are used for.** Only to check that the output is correct: on every set the kernel output must equal that
+set's `check.data` exactly (done for all 52 sets, every one correct). Time, power and energy are measured with the main
+set only: in this model the time does not depend on the values, and a full simulation of every set would cost many
+times more.
+
+**Why fft, stencil3d and viterbi have no `cover/` folder.** Their range has millions of values (fft 1,267,699, stencil3d
+357,913,941, viterbi costs 15,339,169) for a few thousand places; covering it would need about 620, 21,846 and 1,859
+sets. There the main set is spread evenly over the whole range and always contains both ends. (The viterbi observations,
+64 token numbers in 140 places, are all in the main set.)
+
+## How much of the range each data set covers
+
+The inputs are spread over `[-LIM, LIM]` as much as the array sizes allow (`common/fullrange.h`, `fr_cover`): no value
+is repeated inside a data set, both ends `-LIM` and `LIM` are always in the main set, and where the range is small enough,
+several sets are made that together hold every value of the range (a random order of all values of the range, cut into
+pieces of one set's size). Where it is too large, the range is cut into as many equal pieces as there are input values
+and one value is drawn in each piece. Counted on the files:
+
+| folder | input values per set | values in the range | main set: different values | sets | all sets together |
+|---|---:|---:|---:|---:|---:|
+| `gemm`, `gemm_blocked` | 8192 | 11,585 | 8192 (70.71 %) | 2 | 100 % |
+| `stencil2d` | 8201 | 30,893 | 8201 (26.55 %) | 4 | 100 % |
+| `aes` | 48 bytes | 256 | 48 (18.75 %) | 6 | 100 % |
+| `knn` (x, y, z) | 768 | 26,755 | 768 (2.87 %) | 35 | 100 % |
+| `viterbi` obs | 140 | 64 | 64 (100 %) | 1 | 100 % |
+| `viterbi` init, transition, emission | 8256 | 15,339,169 | 8256 (0.054 %) | 1 | 0.054 % |
+| `fft` real, img | 2048 | 1,267,699 | 2048 (0.16 %) | 1 | 0.16 % |
+| `stencil3d` | 16,384 | 357,913,941 | 16,384 (0.0046 %) | 1 | 0.0046 % |
+
+Covering fft, stencil3d and the viterbi costs completely would need about 620, 21,846 and 1,859 data sets.
+
+The range itself (`LIM`) is explained in `input_range_LIM.md`.
