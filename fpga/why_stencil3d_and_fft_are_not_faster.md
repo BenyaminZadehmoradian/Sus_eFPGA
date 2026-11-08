@@ -1,5 +1,9 @@
 # Why stencil3d and fft are not faster than the CPU, and what could change it
 
+Rules of the project: the benchmark code, the wrapper, the FPGA (xc7k70tfbg676-1) and the path to the processor are
+fixed; only the HLS directives (pragmas) of the computation may change. So only `T_compute` can change; the data
+movement (IO) and the CPU reading the result stay as they are.
+
 Scenario: everything in DRAM; FPGA xc7k70tfbg676-1 at 100 MHz; CPU times -O3. Tags: [calculation] = arithmetic on the
 numbers of this repository; [estimate] = a what-if number, not simulated.
 
@@ -51,17 +55,37 @@ Share of each part in the SoC time:
 - Reading the result from DRAM costs the CPU 51.63 µs for 1026 DRAM reads, against 27.52 µs from its cache.
   [calculation] 24.11 µs of the gap to the CPU alone comes only from the result being in DRAM instead of the cache.
 
-### What could make stencil3d faster [estimate]
+### What pragmas can still do for stencil3d [estimate]
 
-| change | SoC time | vs CPU 144.07 µs | what it needs |
-|---|---:|---:|---|
-| none (today) | 153.79 µs | 7 % slower | |
-| move data at the port speed (2 cycles per line): IO 4098 cycles | 19.53 + 40.98 + 51.63 = 112.14 µs | 1.28 x faster | a path without the 3-cycle crossbar gap (one accelerator needs no arbiter) |
-| write the result into the CPU's L2 (ACP stash) instead of DRAM, so the CPU reads it from its cache | 19.53 + 82.63 + 27.52 = 129.68 µs | 1.11 x faster | ACP "WriteUniqueFullStash" (supported by the processor); the result (64 KiB) fits the 512 KiB L2. It is a different scenario: the result does not go to DRAM |
-| overlap reading, computing and writing (a stencil can start as soon as its first planes have arrived) | about 82.63 + 51.63 = 134.26 µs when the computation is fully hidden | 1.07 x faster | a new wrapper with streaming between the three steps (the kernel itself unchanged) |
-| port speed + stash | 19.53 + 40.98 + 27.52 = 88.03 µs | 1.64 x faster | both of the first two |
+Only the computation can change, so the target is: `T_compute` < (144.07 - 82.63 - 51.63) / 0.01 = 981 cycles
+(today 1953). [calculation] Then the SoC is faster, but by at most 7 % (computation 0 cycles: 134.26 µs).
 
-The faster computation alone cannot help: even a computation of 0 cycles leaves the SoC only 7 % faster.
+Where the 1953 cycles of V801 go, from the loop sizes of the code and the initiation intervals (II) of the HLS report
+(`compute_loops_II` in `dse/stencil3d_dse.csv`) [calculation]:
+
+| loop of the code | what it does | iterations x II | cycles |
+|---|---|---|---:|
+| `height_bound_col` | copies the top and bottom planes | 32 x 2 | 64 |
+| `col_bound_height` | copies two side planes | 30 x 2 | 60 |
+| `row_bound_height` / `row_bound_col` | copies the other two side planes | 900 x 1 | 900 |
+| `loop_height` / `loop_col` (2 columns per iteration) | the stencil itself | 450 x 2 | 900 |
+| | | sum (+ pipeline start-up) | 1924 (measured 1953) |
+
+- Half of the time is spent COPYING the border values (`row_bound_...`: 900 cycles, one border pair per cycle).
+  None of the 255 designs of the search has a pragma on the three border loops: all pragmas were on the stencil loop.
+- The stencil loop runs at II = 2: two columns every 2 cycles, limited by the number of reads per memory bank.
+
+Pragma ideas, all within the rules:
+
+| idea | pragmas | expected cycles |
+|---|---|---:|
+| copy several border pairs per cycle | `unroll` of `row_bound_col` (and of the other border loops) with `orig` / `sol` split into more banks (`cyclic` 64 or 128, so that neighbouring columns fall into different banks) | 900 -> about 110 to 225 |
+| stencil loop at II = 1 | the same finer bank split, so that every read of a cycle hits a different bank | 900 -> about 450 |
+| both | | about 600 to 700 in total |
+
+With about 650 cycles: SoC = 6.5 + 82.63 + 51.63 = 140.8 µs, about 2 % faster than the CPU (144.07 µs). [estimate]
+More banks need more block RAM (today 44 %), so whether such a design fits and meets 100 MHz has to be tried
+(a new round of designs, then the usual checks).
 
 ## 3. fft: the computation
 
@@ -81,15 +105,7 @@ The faster computation alone cannot help: even a computation of 0 cycles leaves 
   register (complete partition): V1126, 5197 cycles, but 253 % of the LUTs of this FPGA. Even that one would need
   5197 + 796 = 5993 cycles + 6.69 µs = 66.62 µs > 62.82 µs. [calculation]
 
-**With the unchanged code, no design of fft at 100 MHz is faster than the CPU on any FPGA**: one butterfly per cycle
-is the best the code allows, and 5120 cycles are already too many.
-
-### What could make fft faster [estimate]
-
-| change | computation | SoC time | what it needs |
-|---|---:|---:|---|
-| complete partition + 2 butterflies per cycle | about 2600 cycles = 26 µs | about 26 + 8 + 7 = 41 µs (1.5 x faster) | about twice the LUTs of V1126 (about 190 000 LUTs): only the largest Kintex-7 parts (xc7k325t, xc7k410t), not xc7k70t |
-| change the code: each stage reads its data from one buffer and writes to another, with the two halves of every butterfly always in different banks (the usual hardware FFT structure) | 2 or more butterflies per cycle with block RAMs | depends on the number of butterflies per cycle | a new version of the kernel (a separate study; the benchmark code here stays unchanged) |
-| write `real[odd]` and `img[odd]` once instead of twice | 2 cycles per butterfly = 102 µs | still slower than the CPU | a code change, and not enough alone |
-| twiddles stored inside the FPGA (ROM) | unchanged | IO about 64 lines smaller | only the data movement changes; the computation is the limit |
-| higher clock | | | about 320 MHz would be needed for the 3-cycle design; not realistic for this logic on a 28 nm FPGA |
+**With the code unchanged and on this FPGA, no pragma can make fft faster than the CPU:**
+- with block RAMs the limit is 3 cycles per butterfly (5 accesses, 2 ports): 154 µs, 2.5 times the whole CPU time;
+- fewer cycles need every element in its own register: does not fit (253 % of the LUTs);
+- and even that design, if it fitted, would take 66.62 µs > 62.82 µs.
