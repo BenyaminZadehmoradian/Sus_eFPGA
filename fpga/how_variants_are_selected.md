@@ -35,22 +35,33 @@ rule (often one design is picked by several rules).
 
 ## Columns of `selected_variants.csv`
 
-| column | meaning |
-|---|---|
-| `benchmark`, `part`, `variant`, `round` | which design (see `dse_csv_columns.md`) |
-| `n_rules`, `rules` | how many and which rules pick it, with their priority order |
-| `T_compute_cycles`, `io_cycles` | the two parts of the predicted FPGA time (step 2) |
-| `soc_compute_us_predicted` | (`T_compute` + `IO`) x 10 ns |
-| `cpu_reads_result_us` | CPU reading the result from DRAM, -O3 |
-| `soc_end_to_end_us_predicted` | sum of the two |
-| `cpu_alone_end_to_end_us` | CPU alone, -O3 |
-| `speedup_vs_cpu_predicted` | CPU alone / SoC predicted |
-| `soc_compute_us_simulated` | simulated stage-2 time of the design (accelerator + whole path), when it has been run on this part |
-| `WNS_100MHz_ns` | worst setup slack of the routed accelerator + crossbar at 100 MHz (>= 0 = timing met) |
-| `timing_and_power_on_this_part` | `done` = simulated path, Vivado timing met and power measured on xc7k70tfbg676-1; otherwise "not run yet on this part" |
-| `BRAM`, `DSP`, `LUT`, `FF` (+ `_pct`) | HLS resource estimate and share of the part |
-| `pragma_summary`, `pragmas` | the directives of the design |
+One row per selected design. The column "example" is the row of gemm, design V1000.
+
+| column | meaning | example |
+|---|---|---|
+| `benchmark` | benchmark name | `gemm` |
+| `part` | FPGA part | `xc7k70tfbg676-1` |
+| `variant` | design name (the same row is in `dse/<benchmark>_dse.csv`) | `V1000` |
+| `round` | group of designs it comes from (`dse_csv_columns.md`) | `extra_int32_guided` |
+| `n_rules` | how many of the 24 rules pick this design | `6` |
+| `rules` | which rules, each with its priority order | `R01 (speed > BRAM > DSP > LUT); R02 (...); ...` |
+| `T_compute_cycles` | cycles of the computation of the design | `8229` |
+| `io_cycles` | cycles of moving all data through the whole path to the processor (same for every design of the benchmark) | `2884` |
+| `soc_compute_us_predicted` | FPGA side, predicted: (`T_compute` + IO) x 10 ns | `111.13` |
+| `cpu_reads_result_us` | the CPU reading the result from DRAM, -O3 (`../soc/soc_cpu_reads_result.csv`) | `12.99` |
+| `soc_end_to_end_us_predicted` | sum of the two: the SoC time used for the selection | `124.12` |
+| `cpu_alone_end_to_end_us` | CPU alone, -O3: kernel with cold caches + reading the result from its own cache | `817.79` |
+| `speedup_vs_cpu_predicted` | CPU alone / SoC predicted (> 1 = the SoC is faster) | `6.59` |
+| `soc_compute_us_simulated` | FPGA side from the stage-2 simulation of this design (accelerator + whole path); empty when not run yet. Close to the predicted value when the prediction is right | `111.14` |
+| `WNS_100MHz_ns` | worst setup slack of the routed accelerator + crossbar at 100 MHz; >= 0 = the design runs at 100 MHz | `0.803` |
+| `timing_and_power_on_this_part` | `done` = path simulated, Vivado timing met and power measured on this part; otherwise "not run yet on this part" | `done` |
+| `BRAM`, `BRAM_pct` | 18-Kbit block RAMs (HLS estimate) and % of the part | `74`, `27` |
+| `DSP`, `DSP_pct` | DSP blocks and % | `137`, `57` |
+| `LUT`, `LUT_pct` | look-up tables and % | `15846`, `38` |
+| `FF`, `FF_pct` | flip-flops and % | `10642`, `12` |
+| `pragma_summary` | short description of the directives | "V37 + bram ..." |
+| `pragmas` | the exact Vitis HLS directives | `set_directive_pipeline gemm/inner ; set_directive_unroll -factor 32 gemm/inner ; ...` |
 
 Example, gemm V1000: `T_compute` 8229 + IO 2884 = 11113 cycles = 111.13 µs; + 12.99 µs reading the result from DRAM
-= 124.12 µs, against 817.79 µs for the CPU alone: 6.59 times faster (predicted). Simulated stage-2 time: 111.14 µs.
-[calculation]
+= 124.12 µs, against 817.79 µs for the CPU alone: 6.59 times faster (predicted). Simulated stage-2 time: 111.14 µs,
+0.01 µs (1 cycle) more than predicted. [calculation]

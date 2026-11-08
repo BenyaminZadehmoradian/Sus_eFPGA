@@ -20,6 +20,7 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | `selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
 | `dse_csv_columns.md` | what every column of `dse/<benchmark>_dse.csv` means |
 | `how_variants_are_selected.md` | the selection rule step by step, and the columns of `selected_variants.csv` |
+| `why_stencil3d_and_fft_are_not_faster.md` | analysis: where the time of these two benchmarks goes (computation or data movement) and what could make them faster |
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3)
 
@@ -34,7 +35,8 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | viterbi | not yet | | | | | |
 | knn | not yet | | | | | |
 
-- **stencil3d, fft:** no design is faster than the CPU in the everything-in-DRAM scenario. [calculation] Fastest
+- **stencil3d, fft:** no design is faster than the CPU in the everything-in-DRAM scenario (full analysis:
+  `why_stencil3d_and_fft_are_not_faster.md`). [calculation] Fastest
   stencil3d design that Vivado accepted (V801, 1953 cycles): (1953 + 8263) x 10 ns + 51.632 µs = 153.79 µs > CPU
   144.07 µs. Of these 153.79 µs, the computation is only 19.53 µs; moving the data through the path (8263 cycles =
   82.63 µs) and the CPU reading the result from DRAM (51.632 µs) take the rest. fft: the fastest design (V1114) needs
