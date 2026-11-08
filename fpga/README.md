@@ -20,7 +20,6 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | `selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
 | `dse_csv_columns.md` | what every column of `dse/<benchmark>_dse.csv` means |
 | `how_variants_are_selected.md` | the selection rule step by step, and the columns of `selected_variants.csv` |
-| `make_tables.py` | the program that builds the CSV files of this folder from the project's result files |
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3)
 

@@ -153,8 +153,22 @@ is only reported.
 1. The three routed netlists (FPGA part, clock converter, adapter) replace the RTL in the stage-2 test bench
    (functional simulation of the routed netlist, real clocks). Its output is compared with the RTL run edge by edge.
 2. The switching activity of the whole run, from start to done, is written to one SAIF file.
-3. Vivado `report_power` reads the SAIF for each of the three designs, at typical process, typical supply
-   (VCCINT 1.0 V) and 25 °C ambient **[assumption M23]**.
+3. Vivado `report_power` reads the SAIF for each of the three designs. Right before every `report_power` the
+   operating conditions are set with the Vivado command `set_operating_conditions`:
+
+   | setting | value | source |
+   |---|---|---|
+   | `vccint` (core logic) | 1.000 V | Xilinx DS182 (Kintex-7 DC and AC Switching Characteristics, v2.17), Table 2: "For -3, -2, -2LE (1.0V), -1, -1M, -1LM, -1Q devices: internal supply voltage 0.97 1.00 1.03 V" (typical column) |
+   | `vccbram` (block RAM) | 1.000 V | same table: "For -3, -2, -2LE (1.0V), -1, -1M, -1LM, -1Q devices: block RAM supply voltage 0.97 1.00 1.03 V" |
+   | `vccaux` (auxiliary) | 1.800 V | same table: "Auxiliary supply voltage 1.71 1.80 1.89 V" |
+   | process | typical (main result); maximum is also reported (worst-case static power) | |
+   | ambient temperature | 25 °C, default thermal model of Vivado | **[assumption M23]** (no enclosure is defined) |
+
+   Why the typical column: [quote] AMD UG907: "Xilinx recommends that the TYP voltage is used for power estimation".
+   The core voltage of the FPGA (1.0 V) is the same as the voltage given to the CPU model (McPAT `vdd = 1.0`, see
+   `../cpu/cpu_model_and_technology.md`), and both are 28 nm: the CPU and the FPGA are compared at the same
+   technology and the same core voltage. These settings only change the power calculation, not the timing, so they
+   are not timing constraints (`.xdc`); the only constraint of the design is the 100 MHz clock.
 
 Limit: functional simulation has no glitches. [quote] AMD UG907: "Functional simulations do not capture glitch
 activity." Every FPGA power number therefore excludes glitch power.
