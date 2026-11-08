@@ -2,8 +2,8 @@
 
 Eight MachSuite kernels in their integer form (`int32_t`; aes works on bytes, `uint8_t`), with the input data and the
 expected output. The same kernel and the same data are used on both sides of the eFPGA-CPU comparison: the FPGA side
-(Vitis HLS, C/RTL co-simulation, Vivado) and the CPU side (Sniper). One folder per benchmark, named as in the
-`sustainable-cgras` benchmark set; the problem sizes are the MachSuite ones.
+(Vitis HLS, C/RTL co-simulation, Vivado) and the CPU side (Sniper). One folder per benchmark; the problem sizes are
+the MachSuite ones.
 
 | folder | MachSuite kernel | size | change against MachSuite for the integer version |
 |---|---|---|---|
@@ -105,6 +105,3 @@ Covering fft, stencil3d and the viterbi costs completely would need about 620, 2
 
 Status: the results of eFPGA-CPU made so far used the earlier data of the same range drawn WITH repetition
 (`variants/int32_full` there); the runs with these data (study `data_cover`) are still to be made.
-
-Not included: the `config` files of the `sustainable-cgras` set (Aladdin directives); the HLS directives of our designs
-come with the results.
