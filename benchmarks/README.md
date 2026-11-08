@@ -23,6 +23,7 @@ the MachSuite ones.
 | `input_range_LIM.md` | the input range `[-LIM, LIM]` of each benchmark: what LIM is, how it was found, the value per benchmark |
 | `coverage_sets.md` | the `cover/` folders: extra data sets so that together they hold every allowed input value; coverage per benchmark |
 | `common/fullrange.h` | the data generator shared by every `gen_data.c` |
+| `common/support.c` | MachSuite's unchanged `support.c` (reading the `%%`-separated `.data` files), the same in every MachSuite benchmark; needed to build the CPU and the FPGA test programs (`../cpu_alone/worked_example.md`, `../soc/worked_example.md`); its licence is `common/LICENSE.MachSuite` |
 
 ## Files in each folder
 

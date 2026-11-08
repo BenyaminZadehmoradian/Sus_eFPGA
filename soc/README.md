@@ -9,9 +9,11 @@ writes the result to DRAM; the CPU then reads the result from DRAM.
 | path | content | read it for |
 |---|---|---|
 | `estimation_method_dram_case.md` | how every SoC number is estimated, step by step: memory latency from the CPU configuration, simulation of the accelerator and of the path to the processor, timing, power, energy, comparison with the CPU | the method |
+| `worked_example.md` | one design (gemm V144) followed through every step with the exact commands, and what changes for another benchmark or design | how a result is made |
+| `hls_sources/` | the accelerator wrapper (`src/`) and test bench (`tb/`) of each benchmark for Vitis HLS, and the memory-latency file of this case | rebuilding a design |
 | `fpga_designs/` | the accelerator designs of every benchmark: the whole design-space search (`dse/<benchmark>_dse.csv`), the selected designs (`selected_variants.csv`), column guides, status per benchmark | which design, how fast, how large |
 | `cpu_reads_result/` | the CPU's part of the SoC: reading the result from DRAM (Sniper simulation; method, results, CSV) | the cost after the FPGA has finished |
-| `sustainability/` | normalised carbon footprint (area + energy) of one design on the FPGA vs the CPU alone, and every design's implementation results up to routed design and power, with figures | is CPU + FPGA greener, and what each design costs |
+| `sustainability/` | normalised carbon footprint (area + energy) and every design's implementation and power results; being regenerated with ONE SAIF of the whole run (tables not here yet) | is CPU + FPGA greener, and what each design costs |
 | `why_stencil3d_and_fft_are_not_faster.md` | analysis of the two benchmarks for which no design beats the CPU, and what could change it | the exceptions |
 
 ## How the parts add up

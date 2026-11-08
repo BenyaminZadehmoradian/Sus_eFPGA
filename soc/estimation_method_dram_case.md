@@ -146,6 +146,20 @@ The accelerator and the crossbar (the **FPGA part**) are synthesized, placed and
 xc7k70tfbg676-1, with one 100 MHz clock. The design is used only if worst setup slack (WNS) >= 0 and worst hold slack
 (WHS) >= 0.
 
+**No delay is assumed anywhere in the implementations and in the power simulations:**
+- the only timing constraint of the FPGA part is its 100 MHz clock (`create_clock` on `ap_clk`); there is no
+  `set_input_delay`, `set_output_delay`, `set_max_delay`, false path or extra clock uncertainty in Vivado: the ports to
+  the processor and to the clock converter are left unconstrained, so no assumed boundary delay makes the timing look
+  better or worse;
+- the clock converter and the adapter are implemented the same way, with only their clocks (100 MHz and 2 GHz);
+- in the netlist simulation for power, the signals go from one netlist to the next with **no added port delay**
+  (0 ps), and the functional netlists have no gate or wire delays (section 8.1);
+- the only delays in the whole method are the memory latencies of the processor side (section 3: 6 and 7 cycles),
+  which model the directory, L2 and DRAM, not the FPGA.
+
+(Some HLS directive files contain `set_clock_uncertainty`: that is a scheduling margin for Vitis HLS when it builds the
+RTL, not a constraint of the Vivado implementation.)
+
 The **clock converter** and the **ACE5-Lite adapter** sit between the FPGA clock (100 MHz) and the processor clock
 (2 GHz). In a real SoC this crossing to the processor's port is hard logic on the processor side, not something built
 in the FPGA fabric **[assumption M42]**. How each one is treated:
@@ -158,8 +172,8 @@ in the FPGA fabric **[assumption M42]**. How each one is treated:
 | **area** | not in `A_fpga` | not in `A_fpga` |
 | **in the NCF** | no | no |
 
-Why not in the NCF: FPGA fabric cannot run this logic at 2 GHz (the slacks above, columns `cdc_*_ns` and `adapter_*_ns`
-of `sustainability/implementation_results.csv`), so a power or area number of the fabric version describes a circuit
+Why not in the NCF: FPGA fabric cannot run this logic at 2 GHz (the slacks above, measured on gemm V144; every design's
+values are listed in the results table of `sustainability/`), so a power or area number of the fabric version describes a circuit
 that would not work and that would not exist in the real chip. Its fabric estimate is also large compared with the
 accelerator (e.g. gemm V144: clock converter 134.0 µJ and adapter 69.5 µJ of dynamic energy against 97.2 µJ for the FPGA
 part), so adding it would mostly measure the wrong technology. The NCF therefore uses only the FPGA part
@@ -177,18 +191,16 @@ upper bound.
 2. **Same behaviour as the RTL.** The result written on the AXI write channel of the netlist run is compared with the
    RTL run edge by edge (every write beat at the same clock edge) and with `check.data`. A design whose netlist run
    differs is stopped.
-3. **Time windows.** The RTL run of the same case gives four times: start, end of reading, end of computing, done.
-4. **Writing the SAIF.** The Vivado simulator (xsim) runs the netlist to the start time, then for each window opens a
-   SAIF file, logs every net of the three designs, runs to the end of the window and closes the file:
-   `open_saif <phase>.saif`, `log_saif [get_objects -r /tb_acp_path/<instance>/*]`, `run <length>`, `close_saif`
-   (commands of AMD UG900). The results in this repository use **three SAIF files per run: read, compute, write**
-   (column `power_saif` = `phases`).
-5. **Reading the SAIF in Vivado.** For each design and phase: `read_saif -strip_path <instance> -out_file
-   unmatched_<phase>.txt <phase>.saif`, then `report_power` with the operating conditions below.
-6. **From power to energy.** Energy of a part = sum over the three phases of (power of the phase × length of the
-   phase). Adding the three phases equals one SAIF from start to done: a net's toggle count over the whole run is the
-   sum of its counts in the three windows. The project's flow now writes that single SAIF directly (from start to
-   done, one `report_power` per design); the numbers here will be replaced by it when the runs are repeated.
+3. **Time window.** The RTL run of the same case gives the start time (`ap_start`) and the end time (`ap_done`).
+4. **Writing the SAIF: ONE file for the whole run.** The Vivado simulator (xsim) runs the netlist to the start time,
+   then opens one SAIF file, logs every net of the three designs, runs to `ap_done` and closes the file:
+   `open_saif whole.saif`, `log_saif [get_objects -r /tb_acp_path/<instance>/core/*]` for the three instances,
+   `run <done − start>`, `close_saif` (commands of AMD UG900). No phase is split off: reading, computing and writing are
+   all in the same file.
+5. **Reading the SAIF in Vivado.** For each of the three routed designs: `open_checkpoint <design>_routed.dcp`,
+   `read_saif -strip_path <instance> -out_file unmatched_whole.txt whole.saif`, the operating conditions of section
+   8.3, then `report_power` (typical and maximum process).
+6. **From power to energy.** Energy of a part = its power in the report × (done − start).
 
 ### 8.2 Coverage of the SAIF (`saif_nets_annotated_pct_min`)
 
@@ -198,9 +210,9 @@ accurate analysis." Nets that get no activity from the SAIF are not left at zero
 vectorless analysis with default switching rates to compute the activity on un-matched design nets with the given SAIF
 file."
 
-The column `saif_nets_annotated_pct_min` of `sustainability/implementation_results.csv` is the share of design nets
-that matched, as printed by `report_power`, the lowest of the three phases. Over the designs here it lies between
-**48 %** and **91 %**; the other nets got Vivado's default rates. Two causes are known and documented:
+The share of design nets that matched, as printed by `report_power`, is given for every design in the results table
+(`sustainability/`). In the earlier runs it was below 100 % (roughly half to nine tenths of the nets); the other nets
+got Vivado's default rates. Two causes are known and documented:
 
 - **Names with special characters.** For a Verilog escaped identifier (a net name such as `rdata[26]_i_2_n_6`), the
   simulator writes the leading backslash and the terminating blank into the SAIF, and `read_saif` keeps them, so the
@@ -292,7 +304,8 @@ are kept.
 | FPGA dynamic power | Vivado `report_power` with the activity of the whole run (no glitches) |
 | FPGA static power | Vivado `P_PL_static` scaled by utilization (M43) |
 | clock converter, adapter | cycles simulated; power = FPGA-fabric estimate only, not in the NCF (energy and area), because the 2 GHz timing is not met in fabric (M42, section 7) |
-| SAIF coverage | share of design nets with simulated activity, 48–91 %; the rest get Vivado's default rates (section 8.2) |
+| switching activity for power | ONE SAIF of the whole run (start to done) of the routed netlists, no added delays (section 8.1) |
+| SAIF coverage | share of design nets with simulated activity, per design in the results table; the rest get Vivado's default rates (section 8.2) |
 | L2 / DRAM energy | the simulator's energy model per access |
 | CPU reading the result | Sniper simulation (`cpu_reads_result/README.md`) |
 
