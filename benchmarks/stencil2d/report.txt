@@ -1,0 +1,8 @@
+stencil/stencil2d int32 full-range data (variants/int32_full/gen_data.c)
+inputs                       orig, filter: every integer in [-15446, 15446], exactly uniform (MachSuite PRNG, seed 1)
+range limit                  9 * LIM^2 <= INT32_MAX; all-LIM input: max |intermediate| 2147210244 <= 2147483647, all-(LIM+1): 2147488281 > INT32_MAX
+rejected raw draws           0
+largest |intermediate| seen  793879200; output range [-769206499, 768223676]
+check.data                   int32 kernel output == int64 copy of the kernel (no overflow)
+ref.data                     exact result (int64 copy; upstream stencil2d is int32, no double kernel)
+int32 vs ref.data (exact)    n 8192, not equal 0, max abs err 0.000e+00, max |ref| 7.69206e+08, err/max|ref| 0.000e+00, rel L2 0.000e+00

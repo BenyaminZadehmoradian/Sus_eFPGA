@@ -1,0 +1,8 @@
+aes integer full-range data (variants/int32_full/gen_data.c)
+inputs                       key (32 B), text (16 B): every byte value in [0, 255]; exactly uniform (MachSuite PRNG, seed 1)
+range limit                  byte algorithm (uint8_t xor / shift / table): no overflow for any input
+drawn min / max              key 1 / 250, text 1 / 244
+rejected raw draws           0
+upstream FIPS-197 example    kernel output == machsuite/check.data (8ea2b7ca516745bfeafc49904b496089)
+check.data                   ciphertext of the unchanged machsuite/aes.c
+kernel vs ref.data            n 16, not equal 0 (ref.data = openssl enc -aes-256-ecb -nopad)

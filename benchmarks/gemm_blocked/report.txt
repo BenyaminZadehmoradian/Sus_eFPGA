@@ -1,0 +1,7 @@
+gemm/blocked int32 full-range data (variants/int32_full/gen_data.c)
+inputs                       m1, m2: every integer in [-5792, 5792], exactly uniform (MachSuite PRNG, seed 1)
+range limit                  64 * LIM^2 <= INT32_MAX; all-LIM input: max |intermediate| 2147024896 <= 2147483647, all-(LIM+1): 2147766336 > INT32_MAX
+rejected raw draws           0
+largest |intermediate| seen  355854929; output range [-355854929, 329450135]
+check.data                   int32 kernel output == int64 copy of the kernel (no overflow)
+int32 vs ref.data (double)   n 4096, not equal 0, max abs err 0.000e+00, max |ref| 3.55855e+08, err/max|ref| 0.000e+00, rel L2 0.000e+00
