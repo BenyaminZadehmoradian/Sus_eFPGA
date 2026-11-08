@@ -59,7 +59,18 @@ The two transactions of this scenario:
 | `R-U` (read, line in no cache) | read address (AR) to first read data (R) | dir + DRAM | 5 + 46.28 = 51.28 ns | ceil(51.28 / 10) = **6** |
 | `W-full-EM-dw` (full-line write, old copy E/M in L2, written to DRAM) | last write data (WLAST) to write response (B) | dir + L2 + dir (flush of the old copy) + DRAM write | 5 + 6 + 5 + 46.28 = 62.28 ns | ceil(62.28 / 10) = **7** |
 
-[calculation] all four lines above. All other AXI channels add 0 cycles.
+**What comes from where.** Only the base values come from the configuration file: 10 cycles (directory), 12 cycles
+(L2 data), 45 ns (DRAM latency) and 50 GB/s (DRAM bandwidth). Every other number in the two tables above (5 ns, 6 ns,
+46.28 ns, 51.28 ns, 62.28 ns, 6 cycles, 7 cycles) is our own arithmetic from these base values [calculation]; no
+document gives them directly.
+
+**Where the delay is applied.** The AXI port of the accelerator has five separate channels: read address (AR), read
+data (R), write address (AW), write data (W) and write response (B). The memory delay is put on only two places:
+- **read:** between the read address (AR) and the first read data (R): 6 cycles;
+- **write:** between the last write data (WLAST) and the write response (B): 7 cycles.
+
+Nowhere else is there an extra wait (0 cycles): the memory accepts read and write addresses and write data at once,
+and the second beat of a 64-byte burst follows the first without a gap.
 
 Why the write waits for DRAM: the Arm document says when the write response comes back. [quote] Arm DSU-110 TRM §10.2
 (ACP protocol subset): "Barriers are not supported. The BRESPS[1:0] response for any write transaction indicates
