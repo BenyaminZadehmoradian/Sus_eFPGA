@@ -1,4 +1,4 @@
-stencil/stencil2d int32 full-range data (variants/int32_full/gen_data.c)
+stencil/stencil2d int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)
 inputs                       orig, filter: values drawn from [-15446, 15446], exactly uniform (MachSuite PRNG, seed 1)
 range limit                  9 * LIM^2 <= INT32_MAX; all-LIM input: max |intermediate| 2147210244 <= 2147483647, all-(LIM+1): 2147488281 > INT32_MAX
 rejected raw draws           0

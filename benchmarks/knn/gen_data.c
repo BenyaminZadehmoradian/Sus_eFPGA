@@ -142,7 +142,7 @@ int main(int argc, char **argv) {
   close(fd);
 
   FILE *f = fr_fopen(dir, "report.txt");
-  fprintf(f, "md/knn int32 full-range data (variants/int32_full/gen_data.c)\n"
+  fprintf(f, "md/knn int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)\n"
              "inputs                       x, y, z: values drawn from [%d, %d], exactly uniform per coordinate (MachSuite "
              "PRNG, seed 1); NL = 16 nearest (generate.c rule)\n"
              "range limit                  12 * LIM^2 <= INT32_MAX; opposite corners: max |intermediate| %lld <= %d, "

@@ -1,4 +1,4 @@
-fft/strided int32 full-range data (variants/int32_full/gen_data.c)
+fft/strided int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)
 inputs                       real, img: values drawn from [-633849, 633849], exactly uniform (MachSuite PRNG, seed 1); twiddles = upstream rounded to integers (-1, 0, 1), kept
 range limit                  largest sum |c_k| over every intermediate M = 3388, LIM = floor(INT32_MAX / M); worst input at LIM: 2147480412 <= 2147483647, at LIM+1: 2147483800 > INT32_MAX
 rejected raw draws           0

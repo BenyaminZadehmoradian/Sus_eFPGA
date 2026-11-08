@@ -92,7 +92,7 @@ int main(int argc, char **argv) {
   for (i = 0; i < 32; i++) { if (key[i] < kmin) kmin = key[i]; if (key[i] > kmax) kmax = key[i]; }
   for (i = 0; i < 16; i++) { if (text[i] < tmin) tmin = text[i]; if (text[i] > tmax) tmax = text[i]; }
   FILE *f = fr_fopen(dir, "report.txt");
-  fprintf(f, "aes integer full-range data (variants/int32_full/gen_data.c)\n"
+  fprintf(f, "aes integer full-range data (variants/int32_cover/gen_data.c, coverage sets)\n"
              "inputs                       key (32 B), text (16 B): values drawn from [0, 255]; exactly uniform "
              "(MachSuite PRNG, seed 1)\n"
              "range limit                  byte algorithm (uint8_t xor / shift / table): no overflow for any input\n"

@@ -126,7 +126,7 @@ int main(int argc, char **argv) {
   close(fd);
 
   FILE *f = fr_fopen(dir, "report.txt");
-  fprintf(f, "viterbi int32 full-range data (variants/int32_full/gen_data.c)\n"
+  fprintf(f, "viterbi int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)\n"
              "inputs                       init, transition, emission: values drawn from [%d, %d]; obs: tokens drawn from "
              "[0, %d]; exactly uniform (MachSuite PRNG, seed 1)\n"
              "range limit                  280 * LIM <= INT32_MAX; all-LIM input: max |intermediate| %lld <= %d, "

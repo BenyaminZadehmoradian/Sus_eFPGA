@@ -88,7 +88,7 @@ int main(int argc, char **argv) {
   close(fd);
 
   FILE *f = fr_fopen(dir, "report.txt");
-  fprintf(f, "gemm/blocked int32 full-range data (variants/int32_full/gen_data.c)\n"
+  fprintf(f, "gemm/blocked int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)\n"
              "inputs                       m1, m2: values drawn from [%d, %d], exactly uniform (MachSuite PRNG, seed 1)\n"
              "range limit                  64 * LIM^2 <= INT32_MAX; all-LIM input: max |intermediate| %lld <= %d, "
              "all-(LIM+1): %lld > INT32_MAX\n"

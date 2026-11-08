@@ -1,4 +1,4 @@
-md/knn int32 full-range data (variants/int32_full/gen_data.c)
+md/knn int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)
 inputs                       x, y, z: values drawn from [-13377, 13377], exactly uniform per coordinate (MachSuite PRNG, seed 1); NL = 16 nearest (generate.c rule)
 range limit                  12 * LIM^2 <= INT32_MAX; opposite corners: max |intermediate| 2147329548 <= 2147483647, at LIM+1: 2147650608 > INT32_MAX
 rejected raw draws           0; rejected atoms (closer than 1.049 to an earlier one) 0

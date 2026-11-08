@@ -1,4 +1,4 @@
-viterbi int32 full-range data (variants/int32_full/gen_data.c)
+viterbi int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)
 inputs                       init, transition, emission: values drawn from [-7669584, 7669584]; obs: tokens drawn from [0, 63]; exactly uniform (MachSuite PRNG, seed 1)
 range limit                  280 * LIM <= INT32_MAX; all-LIM input: max |intermediate| 2147483520 <= 2147483647, all-(LIM+1): 2147483800 > INT32_MAX
 rejected raw draws           0

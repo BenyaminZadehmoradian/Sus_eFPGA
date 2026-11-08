@@ -151,7 +151,7 @@ int main(int argc, char **argv) {
   close(fd);
 
   FILE *f = fr_fopen(dir, "report.txt");
-  fprintf(f, "fft/strided int32 full-range data (variants/int32_full/gen_data.c)\n"
+  fprintf(f, "fft/strided int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)\n"
              "inputs                       real, img: values drawn from [%lld, %lld], exactly uniform (MachSuite PRNG, "
              "seed 1); twiddles = upstream rounded to integers (-1, 0, 1), kept\n"
              "range limit                  largest sum |c_k| over every intermediate M = %lld, LIM = floor(INT32_MAX / M); "

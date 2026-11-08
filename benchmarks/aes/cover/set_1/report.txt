@@ -1,4 +1,4 @@
-aes integer full-range data (variants/int32_full/gen_data.c)
+aes integer full-range data (variants/int32_cover/gen_data.c, coverage sets)
 inputs                       key (32 B), text (16 B): values drawn from [0, 255]; exactly uniform (MachSuite PRNG, seed 1)
 range limit                  byte algorithm (uint8_t xor / shift / table): no overflow for any input
 drawn min / max              key 12 / 254, text 10 / 238

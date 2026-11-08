@@ -1,4 +1,4 @@
-gemm/blocked int32 full-range data (variants/int32_full/gen_data.c)
+gemm/blocked int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)
 inputs                       m1, m2: values drawn from [-5792, 5792], exactly uniform (MachSuite PRNG, seed 1)
 range limit                  64 * LIM^2 <= INT32_MAX; all-LIM input: max |intermediate| 2147024896 <= 2147483647, all-(LIM+1): 2147766336 > INT32_MAX
 rejected raw draws           0
