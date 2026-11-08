@@ -3,7 +3,7 @@
 Research results of the eFPGA-CPU project: the same integer benchmarks run on two systems, compared in time, power and
 energy, in the scenario "everything in DRAM" (at the start the inputs are only in DRAM):
 
-1. **CPU alone:** an Arm Cortex-A510-class CPU at 2 GHz (28 nm, 1.0 V), simulated with Sniper + McPAT.
+1. **CPU alone:** an Arm Cortex-A510-class CPU at 2 GHz (28 nm, 1.0 V), simulated with Sniper [1] + McPAT [2].
 2. **SoC:** the same CPU with an FPGA accelerator (AMD Kintex-7 xc7k70tfbg676-1, 100 MHz) on the processor's coherent port.
 
 ## Folders
@@ -26,3 +26,9 @@ soc/                              system 2: CPU + FPGA
   sustainability/                   carbon footprint + implementation/power (being regenerated with one SAIF)
   why_stencil3d_and_fft_are_not_faster.md
 ```
+
+## References
+
+[1] T. E. Carlson, W. Heirman, and L. Eeckhout, "Sniper: Exploring the level of abstraction for scalable and accurate parallel multi-core simulation," in *Proc. Int. Conf. High Performance Computing, Networking, Storage and Analysis (SC)*, Seattle, WA, USA, 2011, Art. no. 52.
+
+[2] S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen, and N. P. Jouppi, "McPAT: An integrated power, area, and timing modeling framework for multicore and manycore architectures," in *Proc. 42nd Annu. IEEE/ACM Int. Symp. Microarchitecture (MICRO)*, New York, NY, USA, 2009, pp. 469–480.

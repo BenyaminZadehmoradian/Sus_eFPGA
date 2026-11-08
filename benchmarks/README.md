@@ -1,6 +1,6 @@
 # Benchmarks (integer versions)
 
-Eight MachSuite kernels in their integer form (`int32_t`; aes works on bytes, `uint8_t`), with the input data and the
+Eight MachSuite kernels [1] in their integer form (`int32_t`; aes works on bytes, `uint8_t`), with the input data and the
 expected output. The same kernel and the same data are used on both sides of the eFPGA-CPU comparison: the FPGA side
 (Vitis HLS, C/RTL co-simulation, Vivado) and the CPU side (Sniper). One folder per benchmark; the problem sizes are
 the MachSuite ones.
@@ -50,7 +50,7 @@ the MachSuite ones.
   also checked against a 64-bit copy of the kernel (no overflow anywhere).
 - `ref.data` — the reference output in real numbers (text, 17 significant digits) for measuring the error of the integer
   version: gemm, fft, viterbi, knn = the UNCHANGED MachSuite `double` kernel on the same inputs (fft with the exact
-  twiddles); stencil2d / stencil3d = the exact result (MachSuite is integer already); aes = OpenSSL AES-256-ECB. For gemm,
+  twiddles); stencil2d / stencil3d = the exact result (MachSuite is integer already); aes = OpenSSL AES-256-ECB [2]. For gemm,
   stencil2d, stencil3d, viterbi and aes the integer output equals the reference exactly. fft differs (rounded twiddles
   give a different transform) and knn differs (the integer kernel gives force 0, the double kernel tiny forces around
   1e-20): that is the error of the integer format, listed in `report.txt`.
@@ -69,3 +69,9 @@ the MachSuite ones.
 Status: the results now in `../cpu_alone/` and `../soc/` were made with the earlier data set of the same range,
 whose values were drawn WITH repetition (in `../cpu_alone/data_used/`). The CPU runs with the data of this folder are
 running and will replace the CPU and SoC results. (The FPGA cycle counts of a design do not depend on the input values.)
+
+## References
+
+[1] B. Reagen, R. Adolf, Y. S. Shao, G.-Y. Wei, and D. Brooks, "MachSuite: Benchmarks for accelerator design and customized architectures," in *Proc. IEEE Int. Symp. Workload Characterization (IISWC)*, Raleigh, NC, USA, 2014, pp. 110–119.
+
+[2] The OpenSSL Project, "OpenSSL: Cryptography and SSL/TLS toolkit." [Online]. Available: https://www.openssl.org

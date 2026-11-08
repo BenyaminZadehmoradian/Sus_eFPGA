@@ -23,10 +23,16 @@
 The same rows with every column of the simulation output. Beyond the columns above:
 - provenance: `number_format`, `soc_scenario`, `cache_state_at_roi_start`, `harness`, `data_sha1` (sha1 of the data
   files), `program_output` (the harness check line), `core_model`, `inst_mode_init`, `measured` (which region was used);
-- time: `core_roi_time_us` (= `time_us`), `simout_time_us` (Sniper's global time, not used), `cpiUnknown_us` and
+- time: `core_roi_time_us` (= `time_us`), `simout_time_us` (Sniper's global time, not used) [1], `cpiUnknown_us` and
   `core_roi_time_excl_unknown_us` (time Sniper books as unknown instructions, kept in the time);
-- energy per McPAT component: `dyn_<component>_uJ` and `static_<component>_uJ` for core (alu-complex, alu-fp,
+- energy per McPAT component [2]: `dyn_<component>_uJ` and `static_<component>_uJ` for core (alu-complex, alu-fp,
   alu-int, ifetch, mem, other), dcache, icache, l2, l3 (0, no L3), noc, nuca and dram; `dynamic_total_uJ`,
   `static_total_uJ`, `total_uJ` (and the same without the unknown-instruction time, `*_excl_unknown_uJ`);
   `power_dynamic_W`, `power_static_W`, `power_total_W`; `static_mcpat_global_uJ` / `dynamic_mcpat_global_uJ` (McPAT
   energy over Sniper's global time, not used); `energy_source` (how the energy was obtained).
+
+## References
+
+[1] T. E. Carlson, W. Heirman, and L. Eeckhout, "Sniper: Exploring the level of abstraction for scalable and accurate parallel multi-core simulation," in *Proc. Int. Conf. High Performance Computing, Networking, Storage and Analysis (SC)*, Seattle, WA, USA, 2011, Art. no. 52.
+
+[2] S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen, and N. P. Jouppi, "McPAT: An integrated power, area, and timing modeling framework for multicore and manycore architectures," in *Proc. 42nd Annu. IEEE/ACM Int. Symp. Microarchitecture (MICRO)*, New York, NY, USA, 2009, pp. 469–480.

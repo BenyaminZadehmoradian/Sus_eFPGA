@@ -1,13 +1,13 @@
 # FPGA side: the accelerator designs of each benchmark
 
-Every benchmark kernel (`../../benchmarks/`, unchanged) is turned into a hardware accelerator by AMD Vitis HLS. Many
+Every benchmark kernel (`../../benchmarks/`, unchanged) is turned into a hardware accelerator by AMD Vitis HLS [1]. Many
 designs are made of the same kernel, each with a different set of HLS directives (pipelining, unrolling, splitting
 arrays into banks, memory type, ...). This search is the design-space exploration (DSE). From it, the designs that
 are faster than the CPU are chosen and simulated with the whole path to the processor
 (`../estimation_method_dram_case.md`).
 
 - **FPGA:** AMD Kintex-7 **xc7k70tfbg676-1** (28 nm, speed grade -1, package FBG676; die 5.99 x 9.68 mm = 57.98 mm²,
-  AMD UG475 v1.20, Figure 4-26).
+  AMD UG475 v1.20, Figure 4-26 [2]).
 - **Tools:** Vitis HLS and Vivado 2025.2.1; accelerator clock 100 MHz.
 - **Fixed for every design:** the data interface (two AXI master ports, one for reading and one for writing, 64-byte
   bursts, 32 outstanding reads and 32 outstanding writes) and the C code. Only the directives of the computation change, so every design moves the same
@@ -54,3 +54,9 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
   kernel with a floating-point division).
 - The DSE used the earlier data set (`../../cpu_alone/data_used/`); the cycle count of a design does not depend on the input
   values.
+
+## References
+
+[1] Advanced Micro Devices, Inc., *Vitis High-Level Synthesis User Guide*, UG1399 (v2025.2), 2025. [Online]. Available: https://docs.amd.com/r/2025.2-English/ug1399-vitis-hls
+
+[2] Advanced Micro Devices, Inc., *7 Series FPGAs Packaging and Pinout Product Specification*, UG475 (v1.20), Mar. 2024. [Online]. Available: https://docs.amd.com/v/u/en-US/ug475_7Series_Pkg_Pinout

@@ -6,7 +6,7 @@ This file follows ONE design, **gemm V144**, from the files in this repository t
 > **Status (2026-11-08):** the power and energy numbers (steps 6 and 7) are being re-measured with ONE activity file
 > (SAIF) for the whole run; they will be added here when the runs finish. All other numbers below are final.
 
-Tools: AMD Vitis HLS and Vivado 2025.2.1 (the project ran them on Linux), part **xc7k70tfbg676-1**. The RTL of the
+Tools: AMD Vitis HLS [1] and Vivado 2025.2.1 (the project ran them on Linux), part **xc7k70tfbg676-1**. The RTL of the
 path to the processor (ACE5-Lite adapter, ACP memory model, test bench of stage 2) and the scripts that drive the steps
 belong to the eFPGA-CPU project; the commands they run are written out below.
 
@@ -14,7 +14,7 @@ belong to the eFPGA-CPU project; the commands they run are written out below.
 
 | what | file |
 |---|---|
-| kernel (MachSuite gemm/ncubed, unchanged integer version) | `../benchmarks/gemm/gemm.c`, `gemm.h`, `support.h` |
+| kernel (MachSuite [2] gemm/ncubed, unchanged integer version) | `../benchmarks/gemm/gemm.c`, `gemm.h`, `support.h` |
 | MachSuite data reader | `../benchmarks/common/support.c` |
 | accelerator wrapper: two AXI master ports (`gmem_rd` reads, `gmem_wr` writes), read all → kernel → write all | `hls_sources/gemm/src/gemm_top.cpp`, `gemm_top.h` |
 | test bench (same data as the CPU, checks the result) | `hls_sources/gemm/tb/tb_gemm.cpp` |
@@ -25,7 +25,7 @@ belong to the eFPGA-CPU project; the commands they run are written out below.
 The interface pragmas are in the wrapper and are the same for every design. They give 64-byte bursts (2 × 256 bits) and
 32 outstanding reads and writes. The pragmas of a design only change the speed of the computation.
 
-Quick check without Vitis (C level, with the open-source AMD `ap_int` headers, github Xilinx/HLS_arbitrary_Precision_Types):
+Quick check without Vitis (C level, with the open-source AMD `ap_int` headers, github Xilinx/HLS_arbitrary_Precision_Types [3]):
 
 ```bash
 gcc -O1 -DGEMM_INT32 -I$SUS/benchmarks/gemm -c $SUS/benchmarks/gemm/gemm.c -o gemm.o
@@ -75,7 +75,7 @@ Result: `T_compute` = **65,557** cycles of the accelerator's computation (column
 ## 3. Stage 2: the path to the processor (Vivado simulator)
 
 The RTL from step 2 is simulated together with these blocks:
-- the **AXI Crossbar** (AMD IP `axi_crossbar`): `NUM_SI 2`, `NUM_MI 1`, `PROTOCOL AXI4`, `DATA_WIDTH 256`,
+- the **AXI Crossbar** (AMD IP `axi_crossbar`) [4]: `NUM_SI 2`, `NUM_MI 1`, `PROTOCOL AXI4`, `DATA_WIDTH 256`,
   `ADDR_WIDTH 64`, read and write acceptance and issuing 32;
 - the **AXI Clock Converter** (AMD IP `axi_clock_converter`): `ACLK_ASYNC 1`, `SYNCHRONIZATION_STAGES 3`, 100 MHz → 2 GHz;
 - the ACE5-Lite **adapter**;
@@ -133,7 +133,7 @@ They do not meet 2 GHz, so they count for time only (method §7).
 
 1. The three funcsim netlists replace the RTL in the stage-2 test bench, with no added port delay. The output must
    equal the RTL run, edge by edge.
-2. Simulation commands (xsim):
+2. Simulation commands (xsim) [5]:
    ```tcl
    run <start>ns
    open_saif whole.saif
@@ -141,7 +141,7 @@ They do not meet 2 GHz, so they count for time only (method §7).
    run <done - start>ns
    close_saif
    ```
-3. Power report, per routed design (here the FPGA part):
+3. Power report, per routed design [6] (here the FPGA part):
    ```tcl
    open_checkpoint acp_path_routed.dcp
    read_saif -strip_path tb_acp_path/u_path/core -out_file unmatched_whole.txt whole.saif
@@ -194,3 +194,17 @@ The memory latencies (6 and 7 cycles) are the same for every benchmark, because 
 
 The quick C check of step 1 was run with the files of this repository for all eight benchmarks: all print their PASS
 line.
+
+## References
+
+[1] Advanced Micro Devices, Inc., *Vitis High-Level Synthesis User Guide*, UG1399 (v2025.2), 2025. [Online]. Available: https://docs.amd.com/r/2025.2-English/ug1399-vitis-hls
+
+[2] B. Reagen, R. Adolf, Y. S. Shao, G.-Y. Wei, and D. Brooks, "MachSuite: Benchmarks for accelerator design and customized architectures," in *Proc. IEEE Int. Symp. Workload Characterization (IISWC)*, Raleigh, NC, USA, 2014, pp. 110–119.
+
+[3] Xilinx, Inc., "HLS_arbitrary_Precision_Types," GitHub repository. [Online]. Available: https://github.com/Xilinx/HLS_arbitrary_Precision_Types
+
+[4] Advanced Micro Devices, Inc., *AXI Interconnect v2.1 LogiCORE IP Product Guide*, PG059, May 2022. [Online]. Available: https://docs.amd.com/r/en-US/pg059-axi-interconnect
+
+[5] Advanced Micro Devices, Inc., *Vivado Design Suite User Guide: Logic Simulation*, UG900 (v2022.2), 2022. [Online]. Available: https://docs.amd.com/r/en-US/ug900-vivado-logic-simulation
+
+[6] Advanced Micro Devices, Inc., *Vivado Design Suite User Guide: Power Analysis and Optimization*, UG907 (v2022.2), 2022. [Online]. Available: https://docs.amd.com/r/en-US/ug907-vivado-power-analysis-optimization

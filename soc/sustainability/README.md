@@ -21,7 +21,7 @@ The column guide is `csv_columns.md`.
 ## The model
 
 NCF compares the carbon footprint of the SoC (CPU + FPGA) with that of the CPU alone. It has an embodied part (chip
-area) and an operational part (energy or power), weighted by α (FOCAL-style first-order model):
+area) and an operational part (energy or power), weighted by α (FOCAL-style first-order model [1]):
 
 ```
 NCF_fw = α · (A_cpu + A_fpga) / A_cpu  +  (1 − α) · E_soc / E_cpu          fixed work: the same job, compare energy
@@ -33,12 +33,12 @@ A_fpga = s · A_die
 - **α** = share of the embodied (manufacturing) footprint: 0.2, 0.5, 0.8.
 - **s** = the largest utilization among LUT, FF, BRAM and DSP of the routed FPGA design (accelerator + crossbar).
   The design uses only this fraction of the chip, so only this fraction of the area is charged to it.
-- **A_die = 5.99 mm × 9.68 mm = 57.98 mm²**, the measured die of the XC7K70T. Source: AMD UG475 *7 Series FPGAs
+- **A_die = 5.99 mm × 9.68 mm = 57.98 mm²**, the measured die of the XC7K70T. Source: AMD UG475 [2] *7 Series FPGAs
   Packaging and Pinout* v1.20 (March 13, 2024), page 280, "Figure 4-26: XC7K70T FB676, FBG676, and FBV676 Die
   Dimensions with Capacitor Locations"; the drawing gives the "DIE" as 5.99 × 9.68 (mm). This is the whole die
   (programmable logic, I/O, transceivers, clocking, configuration), not only the logic, so it charges the FPGA its
   full silicon.
-- **A_cpu = 8.52 mm²**, the area McPAT reports for the CPU system ("Processor: Area") of the CPU-alone run
+- **A_cpu = 8.52 mm²**, the area McPAT reports [3] for the CPU system ("Processor: Area") of the CPU-alone run
   (`../../cpu_alone/`).
 - **E_soc** = SoC energy of the kernel, "low" estimate: FPGA dynamic energy (accelerator + crossbar, from Vivado
   `report_power` with the switching activity of a simulation of the routed netlist) + FPGA static power × s × time +
@@ -68,3 +68,11 @@ is counted once.
   as 0). s_set = the largest s of the designs; time and energy are summed.
 - **Policies**: `best_sustainable` = each benchmark keeps its own lowest-NCF design; `min_fabric` = the combination
   with the smallest s_set; `min_ncf` = the combination with the lowest NCF (exhaustive search, the optimum).
+
+## References
+
+[1] L. Eeckhout, "FOCAL: A first-order carbon model to assess processor sustainability," in *Proc. 29th ACM Int. Conf. Architectural Support for Programming Languages and Operating Systems (ASPLOS), Vol. 2*, La Jolla, CA, USA, 2024, pp. 401–415, doi: 10.1145/3620665.3640415.
+
+[2] Advanced Micro Devices, Inc., *7 Series FPGAs Packaging and Pinout Product Specification*, UG475 (v1.20), Mar. 2024. [Online]. Available: https://docs.amd.com/v/u/en-US/ug475_7Series_Pkg_Pinout
+
+[3] S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen, and N. P. Jouppi, "McPAT: An integrated power, area, and timing modeling framework for multicore and manycore architectures," in *Proc. 42nd Annu. IEEE/ACM Int. Symp. Microarchitecture (MICRO)*, New York, NY, USA, 2009, pp. 469–480.

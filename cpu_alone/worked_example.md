@@ -3,15 +3,15 @@
 This file follows ONE row of `cpu_dram_case.csv` from the files in this repository to the numbers in the table:
 **gemm, `cold`, -O3**. The last section lists what changes for another benchmark.
 
-What you need besides this repository: the Sniper simulator (the project used a fork of Sniper with the core model
-`cortex-a77-x86` named in `config/cortex-a510-FSC.cfg`, see `cpu_model_and_technology.md`), its McPAT, gcc / g++ on an
+What you need besides this repository: the Sniper simulator [1] (the project used a fork of Sniper with the core model
+`cortex-a77-x86` named in `config/cortex-a510-FSC.cfg`, see `cpu_model_and_technology.md`), its McPAT [2], gcc / g++ on an
 x86-64 Linux host, and `setarch` (util-linux).
 
 ## 1. Inputs
 
 | what | file |
 |---|---|
-| kernel (MachSuite gemm/ncubed, unchanged integer version) | `../benchmarks/gemm/gemm.c`, `../benchmarks/gemm/gemm.h`, `../benchmarks/gemm/support.h` |
+| kernel (MachSuite [3] gemm/ncubed, unchanged integer version) | `../benchmarks/gemm/gemm.c`, `../benchmarks/gemm/gemm.h`, `../benchmarks/gemm/support.h` |
 | MachSuite data reader | `../benchmarks/common/support.c` |
 | test program (reads the data, marks the measured region, checks the result) | `harness/cpu_harness.cpp`, `harness/spec_common.h` |
 | what is gemm-specific in the test program (arrays, data sections, kernel call, check) | `harness/spec_gemm_ncubed.h` |
@@ -148,3 +148,11 @@ files of this repository: all print their PASS line.
 
 The data: these results used `data_used/<benchmark>/`. With the newer coverage data of `../benchmarks/<benchmark>/`
 (or a `cover/set_<k>/` folder), only the two `.data` files copied in step 2 change.
+
+## References
+
+[1] T. E. Carlson, W. Heirman, and L. Eeckhout, "Sniper: Exploring the level of abstraction for scalable and accurate parallel multi-core simulation," in *Proc. Int. Conf. High Performance Computing, Networking, Storage and Analysis (SC)*, Seattle, WA, USA, 2011, Art. no. 52.
+
+[2] S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen, and N. P. Jouppi, "McPAT: An integrated power, area, and timing modeling framework for multicore and manycore architectures," in *Proc. 42nd Annu. IEEE/ACM Int. Symp. Microarchitecture (MICRO)*, New York, NY, USA, 2009, pp. 469–480.
+
+[3] B. Reagen, R. Adolf, Y. S. Shao, G.-Y. Wei, and D. Brooks, "MachSuite: Benchmarks for accelerator design and customized architectures," in *Proc. IEEE Int. Symp. Workload Characterization (IISWC)*, Raleigh, NC, USA, 2014, pp. 110–119.

@@ -1,7 +1,7 @@
 # How time, power and energy of the CPU are obtained
 
 - **Time** (`time_us`): core cycles of the marked region / 2 GHz.
-- **Power:** McPAT, run by Sniper's own `tools/mcpat.py` on the statistics of the marked region, at 28 nm / 1.0 V / 2 GHz.
+- **Power:** McPAT [1], run by Sniper's own [2] `tools/mcpat.py` on the statistics of the marked region, at 28 nm / 1.0 V / 2 GHz.
   It gives, per component, the **dynamic power** (switching while the region runs, from the activity counts: instructions,
   cache and DRAM accesses) and the **static power** (leakage: subthreshold leakage with power gating + gate leakage).
   `P_dynamic_W`, `P_static_W`, `P_total_W` = energy / time over all components.
@@ -19,3 +19,9 @@
   energy; both columns are given.
 
 The simulated CPU and the 28 nm / 1.0 V setting: `cpu_model_and_technology.md`.
+
+## References
+
+[1] S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen, and N. P. Jouppi, "McPAT: An integrated power, area, and timing modeling framework for multicore and manycore architectures," in *Proc. 42nd Annu. IEEE/ACM Int. Symp. Microarchitecture (MICRO)*, New York, NY, USA, 2009, pp. 469–480.
+
+[2] T. E. Carlson, W. Heirman, and L. Eeckhout, "Sniper: Exploring the level of abstraction for scalable and accurate parallel multi-core simulation," in *Proc. Int. Conf. High Performance Computing, Networking, Storage and Analysis (SC)*, Seattle, WA, USA, 2011, Art. no. 52.

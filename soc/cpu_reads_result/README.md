@@ -9,7 +9,7 @@ Same simulator, configuration, technology (28 nm, 1.0 V, 2 GHz), program and pow
 `../../cpu_alone/cpu_model_and_technology.md` and `../../cpu_alone/time_power_energy_method.md`. The measured region (`case` = `consume_dram`, harness mode `c_dram`):
 
 - **before the region:** the result (the expected output, `check.data`) is written into its arrays and then pushed out
-  of both caches by reading 4 MiB of other data (more than L1 + L2 = 576 KiB; Sniper does not model a cache-flush
+  of both caches by reading 4 MiB of other data (more than L1 + L2 = 576 KiB; Sniper does not model a cache-flush [1]
   instruction). This is the state after the FPGA has written the result to DRAM.
 - **the region:** the CPU reads every 32-bit word of the result once (the least work any user of the result does).
 
@@ -34,3 +34,7 @@ several line reads in flight.
 
 The data are those of `../../cpu_alone/data_used/` (the earlier data set); the runs with the data of `../../benchmarks/` are
 running and will replace these results.
+
+## References
+
+[1] T. E. Carlson, W. Heirman, and L. Eeckhout, "Sniper: Exploring the level of abstraction for scalable and accurate parallel multi-core simulation," in *Proc. Int. Conf. High Performance Computing, Networking, Storage and Analysis (SC)*, Seattle, WA, USA, 2011, Art. no. 52.

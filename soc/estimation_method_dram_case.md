@@ -73,7 +73,7 @@ data (R), write address (AW), write data (W) and write response (B). The memory 
 Nowhere else is there an extra wait (0 cycles): the memory accepts read and write addresses and write data at once,
 and the second beat of a 64-byte burst follows the first without a gap.
 
-Why the write waits for DRAM: the Arm document says when the write response comes back. [quote] Arm DSU-110 TRM §10.2
+Why the write waits for DRAM: the Arm document says when the write response comes back. [quote] Arm DSU-110 TRM §10.2 [1]
 (ACP protocol subset): "Barriers are not supported. The BRESPS[1:0] response for any write transaction indicates
 global observability for the transaction." Where the line becomes globally observable in a DSU without L3 is not
 written in the document, so the project takes the slowest choice: the response comes only after the line is written to
@@ -87,7 +87,7 @@ Simplifications **[assumption]**:
 
 ## 4. Stage 1: the accelerator alone, with these latencies (C/RTL co-simulation)
 
-- The benchmark kernel (`../benchmarks/<b>/`, unchanged) is compiled to RTL by AMD Vitis HLS 2025.2.1, inside a wrapper
+- The benchmark kernel (`../benchmarks/<b>/`, unchanged) is compiled to RTL by AMD Vitis HLS 2025.2.1 [2], inside a wrapper
   with two AXI master ports, one only for reading (`gmem_rd`) and one only for writing (`gmem_wr`): 64-byte bursts
   (`max_*_burst_length=2` x 256 bits), 64-bit addresses, 32 outstanding reads and 32 outstanding writes ("mode B").
   The AXI crossbar of stage 2 joins the two ports into the one port of the processor. Only the speed pragmas change between design variants; the interface is the
@@ -105,7 +105,7 @@ and the processor, in one RTL simulation (Vivado simulator):
 
 1. **AXI Crossbar 2:1** (AMD IP, the FPGA's arbiter), acceptance and issuing 32.
 2. **AXI Clock Converter** (AMD IP), asynchronous mode, 100 MHz to 2 GHz. Asynchronous because the ratio 1:20 is outside
-   the synchronous range of the IP. [quote] AMD PG059 Table 3-12, `ACLK_RATIO`: "String ("16:1"…"2:1", "1:2"…"1:16")".
+   the synchronous range of the IP. [quote] AMD PG059 Table 3-12 [3], `ACLK_RATIO`: "String ("16:1"…"2:1", "1:2"…"1:16")".
 3. **AXI4 to ACE5-Lite adapter** (written in this project, combinational, **[assumption M29]**). It gives every open
    transaction its own ID and reorders responses per ID (a reorder buffer), because the ACP accepts only one open
    transaction per ID and does not order responses between IDs.
@@ -185,7 +185,7 @@ upper bound.
 ### 8.1 How the switching activity (SAIF) is obtained
 
 1. **Netlists.** After routing, Vivado writes a functional simulation netlist of each of the three designs (FPGA part,
-   clock converter, adapter; `write_verilog -mode funcsim`, AMD UG900). These netlists replace the RTL inside the
+   clock converter, adapter; `write_verilog -mode funcsim`, AMD UG900 [4]). These netlists replace the RTL inside the
    stage-2 test bench, with the real clocks (100 MHz and 2 GHz) and the same ACP memory model and latencies (section 5,
    chain1).
 2. **Same behaviour as the RTL.** The result written on the AXI write channel of the netlist run is compared with the
@@ -195,7 +195,7 @@ upper bound.
 4. **Writing the SAIF: ONE file for the whole run.** The Vivado simulator (xsim) runs the netlist to the start time,
    then opens one SAIF file, logs every net of the three designs, runs to `ap_done` and closes the file:
    `open_saif whole.saif`, `log_saif [get_objects -r /tb_acp_path/<instance>/core/*]` for the three instances,
-   `run <done − start>`, `close_saif` (commands of AMD UG900). No phase is split off: reading, computing and writing are
+   `run <done − start>`, `close_saif` (commands of AMD UG900 [4]). No phase is split off: reading, computing and writing are
    all in the same file.
 5. **Reading the SAIF in Vivado.** For each of the three routed designs: `open_checkpoint <design>_routed.dcp`,
    `read_saif -strip_path <instance> -out_file unmatched_whole.txt whole.saif`, the operating conditions of section
@@ -204,9 +204,9 @@ upper bound.
 
 ### 8.2 Coverage of the SAIF (`saif_nets_annotated_pct_min`)
 
-Vivado matches each net of the routed design with a net of the SAIF. [quote] AMD UG907 (`read_saif`): "out_file: Dumps
+Vivado matches each net of the routed design with a net of the SAIF. [quote] AMD UG907 [5] (`read_saif`): "out_file: Dumps
 the unmatched simulation and design nets list into a file." and "Ideally 100% design net match is expected for an
-accurate analysis." Nets that get no activity from the SAIF are not left at zero: [quote] AMD UG907: "Report power uses
+accurate analysis." Nets that get no activity from the SAIF are not left at zero: [quote] AMD UG907 [5]: "Report power uses
 vectorless analysis with default switching rates to compute the activity on un-matched design nets with the given SAIF
 file."
 
@@ -216,9 +216,9 @@ got Vivado's default rates. Two causes are known and documented:
 
 - **Names with special characters.** For a Verilog escaped identifier (a net name such as `rdata[26]_i_2_n_6`), the
   simulator writes the leading backslash and the terminating blank into the SAIF, and `read_saif` keeps them, so the
-  name no longer equals the design net. [quote] IEEE 1364-2005 §3.7.1: "Neither the leading backslash character nor the
+  name no longer equals the design net. [quote] IEEE 1364-2005 §3.7.1 [6]: "Neither the leading backslash character nor the
   terminating white space is considered to be part of the identifier."
-- **Encrypted IP.** [quote] AMD UG907: "If your design contains any encrypted IP/Blocks, your simulator will not dump
+- **Encrypted IP.** [quote] AMD UG907 [5]: "If your design contains any encrypted IP/Blocks, your simulator will not dump
   the SAIF information for those IP/Blocks".
 
 What was **not** done, because AMD does not document it: rewriting the names inside the SAIF, or giving switching rates
@@ -231,19 +231,19 @@ Right before every `report_power` the operating conditions are set with the Viva
 
 | setting | value | source |
 |---|---|---|
-| `vccint` (core logic) | 1.000 V | Xilinx DS182 (Kintex-7 DC and AC Switching Characteristics, v2.17), Table 2: "For -3, -2, -2LE (1.0V), -1, -1M, -1LM, -1Q devices: internal supply voltage 0.97 1.00 1.03 V" (typical column) |
+| `vccint` (core logic) | 1.000 V | Xilinx DS182 (Kintex-7 DC and AC Switching Characteristics, v2.17) [7], Table 2: "For -3, -2, -2LE (1.0V), -1, -1M, -1LM, -1Q devices: internal supply voltage 0.97 1.00 1.03 V" (typical column) |
 | `vccbram` (block RAM) | 1.000 V | same table: "For -3, -2, -2LE (1.0V), -1, -1M, -1LM, -1Q devices: block RAM supply voltage 0.97 1.00 1.03 V" |
 | `vccaux` (auxiliary) | 1.800 V | same table: "Auxiliary supply voltage 1.71 1.80 1.89 V" |
 | process | typical (main result); maximum is also reported (worst-case static power) | |
 | ambient temperature | 25 °C, default thermal model of Vivado | **[assumption M23]** (no enclosure is defined) |
 
-Why the typical column: [quote] AMD UG907: "Xilinx recommends that the TYP voltage is used for power estimation".
-The core voltage of the FPGA (1.0 V) is the same as the voltage given to the CPU model (McPAT `vdd = 1.0`, see
+Why the typical column: [quote] AMD UG907 [5]: "Xilinx recommends that the TYP voltage is used for power estimation".
+The core voltage of the FPGA (1.0 V) is the same as the voltage given to the CPU model (McPAT [8] `vdd = 1.0`, see
 `../cpu_alone/cpu_model_and_technology.md`), and both are 28 nm: the CPU and the FPGA are compared at the same
 technology and the same core voltage. These settings only change the power calculation, not the timing, so they
 are not timing constraints (`.xdc`); the only constraint of the design is the 100 MHz clock.
 
-Limit: functional simulation has no glitches. [quote] AMD UG907: "Functional simulations do not capture glitch
+Limit: functional simulation has no glitches. [quote] AMD UG907 [5]: "Functional simulations do not capture glitch
 activity." Every FPGA power number therefore excludes glitch power.
 
 From the reports:
@@ -261,7 +261,7 @@ All energies are time x power, over the time `T_soc_compute` of section 5.
 | part | how |
 |---|---|
 | FPGA | `T_soc_compute` x (FPGA dynamic + FPGA scaled static) |
-| memory (L2, DRAM) | (number of read transactions x E_read) + (number of write transactions x E_write), the same energy model as the CPU run (fork of Sniper): 4.096 nJ per 64-byte DRAM read or write, 0.255 nJ per L2 data access |
+| memory (L2, DRAM) | (number of read transactions x E_read) + (number of write transactions x E_write), the same energy model as the CPU run (fork of Sniper [9]): 4.096 nJ per 64-byte DRAM read or write, 0.255 nJ per L2 data access |
 | clock converter + adapter | `T_soc_compute` x (their dynamic + scaled static) |
 | CPU reading the result from DRAM | measured, `cpu_reads_result/cpu_reads_result.csv` (dynamic + static) |
 
@@ -311,3 +311,23 @@ are kept.
 
 The SoC results of the benchmarks on xc7k70tfbg676-1 will be added to this folder once every selected design of
 `fpga_designs/selected_variants.csv` has run through timing and power on that part (status in `fpga_designs/README.md`).
+
+## References
+
+[1] Arm Ltd., *Arm DynamIQ Shared Unit-110 Technical Reference Manual*, Revision r4p0, Doc. ID 101381_0400_11_en, Issue 11, Jun. 2022. [Online]. Available: https://developer.arm.com/documentation/101381/0400
+
+[2] Advanced Micro Devices, Inc., *Vitis High-Level Synthesis User Guide*, UG1399 (v2025.2), 2025. [Online]. Available: https://docs.amd.com/r/2025.2-English/ug1399-vitis-hls
+
+[3] Advanced Micro Devices, Inc., *AXI Interconnect v2.1 LogiCORE IP Product Guide*, PG059, May 2022. [Online]. Available: https://docs.amd.com/r/en-US/pg059-axi-interconnect
+
+[4] Advanced Micro Devices, Inc., *Vivado Design Suite User Guide: Logic Simulation*, UG900 (v2022.2), 2022. [Online]. Available: https://docs.amd.com/r/en-US/ug900-vivado-logic-simulation
+
+[5] Advanced Micro Devices, Inc., *Vivado Design Suite User Guide: Power Analysis and Optimization*, UG907 (v2022.2), 2022. [Online]. Available: https://docs.amd.com/r/en-US/ug907-vivado-power-analysis-optimization
+
+[6] *IEEE Standard for Verilog Hardware Description Language*, IEEE Std 1364-2005, 2006.
+
+[7] Xilinx, Inc., *Kintex-7 FPGAs Data Sheet: DC and AC Switching Characteristics*, DS182 (v2.17), May 2019. [Online]. Available: https://docs.amd.com/v/u/en-US/ds182_Kintex_7_Data_Sheet
+
+[8] S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen, and N. P. Jouppi, "McPAT: An integrated power, area, and timing modeling framework for multicore and manycore architectures," in *Proc. 42nd Annu. IEEE/ACM Int. Symp. Microarchitecture (MICRO)*, New York, NY, USA, 2009, pp. 469–480.
+
+[9] T. E. Carlson, W. Heirman, and L. Eeckhout, "Sniper: Exploring the level of abstraction for scalable and accurate parallel multi-core simulation," in *Proc. Int. Conf. High Performance Computing, Networking, Storage and Analysis (SC)*, Seattle, WA, USA, 2011, Art. no. 52.

@@ -11,8 +11,8 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | `selected_O3` | `yes` = in `../fpga_designs/selected_variants.csv` (faster than the CPU with `-O3`) |
 | `alpha` | α, share of the embodied footprint (0.2, 0.5, 0.8) |
 | `s`, `s_res` | largest utilization of the routed design (fraction) and which resource it is |
-| `A_die_mm2` | die area of the XC7K70T, 5.99 × 9.68 (AMD UG475 Figure 4-26) |
-| `A_cpu_mm2` | CPU system area from McPAT |
+| `A_die_mm2` | die area of the XC7K70T, 5.99 × 9.68 (AMD UG475 Figure 4-26 [1]) |
+| `A_cpu_mm2` | CPU system area from McPAT [2] |
 | `A_fpga_mm2` | `s × A_die_mm2`, area charged to the design |
 | `T_soc_us`, `T_cpu_us` | kernel time: SoC (FPGA run with the path to the processor) and CPU alone (cold caches) |
 | `T_soc_e2e_us`, `T_cpu_e2e_us` | the same + the CPU reading the result (from DRAM on the SoC, from its cache on the CPU) |
@@ -110,3 +110,9 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | `NCF` | the NCF of the set on the chosen basis |
 | `T_cfg_us`, `P_cfg_W` | reprogramming time and extra power (0 for now) |
 | `part` | FPGA |
+
+## References
+
+[1] Advanced Micro Devices, Inc., *7 Series FPGAs Packaging and Pinout Product Specification*, UG475 (v1.20), Mar. 2024. [Online]. Available: https://docs.amd.com/v/u/en-US/ug475_7Series_Pkg_Pinout
+
+[2] S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen, and N. P. Jouppi, "McPAT: An integrated power, area, and timing modeling framework for multicore and manycore architectures," in *Proc. 42nd Annu. IEEE/ACM Int. Symp. Microarchitecture (MICRO)*, New York, NY, USA, 2009, pp. 469–480.

@@ -11,9 +11,9 @@ is in `../soc/`.)
 | file | content |
 |---|---|
 | `cpu_dram_case.csv` | the results, one row per benchmark x measurement x compiler level (main columns, explained in `csv_columns.md`; power before energy) |
-| `cpu_dram_case_all_columns.csv` | the same rows with every column of the simulation output (energy of every McPAT component, provenance) |
+| `cpu_dram_case_all_columns.csv` | the same rows with every column of the simulation output (energy of every McPAT component [1], provenance) |
 | `cpu_dram_case_end_to_end.csv` | per benchmark (-O3): time, power and energy of the kernel, of reading the result, and of both together (the CPU-alone total; end-to-end power = end-to-end energy / end-to-end time) |
-| `config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU (sha256 `02b5948c...`, the same file in every run) |
+| `config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU [2] (sha256 `02b5948c...`, the same file in every run) |
 | `harness/` | the C++ program that runs each benchmark in the simulator (`cpu_harness.cpp` + one `spec_<benchmark>.h` per benchmark) |
 | `worked_example.md` | one run (gemm, `cold`, -O3) step by step with the exact commands, from the files here to the numbers in the CSV, and what changes for another benchmark |
 | `cpu_model_and_technology.md` | the simulated CPU (Sniper, caches, DRAM, program, what is measured, command) and why 28 nm / 1.0 V |
@@ -55,3 +55,9 @@ The -O2 rows are in the CSV files (column `opt`).
 
 Very short regions (viterbi and aes result reads: 140 bytes and 16 bytes, tens to hundreds of instructions) are reliable for time;
 their energies are small and less certain (McPAT works on Sniper's 100 ns global time steps).
+
+## References
+
+[1] S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen, and N. P. Jouppi, "McPAT: An integrated power, area, and timing modeling framework for multicore and manycore architectures," in *Proc. 42nd Annu. IEEE/ACM Int. Symp. Microarchitecture (MICRO)*, New York, NY, USA, 2009, pp. 469–480.
+
+[2] T. E. Carlson, W. Heirman, and L. Eeckhout, "Sniper: Exploring the level of abstraction for scalable and accurate parallel multi-core simulation," in *Proc. Int. Conf. High Performance Computing, Networking, Storage and Analysis (SC)*, Seattle, WA, USA, 2011, Art. no. 52.
