@@ -1,0 +1,94 @@
+# Columns of the two sustainability tables
+
+Units: time in µs (or ns where the name says so), energy in µJ, power in W, area in mm², slack in ns.
+Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimation_method_dram_case.md`).
+
+## `single_design_ncf.csv` (one row per design × α)
+
+| column | meaning |
+|---|---|
+| `benchmark`, `part`, `variant` | benchmark, FPGA, design (same names as `../fpga_designs/`) |
+| `selected_O3` | `yes` = in `../fpga_designs/selected_variants.csv` (faster than the CPU with `-O3`) |
+| `alpha` | α, share of the embodied footprint (0.2, 0.5, 0.8) |
+| `s`, `s_res` | largest utilization of the routed design (fraction) and which resource it is |
+| `A_die_mm2` | die area of the XC7K70T, 5.99 × 9.68 (AMD UG475 Figure 4-26) |
+| `A_cpu_mm2` | CPU system area from McPAT |
+| `A_fpga_mm2` | `s × A_die_mm2`, area charged to the design |
+| `T_soc_us`, `T_cpu_us` | kernel time: SoC (FPGA run with the path to the processor) and CPU alone (cold caches) |
+| `T_soc_e2e_us`, `T_cpu_e2e_us` | the same + the CPU reading the result (from DRAM on the SoC, from its cache on the CPU) |
+| `faster_than_cpu_e2e` | `yes` when `T_soc_e2e_us < T_cpu_e2e_us` (the selection test) |
+| `E_soc_uJ`, `E_cpu_uJ` | kernel energy: SoC "low" estimate and CPU alone (see README) |
+| `NCF_fw` | fixed work: `α·(A_cpu+A_fpga)/A_cpu + (1−α)·E_soc/E_cpu` |
+| `NCF_ft` | fixed time: same with average power `E/T` instead of energy |
+| `fc_ideal` | smallest fraction of runs that must use the FPGA for NCF_fw < 1, idle FPGA leakage ignored; empty = never |
+| `fc_leaky` | the same, counting the static energy the idle FPGA design leaks while the CPU runs instead |
+| `fc_ideal_ft` | `fc_ideal` on the fixed-time (power) basis |
+| `intermittent` | `never` when no fraction of use gives NCF_fw < 1 |
+| `power_saif` | `phases` = FPGA power from three activity files (read, compute, write) summed |
+
+## `implementation_results.csv` (one row per design)
+
+**Identity and selection**
+
+| column | meaning |
+|---|---|
+| `benchmark`, `part`, `variant`, `selected_O3` | as above |
+| `n_rules_O3` | how many of the 24 selection rules pick the design (`../fpga_designs/how_variants_are_selected.md`) |
+| `T_compute_cycles` | compute cycles of the accelerator from the design-space search |
+| `soc_cycles_100MHz` | cycles of the whole SoC run at 100 MHz (start → done, with the path to the processor) |
+
+**Status of each flow step** (`OK`, `STOPPED` = stopped by a check, empty = not reached)
+
+| column | step |
+|---|---|
+| `status_cosim` | C/RTL co-simulation, output compared with the expected result |
+| `status_acp` | simulation of the accelerator with the path to the processor (crossbar, clock converter, adapter) |
+| `status_path_timing` | Vivado place and route of accelerator + crossbar at 100 MHz; `STOPPED` = timing not met or design did not finish |
+| `status_power` | simulation of the routed netlist + Vivado `report_power` |
+| `pt_effort` | Vivado directives used (`effort default` or the documented high-effort ones) |
+
+**Timing** (routed design)
+
+| column | meaning |
+|---|---|
+| `WNS_100MHz_ns`, `WHS_100MHz_ns` | worst setup / hold slack of accelerator + crossbar at 100 MHz (≥ 0 = met) |
+| `cdc_*_ns`, `adapter_*_ns` | slack of the clock converter and the adapter implemented alone on the FPGA (AP = 100 MHz side, DSU = 2 GHz processor side). Reported only: they are processor-side hard logic, 2 GHz cannot be met in FPGA fabric |
+
+**Resources** (routed accelerator + crossbar, Vivado `report_utilization`)
+
+| column | meaning |
+|---|---|
+| `LUT`, `FF`, `BRAM`, `DSP` | used (BRAM in 36 Kb tiles) |
+| `*_available`, `*_pct` | available on the part and utilization in % |
+| `u_max_pct`, `u_max_resource` | the largest of the four = `s` of the NCF |
+| `cdc_u_max_pct`, `adapter_u_max_pct` (+ `_resource`) | the same for the clock converter and the adapter |
+
+**Power of the FPGA part** (Vivado `report_power`, typical process, Vccint 1.0 V / Vccbram 1.0 V / Vccaux 1.8 V, 25 °C)
+
+| column | meaning |
+|---|---|
+| `power_T_ns` | simulated time the power covers (start → done) |
+| `E_fpga_clocks/logic/signals/bram/dsp_uJ` | dynamic energy per Vivado category |
+| `E_dut_dyn_uJ`, `E_xbar_dyn_uJ` | dynamic energy of the accelerator and of the crossbar |
+| `P_PL_dyn_W` | average dynamic power of the whole programmable logic |
+| `P_PL_static_device_W` | static power of the whole device (not scaled) |
+| `Tj_max_C` | highest junction temperature Vivado computed |
+| `saif_nets_annotated_pct_min` | % of the design's nets that got switching activity from the simulation (lowest of the phases) |
+| `power_saif`, `voltages` | how the activity was given, supply voltages used |
+
+**Energy of the SoC and of the CPU** (kernel, then end to end)
+
+| column | meaning |
+|---|---|
+| `T_soc_us` | SoC kernel time |
+| `E_fpga_dyn_uJ` | accelerator + crossbar dynamic |
+| `E_fpga_static_scaled_uJ` | device static × `u_max` × time |
+| `E_cdc_dyn_uJ`, `E_cdc_static_scaled_uJ` | clock converter (FPGA-fabric estimate of processor-side logic) |
+| `E_adapter_dyn_uJ`, `E_adapter_static_scaled_uJ` | ACE5-Lite adapter (same) |
+| `E_mem_sniper_fork_uJ` | L2 / DRAM energy of the transfers |
+| `E_soc_low_uJ` | FPGA dynamic + FPGA static (scaled) + memory = the `E_soc` of the NCF |
+| `E_soc_high_uJ` | low + clock converter + adapter |
+| `T_cpu_us`, `E_cpu_total_uJ` | CPU alone, cold caches, `-O3` |
+| `T_soc_e2e_us`, `E_soc_e2e_low_uJ` | SoC + the CPU reading the result from DRAM |
+| `T_cpu_e2e_us`, `E_cpu_e2e_uJ` | CPU + reading the result from its cache |
+| `faster_than_cpu_e2e` | `yes` when the SoC end to end is faster |

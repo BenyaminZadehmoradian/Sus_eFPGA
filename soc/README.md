@@ -11,6 +11,7 @@ writes the result to DRAM; the CPU then reads the result from DRAM.
 | `estimation_method_dram_case.md` | how every SoC number is estimated, step by step: memory latency from the CPU configuration, simulation of the accelerator and of the path to the processor, timing, power, energy, comparison with the CPU | the method |
 | `fpga_designs/` | the accelerator designs of every benchmark: the whole design-space search (`dse/<benchmark>_dse.csv`), the selected designs (`selected_variants.csv`), column guides, status per benchmark | which design, how fast, how large |
 | `cpu_reads_result/` | the CPU's part of the SoC: reading the result from DRAM (Sniper simulation; method, results, CSV) | the cost after the FPGA has finished |
+| `sustainability/` | normalised carbon footprint (area + energy) of one design on the FPGA vs the CPU alone, and every design's implementation results up to routed design and power, with figures | is CPU + FPGA greener, and what each design costs |
 | `why_stencil3d_and_fft_are_not_faster.md` | analysis of the two benchmarks for which no design beats the CPU, and what could change it | the exceptions |
 
 ## How the parts add up

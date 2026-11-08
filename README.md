@@ -21,5 +21,6 @@ soc/                              system 2: CPU + FPGA
   estimation_method_dram_case.md    the method
   fpga_designs/                     design-space search and selected designs per benchmark
   cpu_reads_result/                 CPU reading the result from DRAM
+  sustainability/                   carbon footprint of one design on the FPGA + implementation/power of every design
   why_stencil3d_and_fft_are_not_faster.md
 ```
