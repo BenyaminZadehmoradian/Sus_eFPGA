@@ -35,7 +35,7 @@ Command (one run):
 
 The configuration file says `technology_node = 22` and `vdd = 1.2`. The runs override both with `-g
 power/technology_node=28 -g power/vdd=1.0`, without editing the file, so that the CPU is modelled in the SAME technology
-as the FPGA it is compared with (AMD Kintex-7 xc7k70tfbg676-1, see `../fpga/`):
+as the FPGA it is compared with (AMD Kintex-7 xc7k70tfbg676-1, see `../soc/fpga_designs/`):
 
 - **28 nm** = the technology of the FPGA. Xilinx DS180 (7 Series FPGAs Data Sheet: Overview, v1.17): "Built on a
   state-of-the-art, high-performance, low-power (HPL), 28 nm, high-k metal gate (HKMG) process technology". A CPU in

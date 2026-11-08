@@ -65,6 +65,6 @@ the MachSuite ones.
   the undefined-behaviour sanitizer (an int32 overflow stops it) and writes every data set.
 - `cover/set_<k>/` (only gemm, gemm_blocked, stencil2d, knn, aes) — extra data sets, see `coverage_sets.md`.
 
-Status: the results now in `../cpu/`, `../soc/` and `../fpga/` were made with the earlier data set of the same range,
-whose values were drawn WITH repetition (in `../cpu/data_used/`). The CPU runs with the data of this folder are
+Status: the results now in `../cpu_alone/` and `../soc/` were made with the earlier data set of the same range,
+whose values were drawn WITH repetition (in `../cpu_alone/data_used/`). The CPU runs with the data of this folder are
 running and will replace the CPU and SoC results. (The FPGA cycle counts of a design do not depend on the input values.)

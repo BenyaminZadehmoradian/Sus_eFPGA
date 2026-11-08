@@ -19,9 +19,9 @@ For every eligible design:
     DRAM latencies) = stage-2 total cycles - `T_compute`, measured on designs already simulated. It is the same for
     every design of a benchmark, because every design moves the same data in the same AXI transactions
     (gemm, gemm_blocked 2884, stencil2d 4167, stencil3d 8263, aes 144 cycles);
-  - CPU reading the result from DRAM: `../soc/soc_cpu_reads_result.csv`, -O3.
+  - CPU reading the result from DRAM: `../cpu_reads_result/cpu_reads_result.csv`, -O3.
 - **CPU alone** = kernel with cold caches + reading the result from its own cache, -O3
-  (`../cpu/cpu_dram_case_end_to_end.csv`).
+  (`../../cpu_alone/cpu_dram_case_end_to_end.csv`).
 
 A design goes on when SoC, predicted < CPU alone.
 
@@ -48,7 +48,7 @@ One row per selected design. The column "example" is the row of gemm, design V10
 | `T_compute_cycles` | cycles of the computation of the design | `8229` |
 | `io_cycles` | cycles of moving all data through the whole path to the processor (same for every design of the benchmark) | `2884` |
 | `soc_compute_us_predicted` | FPGA side, predicted: (`T_compute` + IO) x 10 ns | `111.13` |
-| `cpu_reads_result_us` | the CPU reading the result from DRAM, -O3 (`../soc/soc_cpu_reads_result.csv`) | `12.99` |
+| `cpu_reads_result_us` | the CPU reading the result from DRAM, -O3 (`../cpu_reads_result/cpu_reads_result.csv`) | `12.99` |
 | `soc_end_to_end_us_predicted` | sum of the two: the SoC time used for the selection | `124.12` |
 | `cpu_alone_end_to_end_us` | CPU alone, -O3: kernel with cold caches + reading the result from its own cache | `817.79` |
 | `speedup_vs_cpu_predicted` | CPU alone / SoC predicted (> 1 = the SoC is faster) | `6.59` |

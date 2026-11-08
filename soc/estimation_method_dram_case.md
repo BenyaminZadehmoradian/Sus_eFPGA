@@ -1,9 +1,9 @@
 # How the SoC numbers are estimated: the "everything in DRAM" scenario
 
 This file explains, step by step, how the time, power and energy of the SoC (CPU + FPGA accelerator) are obtained for
-the scenario **everything in DRAM**. The CPU-alone side of the same comparison is explained in `../cpu/README.md`;
-the CPU's own part of the SoC (reading the result from DRAM) in `cpu_reads_result_from_dram.md`; the FPGA designs
-in `../fpga/`.
+the scenario **everything in DRAM**. The CPU-alone side of the same comparison is explained in `../cpu_alone/README.md`;
+the CPU's own part of the SoC (reading the result from DRAM) in `cpu_reads_result/README.md`; the FPGA designs
+in `fpga_designs/`.
 
 Tags used below: **[quote]** = exact text of a document, **[calculation]** = arithmetic shown here,
 **[assumption Mx]** = a modelling choice of the project (numbered, with its reason).
@@ -34,13 +34,13 @@ CPU cache and then reach DRAM. In the project it is the case named `R-U__W-full-
                                                               power only estimated on FPGA fabric (section 7) ->|
 ```
 
-- **CPU:** the same Arm Cortex-A510 / DSU-110 configuration as the CPU-alone runs (`../cpu/config/cortex-a510-FSC.cfg`):
+- **CPU:** the same Arm Cortex-A510 / DSU-110 configuration as the CPU-alone runs (`../cpu_alone/config/cortex-a510-FSC.cfg`):
   2 GHz, L2 512 KiB, no L3, DRAM 45 ns, 50 GB/s.
 - **FPGA:** AMD Kintex-7 xc7k70tfbg676-1 (28 nm), accelerator at 100 MHz.
 - **Port:** the accelerator reaches memory through the Accelerator Coherency Port (ACP) of the DSU, so its reads and
   writes are coherent with the CPU caches.
 - Nothing outside the FPGA (directory, caches, DRAM) is simulated at gate or cycle level: its latency and energy come
-  only from the CPU configuration file (sections 3 and 6).
+  only from the CPU configuration file (sections 3 and 9).
 
 ## 3. Latency of one memory transaction (from the configuration)
 
@@ -88,8 +88,9 @@ Simplifications **[assumption]**:
 ## 4. Stage 1: the accelerator alone, with these latencies (C/RTL co-simulation)
 
 - The benchmark kernel (`../benchmarks/<b>/`, unchanged) is compiled to RTL by AMD Vitis HLS 2025.2.1, inside a wrapper
-  with one AXI master port: 64-byte bursts (`max_*_burst_length=2` x 256 bits), 64-bit addresses, 32 outstanding reads
-  and 32 outstanding writes ("mode B"). Only the speed pragmas change between design variants; the interface is the
+  with two AXI master ports, one only for reading (`gmem_rd`) and one only for writing (`gmem_wr`): 64-byte bursts
+  (`max_*_burst_length=2` x 256 bits), 64-bit addresses, 32 outstanding reads and 32 outstanding writes ("mode B").
+  The AXI crossbar of stage 2 joins the two ports into the one port of the processor. Only the speed pragmas change between design variants; the interface is the
   same for all.
 - The RTL is simulated with the benchmark's own test bench (C/RTL co-simulation). The memory delays of section 3 are
   inserted with the Vitis co-simulation stall feature: read latency 6 on the read-address channel, write latency 7 on
@@ -125,16 +126,16 @@ Two runs per design:
 Only designs that beat the CPU in this scenario go on to timing and power:
 
 - **SoC end to end** = `T_soc_compute` (section 5) + the CPU reading the result once from DRAM (`consume_dram`,
-  `soc_cpu_reads_result.csv` of this folder).
+  `cpu_reads_result/cpu_reads_result.csv`).
 - **CPU alone end to end** = the kernel with cold caches (`cold`) + the CPU reading the result from its own cache
-  (`consume_cached`), both -O3 (`../cpu/cpu_dram_case_end_to_end.csv`).
+  (`consume_cached`), both -O3 (`../cpu_alone/cpu_dram_case_end_to_end.csv`).
 
 A design is kept when SoC end to end < CPU alone end to end. This is used twice:
 - **to choose the designs** (before any Vivado run): the SoC time is predicted for every design of the search as
   (`T_compute` of the design + `IO`) x 10 ns + `consume_dram`, where `IO` = the extra cycles of moving the data
   through the whole path, measured in stage 2 and the same for every design of a benchmark. Among the designs predicted
-  faster, 24 selection rules pick the ones that go on (`../fpga/how_variants_are_selected.md`,
-  `../fpga/selected_variants.csv`);
+  faster, 24 selection rules pick the ones that go on (`fpga_designs/how_variants_are_selected.md`,
+  `fpga_designs/selected_variants.csv`);
 - **to check each chosen design** after its own stage-2 simulation, with its simulated `T_soc_compute`.
 
 Stage 2 only adds cycles to stage 1, so a design that is not faster already after stage 1 is not simulated in stage 2.
@@ -166,7 +167,7 @@ is only reported.
 
    Why the typical column: [quote] AMD UG907: "Xilinx recommends that the TYP voltage is used for power estimation".
    The core voltage of the FPGA (1.0 V) is the same as the voltage given to the CPU model (McPAT `vdd = 1.0`, see
-   `../cpu/cpu_model_and_technology.md`), and both are 28 nm: the CPU and the FPGA are compared at the same
+   `../cpu_alone/cpu_model_and_technology.md`), and both are 28 nm: the CPU and the FPGA are compared at the same
    technology and the same core voltage. These settings only change the power calculation, not the timing, so they
    are not timing constraints (`.xdc`); the only constraint of the design is the 100 MHz clock.
 
@@ -190,7 +191,7 @@ All energies are time x power, over the time `T_soc_compute` of section 5.
 | FPGA | `T_soc_compute` x (FPGA dynamic + FPGA scaled static) |
 | memory (L2, DRAM) | (number of read transactions x E_read) + (number of write transactions x E_write), the same energy model as the CPU run (fork of Sniper): 4.096 nJ per 64-byte DRAM read or write, 0.255 nJ per L2 data access |
 | clock converter + adapter | `T_soc_compute` x (their dynamic + scaled static) |
-| CPU reading the result from DRAM | measured, `soc_cpu_reads_result.csv` (dynamic + static) |
+| CPU reading the result from DRAM | measured, `cpu_reads_result/cpu_reads_result.csv` (dynamic + static) |
 
 Energy per transaction in this scenario:
 - `R-U`: one DRAM read = **4.096 nJ**.
@@ -220,7 +221,7 @@ are kept.
 | FPGA static power | Vivado `P_PL_static` scaled by utilization (M43) |
 | clock converter, adapter | cycles simulated; power = FPGA-fabric estimate (M42) |
 | L2 / DRAM energy | the simulator's energy model per access |
-| CPU reading the result | Sniper simulation (`cpu_reads_result_from_dram.md`) |
+| CPU reading the result | Sniper simulation (`cpu_reads_result/README.md`) |
 
 The SoC results of the benchmarks on xc7k70tfbg676-1 will be added to this folder once every selected design of
-`../fpga/selected_variants.csv` has run through timing and power on that part (status in `../fpga/README.md`).
+`fpga_designs/selected_variants.csv` has run through timing and power on that part (status in `fpga_designs/README.md`).

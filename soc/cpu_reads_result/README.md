@@ -1,12 +1,12 @@
 # The CPU reading the result from DRAM (the CPU's part of the SoC)
 
 On the SoC the FPGA writes the result to DRAM; before the CPU can use it, it must read it from there. This file
-explains how that cost is measured and gives the results (`soc_cpu_reads_result.csv`).
+explains how that cost is measured and gives the results (`cpu_reads_result.csv`).
 
 ## How it is measured
 
 Same simulator, configuration, technology (28 nm, 1.0 V, 2 GHz), program and power model as the CPU-alone runs: see
-`../cpu/cpu_model_and_technology.md` and `../cpu/time_power_energy_method.md`. The measured region (`case` = `consume_dram`, harness mode `c_dram`):
+`../../cpu_alone/cpu_model_and_technology.md` and `../../cpu_alone/time_power_energy_method.md`. The measured region (`case` = `consume_dram`, harness mode `c_dram`):
 
 - **before the region:** the result (the expected output, `check.data`) is written into its arrays and then pushed out
   of both caches by reading 4 MiB of other data (more than L1 + L2 = 576 KiB; Sniper does not model a cache-flush
@@ -15,7 +15,7 @@ Same simulator, configuration, technology (28 nm, 1.0 V, 2 GHz), program and pow
 
 The time is simulated with the cache and DRAM model of the configuration (DRAM 45 ns plus queueing, the L1 stride
 prefetcher overlapping misses), not computed by hand. Example, gemm (-O3): 4096 words = 256 lines of 64 B, 12.987 µs and
-257 DRAM reads; from the CPU cache (`../cpu/`) the same read takes 6.2145 µs with 0 DRAM reads. [calculation]
+257 DRAM reads; from the CPU cache (`../../cpu_alone/`) the same read takes 6.2145 µs with 0 DRAM reads. [calculation]
 (12.987 - 6.2145) µs / 257 = 26.4 ns more per line: less than the 45 ns DRAM latency because the prefetcher keeps
 several line reads in flight.
 
@@ -32,5 +32,5 @@ several line reads in flight.
 | knn | 3 x 256 words | 3.606 | 52 | 1.139 | 1.01 / 3.10 / 4.11 |
 | aes | 16 bytes | 0.145 | 1 | 0.932 | 0.01 / 0.12 / 0.14 |
 
-The data are those of `../cpu/data_used/` (the earlier data set); the runs with the data of `../benchmarks/` are
+The data are those of `../../cpu_alone/data_used/` (the earlier data set); the runs with the data of `../../benchmarks/` are
 running and will replace these results.

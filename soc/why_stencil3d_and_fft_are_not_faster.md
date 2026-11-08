@@ -61,7 +61,7 @@ Only the computation can change, so the target is: `T_compute` < (144.07 - 82.63
 (today 1953). [calculation] Then the SoC is faster, but by at most 7 % (computation 0 cycles: 134.26 µs).
 
 Where the 1953 cycles of V801 go, from the loop sizes of the code and the initiation intervals (II) of the HLS report
-(`compute_loops_II` in `dse/stencil3d_dse.csv`) [calculation]:
+(`compute_loops_II` in `fpga_designs/dse/stencil3d_dse.csv`) [calculation]:
 
 | loop of the code | what it does | iterations x II | cycles |
 |---|---|---|---:|

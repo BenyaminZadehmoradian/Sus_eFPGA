@@ -9,7 +9,7 @@
 `E_dynamic_uJ`, `E_static_uJ`, `E_total_uJ`, `E_dynamic_dram_uJ`, `E_static_dram_uJ` (DRAM part of the two before),
 `technology_nm`, `vdd_V`, `frequency_GHz`, `data_files`.
 
-`soc/soc_cpu_reads_result.csv` has the same columns.
+`../soc/cpu_reads_result/cpu_reads_result.csv` has the same columns.
 
 ## `cpu_dram_case_end_to_end.csv` (-O3)
 

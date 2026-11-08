@@ -1,11 +1,25 @@
 # Sus_eFPGA
 
-Research results of the eFPGA-CPU project: the same integer benchmarks run on a CPU alone and on a CPU + FPGA SoC,
-compared in time, power and energy, in the scenario "everything in DRAM".
+Research results of the eFPGA-CPU project: the same integer benchmarks run on two systems, compared in time, power and
+energy, in the scenario "everything in DRAM" (at the start the inputs are only in DRAM):
+
+1. **CPU alone:** an Arm Cortex-A510-class CPU at 2 GHz (28 nm, 1.0 V), simulated with Sniper + McPAT.
+2. **SoC:** the same CPU with an FPGA accelerator (AMD Kintex-7 xc7k70tfbg676-1, 100 MHz) on the processor's coherent port.
+
+## Folders
 
 | folder | content | start with |
 |---|---|---|
-| `benchmarks/` | the eight integer kernels and their input / expected-output data | `README.md`, then `input_range_LIM.md` (allowed input range) and `coverage_sets.md` (data sets that cover the range) |
-| `cpu/` | the CPU-alone simulation (Sniper + McPAT, 28 nm, 1.0 V, 2 GHz): time, power, energy | `README.md` (results), `cpu_model_and_technology.md`, `time_power_energy_method.md`, `csv_columns.md` |
-| `fpga/` | the accelerator designs of each benchmark on AMD Kintex-7 xc7k70tfbg676-1: every design of the search and the selected ones | `README.md` (status), `dse_csv_columns.md`, `how_variants_are_selected.md` |
-| `soc/` | the CPU + FPGA SoC: how its numbers are estimated, and the CPU's part (reading the result from DRAM) | `README.md`, `estimation_method_dram_case.md`, `cpu_reads_result_from_dram.md` |
+| `benchmarks/` | the eight integer kernels, their input data and expected output (the same on both systems) | `README.md`, then `input_range_LIM.md` (allowed input range) and `coverage_sets.md` (data sets that cover the range) |
+| `cpu_alone/` | system 1: the CPU-alone simulation, time, power and energy per benchmark | `README.md` (results), then `cpu_model_and_technology.md`, `time_power_energy_method.md`, `csv_columns.md` |
+| `soc/` | system 2: the SoC; how its numbers are estimated, the FPGA designs, the CPU reading the result | `README.md`, then `estimation_method_dram_case.md` |
+
+```
+benchmarks/                       kernels and data
+cpu_alone/                        system 1: CPU alone
+soc/                              system 2: CPU + FPGA
+  estimation_method_dram_case.md    the method
+  fpga_designs/                     design-space search and selected designs per benchmark
+  cpu_reads_result/                 CPU reading the result from DRAM
+  why_stencil3d_and_fft_are_not_faster.md
+```
