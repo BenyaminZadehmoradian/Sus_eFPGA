@@ -1,6 +1,10 @@
+/* COVERAGE version (owner 2026-11-08, study data_cover): same generator as ../int32_full/gen_data.c, but the inputs come
+ * from fullrange.h fr_cover (no repeated value inside a set, both ends of the range in set 0, all sets together cover
+ * the whole range when its size allows; env FR_SETS / FR_SET). Output folder: variants/int32_cover/set_<s>.
+ */
 /* int32 data for MachSuite stencil/stencil2d over the WHOLE overflow-free range, exactly uniform (owner 2026-10-24,
  * same method as gemm_ncubed/variants/int32_full).
- * Range: every integer in [-LIM, LIM] for orig and filter (both random in MachSuite generate.c), LIM = 15446 = the
+ * Range: values drawn from [-LIM, LIM] for orig and filter (both random in MachSuite generate.c), LIM = 15446 = the
  * largest x with 9 * x * x <= INT32_MAX: every output is the int32 sum of 9 products filter * orig, so every partial
  * sum is <= 9 * LIM^2 = 2147210244 <= 2147483647 for ANY input of the range; at LIM + 1 the all-(LIM+1) input reaches
  * 9 * 15447^2 = 2147488281 > INT32_MAX (checked below with int64).
@@ -55,8 +59,9 @@ int main(int argc, char **argv) {
   assert(worst <= INT32_MAX && worst1 > INT32_MAX);
 
   prng_srand(1, &st);
-  for (i = 0; i < NN; i++) orig[i] = (TYPE)fr_draw(&st, -LIM, LIM);
-  for (i = 0; i < f_size; i++) filter[i] = (TYPE)fr_draw(&st, -LIM, LIM);
+  fr_cover cv; fr_cover_init(&cv, &st, -LIM, LIM, NN + f_size);
+  for (i = 0; i < NN; i++) orig[i] = (TYPE)fr_cover_next(&cv);
+  for (i = 0; i < f_size; i++) filter[i] = (TYPE)fr_cover_next(&cv);
   for (i = 0; i < NN; i++) { o[i] = orig[i]; sol[i] = 0; }
   for (i = 0; i < f_size; i++) fl[i] = filter[i];
   int64_t seen = shadow(o, fl, s);
@@ -85,7 +90,7 @@ int main(int argc, char **argv) {
 
   FILE *f = fr_fopen(dir, "report.txt");
   fprintf(f, "stencil/stencil2d int32 full-range data (variants/int32_full/gen_data.c)\n"
-             "inputs                       orig, filter: every integer in [%d, %d], exactly uniform (MachSuite PRNG, seed 1)\n"
+             "inputs                       orig, filter: values drawn from [%d, %d], exactly uniform (MachSuite PRNG, seed 1)\n"
              "range limit                  9 * LIM^2 <= INT32_MAX; all-LIM input: max |intermediate| %lld <= %d, "
              "all-(LIM+1): %lld > INT32_MAX\n"
              "rejected raw draws           %llu\n"
@@ -94,6 +99,7 @@ int main(int argc, char **argv) {
              "ref.data                     exact result (int64 copy; upstream stencil2d is int32, no double kernel)\n",
           -LIM, LIM, (long long)worst, INT32_MAX, (long long)worst1, (unsigned long long)fr_rejected,
           (long long)seen, (long long)lo, (long long)hi);
+  fr_cover_report(f, "coverage orig, filter", &cv);
   fr_err_print(f, "int32 vs ref.data (exact)", &e);
   fclose(f);
   return 0;

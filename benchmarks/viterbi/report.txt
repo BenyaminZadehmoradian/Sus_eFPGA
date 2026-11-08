@@ -1,7 +1,9 @@
 viterbi int32 full-range data (variants/int32_full/gen_data.c)
-inputs                       init, transition, emission: every integer in [-7669584, 7669584]; obs: every token in [0, 63]; exactly uniform (MachSuite PRNG, seed 1)
+inputs                       init, transition, emission: values drawn from [-7669584, 7669584]; obs: tokens drawn from [0, 63]; exactly uniform (MachSuite PRNG, seed 1)
 range limit                  280 * LIM <= INT32_MAX; all-LIM input: max |intermediate| 2147483520 <= 2147483647, all-(LIM+1): 2147483800 > INT32_MAX
 rejected raw draws           0
-largest |intermediate| seen  1866341537; cost of the best path -1866341537
+largest |intermediate| seen  1891812314; cost of the best path -1891812314
 check.data                   int32 kernel path == int64 copy of the kernel (no overflow)
+coverage transition, emission, init range [-7669584, 7669584] (15339169 values), set 0 of 1 (stratified): 8256 slots, 8256 distinct = 0.0538 % of the range, lo in, hi in; all 1 sets together cover only this set of the range
+coverage obs                 range [0, 63] (64 values), set 0 of 1 (cyclic permutation): 140 slots, 64 distinct = 100.0000 % of the range, lo in, hi in; all 1 sets together cover 100 % of the range
 int32 path vs ref.data path  n 140, not equal 0, max abs err 0.000e+00, max |ref| 63, err/max|ref| 0.000e+00, rel L2 0.000e+00

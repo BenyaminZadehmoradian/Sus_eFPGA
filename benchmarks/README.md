@@ -19,15 +19,31 @@ Files in each folder:
 
 - `<kernel>.c`, `<kernel>.h`, `support.h` — the kernel exactly as it was run (MachSuite file names kept, so the
   `#include`s work unchanged; `LICENSE.MachSuite` is the MachSuite license).
-- `input.data`, `check.data` — MachSuite data format (`%%` sections). Each input value is drawn exactly uniformly
-  (MachSuite PRNG, seed 1) from the whole range `[-LIM, LIM]` for which no intermediate result overflows `int32_t`;
-  `report.txt` gives `LIM` and the proof (the all-`LIM` input fits, `LIM+1` overflows). The arrays have the fixed
-  MachSuite sizes, so a data set does NOT contain every integer of the range, and `-LIM` / `LIM` themselves need not
-  appear (e.g. gemm: 8192 values over 11585 integers, about 30 % of them; stencil3d: 16384 values over 3.6e8).
-  Problem constants are kept (stencil3d `C`, fft twiddles). For knn every force is 0 with this data (`1/r2` of an
-  integer distance above 1 is 0).
-- `gen_data.c` — the generator of the two data files (needs `common/fullrange.h` and the original eFPGA-CPU tree for
-  the reference kernels; see its header comment).
+- `input.data`, `check.data`, `report.txt` — the MAIN data set (MachSuite `%%` section format). Inputs cover as much of
+  the overflow-free range `[-LIM, LIM]` as possible: no value is repeated inside the set and both ends `-LIM` and
+  `LIM` are always in it (`report.txt`: `LIM`, the overflow proof — the all-`LIM` input fits, `LIM+1` overflows —
+  and a `coverage` line). Problem constants are kept (stencil3d `C`, fft twiddles; knn neighbour list from the
+  positions). For knn every force is 0 with this data (`1/r2` of an integer distance above 1 is 0).
+- `cover/set_<k>/` — further data sets where the sets together can hold EVERY value of the range; they are for
+  checking the output only (the main set is the one used for time, power and energy).
+- `gen_data.c` — the generator (`common/fullrange.h`, `fr_cover`; the original eFPGA-CPU tree builds it:
+  `flow/data/make_cover.sh`, gcc with UBSan and the generator's own int64 overflow checks for every set).
+
+Coverage of the input range (counted on the files):
+
+| folder | free inputs per set | range size | main set: distinct values | sets | all sets together |
+|---|---:|---:|---:|---:|---:|
+| `gemm`, `gemm_blocked` | 8192 | 11,585 | 8192 (70.71 %) | 2 | 100 % |
+| `stencil2d` | 8201 | 30,893 | 8201 (26.55 %) | 4 | 100 % |
+| `aes` | 48 bytes | 256 | 48 (18.75 %) | 6 | 100 % |
+| `knn` (x, y, z) | 768 | 26,755 | 768 (2.87 %) | 35 | 100 % |
+| `viterbi` obs | 140 | 64 | 64 (100 %) | 1 | 100 % |
+| `viterbi` init, transition, emission | 8256 | 15,339,169 | 8256 (0.054 %) | 1 | 0.054 % |
+| `fft` real, img | 2048 | 1,267,699 | 2048 (0.16 %) | 1 | 0.16 % |
+| `stencil3d` | 16,384 | 357,913,941 | 16,384 (0.0046 %) | 1 | 0.0046 % |
+
+For fft, stencil3d and the viterbi probabilities full coverage would need about 620, 21,846 and 1,859 data sets; there
+the main set is spread evenly over the range (one value in each of n equal strata) with both ends included.
 
 Not included: the `config` files of the `sustainable-cgras` set (Aladdin directives); the HLS directives of our
 designs come with the results.

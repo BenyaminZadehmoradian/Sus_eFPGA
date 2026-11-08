@@ -1,7 +1,11 @@
+/* COVERAGE version (owner 2026-11-08, study data_cover): same generator as ../int32_full/gen_data.c, but the inputs come
+ * from fullrange.h fr_cover (no repeated value inside a set, both ends of the range in set 0, all sets together cover
+ * the whole range when its size allows; env FR_SETS / FR_SET). Output folder: variants/int32_cover/set_<s>.
+ */
 /* int32 data for MachSuite viterbi over the WHOLE overflow-free range, exactly uniform (owner 2026-10-24, same method as
  * gemm_ncubed/variants/int32_full).
- * Inputs: transition, emission, init (all random in MachSuite generate.c) = every integer in [-LIM, LIM];
- * obs = every token in [0, N_TOKENS-1] (a token is an index, its whole valid range). The kernel only adds and compares
+ * Inputs: transition, emission, init (all random in MachSuite generate.c) = values drawn from [-LIM, LIM];
+ * obs = tokens drawn from [0, N_TOKENS-1] (a token is an index, its whole valid range). The kernel only adds and compares
  * (no multiplication): llike[0] = init + emission (<= 2 LIM), each time step adds one transition and one emission to a
  * llike of the step before (min over prev), so |llike[t]| <= 2 LIM (t+1) and the largest intermediate is
  * llike[138] + transition + emission <= 280 LIM at t = N_OBS-1 = 139 (backtrack: llike[t] + transition <= 279 LIM).
@@ -84,10 +88,13 @@ int main(int argc, char **argv) {
   assert(worst <= INT32_MAX && worst1 > INT32_MAX);
 
   prng_srand(1, &st);
-  for (i = 0; i < N_STATES * N_STATES; i++) a.transition[i] = (prob_t)fr_draw(&st, -LIM, LIM);
-  for (i = 0; i < N_STATES * N_TOKENS; i++) a.emission[i] = (prob_t)fr_draw(&st, -LIM, LIM);
-  for (i = 0; i < N_STATES; i++) a.init[i] = (prob_t)fr_draw(&st, -LIM, LIM);
-  for (i = 0; i < N_OBS; i++) a.obs[i] = (tok_t)fr_draw(&st, 0, N_TOKENS - 1);
+  fr_cover cv, co;
+  fr_cover_init(&cv, &st, -LIM, LIM, N_STATES * N_STATES + N_STATES * N_TOKENS + N_STATES);
+  fr_cover_init(&co, &st, 0, N_TOKENS - 1, N_OBS);
+  for (i = 0; i < N_STATES * N_STATES; i++) a.transition[i] = (prob_t)fr_cover_next(&cv);
+  for (i = 0; i < N_STATES * N_TOKENS; i++) a.emission[i] = (prob_t)fr_cover_next(&cv);
+  for (i = 0; i < N_STATES; i++) a.init[i] = (prob_t)fr_cover_next(&cv);
+  for (i = 0; i < N_OBS; i++) a.obs[i] = (tok_t)fr_cover_next(&co);
 
   for (i = 0; i < N_STATES; i++) { i64[i] = a.init[i]; di[i] = a.init[i]; }
   for (i = 0; i < N_STATES * N_STATES; i++) { t64[i] = a.transition[i]; dt[i] = a.transition[i]; }
@@ -120,7 +127,7 @@ int main(int argc, char **argv) {
 
   FILE *f = fr_fopen(dir, "report.txt");
   fprintf(f, "viterbi int32 full-range data (variants/int32_full/gen_data.c)\n"
-             "inputs                       init, transition, emission: every integer in [%d, %d]; obs: every token in "
+             "inputs                       init, transition, emission: values drawn from [%d, %d]; obs: tokens drawn from "
              "[0, %d]; exactly uniform (MachSuite PRNG, seed 1)\n"
              "range limit                  280 * LIM <= INT32_MAX; all-LIM input: max |intermediate| %lld <= %d, "
              "all-(LIM+1): %lld > INT32_MAX\n"
@@ -129,6 +136,8 @@ int main(int argc, char **argv) {
              "check.data                   int32 kernel path == int64 copy of the kernel (no overflow)\n",
           -LIM, LIM, N_TOKENS - 1, (long long)worst, INT32_MAX, (long long)worst1, (unsigned long long)fr_rejected,
           (long long)seen, (long long)best);
+  fr_cover_report(f, "coverage transition, emission, init", &cv);
+  fr_cover_report(f, "coverage obs", &co);
   fr_err_print(f, "int32 path vs ref.data path", &e);
   fclose(f);
   return 0;

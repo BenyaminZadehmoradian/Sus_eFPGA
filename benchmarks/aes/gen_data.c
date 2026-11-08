@@ -1,3 +1,7 @@
+/* COVERAGE version (owner 2026-11-08, study data_cover): same generator as ../int32_full/gen_data.c, but the inputs come
+ * from fullrange.h fr_cover (no repeated value inside a set, both ends of the range in set 0, all sets together cover
+ * the whole range when its size allows; env FR_SETS / FR_SET). Output folder: variants/int32_cover/set_<s>.
+ */
 /* Integer data for MachSuite aes/aes over the WHOLE input range (owner 2026-11-01: "take the int version and the whole
  * input range"; same method as the other benchmarks' variants/int32_full, flow/data/fullrange.h).
  * The kernel is a byte algorithm: key k[32] and plaintext buf[16] are uint8_t, every operation is on uint8_t
@@ -59,8 +63,9 @@ int main(int argc, char **argv) {
   /* 2) full-range data */
   memset(&a, 0, sizeof a);
   prng_srand(1, &st);
-  for (i = 0; i < 32; i++) a.k[i] = (uint8_t)fr_draw(&st, 0, 255);
-  for (i = 0; i < 16; i++) a.buf[i] = (uint8_t)fr_draw(&st, 0, 255);
+  fr_cover cv; fr_cover_init(&cv, &st, 0, 255, 48);
+  for (i = 0; i < 32; i++) a.k[i] = (uint8_t)fr_cover_next(&cv);
+  for (i = 0; i < 16; i++) a.buf[i] = (uint8_t)fr_cover_next(&cv);
   memcpy(key, a.k, 32); memcpy(text, a.buf, 16);
 
   fd = fr_wopen(dir, "input.data");         /* written before the kernel call: buf is overwritten in place */
@@ -88,7 +93,7 @@ int main(int argc, char **argv) {
   for (i = 0; i < 16; i++) { if (text[i] < tmin) tmin = text[i]; if (text[i] > tmax) tmax = text[i]; }
   FILE *f = fr_fopen(dir, "report.txt");
   fprintf(f, "aes integer full-range data (variants/int32_full/gen_data.c)\n"
-             "inputs                       key (32 B), text (16 B): every byte value in [0, 255]; exactly uniform "
+             "inputs                       key (32 B), text (16 B): values drawn from [0, 255]; exactly uniform "
              "(MachSuite PRNG, seed 1)\n"
              "range limit                  byte algorithm (uint8_t xor / shift / table): no overflow for any input\n"
              "drawn min / max              key %d / %d, text %d / %d\n"
@@ -98,6 +103,7 @@ int main(int argc, char **argv) {
           kmin, kmax, tmin, tmax, (unsigned long long)fr_rejected,
           fips < 0 ? "not checked (machsuite/input.data not found)" :
                      "kernel output == machsuite/check.data (8ea2b7ca516745bfeafc49904b496089)");
+  fr_cover_report(f, "coverage key, text", &cv);
   if (have_ref)
     fprintf(f, "kernel vs ref.data            n 16, not equal %d (ref.data = openssl enc -aes-256-ecb -nopad)\n", mism);
   else

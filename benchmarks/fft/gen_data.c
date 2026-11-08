@@ -1,6 +1,10 @@
+/* COVERAGE version (owner 2026-11-08, study data_cover): same generator as ../int32_full/gen_data.c, but the inputs come
+ * from fullrange.h fr_cover (no repeated value inside a set, both ends of the range in set 0, all sets together cover
+ * the whole range when its size allows; env FR_SETS / FR_SET). Output folder: variants/int32_cover/set_<s>.
+ */
 /* int32 data for MachSuite fft/strided over the WHOLE overflow-free range, exactly uniform (owner 2026-10-24, same
  * method as gemm_ncubed/variants/int32_full).
- * Inputs: real, img (random in MachSuite generate.c) = every integer in [-LIM, LIM]; real_twid, img_twid = cos / -sin,
+ * Inputs: real, img (random in MachSuite generate.c) = values drawn from [-LIM, LIM]; real_twid, img_twid = cos / -sin,
  * the constants of the problem (generate.c computes them, not random), kept as the int32 variant has them: upstream
  * machsuite/input.data rounded to the nearest integer (variants/int32/gen_data.c), i.e. -1, 0 or 1.
  * Range: with fixed twiddles every value the kernel computes (each sum, difference, product and result of every
@@ -113,9 +117,10 @@ int main(int argc, char **argv) {
   assert(worst == LIM * M && worst <= INT32_MAX && worst1 > INT32_MAX);
 
   prng_srand(1, &st);
+  fr_cover cv; fr_cover_init(&cv, &st, -LIM, LIM, 2 * FFT_SIZE);
   for (i = 0; i < FFT_SIZE; i++) {
-    a.real[i] = (TYPE)fr_draw(&st, -LIM, LIM);
-    a.img[i] = (TYPE)fr_draw(&st, -LIM, LIM);
+    a.real[i] = (TYPE)fr_cover_next(&cv);
+    a.img[i] = (TYPE)fr_cover_next(&cv);
   }
   for (i = 0; i < FFT_SIZE; i++) { sre[i] = a.real[i]; sim[i] = a.img[i]; dre[i] = a.real[i]; dim[i] = a.img[i]; }
 
@@ -147,7 +152,7 @@ int main(int argc, char **argv) {
 
   FILE *f = fr_fopen(dir, "report.txt");
   fprintf(f, "fft/strided int32 full-range data (variants/int32_full/gen_data.c)\n"
-             "inputs                       real, img: every integer in [%lld, %lld], exactly uniform (MachSuite PRNG, "
+             "inputs                       real, img: values drawn from [%lld, %lld], exactly uniform (MachSuite PRNG, "
              "seed 1); twiddles = upstream rounded to integers (-1, 0, 1), kept\n"
              "range limit                  largest sum |c_k| over every intermediate M = %lld, LIM = floor(INT32_MAX / M); "
              "worst input at LIM: %lld <= %d, at LIM+1: %lld > INT32_MAX\n"
@@ -157,6 +162,7 @@ int main(int argc, char **argv) {
              "ref.data                     upstream double fft.c, same signal, exact twiddles\n",
           (long long)-LIM, (long long)LIM, (long long)M, (long long)worst, INT32_MAX, (long long)worst1,
           (unsigned long long)fr_rejected, (long long)seen);
+  fr_cover_report(f, "coverage real, img", &cv);
   fr_err_print(f, "int32 vs ref.data (components)", &e);
   fr_err_print(f, "int32 vs ref.data (complex/bin)", &eb);   /* abs err = |X_int - X_ref| per bin */
   fclose(f);

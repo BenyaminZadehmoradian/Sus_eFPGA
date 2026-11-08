@@ -1,6 +1,10 @@
+/* COVERAGE version (owner 2026-11-08, study data_cover): same generator as ../int32_full/gen_data.c, but the inputs come
+ * from fullrange.h fr_cover (no repeated value inside a set, both ends of the range in set 0, all sets together cover
+ * the whole range when its size allows; env FR_SETS / FR_SET). Output folder: variants/int32_cover/set_<s>.
+ */
 /* int32 data for MachSuite gemm/blocked (bbgemm) over the WHOLE overflow-free range, exactly uniform (owner 2026-10-24,
  * same method as gemm_ncubed/variants/int32_full).
- * Range: every integer in [-LIM, LIM] for m1 and m2 (both random in MachSuite generate.c), LIM = 5792 = the largest x
+ * Range: values drawn from [-LIM, LIM] for m1 and m2 (both random in MachSuite generate.c), LIM = 5792 = the largest x
  * with 64 * x * x <= INT32_MAX: prod[i][j] is the int32 sum of 64 products m1 * m2; every partial sum of the blocked
  * order has at most 64 products, so |partial sum| <= 64 * LIM^2 = 2147024896 <= 2147483647 for ANY input of the range;
  * at LIM + 1 the all-(LIM+1) input reaches 64 * 5793^2 = 2147766336 > INT32_MAX (checked below with int64).
@@ -53,9 +57,10 @@ int main(int argc, char **argv) {
   assert(worst <= INT32_MAX && worst1 > INT32_MAX);
 
   prng_srand(1, &st);
+  fr_cover cv; fr_cover_init(&cv, &st, -LIM, LIM, 2 * N);
   for (i = 0; i < N; i++) {
-    m1[i] = (TYPE)fr_draw(&st, -LIM, LIM);
-    m2[i] = (TYPE)fr_draw(&st, -LIM, LIM);
+    m1[i] = (TYPE)fr_cover_next(&cv);
+    m2[i] = (TYPE)fr_cover_next(&cv);
   }
   for (i = 0; i < N; i++) { a[i] = m1[i]; b[i] = m2[i]; dm1[i] = m1[i]; dm2[i] = m2[i]; prod[i] = 0; dprod[i] = 0; }
   int64_t seen = shadow(a, b, p);
@@ -84,7 +89,7 @@ int main(int argc, char **argv) {
 
   FILE *f = fr_fopen(dir, "report.txt");
   fprintf(f, "gemm/blocked int32 full-range data (variants/int32_full/gen_data.c)\n"
-             "inputs                       m1, m2: every integer in [%d, %d], exactly uniform (MachSuite PRNG, seed 1)\n"
+             "inputs                       m1, m2: values drawn from [%d, %d], exactly uniform (MachSuite PRNG, seed 1)\n"
              "range limit                  64 * LIM^2 <= INT32_MAX; all-LIM input: max |intermediate| %lld <= %d, "
              "all-(LIM+1): %lld > INT32_MAX\n"
              "rejected raw draws           %llu\n"
@@ -92,6 +97,7 @@ int main(int argc, char **argv) {
              "check.data                   int32 kernel output == int64 copy of the kernel (no overflow)\n",
           -LIM, LIM, (long long)worst, INT32_MAX, (long long)worst1, (unsigned long long)fr_rejected,
           (long long)seen, (long long)lo, (long long)hi);
+  fr_cover_report(f, "coverage m1, m2", &cv);
   fr_err_print(f, "int32 vs ref.data (double)", &e);
   fclose(f);
   return 0;

@@ -1,6 +1,10 @@
+/* COVERAGE version (owner 2026-11-08, study data_cover): same generator as ../int32_full/gen_data.c, but the inputs come
+ * from fullrange.h fr_cover (no repeated value inside a set, both ends of the range in set 0, all sets together cover
+ * the whole range when its size allows; env FR_SETS / FR_SET). Output folder: variants/int32_cover/set_<s>.
+ */
 /* int32 data for MachSuite md/knn over the WHOLE overflow-free range, exactly uniform (owner 2026-10-24, same method as
  * gemm_ncubed/variants/int32_full).
- * Inputs: positions x, y, z (random in MachSuite generate.c) = every integer in [-LIM, LIM]; lj1, lj2 are constants of
+ * Inputs: positions x, y, z (random in MachSuite generate.c) = values drawn from [-LIM, LIM]; lj1, lj2 are constants of
  * the problem (md.h), kept. The int32 operations of md.c (variants/int32): del = i - j (<= 2 LIM), r2 = delx^2 +
  * dely^2 + delz^2 (<= 12 LIM^2); r2inv = 1 / r2 (integer division, owner 2026-11-07) is 0 for r2 >= 2 and 1 for
  * r2 = 1, r6inv = r2inv^3 <= 1, potential = r6inv * (lj1 r6inv - lj2) with lj1 = 1, lj2 = 2, force = r2inv potential,
@@ -91,11 +95,18 @@ int main(int argc, char **argv) {
 
   prng_srand(1, &st);
   i = 0;
+  fr_cover cv; fr_cover_init(&cv, &st, -LIM, LIM, 3 * nAtoms);
   while (i < nAtoms) {
-    for (k = 0; k < 3; k++) p[k][i] = fr_draw(&st, -LIM, LIM);
+    for (k = 0; k < 3; k++) p[k][i] = fr_cover_next(&cv);
     int reject = 0;
     for (j = 0; j < i; j++) if (gsq(p, i, j) <= 1) { reject = 1; break; }   /* 1.049^2 = 1.100401 */
-    if (reject) rejected_atoms++; else i++;
+    if (reject) {   /* coverage: no new values; put this atom's 3 values back, swapped with 3 random later ones */
+      rejected_atoms++; cv.pos -= 3;
+      assert(cv.pos + 3 < cv.n);
+      for (k = 0; k < 3; k++) {
+        int r = (int)fr_draw(&st, cv.pos + 3, cv.n - 1); int64_t t = cv.v[cv.pos + k]; cv.v[cv.pos + k] = cv.v[r]; cv.v[r] = t;
+      }
+    } else i++;
   }
   for (i = 0; i < nAtoms; i++) {
     for (j = 0; j < nAtoms; j++) { list[j].index = j; list[j].d = i == j ? INT64_MAX : gsq(p, i, j); }
@@ -132,7 +143,7 @@ int main(int argc, char **argv) {
 
   FILE *f = fr_fopen(dir, "report.txt");
   fprintf(f, "md/knn int32 full-range data (variants/int32_full/gen_data.c)\n"
-             "inputs                       x, y, z: every integer in [%d, %d], exactly uniform per coordinate (MachSuite "
+             "inputs                       x, y, z: values drawn from [%d, %d], exactly uniform per coordinate (MachSuite "
              "PRNG, seed 1); NL = 16 nearest (generate.c rule)\n"
              "range limit                  12 * LIM^2 <= INT32_MAX; opposite corners: max |intermediate| %lld <= %d, "
              "at LIM+1: %lld > INT32_MAX\n"
@@ -142,6 +153,7 @@ int main(int argc, char **argv) {
              "force is 0 (r2inv = 1/r2 = 0 for r2 >= 2)\n",
           -LIM, LIM, (long long)worst, INT32_MAX, (long long)worst1, (unsigned long long)fr_rejected, rejected_atoms,
           (long long)seen, (long long)dmin);
+  fr_cover_report(f, "coverage x, y, z", &cv);
   fr_err_print(f, "int32 vs ref.data (double)", &e);
   fclose(f);
   return 0;

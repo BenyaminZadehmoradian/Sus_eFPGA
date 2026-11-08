@@ -1,0 +1,8 @@
+gemm/ncubed int32 full-range data (variants/int32_full/gen_data.c)
+inputs                       m1, m2: values drawn from [-5792, 5792], exactly uniform (MachSuite PRNG, seed 1)
+range limit                  64 * LIM^2 <= INT32_MAX; all-LIM input: max |intermediate| 2147024896 <= 2147483647, all-(LIM+1): 2147766336 > INT32_MAX
+rejected raw draws           0
+largest |intermediate| seen  305660033; output range [-280442571, 296524555]
+check.data                   int32 kernel output == int64 copy of the kernel (no overflow)
+coverage m1, m2              range [-5792, 5792] (11585 values), set 1 of 2 (cyclic permutation): 8192 slots, 8192 distinct = 70.7121 % of the range, lo in, hi in; all 2 sets together cover 100 % of the range
+int32 vs ref.data (double)   n 4096, not equal 0, max abs err 0.000e+00, max |ref| 2.96525e+08, err/max|ref| 0.000e+00, rel L2 0.000e+00

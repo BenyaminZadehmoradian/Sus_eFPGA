@@ -1,7 +1,11 @@
+/* COVERAGE version (owner 2026-11-08, study data_cover): same generator as ../int32_full/gen_data.c, but the inputs come
+ * from fullrange.h fr_cover (no repeated value inside a set, both ends of the range in set 0, all sets together cover
+ * the whole range when its size allows; env FR_SETS / FR_SET). Output folder: variants/int32_cover/set_<s>.
+ */
 /* int32 data for MachSuite stencil/stencil3d over the WHOLE overflow-free range, exactly uniform (owner 2026-10-24,
  * same method as gemm_ncubed/variants/int32_full).
  * Inputs: C = {6, -1}, the constants of the problem (MachSuite generate.c: "3D discrete Laplacian", C[0] = 6,
- * C[1] = -1, not random), kept; orig (random in generate.c) = every integer in [-LIM, LIM], LIM = 178956970 = the
+ * C[1] = -1, not random), kept; orig (random in generate.c) = values drawn from [-LIM, LIM], LIM = 178956970 = the
  * largest x with 12 * x <= INT32_MAX: sum1 = 6 neighbours (<= 6 LIM), mul0 = 6 * orig (<= 6 LIM), mul1 = -sum1
  * (<= 6 LIM), sol = mul0 + mul1 (<= 12 LIM = 2147483640) for ANY orig of the range; the checkerboard input (+LIM where
  * i+j+k is even, -LIM where odd) reaches 12 LIM, and at LIM + 1 it reaches 2147483652 > INT32_MAX (checked below).
@@ -72,7 +76,8 @@ int main(int argc, char **argv) {
   assert(worst <= INT32_MAX && worst1 > INT32_MAX);
 
   prng_srand(1, &st);
-  for (i = 0; i < SIZE; i++) orig[i] = (TYPE)fr_draw(&st, -LIM, LIM);
+  fr_cover cv; fr_cover_init(&cv, &st, -LIM, LIM, SIZE);
+  for (i = 0; i < SIZE; i++) orig[i] = (TYPE)fr_cover_next(&cv);
   for (i = 0; i < SIZE; i++) { o[i] = orig[i]; sol[i] = 0; }
   int64_t seen = shadow(c64, o, s);
   stencil3d(C, orig, sol);
@@ -100,7 +105,7 @@ int main(int argc, char **argv) {
 
   FILE *f = fr_fopen(dir, "report.txt");
   fprintf(f, "stencil/stencil3d int32 full-range data (variants/int32_full/gen_data.c)\n"
-             "inputs                       C = {6, -1} (problem constants of generate.c, kept); orig: every integer in "
+             "inputs                       C = {6, -1} (problem constants of generate.c, kept); orig: values drawn from "
              "[%d, %d], exactly uniform (MachSuite PRNG, seed 1)\n"
              "range limit                  12 * LIM <= INT32_MAX; checkerboard +-LIM: max |intermediate| %lld <= %d, "
              "+-(LIM+1): %lld > INT32_MAX\n"
@@ -110,6 +115,7 @@ int main(int argc, char **argv) {
              "ref.data                     exact result (int64 copy; upstream stencil3d is int32, no double kernel)\n",
           -LIM, LIM, (long long)worst, INT32_MAX, (long long)worst1, (unsigned long long)fr_rejected,
           (long long)seen, (long long)lo, (long long)hi);
+  fr_cover_report(f, "coverage orig", &cv);
   fr_err_print(f, "int32 vs ref.data (exact)", &e);
   fclose(f);
   return 0;

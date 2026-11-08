@@ -1,9 +1,10 @@
 fft/strided int32 full-range data (variants/int32_full/gen_data.c)
-inputs                       real, img: every integer in [-633849, 633849], exactly uniform (MachSuite PRNG, seed 1); twiddles = upstream rounded to integers (-1, 0, 1), kept
+inputs                       real, img: values drawn from [-633849, 633849], exactly uniform (MachSuite PRNG, seed 1); twiddles = upstream rounded to integers (-1, 0, 1), kept
 range limit                  largest sum |c_k| over every intermediate M = 3388, LIM = floor(INT32_MAX / M); worst input at LIM: 2147480412 <= 2147483647, at LIM+1: 2147483800 > INT32_MAX
 rejected raw draws           0
-largest |intermediate| seen  83868626
+largest |intermediate| seen  91806573
 check.data                   int32 kernel output == int64 copy of the kernel (no overflow)
 ref.data                     upstream double fft.c, same signal, exact twiddles
-int32 vs ref.data (components) n 2048, not equal 2044, max abs err 6.861e+07, max |ref| 3.74439e+07, err/max|ref| 1.832e+00, rel L2 1.246e+00
-int32 vs ref.data (complex/bin) n 1024, not equal 1022, max abs err 6.983e+07, max |ref| 4.3117e+07, err/max|ref| 1.619e+00, rel L2 1.246e+00
+coverage real, img           range [-633849, 633849] (1267699 values), set 0 of 1 (stratified): 2048 slots, 2048 distinct = 0.1616 % of the range, lo in, hi in; all 1 sets together cover only this set of the range
+int32 vs ref.data (components) n 2048, not equal 2044, max abs err 6.755e+07, max |ref| 4.11192e+07, err/max|ref| 1.643e+00, rel L2 1.243e+00
+int32 vs ref.data (complex/bin) n 1024, not equal 1022, max abs err 6.957e+07, max |ref| 4.8186e+07, err/max|ref| 1.444e+00, rel L2 1.243e+00
