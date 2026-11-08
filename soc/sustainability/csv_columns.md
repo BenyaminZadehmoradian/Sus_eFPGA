@@ -74,7 +74,7 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | `P_PL_dyn_W` | average dynamic power of the whole programmable logic |
 | `P_PL_static_device_W` | static power of the whole device (not scaled) |
 | `Tj_max_C` | highest junction temperature Vivado computed |
-| `saif_nets_annotated_pct_min` | % of the design's nets that got switching activity from the simulation (lowest of the phases) |
+| `saif_nets_annotated_pct_min` | % of the design's nets that got switching activity from the simulation (lowest of the phases); the other nets get Vivado's default (vectorless) rates, see `../estimation_method_dram_case.md` §8.2 |
 | `power_saif`, `voltages` | how the activity was given, supply voltages used |
 
 **Energy of the SoC and of the CPU** (kernel, then end to end)

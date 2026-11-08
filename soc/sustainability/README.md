@@ -104,4 +104,9 @@ largest design (aes + gemm co-resident s_set 24.1 %, reprogrammed 20.7 %).
   aes V156 (the designs the `-O3` selection added).
 - fft: no design reached the power step (none is faster than the CPU, `../why_stencil3d_and_fft_are_not_faster.md`).
 - The FPGA power of these runs comes from three activity files per run (read, compute, write phases) summed; the
-  simulation is functional (no glitch activity, AMD UG907).
+  simulation is functional (no glitch activity, AMD UG907). Between 48 % and 91 % of the design nets get their activity
+  from the simulation (column `saif_nets_annotated_pct_min`); Vivado gives the rest default rates. How the activity is
+  extracted and why the coverage is below 100 %: `../estimation_method_dram_case.md` §8.1–8.2.
+- The clock converter and the ACE5-Lite adapter (processor-side logic at 2 GHz) are in the time (simulated cycles) but
+  not in the NCF's energy or area: their 2 GHz timing is not met in FPGA fabric, so only a fabric estimate exists
+  (`E_soc_high_uJ`, columns `cdc_*` / `adapter_*`); see `../estimation_method_dram_case.md` §7.

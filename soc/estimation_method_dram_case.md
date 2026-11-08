@@ -140,36 +140,96 @@ A design is kept when SoC end to end < CPU alone end to end. This is used twice:
 
 Stage 2 only adds cycles to stage 1, so a design that is not faster already after stage 1 is not simulated in stage 2.
 
-## 7. Timing check of the FPGA part
+## 7. Timing check, and why the clock converter and the adapter have cycles but no power or area in the NCF
 
-The accelerator and the crossbar are synthesized, placed and routed together by Vivado 2025.2.1 for xc7k70tfbg676-1, with one
-100 MHz clock. The design is used only if worst setup slack (WNS) >= 0 and worst hold slack (WHS) >= 0.
+The accelerator and the crossbar (the **FPGA part**) are synthesized, placed and routed together by Vivado 2025.2.1 for
+xc7k70tfbg676-1, with one 100 MHz clock. The design is used only if worst setup slack (WNS) >= 0 and worst hold slack
+(WHS) >= 0.
 
-The clock converter and the adapter are processor-side hard logic in a real SoC **[assumption M42]**. Each is
-implemented alone on the same FPGA only to obtain a power estimate; its 2 GHz timing cannot be met by FPGA fabric and
-is only reported.
+The **clock converter** and the **ACE5-Lite adapter** sit between the FPGA clock (100 MHz) and the processor clock
+(2 GHz). In a real SoC this crossing to the processor's port is hard logic on the processor side, not something built
+in the FPGA fabric **[assumption M42]**. How each one is treated:
+
+| | clock converter | adapter |
+|---|---|---|
+| **latency** | simulated cycle by cycle in stage 2 (section 5), so it is inside `T_soc_compute` | same |
+| **timing** | implemented alone on the same FPGA, constraints 100 MHz and 2 GHz: the 2 GHz side is **not met** (e.g. gemm V144: WNS −1.730 ns at 2 GHz, −0.605 / −0.628 ns between the two clocks) | implemented alone at 2 GHz: **not met** (WNS −5.890 ns for a 0.5 ns period) |
+| **power** | only an FPGA-fabric estimate, reported separately (`E_cdc_*`, `E_soc_high_uJ`) | same (`E_adapter_*`) |
+| **area** | not in `A_fpga` | not in `A_fpga` |
+| **in the NCF** | no | no |
+
+Why not in the NCF: FPGA fabric cannot run this logic at 2 GHz (the slacks above, columns `cdc_*_ns` and `adapter_*_ns`
+of `sustainability/implementation_results.csv`), so a power or area number of the fabric version describes a circuit
+that would not work and that would not exist in the real chip. Its fabric estimate is also large compared with the
+accelerator (e.g. gemm V144: clock converter 134.0 µJ and adapter 69.5 µJ of dynamic energy against 97.2 µJ for the FPGA
+part), so adding it would mostly measure the wrong technology. The NCF therefore uses only the FPGA part
+(`E_soc_low_uJ`, `A_fpga = s × A_die`), and `E_soc_high_uJ` shows the result with the fabric estimate added, as an
+upper bound.
 
 ## 8. Power of the FPGA part (Vivado, measured activity)
 
-1. The three routed netlists (FPGA part, clock converter, adapter) replace the RTL in the stage-2 test bench
-   (functional simulation of the routed netlist, real clocks). Its output is compared with the RTL run edge by edge.
-2. The switching activity of the whole run, from start to done, is written to one SAIF file.
-3. Vivado `report_power` reads the SAIF for each of the three designs. Right before every `report_power` the
-   operating conditions are set with the Vivado command `set_operating_conditions`:
+### 8.1 How the switching activity (SAIF) is obtained
 
-   | setting | value | source |
-   |---|---|---|
-   | `vccint` (core logic) | 1.000 V | Xilinx DS182 (Kintex-7 DC and AC Switching Characteristics, v2.17), Table 2: "For -3, -2, -2LE (1.0V), -1, -1M, -1LM, -1Q devices: internal supply voltage 0.97 1.00 1.03 V" (typical column) |
-   | `vccbram` (block RAM) | 1.000 V | same table: "For -3, -2, -2LE (1.0V), -1, -1M, -1LM, -1Q devices: block RAM supply voltage 0.97 1.00 1.03 V" |
-   | `vccaux` (auxiliary) | 1.800 V | same table: "Auxiliary supply voltage 1.71 1.80 1.89 V" |
-   | process | typical (main result); maximum is also reported (worst-case static power) | |
-   | ambient temperature | 25 °C, default thermal model of Vivado | **[assumption M23]** (no enclosure is defined) |
+1. **Netlists.** After routing, Vivado writes a functional simulation netlist of each of the three designs (FPGA part,
+   clock converter, adapter; `write_verilog -mode funcsim`, AMD UG900). These netlists replace the RTL inside the
+   stage-2 test bench, with the real clocks (100 MHz and 2 GHz) and the same ACP memory model and latencies (section 5,
+   chain1).
+2. **Same behaviour as the RTL.** The result written on the AXI write channel of the netlist run is compared with the
+   RTL run edge by edge (every write beat at the same clock edge) and with `check.data`. A design whose netlist run
+   differs is stopped.
+3. **Time windows.** The RTL run of the same case gives four times: start, end of reading, end of computing, done.
+4. **Writing the SAIF.** The Vivado simulator (xsim) runs the netlist to the start time, then for each window opens a
+   SAIF file, logs every net of the three designs, runs to the end of the window and closes the file:
+   `open_saif <phase>.saif`, `log_saif [get_objects -r /tb_acp_path/<instance>/*]`, `run <length>`, `close_saif`
+   (commands of AMD UG900). The results in this repository use **three SAIF files per run: read, compute, write**
+   (column `power_saif` = `phases`).
+5. **Reading the SAIF in Vivado.** For each design and phase: `read_saif -strip_path <instance> -out_file
+   unmatched_<phase>.txt <phase>.saif`, then `report_power` with the operating conditions below.
+6. **From power to energy.** Energy of a part = sum over the three phases of (power of the phase × length of the
+   phase). Adding the three phases equals one SAIF from start to done: a net's toggle count over the whole run is the
+   sum of its counts in the three windows. The project's flow now writes that single SAIF directly (from start to
+   done, one `report_power` per design); the numbers here will be replaced by it when the runs are repeated.
 
-   Why the typical column: [quote] AMD UG907: "Xilinx recommends that the TYP voltage is used for power estimation".
-   The core voltage of the FPGA (1.0 V) is the same as the voltage given to the CPU model (McPAT `vdd = 1.0`, see
-   `../cpu_alone/cpu_model_and_technology.md`), and both are 28 nm: the CPU and the FPGA are compared at the same
-   technology and the same core voltage. These settings only change the power calculation, not the timing, so they
-   are not timing constraints (`.xdc`); the only constraint of the design is the 100 MHz clock.
+### 8.2 Coverage of the SAIF (`saif_nets_annotated_pct_min`)
+
+Vivado matches each net of the routed design with a net of the SAIF. [quote] AMD UG907 (`read_saif`): "out_file: Dumps
+the unmatched simulation and design nets list into a file." and "Ideally 100% design net match is expected for an
+accurate analysis." Nets that get no activity from the SAIF are not left at zero: [quote] AMD UG907: "Report power uses
+vectorless analysis with default switching rates to compute the activity on un-matched design nets with the given SAIF
+file."
+
+The column `saif_nets_annotated_pct_min` of `sustainability/implementation_results.csv` is the share of design nets
+that matched, as printed by `report_power`, the lowest of the three phases. Over the designs here it lies between
+**48 %** and **91 %**; the other nets got Vivado's default rates. Two causes are known and documented:
+
+- **Names with special characters.** For a Verilog escaped identifier (a net name such as `rdata[26]_i_2_n_6`), the
+  simulator writes the leading backslash and the terminating blank into the SAIF, and `read_saif` keeps them, so the
+  name no longer equals the design net. [quote] IEEE 1364-2005 §3.7.1: "Neither the leading backslash character nor the
+  terminating white space is considered to be part of the identifier."
+- **Encrypted IP.** [quote] AMD UG907: "If your design contains any encrypted IP/Blocks, your simulator will not dump
+  the SAIF information for those IP/Blocks".
+
+What was **not** done, because AMD does not document it: rewriting the names inside the SAIF, or giving switching rates
+by hand (`set_switching_activity`) without a source. The coverage is therefore a stated limit of every FPGA power number
+here, like the missing glitch power below.
+
+### 8.3 Operating conditions
+
+Right before every `report_power` the operating conditions are set with the Vivado command `set_operating_conditions`:
+
+| setting | value | source |
+|---|---|---|
+| `vccint` (core logic) | 1.000 V | Xilinx DS182 (Kintex-7 DC and AC Switching Characteristics, v2.17), Table 2: "For -3, -2, -2LE (1.0V), -1, -1M, -1LM, -1Q devices: internal supply voltage 0.97 1.00 1.03 V" (typical column) |
+| `vccbram` (block RAM) | 1.000 V | same table: "For -3, -2, -2LE (1.0V), -1, -1M, -1LM, -1Q devices: block RAM supply voltage 0.97 1.00 1.03 V" |
+| `vccaux` (auxiliary) | 1.800 V | same table: "Auxiliary supply voltage 1.71 1.80 1.89 V" |
+| process | typical (main result); maximum is also reported (worst-case static power) | |
+| ambient temperature | 25 °C, default thermal model of Vivado | **[assumption M23]** (no enclosure is defined) |
+
+Why the typical column: [quote] AMD UG907: "Xilinx recommends that the TYP voltage is used for power estimation".
+The core voltage of the FPGA (1.0 V) is the same as the voltage given to the CPU model (McPAT `vdd = 1.0`, see
+`../cpu_alone/cpu_model_and_technology.md`), and both are 28 nm: the CPU and the FPGA are compared at the same
+technology and the same core voltage. These settings only change the power calculation, not the timing, so they
+are not timing constraints (`.xdc`); the only constraint of the design is the 100 MHz clock.
 
 Limit: functional simulation has no glitches. [quote] AMD UG907: "Functional simulations do not capture glitch
 activity." Every FPGA power number therefore excludes glitch power.
@@ -200,6 +260,18 @@ Energy per transaction in this scenario:
 [calculation] Example, gemm: 512 input lines and 256 result lines:
 512 x 4.096 + 256 x 4.351 = 2097.152 + 1113.856 = 3211.0 nJ = **3.211 µJ** of memory energy.
 
+**Energy of moving the data.** The data transfer has no single "transfer power" number; it is the sum of these
+parts, each counted where it happens:
+
+| part of the transfer | how it is counted | in `E_soc_low_uJ` (NCF) |
+|---|---|---|
+| the accelerator's own AXI master logic (request queues, data buffers) | inside the `dut` row of Vivado (section 8) | yes |
+| the AXI crossbar (arbiter of the read and write port) | the `u_xbar` row of Vivado (section 8) | yes |
+| L2 and DRAM accesses | per transaction, as above (column `E_mem_sniper_fork_uJ`) | yes |
+| static power of the FPGA while the data moves | FPGA scaled static × the whole time, which includes the transfer time | yes |
+| clock converter and ACE5-Lite adapter | FPGA-fabric estimate only (section 7) | no, only in `E_soc_high_uJ` |
+| the CPU reading the result from DRAM afterwards | measured with Sniper (`cpu_reads_result/`) | end to end only |
+
 Two SoC totals are given:
 - **SoC low** = FPGA + memory.
 - **SoC high** = SoC low + clock converter + adapter.
@@ -219,7 +291,8 @@ are kept.
 | timing of the FPGA part | Vivado, routed design at 100 MHz |
 | FPGA dynamic power | Vivado `report_power` with the activity of the whole run (no glitches) |
 | FPGA static power | Vivado `P_PL_static` scaled by utilization (M43) |
-| clock converter, adapter | cycles simulated; power = FPGA-fabric estimate (M42) |
+| clock converter, adapter | cycles simulated; power = FPGA-fabric estimate only, not in the NCF (energy and area), because the 2 GHz timing is not met in fabric (M42, section 7) |
+| SAIF coverage | share of design nets with simulated activity, 48–91 %; the rest get Vivado's default rates (section 8.2) |
 | L2 / DRAM energy | the simulator's energy model per access |
 | CPU reading the result | Sniper simulation (`cpu_reads_result/README.md`) |
 
