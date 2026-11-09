@@ -2,8 +2,8 @@
 
 > **Status (2026-11-09):** the tables and figures here use ONLY runs with the data of `../../benchmarks/` (main coverage
 > set) on both sides, and FPGA power from ONE activity file (SAIF) for the whole run, from start to done, with no delay
-> assumed anywhere (`../estimation_method_dram_case.md` §7, §8). Included: the selected designs of gemm (9),
-> gemm_blocked (10), aes (6), stencil2d (2). **In progress:** knn (5), the 8 stencil2d designs that replace
+> assumed anywhere (`../estimation_method_dram_case.md` §7, §8). Included: the selected designs of gemm (7),
+> gemm_blocked (8), aes (5), stencil2d (2). **In progress:** knn (4), the 7 stencil2d designs that replace
 > Vivado-rejected picks, viterbi.
 
 Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the scenario "everything
@@ -14,7 +14,7 @@ in DRAM":
 | `single_design_ncf.csv` | design × α | normalised carbon footprint (NCF) of CPU + FPGA against the CPU alone when ONE design is on the FPGA |
 | `implementation_results.csv` | design | every design that reached the FPGA flow: status of each step, timing, resources of the routed design, power and energy of every part |
 | `multi_design_ncf.csv` | set × policy × α × basis | NCF when SEVERAL benchmarks use the FPGA (all at once, or one at a time) |
-| `figures/` | benchmark | `ncf_for_<benchmark>.png`: NCF of every selected design (rules R1–R24 and R25-1..3), 6 panels = basis FW (energy) / FT (power) × α 0.2 / 0.5 / 0.8; each bar = embodied part (bottom) + operational part (top) |
+| `figures/` | benchmark | `ncf_for_<benchmark>.png`: NCF of every selected design (rules R1–R24 and R25), 6 panels = basis FW (energy) / FT (power) × α 0.2 / 0.5 / 0.8; each bar = embodied part (bottom) + operational part (top) |
 
 The column guide is `csv_columns.md`.
 

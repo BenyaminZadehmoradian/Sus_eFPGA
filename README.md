@@ -39,7 +39,7 @@ soc/                              system 2: CPU + FPGA
 | every result on the data of `benchmarks/` | done for CPU alone and for the selected FPGA designs of gemm, gemm_blocked, aes, stencil2d (2); the rest **in progress** |
 | stencil2d: designs replacing Vivado-rejected picks | **in progress** |
 | data interface (one fixed interface for all designs) | **in progress**: being evaluated |
-| sustainability | done for gemm, gemm_blocked, aes, stencil2d (2); knn, stencil2d (8), viterbi **in progress** (`soc/sustainability/`) |
+| sustainability | done for gemm, gemm_blocked, aes, stencil2d (2); knn, stencil2d (7), viterbi **in progress** (`soc/sustainability/`) |
 
 ## References
 
