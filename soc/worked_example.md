@@ -16,11 +16,11 @@ belong to the eFPGA-CPU project; the commands they run are written out below.
 |---|---|
 | kernel (MachSuite [2] gemm/ncubed, unchanged integer version) | `../benchmarks/gemm/gemm.c`, `gemm.h`, `support.h` |
 | MachSuite data reader | `../benchmarks/common/support.c` |
-| accelerator wrapper: two AXI master ports (`gmem_rd` reads, `gmem_wr` writes), read all → kernel → write all | `hls_sources/gemm/src/gemm_top.cpp`, `gemm_top.h` |
-| test bench (same data as the CPU, checks the result) | `hls_sources/gemm/tb/tb_gemm.cpp` |
+| accelerator wrapper: two AXI master ports (`gmem_rd` reads, `gmem_wr` writes), read all → kernel → write all | `accelerator_wrapper/gemm/src/gemm_top.cpp`, `gemm_top.h` |
+| test bench (same data as the CPU, checks the result) | `accelerator_wrapper/gemm/tb/tb_gemm.cpp` |
 | data | `../benchmarks/gemm/input.data`, `check.data` |
 | the design's speed pragmas (V144) | `fpga_designs/selected_variants.csv`, column `pragmas` (6 lines, below) |
-| memory latencies of this case (section 3 of the method) | `hls_sources/stall_R-U__W-full-EM-dw.json` (read 6, write 7 cycles, all else 0) |
+| memory latencies of this case (section 3 of the method) | `accelerator_wrapper/stall_R-U__W-full-EM-dw.json` (read 6, write 7 cycles, all else 0) |
 
 The interface pragmas are in the wrapper and are the same for every design. They give 64-byte bursts (2 × 256 bits) and
 32 outstanding reads and writes. The pragmas of a design only change the speed of the computation.
@@ -30,8 +30,8 @@ Quick check without Vitis (C level, with the open-source AMD `ap_int` headers, g
 ```bash
 gcc -O1 -DGEMM_INT32 -I$SUS/benchmarks/gemm -c $SUS/benchmarks/gemm/gemm.c -o gemm.o
 gcc -O1 -DGEMM_INT32 -I$SUS/benchmarks/gemm -c $SUS/benchmarks/common/support.c -o support.o
-g++ -O1 -DGEMM_INT32 -DNUM_OUTSTANDING=32 -I<ap_int include> -I$SUS/benchmarks/gemm -I$SUS/soc/hls_sources/gemm/src \
-    $SUS/soc/hls_sources/gemm/src/gemm_top.cpp $SUS/soc/hls_sources/gemm/tb/tb_gemm.cpp gemm.o support.o -o tb
+g++ -O1 -DGEMM_INT32 -DNUM_OUTSTANDING=32 -I<ap_int include> -I$SUS/benchmarks/gemm -I$SUS/soc/accelerator_wrapper/gemm/src \
+    $SUS/soc/accelerator_wrapper/gemm/src/gemm_top.cpp $SUS/soc/accelerator_wrapper/gemm/tb/tb_gemm.cpp gemm.o support.o -o tb
 ./tb $SUS/benchmarks/gemm/input.data $SUS/benchmarks/gemm/check.data
 # PASS (0 / 4096 mismatches, int32)
 ```
@@ -43,10 +43,10 @@ Run with `vitis-run --mode hls --tcl run.tcl`:
 ```tcl
 open_project -reset prj
 set_top gemm_top
-set cfl "-DGEMM_INT32 -I$SUS/benchmarks/gemm -I$SUS/soc/hls_sources/gemm/src -DNUM_OUTSTANDING=32"
-add_files $SUS/soc/hls_sources/gemm/src/gemm_top.cpp -cflags $cfl
+set cfl "-DGEMM_INT32 -I$SUS/benchmarks/gemm -I$SUS/soc/accelerator_wrapper/gemm/src -DNUM_OUTSTANDING=32"
+add_files $SUS/soc/accelerator_wrapper/gemm/src/gemm_top.cpp -cflags $cfl
 add_files $SUS/benchmarks/gemm/gemm.c               -cflags $cfl
-add_files -tb $SUS/soc/hls_sources/gemm/tb/tb_gemm.cpp -cflags $cfl
+add_files -tb $SUS/soc/accelerator_wrapper/gemm/tb/tb_gemm.cpp -cflags $cfl
 add_files -tb $SUS/benchmarks/common/support.c         -cflags $cfl
 add_files -tb $SUS/benchmarks/gemm/input.data
 add_files -tb $SUS/benchmarks/gemm/check.data
@@ -63,8 +63,8 @@ set_directive_array_partition -type cyclic -dim 1 -factor 8 gemm_top b
 set_directive_bind_storage -type ram_1wnr -impl bram gemm_top b
 csim_design -argv "input.data check.data"
 csynth_design
-cosim_stall -check $SUS/soc/hls_sources/stall_R-U__W-full-EM-dw.json
-cosim_design -tool xsim -trace_level all -argv "input.data check.data" -user_stall $SUS/soc/hls_sources/stall_R-U__W-full-EM-dw.json
+cosim_stall -check $SUS/soc/accelerator_wrapper/stall_R-U__W-full-EM-dw.json
+cosim_design -tool xsim -trace_level all -argv "input.data check.data" -user_stall $SUS/soc/accelerator_wrapper/stall_R-U__W-full-EM-dw.json
 ```
 
 The C simulation and the co-simulation must both print `PASS (0 / 4096 mismatches, int32)`. In addition, the result
@@ -172,7 +172,7 @@ else stays the same.
 **Another benchmark:** change these, and keep everything else (part, clock, `config_interface`, latencies, IP settings,
 Vivado and power commands):
 
-| benchmark (folder) | `set_top` | wrapper + test bench (`hls_sources/<folder>/`) | kernel file (`../benchmarks/<folder>/`) | define in `cfl` | test bench PASS line |
+| benchmark (folder) | `set_top` | wrapper + test bench (`accelerator_wrapper/<folder>/`) | kernel file (`../benchmarks/<folder>/`) | define in `cfl` | test bench PASS line |
 |---|---|---|---|---|---|
 | gemm | `gemm_top` | `src/gemm_top.cpp`, `tb/tb_gemm.cpp` | `gemm.c` | `-DGEMM_INT32` | `PASS (0 / 4096 mismatches, int32)` |
 | gemm_blocked | `bbgemm_top` | `src/bbgemm_top.cpp`, `tb/tb_bbgemm.cpp` | `gemm.c` | `-DGEMM_INT32` | `PASS (0 / 4096 mismatches, int32)` |
@@ -184,7 +184,7 @@ Vivado and power commands):
 | aes | `aes_top` | `src/aes_top.cpp`, `tb/tb_aes.cpp` | `aes.c` | none | `PASS (0 / 16 mismatches, uint8)` |
 
 Also per benchmark:
-- the `-I` folders: `../benchmarks/<folder>` and `hls_sources/<folder>/src`;
+- the `-I` folders: `../benchmarks/<folder>` and `accelerator_wrapper/<folder>/src`;
 - the pragma lines of the chosen design: `fpga_designs/selected_variants.csv`;
 - in stage 2, the memory image and the number of buffers: they come from the benchmark's own test bench (its inputs
   first, the output last);

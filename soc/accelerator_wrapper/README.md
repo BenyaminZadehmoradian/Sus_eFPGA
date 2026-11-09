@@ -1,8 +1,10 @@
-# HLS sources of the accelerator, per benchmark
+# Accelerator wrapper (data interface + kernel call) and test bench, per benchmark
 
 Byte-identical copies of the eFPGA-CPU project's `benchmarks/<benchmark>/src/` (the wrapper) and
 `benchmarks/<benchmark>/tb/` (the C test bench). They are used with the unchanged kernel of `../../benchmarks/<folder>/`
-and `../../benchmarks/common/support.c`. How they are compiled and run: `../worked_example.md`. Comments in the files
+and `../../benchmarks/common/support.c`. The wrapper is the part around the unchanged kernel: its `INTERFACE` pragmas
+define the data interface to the processor (two AXI master ports, `gmem_rd` reads and `gmem_wr` writes, and the
+AXI-Lite control port); it reads all inputs, calls the kernel and writes all outputs. How they are compiled and run: `../worked_example.md`. Comments in the files
 that point to `docs/report_fa.md` refer to the eFPGA-CPU project's report.
 
 | folder | top function | wrapper | test bench |

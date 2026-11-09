@@ -22,7 +22,7 @@ soc/                              system 2: CPU + FPGA
   fpga_designs/                     design-space search and selected designs per benchmark
   cpu_reads_result/                 CPU reading the result from DRAM
   worked_example.md                 one design, every step and command
-  hls_sources/                      HLS wrapper + test bench per benchmark
+  accelerator_wrapper/              data interface (HLS wrapper) + test bench per benchmark
   sustainability/                   carbon footprint + implementation/power (one SAIF per run)
   why_stencil3d_and_fft_are_not_faster.md
 ```
