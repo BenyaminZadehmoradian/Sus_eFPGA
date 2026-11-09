@@ -37,7 +37,7 @@ the same rule, as the selection method says.
 |---|---:|---:|---:|---:|---:|---:|
 | gemm | 263 | 193 | 5 | 51 | 7 | 7 |
 | gemm_blocked | 271 | 243 | 3 | 108 | 9 | 9 |
-| stencil2d | 258 | 235 | 33 | 62 | 8 | 7 (1 in progress) |
+| stencil2d | 258 | 235 | 37 | 58 | 8 | 8 |
 | stencil3d | 255 | 237 | 47 | 59 | 6 | 6 |
 | fft | 253 | 159 | 0 | 0 | 0 | — |
 | aes | 231 | 231 | 0 | 31 | 5 | 5 |
@@ -51,12 +51,12 @@ the same rule, as the selection method says.
   15,447 cycles = 154.47 µs, the whole CPU run 62.82 µs (`../where_the_time_goes_stencil3d_fft.md`).
 - **Rejected by Vivado with the fixed interface** (column `vivado_rejected` of `dse/<benchmark>_dse.csv`):
   - the implementation did not finish (the design does not fit, or could not be placed and routed): stencil2d V1013,
-    V1108, V1109, V239, V1501; stencil3d V128, V137, V176, V206, V217, V260, V296, V1012, V1017, V1104, V1105, V1106,
+    V1108, V1109, V188, V239, V1501; stencil3d V128, V137, V176, V206, V217, V260, V296, V1012, V1017, V1104, V1105, V1106,
     V1113, V1114, V1115, V1116, V1117, V1118, V1127, V1128, V1129. Where the cause was read in the Vivado log it is the
     distributed RAM: the design needs more LUT RAM than the xc7k70t has (13,400 sites), e.g. every stencil3d design
     that keeps the input array `orig` in LUT RAM needs 16,384 RAMD64E cells, and stencil2d V1108 / V1013 need 24,384;
   - 100 MHz not met, also after the high-effort try: stencil2d V1019 (worst slack −0.768 ns), V209 (−1.485 ns),
-    V116 (−0.154 ns), V264 (−0.701 ns); stencil3d V215 (−0.729 ns);
+    V116 (−0.154 ns), V264 (−0.701 ns), V224 (−3.164 ns), V203 (−1.195 ns), V194 (−1.273 ns); stencil3d V215 (−0.729 ns);
   - stencil2d V117, V149 and V1111 met 100 MHz, but the separate implementation of the adapter (processor-side logic)
     did not finish, so their flow stopped.
 

@@ -33,12 +33,11 @@ soc/                              system 2: CPU + FPGA
 |---|---|
 | CPU alone, all eight benchmarks | done |
 | data interface (one fixed interface for all designs) | done: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port buffers in LUT RAM, conservative mode off (`soc/estimation_method_dram_case.md` §4, §5) |
-| FPGA designs, fixed interface + data of `benchmarks/`: gemm, gemm_blocked, stencil3d, aes, knn | done (`soc/fpga_designs/`) |
-| FPGA designs, fixed interface + data of `benchmarks/`: stencil2d | 7 of 8 selected designs done; V224 **in progress** |
+| FPGA designs, fixed interface + data of `benchmarks/`: gemm, gemm_blocked, stencil2d, stencil3d, aes, knn | done, all 39 selected designs (`soc/fpga_designs/`) |
 | FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`soc/where_the_time_goes_stencil3d_fft.md`) |
 | FPGA designs: fft | done; no design faster than the CPU |
 | FPGA designs: viterbi | **in progress**: reference design finished, checks of the other designs being redone (`soc/fpga_designs/README.md`) |
-| sustainability | done for every selected design run so far (38 of 39); the 1 still running and viterbi **in progress** (`soc/sustainability/`) |
+| sustainability | done for all 39 selected designs; viterbi **in progress** (`soc/sustainability/`) |
 
 ## References
 
