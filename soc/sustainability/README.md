@@ -16,7 +16,7 @@ in DRAM":
 | `single_design_ncf.csv` | design × α | normalised carbon footprint (NCF) of CPU + FPGA against the CPU alone when ONE design is on the FPGA |
 | `implementation_results.csv` | design | every design that reached the FPGA flow: status of each step, timing, resources of the routed design, power and energy of every part |
 | `multi_design_ncf.csv` | set × policy × α × basis | NCF when SEVERAL benchmarks use the FPGA (all at once, or one at a time) |
-| `figures/` | benchmark | `ncf_for_<benchmark>.png`: NCF of every selected design (rules R1–R24 and R25), 6 panels = basis FW (energy) / FT (power) × α 0.2 / 0.5 / 0.8; each bar = embodied part (bottom) + operational part (top) |
+| `figures/` | benchmark | `ncf_for_<benchmark>.png`: NCF of every selected design (rules R01–R24 and R25), 6 panels = basis FW (energy) / FT (power) × α 0.2 / 0.5 / 0.8; each bar = embodied part (bottom) + operational part (top) |
 
 The column guide is `csv_columns.md`.
 
@@ -67,9 +67,10 @@ is counted once.
 
 - **co-resident**: all designs are on the FPGA at the same time. The shared fabric is
   s_set = the largest, over LUT / FF / BRAM / DSP, of the SUM of the designs' utilizations; time = the slowest design;
-  energy = the designs' dynamic energy + device static × s_set × time.
+  energy = the designs' FPGA dynamic energy and L2 / DRAM energy + device static × s_set × time.
 - **reprogrammed**: one design at a time, the FPGA is reprogrammed between them (reprogramming time and energy taken
-  as 0). s_set = the largest s of the designs; time and energy are summed.
+  as 0). s_set = the largest s of the designs; time is summed; energy = the sum over the designs of (FPGA dynamic + L2 /
+  DRAM energy + device static × s_set × the design's time).
 - **Policies**: `best_sustainable` = each benchmark keeps its own lowest-NCF design; `min_fabric` = the combination
   with the smallest s_set; `min_ncf` = the combination with the lowest NCF (exhaustive search, the optimum).
 

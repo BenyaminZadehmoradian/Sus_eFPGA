@@ -30,8 +30,8 @@ CPU cache and then reach DRAM. In the project it is the case named `R-U__W-full-
  | (Vitis HLS) |  write port  | converter |    | ACE5-Lite |    | (directory, L2 of the CPU, DRAM)  |
  +-------------+              | (async)   |    | adapter   |    | = latency model, section 3        |
                               +-----------+    +-----------+    +----------------------------------+
- |<- FPGA part: implemented, ->|<- hard logic of the processor: cycles simulated,
- |   timed, power measured     |   power only estimated on FPGA fabric (section 7) ->|
+ |<- FPGA part: implemented, ->|<- hard logic of the processor: only its cycles
+ |   timed, power measured     |   are counted, no power or area (section 7) ->|
  (no crossbar: the read port only reads and the write port only writes, so their channels are joined by wires)
 ```
 
@@ -143,7 +143,7 @@ A design is kept when SoC end to end < CPU alone end to end. This is used twice:
 - **to choose the designs** (before any Vivado run): the SoC time is predicted for every design of the search as
   (`T_compute` of the design + `IO`) x 10 ns + `consume_dram`, where `IO` = the extra cycles of moving the data
   through the whole path, measured in stage 2 and the same for every design of a benchmark. Among the designs predicted
-  faster, 24 selection rules pick the ones that go on (`fpga_designs/how_variants_are_selected.md`,
+  faster, 24 selection rules and rule R25 (the design with the smallest share of the FPGA) pick the ones that go on (`fpga_designs/how_variants_are_selected.md`,
   `fpga_designs/selected_variants.csv`);
 - **to check each chosen design** after its own stage-2 simulation, with its simulated `T_soc_compute`.
 
@@ -193,8 +193,8 @@ FPGA part (`E_soc_low_uJ`, `A_fpga = s × A_die`).
 
 1. **Netlists.** After routing, Vivado writes a functional simulation netlist of each of the three designs (FPGA part,
    clock converter, adapter; `write_verilog -mode funcsim`, AMD UG900 [4]); the netlists of the clock converter and
-   the adapter are only needed so that the simulation runs, their power is not used (section 7). These netlists replace the RTL inside the
-   stage-2 test bench, with the real clocks (100 MHz and 2 GHz) and the same ACP memory model and latencies (section 5,
+   the adapter are only needed so that the simulation runs, their power is not used (section 7). These netlists replace
+   the RTL inside the stage-2 test bench, with the real clocks (100 MHz and 2 GHz) and the same ACP memory model and latencies (section 5,
    chain1).
 2. **Same behaviour as the RTL.** The result written on the AXI write channel of the netlist run is compared with the
    RTL run edge by edge (every write beat at the same clock edge) and with `check.data`. A design whose netlist run
@@ -205,7 +205,7 @@ FPGA part (`E_soc_low_uJ`, `A_fpga = s × A_die`).
    `open_saif whole.saif`, `log_saif [get_objects -r /tb_acp_path/<instance>/core/*]` for the three instances,
    `run <done − start>`, `close_saif` (commands of AMD UG900 [4]). No phase is split off: reading, computing and writing are
    all in the same file.
-5. **Reading the SAIF in Vivado.** For each of the three routed designs: `open_checkpoint <design>_routed.dcp`,
+5. **Reading the SAIF in Vivado.** For the routed FPGA part (the only power that is used; Vivado also reports the other two designs): `open_checkpoint <design>_routed.dcp`,
    `read_saif -strip_path <instance> -out_file unmatched_whole.txt whole.saif`, the operating conditions of section
    8.3, then `report_power` (typical and maximum process).
 6. **From power to energy.** Energy of a part = its power in the report × (done − start).
@@ -219,7 +219,7 @@ vectorless analysis with default switching rates to compute the activity on un-m
 file."
 
 The share of design nets that matched, as printed by `report_power`, is given for every design in the results table
-(`sustainability/`). In the earlier runs it was below 100 % (roughly half to nine tenths of the nets); the other nets
+(`sustainability/`). It is below 100 % in every design (61 % to 90 % of the nets in the current table); the other nets
 got Vivado's default rates. Two causes are known and documented:
 
 - **Names with special characters.** For a Verilog escaped identifier (a net name such as `rdata[26]_i_2_n_6`), the
@@ -312,8 +312,9 @@ are kept.
 | L2 / DRAM energy | the simulator's energy model per access |
 | CPU reading the result | Sniper simulation (`cpu_reads_result/README.md`) |
 
-The SoC results of the benchmarks on xc7k70tfbg676-1 will be added to this folder once every selected design of
-`fpga_designs/selected_variants.csv` has run through timing and power on that part (status in `fpga_designs/README.md`).
+The SoC results of every selected design that has run through timing and power are in `sustainability/`
+(`implementation_results.csv`: time, power, energy, timing, SAIF coverage per design); designs still running are marked
+in `fpga_designs/selected_variants.csv` (status in `fpga_designs/README.md`).
 
 ## References
 

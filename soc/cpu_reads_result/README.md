@@ -9,8 +9,8 @@ Same simulator, configuration, technology (28 nm, 1.0 V, 2 GHz), program and pow
 `../../cpu_alone/cpu_model_and_technology.md` and `../../cpu_alone/time_power_energy_method.md`. The measured region (`case` = `consume_dram`, harness mode `c_dram`):
 
 - **before the region:** the result (the expected output, `check.data`) is written into its arrays and then pushed out
-  of both caches by reading 4 MiB of other data (more than L1 + L2 = 576 KiB; Sniper does not model a cache-flush [1]
-  instruction). This is the state after the FPGA has written the result to DRAM.
+  of both caches by reading 4 MiB of other data (more than L1 + L2 = 576 KiB; the simulator [1] does not model a cache-flush
+  instruction, CLFLUSH: tested in this project). This is the state after the FPGA has written the result to DRAM.
 - **the region:** the CPU reads every 32-bit word of the result once (the least work any user of the result does).
 
 The time is simulated with the cache and DRAM model of the configuration (DRAM 45 ns plus queueing, the L1 stride

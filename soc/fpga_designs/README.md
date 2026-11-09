@@ -21,7 +21,7 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | `selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
 | `dse_csv_columns.md` | what every column of `dse/<benchmark>_dse.csv` means |
 | `how_variants_are_selected.md` | the selection rule step by step, and the columns of `selected_variants.csv` |
-| `../why_stencil3d_and_fft_are_not_faster.md` | analysis: where the time of these two benchmarks goes (computation or data movement) and what could make them faster |
+| `../where_the_time_goes_stencil3d_fft.md` | where the time of stencil3d and fft goes (computation or data movement), and why fft cannot beat the CPU |
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, fixed interface, updated 2026-11-09)
 
@@ -47,17 +47,18 @@ the same rule, as the selection method says.
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
   (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
   61.11 µs + 51.632 µs = 112.74 µs). Moving the data through the path now takes 4158 cycles instead of 8263.
-- **fft:** no design is faster than the CPU: the fastest design (V1114) needs 169.13 µs already without the path to the
-  processor, CPU 62.82 µs (`../why_stencil3d_and_fft_are_not_faster.md`).
+- **fft:** no design is faster than the CPU: the computation of the fastest eligible design (V1114) alone takes
+  15,447 cycles = 154.47 µs, the whole CPU run 62.82 µs (`../where_the_time_goes_stencil3d_fft.md`).
 - **Rejected by Vivado with the fixed interface:** they do not fit, because they need more LUT RAM cells than the
   xc7k70t has (13,400): stencil2d V1108 (24,384), V1109 (13,824), V1013 (24,384); stencil3d V137 (27,648), V1128
   (27,648), V1117 (106,496). They do not meet 100 MHz, also after the high-effort try: stencil2d V1019 (worst slack
   −0.768 ns), V209 (−1.485 ns). stencil2d V117 met 100 MHz only with high effort (+0.019 ns), but the separate
   implementation of the adapter (processor-side logic) did not finish, so its flow stopped. Each is replaced by the next
   design of its rules; to save a round, the next designs were run at the same time.
-- **viterbi (in progress, 2026-11-09):** on this FPGA the reference design V0 did not finish in HLS within the time
-  limit (1.5 h), so the checks "same interface as V0" and "same AXI transactions as V0" fail for every design. V0 alone
-  is being run again, with unchanged directives and a 24 h limit; the table follows after that.
+- **viterbi (in progress, 2026-11-09):** on this FPGA the reference design V0 did not finish in HLS within the first
+  time limit (1.5 h), so the checks "same interface as V0" and "same AXI transactions as V0" failed for every design.
+  V0 was run again with unchanged directives and a 24 h limit: it finished (about 4 h 40 min) and its output is correct.
+  The checks of the other designs against it are being redone; the table follows after that.
 - The design-space search (`dse/`) ran with an earlier data set of the same range and the earlier interface (not kept
   here). It gives only cycle counts, resource estimates and correctness checks; a design's cycle count of the
   computation does not depend on the input values (checked: the 15 selected designs run with both data sets have

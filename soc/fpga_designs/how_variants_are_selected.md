@@ -16,7 +16,7 @@ For every eligible design:
 - **SoC, predicted** = (`T_compute` + `IO`) x 10 ns + CPU reading the result from DRAM
   - `T_compute`: cycles of the computation of the design (DSE co-simulation);
   - `IO`: cycles of moving the inputs and the result through the whole path (fixed interface, clock converter,
-    adapter, ACP, DRAM latencies) = stage-2 total cycles - `T_compute`, measured on the 41 designs already simulated
+    adapter, ACP, DRAM latencies) = stage-2 total cycles - `T_compute`, measured on every design already simulated
     with the fixed interface. It is the same for every design of a benchmark (checked: identical for all of them),
     because every design moves the same data in the same AXI transactions (gemm, gemm_blocked 1597, stencil2d 2111,
     stencil3d 4158, aes 130, knn 867 cycles; with the earlier interface 2884, 4167, 8263, 144, 1334);

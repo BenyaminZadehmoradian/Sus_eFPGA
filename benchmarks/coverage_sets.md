@@ -27,7 +27,7 @@ set only: in this model the time does not depend on the values, and a full simul
 times more.
 
 **Why fft, stencil3d and viterbi have no `cover/` folder.** Their range has millions of values (fft 1,267,699, stencil3d
-357,913,941, viterbi costs 15,339,169) for a few thousand places; covering it would need about 620, 21,846 and 1,859
+357,913,941, viterbi costs 15,339,169) for a few thousand places; covering it would need at least 619, 21,846 and 1,858
 sets. There the main set is spread evenly over the whole range and always contains both ends. (The viterbi observations,
 64 token numbers in 140 places, are all in the main set.)
 
@@ -50,6 +50,6 @@ and one value is drawn in each piece. Counted on the files:
 | `fft` real, img | 2048 | 1,267,699 | 2048 (0.16 %) | 1 | 0.16 % |
 | `stencil3d` | 16,384 | 357,913,941 | 16,384 (0.0046 %) | 1 | 0.0046 % |
 
-Covering fft, stencil3d and the viterbi costs completely would need about 620, 21,846 and 1,859 data sets.
+Covering fft, stencil3d and the viterbi costs completely would need at least 619, 21,846 and 1,858 data sets (values in the range / input values per set, rounded up).
 
 The range itself (`LIM`) is explained in `input_range_LIM.md`.

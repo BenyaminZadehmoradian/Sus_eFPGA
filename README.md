@@ -24,7 +24,7 @@ soc/                              system 2: CPU + FPGA
   worked_example.md                 one design, every step and command
   accelerator_wrapper/              data interface (HLS wrapper) + test bench per benchmark
   sustainability/                   carbon footprint + implementation/power (one SAIF per run)
-  why_stencil3d_and_fft_are_not_faster.md
+  where_the_time_goes_stencil3d_fft.md
 ```
 
 ## Status (2026-11-09)
@@ -35,9 +35,9 @@ soc/                              system 2: CPU + FPGA
 | data interface (one fixed interface for all designs) | done: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port buffers in LUT RAM, conservative mode off (`soc/estimation_method_dram_case.md` §4, §5) |
 | FPGA designs, fixed interface + data of `benchmarks/`: gemm, aes, knn | done (`soc/fpga_designs/`) |
 | FPGA designs, fixed interface + data of `benchmarks/`: gemm_blocked, stencil2d, stencil3d | 8 of 9, 4 of 7, 4 of 8 selected designs done; the rest **in progress** |
-| FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`soc/why_stencil3d_and_fft_are_not_faster.md`) |
+| FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`soc/where_the_time_goes_stencil3d_fft.md`) |
 | FPGA designs: fft | done; no design faster than the CPU |
-| FPGA designs: viterbi | **in progress**: reference design re-running (`soc/fpga_designs/README.md`) |
+| FPGA designs: viterbi | **in progress**: reference design finished, checks of the other designs being redone (`soc/fpga_designs/README.md`) |
 | sustainability | done for every selected design run so far (32 of 40); the 8 still running and viterbi **in progress** (`soc/sustainability/`) |
 
 ## References

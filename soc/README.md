@@ -13,8 +13,8 @@ writes the result to DRAM; the CPU then reads the result from DRAM.
 | `accelerator_wrapper/` | the accelerator wrapper (`src/`) and test bench (`tb/`) of each benchmark for Vitis HLS, and the memory-latency file of this case | rebuilding a design |
 | `fpga_designs/` | the accelerator designs of every benchmark: the whole design-space search (`dse/<benchmark>_dse.csv`), the selected designs (`selected_variants.csv`), column guides, status per benchmark | which design, how fast, how large |
 | `cpu_reads_result/` | the CPU's part of the SoC: reading the result from DRAM (Sniper simulation [1]; method, results, CSV) | the cost after the FPGA has finished |
-| `sustainability/` | normalised carbon footprint (area + energy) and every design's implementation and power results; being regenerated with ONE SAIF of the whole run (tables not here yet) | is CPU + FPGA greener, and what each design costs |
-| `why_stencil3d_and_fft_are_not_faster.md` | analysis of the two benchmarks for which no design beats the CPU, and what could change it | the exceptions |
+| `sustainability/` | normalised carbon footprint (area + energy) of every selected design run so far, its implementation and power results (ONE SAIF of the whole run), and the NCF figures | is CPU + FPGA greener, and what each design costs |
+| `where_the_time_goes_stencil3d_fft.md` | where the time of stencil3d (faster than the CPU only since the fixed interface) and fft (no design faster) goes | the two edge cases |
 
 ## How the parts add up
 
@@ -23,8 +23,9 @@ SoC time      = FPGA computation + moving the data through the path (fpga_design
 CPU alone     = kernel with cold caches + CPU reads the result from its cache        (../cpu_alone/)
 ```
 
-The total time, power and energy of the SoC per benchmark will be added here once every selected design
-(`fpga_designs/selected_variants.csv`) has run through timing and power on xc7k70tfbg676-1.
+Time, power and energy of every selected design that has run through timing and power on xc7k70tfbg676-1 are in
+`sustainability/implementation_results.csv`; designs still running are marked "in progress" in
+`fpga_designs/selected_variants.csv`.
 
 ## References
 

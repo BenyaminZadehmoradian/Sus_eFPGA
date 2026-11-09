@@ -55,8 +55,9 @@ The -O2 rows are in the CSV files (column `opt`).
 
 Very short regions (viterbi and aes result reads: 140 bytes and 16 bytes, tens to hundreds of instructions) are reliable for time;
 their energies are small and less certain (McPAT works on Sniper's 100 ns global time steps). The viterbi result read
-(0.123 µs) has no McPAT energy in this run (–): its end-to-end energy is the kernel energy alone; the earlier run gave
-0.156 µJ for this read, below 0.01 % of the total.
+(0.123 µs) is shorter than one 100 ns step and has no McPAT energy (–): its end-to-end energy is the kernel energy
+alone. [calculation] At the power of the other result reads (about 1.5 W) it would be about 0.18 µJ, below 0.01 % of the
+2998.5 µJ kernel energy.
 
 ## References
 

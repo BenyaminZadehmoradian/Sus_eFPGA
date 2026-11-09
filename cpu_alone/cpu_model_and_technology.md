@@ -79,8 +79,8 @@ high-performance transistor (see below). No document gives its error at 28 nm.
 
 Limits of this choice (to keep in mind when reading the energies):
 - A real Cortex-A510 is not made in 28 nm; this is a hypothetical CPU in the FPGA's technology.
-- McPAT (the power model inside Sniper) has no 28 nm table: it interpolates between its 32 nm and 22 nm data (next
-  section).
+- McPAT (the power model inside Sniper) has no 28 nm table: it interpolates between its 32 nm and 22 nm data
+  (section above).
 - Sniper runs McPAT with the "high performance" transistor type; the 7-series FPGAs use TSMC 28 nm "high performance,
   low power" (AMD WP423 [6]: "Based on TSMC's 28 nm high performance, low power (HPL) process"; "In principle, an HP process
   sees performance gains over an HPL process" ... "at levels of static power that are often unacceptable for
