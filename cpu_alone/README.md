@@ -19,14 +19,11 @@ is in `../soc/`.)
 | `cpu_model_and_technology.md` | the simulated CPU (Sniper, caches, DRAM, program, what is measured, command), why 28 nm / 1.0 V, and how McPAT estimates 28 nm although it has no 28 nm data (linear interpolation 0.6 × 32 nm + 0.4 × 22 nm, each rescaled to 1.0 V) |
 | `time_power_energy_method.md` | how time, power and energy are computed (McPAT, DRAM model) |
 | `csv_columns.md` | every column of the CSV files |
-| `data_used/<benchmark>/` | the earlier data set (values drawn with repetition), still used by the FPGA-side runs of `../soc/`; the CPU runs here no longer use it |
 
 The CPU runs use the main coverage data set of each benchmark, `../benchmarks/<benchmark>/input.data` and
 `check.data` (no value repeated inside the set, `±LIM` included; `../benchmarks/coverage_sets.md`). Every row of the CSV
 files names them in `data_files` (`variants/int32_cover/set_0/...` in the project repository) and gives their sha1 in
-`cpu_dram_case_all_columns.csv` (`data_sha1`), which equals the files of `../benchmarks/`. The earlier runs with the
-earlier data set (`data_used/`) gave the same times to within 0.2 % (gemm and gemm_blocked identical; aes 5.0575 →
-5.005 µs, the largest change).
+`cpu_dram_case_all_columns.csv` (`data_sha1`), which equals the files of `../benchmarks/`.
 
 ## The two measurements
 

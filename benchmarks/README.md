@@ -66,10 +66,12 @@ the MachSuite ones.
   the undefined-behaviour sanitizer (an int32 overflow stops it) and writes every data set.
 - `cover/set_<k>/` (only gemm, gemm_blocked, stencil2d, knn, aes) — extra data sets, see `coverage_sets.md`.
 
-Status: the CPU results (`../cpu_alone/` and `../soc/cpu_reads_result/`) use the data of this folder (`input.data` /
-`check.data` = the main coverage set). The FPGA-side results of `../soc/` (designs, power) were made with the earlier data
-set of the same range, whose values were drawn WITH repetition (in `../cpu_alone/data_used/`); they are replaced when the
-FPGA runs now in progress are finished. (The FPGA cycle counts of a design do not depend on the input values.)
+Status (2026-11-09): every result in this repository uses the data of this folder (`input.data` / `check.data` = the
+main coverage set): the CPU results (`../cpu_alone/`, `../soc/cpu_reads_result/`) and every FPGA design that has timing,
+power and energy (`../soc/fpga_designs/selected_variants.csv` "done", `../soc/sustainability/`). Designs not yet run with
+it are marked **in progress** there. The one exception is the design-space search table (`../soc/fpga_designs/dse/`):
+its cycle counts and correctness checks come from runs with an earlier data set of the same range; a design's cycle
+count does not depend on the input values (checked: the 15 designs run with both sets have identical cycle counts).
 
 ## References
 

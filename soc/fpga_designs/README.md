@@ -25,21 +25,22 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, updated 2026-11-09)
 
-CPU times are now those of the main coverage data set (`../../cpu_alone/`); every selected design with timing + power
-done was simulated with that data set too (FPGA side re-run 2026-11-09). A design that Vivado rejected (100 MHz timing
+Every time, power and energy here uses the data of `../../benchmarks/` (main coverage set): the CPU times
+(`../../cpu_alone/`) and every selected design marked "done" (FPGA side re-run with it, 2026-11-09). A selected design
+not yet run with this data set is marked "not run yet with the main data set" (**in progress**). A design that Vivado rejected (100 MHz timing
 not met, also after a second try with the documented high-effort directives) is replaced by the next design of the same
 rule, as the selection method says; the new picks that have not been simulated yet are marked "not run yet on this part"
 in `selected_variants.csv` (**in progress**).
 
-| benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
+| benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done (main data set) |
 |---|---:|---:|---:|---:|---:|---:|
 | gemm | 263 | 193 | 5 | 51 | 9 | 9 |
 | gemm_blocked | 271 | 243 | 4 | 107 | 10 | 10 |
-| stencil2d | 258 | 235 | 26 | 45 | 10 | 2 |
+| stencil2d | 258 | 235 | 26 | 45 | 10 | 2 (8 in progress) |
 | stencil3d | 255 | 237 | 25 | 0 | 0 | — |
 | fft | 253 | 159 | 0 | 0 | 0 | — |
 | aes | 231 | 231 | 0 | 29 | 6 | 6 |
-| knn | 212 | 146 | 3 | 58 | 5 | 4 |
+| knn | 212 | 146 | 3 | 58 | 5 | 0 (in progress) |
 | viterbi | **in progress** (see below) | | | | | |
 
 - **stencil3d, fft:** no design is faster than the CPU in the everything-in-DRAM scenario (full analysis:
@@ -48,19 +49,19 @@ in `selected_variants.csv` (**in progress**).
   144.07 µs. Of these 153.79 µs, the computation is only 19.53 µs; moving the data through the path (8263 cycles =
   82.63 µs) and the CPU reading the result from DRAM (51.632 µs) take the rest. fft: the fastest design (V1114) needs
   169.13 µs already without the path to the processor, CPU 62.82 µs.
-- **Designs marked "not run yet on this part"** in `selected_variants.csv` (**in progress**): stencil2d 8 (the picks
-  that replaced designs Vivado rejected), knn 1 (V231, picked with the CPU times of the main coverage data set).
+- **Designs marked "not run yet with the main data set"** in `selected_variants.csv` (**in progress**): stencil2d 8 (the
+  picks that replaced designs Vivado rejected) and knn 5 (its earlier runs used the earlier data set).
 - **viterbi (in progress, 2026-11-09):** on this FPGA the reference design V0 did not finish in HLS within the time
   limit (1.5 h), so the checks "same interface as V0" and "same AXI transactions as V0" fail for every design. V0 alone
   is being run again, with unchanged directives and a 24 h limit; the table follows after that.
-- **knn (2026-11-09):** the search with the integer kernel of `../../benchmarks/knn/` is in `dse/knn_dse.csv`; 4 of its
-  5 selected designs went through the path simulation, timing and power. Their power was computed from three activity
-  files (one per phase), so they are not yet in `../sustainability/` (only one activity file for the whole run is used
-  there): **in progress**.
+- **knn (2026-11-09):** the search with the integer kernel of `../../benchmarks/knn/` is in `dse/knn_dse.csv`; its 5
+  selected designs are being run with the main data set (**in progress**).
 - **In progress for every benchmark (2026-11-09):** a study of the data interface (number of outstanding requests, AXI
   crossbar or none), whose result will become the one fixed interface of every design.
-- The DSE used the earlier data set (`../../cpu_alone/data_used/`); the cycle count of a design does not depend on the input
-  values. Power and energy of the selected designs come from runs with the main coverage data set.
+- The design-space search (`dse/`) ran with an earlier data set of the same range (not kept here). It gives only cycle
+  counts, resource estimates and correctness checks; a design's cycle count does not depend on the input values
+  (checked: the 15 selected designs run with both data sets have identical cycle counts). Every selected design is
+  re-run with the main data set before its timing, power and energy are reported.
 
 ## References
 
