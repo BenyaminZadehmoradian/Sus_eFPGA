@@ -17,6 +17,7 @@ in DRAM":
 | `implementation_results.csv` | design | every design that reached the FPGA flow: status of each step, timing, resources of the routed design, power and energy of every part |
 | `multi_design_ncf.csv` | set × policy × α × basis | NCF when SEVERAL benchmarks use the FPGA (all at once, or one at a time) |
 | `figures/` | benchmark | `ncf_for_<benchmark>.png`: NCF of every selected design (rules R01–R24 and R25), 6 panels = basis FW (energy) / FT (power) × α 0.2 / 0.5 / 0.8; each bar = embodied part (bottom) + operational part (top); the box under each panel names the lowest-NCF design, how much faster than the CPU it is, and its s max (largest utilization of the routed design and which resource) |
+| `figures/s_max_limit_embodied.png`, `figures/s_max_limit_embodied_gemm.png` | benchmark (one figure: gemm) | largest s_max with the embodied part alone: α (A_cpu + s_max · A_die) / A_cpu < 1 ⇔ s_max < (1 − α)/α · A_cpu / A_die, α 0.1–0.9 (black curve, the same for every design); dashed = s_max of each selected design, dot = the largest α at which it stays below the limit |
 
 The column guide is `csv_columns.md`.
 
