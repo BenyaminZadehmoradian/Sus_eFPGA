@@ -149,7 +149,7 @@ A design is kept when SoC end to end < CPU alone end to end. This is used twice:
 
 Stage 2 only adds cycles to stage 1, so a design that is not faster already after stage 1 is not simulated in stage 2.
 
-## 7. Timing check, and why the clock converter and the adapter have cycles but no power or area in the NCF
+## 7. Timing check, and why the clock converter and the adapter count only with their cycles
 
 The accelerator with its two ports joined by wires (the **FPGA part**) is synthesized, placed and routed together by Vivado 2025.2.1 for
 xc7k70tfbg676-1, with one 100 MHz clock. The design is used only if worst setup slack (WNS) >= 0 and worst hold slack
@@ -177,24 +177,23 @@ in the FPGA fabric **[assumption M42]**. How each one is treated:
 |---|---|---|
 | **latency** | simulated cycle by cycle in stage 2 (section 5), so it is inside `T_soc_compute` | same |
 | **timing** | implemented alone on the same FPGA, constraints 100 MHz and 2 GHz: the 2 GHz side is **not met** (e.g. gemm V144: WNS −1.730 ns at 2 GHz, −0.605 / −0.628 ns between the two clocks) | implemented alone at 2 GHz: **not met** (WNS −5.890 ns for a 0.5 ns period) |
-| **power** | only an FPGA-fabric estimate, reported separately (`E_cdc_*`, `E_soc_high_uJ`) | same (`E_adapter_*`) |
+| **power, energy** | not counted anywhere (project owner's decision, 2026-11-09) | not counted |
 | **area** | not in `A_fpga` | not in `A_fpga` |
-| **in the NCF** | no | no |
+| **in the NCF** | only through the time (`T_soc_compute`) | same |
 
-Why not in the NCF: FPGA fabric cannot run this logic at 2 GHz (the slacks above, measured on gemm V144; every design's
-values are listed in the results table of `sustainability/`), so a power or area number of the fabric version describes a circuit
-that would not work and that would not exist in the real chip. Its fabric estimate is also large compared with the
-accelerator (e.g. gemm V144: clock converter 134.0 µJ and adapter 69.5 µJ of dynamic energy against 97.2 µJ for the FPGA
-part), so adding it would mostly measure the wrong technology. The NCF therefore uses only the FPGA part
-(`E_soc_low_uJ`, `A_fpga = s × A_die`), and `E_soc_high_uJ` shows the result with the fabric estimate added, as an
-upper bound.
+Why only the cycles: FPGA fabric cannot run this logic at 2 GHz (the slacks above, measured on gemm V144; every
+design's values are listed in the results table of `sustainability/`), so a power or area number of the fabric version
+describes a circuit that would not work and that would not exist in the real chip. Their cycles are real path delays
+and are kept; their power, energy and area are not used in any table. The energy and the NCF therefore use only the
+FPGA part (`E_soc_low_uJ`, `A_fpga = s × A_die`).
 
 ## 8. Power of the FPGA part (Vivado, measured activity)
 
 ### 8.1 How the switching activity (SAIF) is obtained
 
 1. **Netlists.** After routing, Vivado writes a functional simulation netlist of each of the three designs (FPGA part,
-   clock converter, adapter; `write_verilog -mode funcsim`, AMD UG900 [4]). These netlists replace the RTL inside the
+   clock converter, adapter; `write_verilog -mode funcsim`, AMD UG900 [4]); the netlists of the clock converter and
+   the adapter are only needed so that the simulation runs, their power is not used (section 7). These netlists replace the RTL inside the
    stage-2 test bench, with the real clocks (100 MHz and 2 GHz) and the same ACP memory model and latencies (section 5,
    chain1).
 2. **Same behaviour as the RTL.** The result written on the AXI write channel of the netlist run is compared with the
@@ -261,8 +260,6 @@ From the reports:
 - **FPGA static power** = `P_PL_static` of the report x the largest utilization of the routed FPGA part (the highest of
   LUT %, FF %, BRAM tile %, DSP %) **[assumption M43]**. Vivado reports the static power of the whole programmable
   logic of the chip; scaling it by the used share is a modelling choice without a document.
-- **clock converter, adapter:** their dynamic power + their own scaled static power, as above. Reported separately
-  (an FPGA-fabric estimate of logic that would be hard logic in a real SoC).
 
 ## 9. Energy
 
@@ -272,7 +269,6 @@ All energies are time x power, over the time `T_soc_compute` of section 5.
 |---|---|
 | FPGA | `T_soc_compute` x (FPGA dynamic + FPGA scaled static) |
 | memory (L2, DRAM) | (number of read transactions x E_read) + (number of write transactions x E_write), the same energy model as the CPU run (fork of Sniper [9]): 4.096 nJ per 64-byte DRAM read or write, 0.255 nJ per L2 data access |
-| clock converter + adapter | `T_soc_compute` x (their dynamic + scaled static) |
 | CPU reading the result from DRAM | measured, `cpu_reads_result/cpu_reads_result.csv` (dynamic + static) |
 
 Energy per transaction in this scenario:
@@ -290,14 +286,12 @@ parts, each counted where it happens:
 | the accelerator's own AXI master logic (request queues, data buffers) | inside the `dut` row of Vivado (section 8) | yes |
 | L2 and DRAM accesses | per transaction, as above (column `E_mem_sniper_fork_uJ`) | yes |
 | static power of the FPGA while the data moves | FPGA scaled static × the whole time, which includes the transfer time | yes |
-| clock converter and ACE5-Lite adapter | FPGA-fabric estimate only (section 7) | no, only in `E_soc_high_uJ` |
+| clock converter and ACE5-Lite adapter | only their cycles, inside `T_soc_compute` (section 7) | no energy of their own |
 | the CPU reading the result from DRAM afterwards | measured with Sniper (`cpu_reads_result/`) | end to end only |
 
-Two SoC totals are given:
-- **SoC low** = FPGA + memory.
-- **SoC high** = SoC low + clock converter + adapter.
+**SoC energy** (`E_soc_low_uJ`) = FPGA + memory.
 
-End to end, the CPU reading the result from DRAM is added to both. The static power of the CPU while the FPGA runs is
+End to end, the CPU reading the result from DRAM is added. The static power of the CPU while the FPGA runs is
 **not** counted on the SoC side (project owner's decision); the CPU-alone side keeps its own static energy.
 
 The CPU and the FPGA are compared on dynamic energy and, separately, on total (dynamic + static) energy; both columns
@@ -312,7 +306,7 @@ are kept.
 | timing of the FPGA part | Vivado, routed design at 100 MHz |
 | FPGA dynamic power | Vivado `report_power` with the activity of the whole run (no glitches) |
 | FPGA static power | Vivado `P_PL_static` scaled by utilization (M43) |
-| clock converter, adapter | cycles simulated; power = FPGA-fabric estimate only, not in the NCF (energy and area), because the 2 GHz timing is not met in fabric (M42, section 7) |
+| clock converter, adapter | only their cycles (simulated); no power, energy or area, because they are processor-side logic and the 2 GHz timing is not met in fabric (M42, section 7) |
 | switching activity for power | ONE SAIF of the whole run (start to done) of the routed netlists, no added delays (section 8.1) |
 | SAIF coverage | share of design nets with simulated activity, per design in the results table; the rest get Vivado's default rates (section 8.2) |
 | L2 / DRAM energy | the simulator's energy model per access |

@@ -46,8 +46,8 @@ A_fpga = s · A_die
   0.4), see `../../cpu_alone/cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V".
 - **E_soc** = SoC energy of the kernel, "low" estimate: FPGA dynamic energy (the accelerator, from Vivado
   `report_power` with the switching activity of a simulation of the routed netlist) + FPGA static power × s × time +
-  the L2 / DRAM events of the transfers. The clock converter and the ACE5-Lite adapter are processor-side logic and are
-  not counted (they are listed in `implementation_results.csv`, columns `E_cdc_*` and `E_adapter_*`, and in `E_soc_high_uJ`).
+  the L2 / DRAM events of the transfers. The clock converter and the ACE5-Lite adapter are processor-side logic: only their
+  cycles count (inside the time); their power and energy are not counted anywhere.
   The method is `../estimation_method_dram_case.md`.
 - **E_cpu** = CPU-alone energy of the same kernel with cold caches, `-O3`, dynamic + static of the whole CPU system
   (core, L1, L2, DRAM), from `../../cpu_alone/`.

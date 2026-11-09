@@ -84,11 +84,8 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | `T_soc_us` | SoC kernel time |
 | `E_fpga_dyn_uJ` | dynamic energy of the FPGA part (= `E_dut_dyn_uJ`) |
 | `E_fpga_static_scaled_uJ` | device static × `u_max` × time |
-| `E_cdc_dyn_uJ`, `E_cdc_static_scaled_uJ` | clock converter (FPGA-fabric estimate of processor-side logic) |
-| `E_adapter_dyn_uJ`, `E_adapter_static_scaled_uJ` | ACE5-Lite adapter (same) |
 | `E_mem_sniper_fork_uJ` | L2 / DRAM energy of the transfers |
 | `E_soc_low_uJ` | FPGA dynamic + FPGA static (scaled) + memory = the `E_soc` of the NCF |
-| `E_soc_high_uJ` | low + clock converter + adapter |
 | `T_cpu_us`, `E_cpu_total_uJ` | CPU alone, cold caches, `-O3` |
 | `T_soc_e2e_us`, `E_soc_e2e_low_uJ` | SoC + the CPU reading the result from DRAM |
 | `T_cpu_e2e_us`, `E_cpu_e2e_uJ` | CPU + reading the result from its cache |
