@@ -36,9 +36,9 @@ the same rule, as the selection method says.
 | benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
 |---|---:|---:|---:|---:|---:|---:|
 | gemm | 263 | 193 | 5 | 51 | 7 | 7 |
-| gemm_blocked | 271 | 243 | 3 | 108 | 9 | 8 (1 in progress) |
-| stencil2d | 258 | 235 | 27 | 68 | 7 | 4 (3 in progress) |
-| stencil3d | 255 | 237 | 28 | 78 | 8 | 4 (4 in progress) |
+| gemm_blocked | 271 | 243 | 3 | 108 | 9 | 9 |
+| stencil2d | 258 | 235 | 31 | 64 | 9 | 7 (2 in progress) |
+| stencil3d | 255 | 237 | 34 | 72 | 7 | 5 (2 in progress) |
 | fft | 253 | 159 | 0 | 0 | 0 | — |
 | aes | 231 | 231 | 0 | 31 | 5 | 5 |
 | knn | 212 | 146 | 3 | 58 | 4 | 4 |
@@ -49,12 +49,14 @@ the same rule, as the selection method says.
   61.11 µs + 51.632 µs = 112.74 µs). Moving the data through the path now takes 4158 cycles instead of 8263.
 - **fft:** no design is faster than the CPU: the computation of the fastest eligible design (V1114) alone takes
   15,447 cycles = 154.47 µs, the whole CPU run 62.82 µs (`../where_the_time_goes_stencil3d_fft.md`).
-- **Rejected by Vivado with the fixed interface:** they do not fit, because they need more LUT RAM cells than the
-  xc7k70t has (13,400): stencil2d V1108 (24,384), V1109 (13,824), V1013 (24,384); stencil3d V137 (27,648), V1128
-  (27,648), V1117 (106,496). They do not meet 100 MHz, also after the high-effort try: stencil2d V1019 (worst slack
-  −0.768 ns), V209 (−1.485 ns). stencil2d V117 met 100 MHz only with high effort (+0.019 ns), but the separate
-  implementation of the adapter (processor-side logic) did not finish, so its flow stopped. Each is replaced by the next
-  design of its rules; to save a round, the next designs were run at the same time.
+- **Rejected by Vivado with the fixed interface** (column `vivado_rejected` of `dse/<benchmark>_dse.csv`): the
+  implementation did not finish (the design does not fit, or could not be placed and routed): stencil2d V1013, V1108,
+  V1109, V239, V1501; stencil3d V137, V206, V217, V1116, V1117, V1118, V1127, V1128, V1129 (for V1108, V1109, V1013,
+  V137, V1128 and V1117 the cause is known: they need 24,384, 13,824, 24,384, 27,648, 27,648 and 106,496 LUT RAM cells,
+  the xc7k70t has 13,400). 100 MHz not met, also after the high-effort try: stencil2d V1019 (worst slack −0.768 ns),
+  V209 (−1.485 ns), V116 (−0.154 ns). stencil2d V117 and V1111 met 100 MHz, but the separate implementation of the
+  adapter (processor-side logic) did not finish, so their flow stopped. Each is replaced by the next design of its
+  rules; to save a round, the next designs were run at the same time.
 - **viterbi (in progress, 2026-11-09):** on this FPGA the reference design V0 did not finish in HLS within the first
   time limit (1.5 h), so the checks "same interface as V0" and "same AXI transactions as V0" failed for every design.
   V0 was run again with unchanged directives and a 24 h limit: it finished (about 4 h 40 min) and its output is correct.
