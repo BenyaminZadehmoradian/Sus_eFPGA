@@ -16,6 +16,20 @@ the MachSuite ones.
 | `knn` | md/knn | 256 atoms, 16 neighbours each | `TYPE double` -> `int32_t`; `r2inv = 1/(...)` instead of `1.0/(...)`; `lj1 1`, `lj2 2` (were 1.5, 2.0); a pair at distance 0 is skipped |
 | `aes` | aes/aes | AES-256, one 16-byte block | none (byte kernel upstream) |
 
+## The other MachSuite kernels
+
+MachSuite [1] has 19 kernels. Besides the eight above, these are being prepared in the same way (integer version,
+whole input range, design-space search on xc7k70tfbg676-1) and will be added here when their results exist: sort/radix,
+sort/merge, kmp, nw, bfs/bulk, bfs/queue (integer in MachSuite), spmv/crs, spmv/ellpack and md/grid (`double` in
+MachSuite; integer version made like gemm and knn).
+
+Two are not used, because no meaningful integer version exists:
+
+| MachSuite kernel | why it is not used |
+|---|---|
+| backprop/backprop | training of a neural network: `exp` and a softmax on `double` values (`net_outputs[i] = exp(-activations[i])/sum`); an integer version would not compute the same thing |
+| fft/transpose | its twiddle factors are computed inside the kernel with `cos` / `sin`; in integers they round to −1, 0 and 1 (as in our fft, see the table), so the result is no longer an FFT, and fft/strided is already included |
+
 ## Other files of this folder
 
 | file | content |
