@@ -4,9 +4,9 @@
 > (`../estimation_method_dram_case.md` §4, §5: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port
 > buffers in LUT RAM, conservative mode off), the data of `../../benchmarks/` (main coverage set) on both sides, and
 > FPGA power from ONE activity file (SAIF) for the whole run, from start to done, with no delay assumed anywhere
-> (§7, §8). Included: the selected designs of gemm (7), gemm_blocked (8 of 9), aes (5), knn (4), stencil2d (1 of 7),
-> stencil3d (1 of 8), and the other designs already run with the fixed interface (`implementation_results.csv`,
-> column `selected_O3` empty). **In progress:** the 14 selected designs still running, viterbi.
+> (§7, §8). Included: the selected designs of gemm (7), gemm_blocked (8 of 9), aes (5), knn (4), stencil2d (4 of 7),
+> stencil3d (4 of 8), and the other designs already run with the fixed interface (`implementation_results.csv`,
+> column `selected_O3` empty). **In progress:** the 8 selected designs still running, viterbi.
 
 Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the scenario "everything
 in DRAM":

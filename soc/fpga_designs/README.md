@@ -37,8 +37,8 @@ the same rule, as the selection method says.
 |---|---:|---:|---:|---:|---:|---:|
 | gemm | 263 | 193 | 5 | 51 | 7 | 7 |
 | gemm_blocked | 271 | 243 | 3 | 108 | 9 | 8 (1 in progress) |
-| stencil2d | 258 | 235 | 25 | 70 | 7 | 1 (6 in progress) |
-| stencil3d | 255 | 237 | 25 | 81 | 8 | 1 (7 in progress) |
+| stencil2d | 258 | 235 | 27 | 68 | 7 | 4 (3 in progress) |
+| stencil3d | 255 | 237 | 28 | 78 | 8 | 4 (4 in progress) |
 | fft | 253 | 159 | 0 | 0 | 0 | — |
 | aes | 231 | 231 | 0 | 31 | 5 | 5 |
 | knn | 212 | 146 | 3 | 58 | 4 | 4 |
@@ -49,10 +49,12 @@ the same rule, as the selection method says.
   61.11 µs + 51.632 µs = 112.74 µs). Moving the data through the path now takes 4158 cycles instead of 8263.
 - **fft:** no design is faster than the CPU: the fastest design (V1114) needs 169.13 µs already without the path to the
   processor, CPU 62.82 µs (`../why_stencil3d_and_fft_are_not_faster.md`).
-- **Rejected by Vivado with the fixed interface (stencil2d):** V1108 and V1109 do not fit (more LUT RAM than the
-  xc7k70t has: 24,384 and 13,824 cells needed, 13,400 available); V1019 does not meet 100 MHz (worst slack −0.768 ns
-  after the high-effort try); V117 met 100 MHz only with high effort (+0.019 ns), but the separate implementation of the
-  adapter (processor-side logic) did not finish, so its flow stopped. They are replaced by the next design of their rules.
+- **Rejected by Vivado with the fixed interface:** they do not fit, because they need more LUT RAM cells than the
+  xc7k70t has (13,400): stencil2d V1108 (24,384), V1109 (13,824), V1013 (24,384); stencil3d V137 (27,648), V1128
+  (27,648), V1117 (106,496). They do not meet 100 MHz, also after the high-effort try: stencil2d V1019 (worst slack
+  −0.768 ns), V209 (−1.485 ns). stencil2d V117 met 100 MHz only with high effort (+0.019 ns), but the separate
+  implementation of the adapter (processor-side logic) did not finish, so its flow stopped. Each is replaced by the next
+  design of its rules; to save a round, the next designs were run at the same time.
 - **viterbi (in progress, 2026-11-09):** on this FPGA the reference design V0 did not finish in HLS within the time
   limit (1.5 h), so the checks "same interface as V0" and "same AXI transactions as V0" fail for every design. V0 alone
   is being run again, with unchanged directives and a 24 h limit; the table follows after that.
