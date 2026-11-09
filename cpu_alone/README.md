@@ -19,11 +19,14 @@ is in `../soc/`.)
 | `cpu_model_and_technology.md` | the simulated CPU (Sniper, caches, DRAM, program, what is measured, command), why 28 nm / 1.0 V, and how McPAT estimates 28 nm although it has no 28 nm data (linear interpolation 0.6 × 32 nm + 0.4 × 22 nm, each rescaled to 1.0 V) |
 | `time_power_energy_method.md` | how time, power and energy are computed (McPAT, DRAM model) |
 | `csv_columns.md` | every column of the CSV files |
-| `data_used/<benchmark>/` | `input.data` / `check.data` these runs used (their sha1 is in `cpu_dram_case_all_columns.csv`, column `data_sha1`) |
+| `data_used/<benchmark>/` | the earlier data set (values drawn with repetition), still used by the FPGA-side runs of `../soc/`; the CPU runs here no longer use it |
 
-The CPU runs were made with the earlier data set of each benchmark (same `[-LIM, LIM]` range, values drawn with
-repetition), which is in `data_used/`. The files in `../benchmarks/` are the newer coverage data; the runs with them
-are running and will replace these results.
+The CPU runs use the main coverage data set of each benchmark, `../benchmarks/<benchmark>/input.data` and
+`check.data` (no value repeated inside the set, `±LIM` included; `../benchmarks/coverage_sets.md`). Every row of the CSV
+files names them in `data_files` (`variants/int32_cover/set_0/...` in the project repository) and gives their sha1 in
+`cpu_dram_case_all_columns.csv` (`data_sha1`), which equals the files of `../benchmarks/`. The earlier runs with the
+earlier data set (`data_used/`) gave the same times to within 0.2 % (gemm and gemm_blocked identical; aes 5.0575 →
+5.005 µs, the largest change).
 
 ## The two measurements
 
@@ -42,19 +45,21 @@ with 0 DRAM reads. (On the SoC the result is in DRAM: `../soc/`.)
 
 | benchmark | kernel time (µs) | kernel power total (W) | kernel energy dynamic / static / total (µJ) | read result from cache: time (µs) / energy (µJ) | CPU alone end to end: time (µs) / energy (µJ) |
 |---|---:|---:|---|---|---|
-| gemm | 811.579 | 1.454 | 482.31 / 697.72 / 1180.03 | 6.2145 / 9.538 | 817.793 / 1189.567 |
+| gemm | 811.579 | 1.454 | 482.31 / 697.72 / 1180.03 | 6.2145 / 9.538 | 817.793 / 1189.573 |
 | gemm_blocked | 837.066 | 1.462 | 504.49 / 719.63 / 1224.12 | 6.2145 / 9.538 | 843.280 / 1233.658 |
-| stencil2d | 80.572 | 1.464 | 48.67 / 69.27 / 117.94 | 12.5455 / 19.270 | 93.118 / 137.213 |
-| stencil3d | 116.553 | 1.339 | 55.86 / 100.20 / 156.07 | 27.5155 / 40.748 | 144.069 / 196.813 |
-| fft | 59.596 | 1.836 | 58.17 / 51.24 / 109.40 | 3.2255 / 4.893 | 62.822 / 114.296 |
-| viterbi | 2042.897 | 1.468 | 1243.44 / 1756.30 / 2999.74 | 0.1230 / 0.156 | 2043.020 / 2999.897 |
+| stencil2d | 80.573 | 1.464 | 48.67 / 69.27 / 117.94 | 12.5565 / 19.220 | 93.129 / 137.164 |
+| stencil3d | 116.555 | 1.339 | 55.87 / 100.20 / 156.07 | 27.5155 / 40.748 | 144.071 / 196.816 |
+| fft | 59.596 | 1.837 | 58.26 / 51.24 / 109.50 | 3.2255 / 4.893 | 62.822 / 114.393 |
+| viterbi | 2041.465 | 1.469 | 1243.43 / 1755.07 / 2998.50 | 0.1230 / – | 2041.588 / 2998.497 |
 | knn | 65.950 | 1.364 | 33.26 / 56.70 / 89.96 | 1.3595 / 2.002 | 67.309 / 91.959 |
-| aes | 5.058 | 1.350 | 2.48 / 4.35 / 6.83 | 0.1450 / 0.129 | 5.202 / 6.958 |
+| aes | 5.005 | 1.350 | 2.46 / 4.30 / 6.76 | 0.1450 / 0.129 | 5.150 / 6.888 |
 
 The -O2 rows are in the CSV files (column `opt`).
 
 Very short regions (viterbi and aes result reads: 140 bytes and 16 bytes, tens to hundreds of instructions) are reliable for time;
-their energies are small and less certain (McPAT works on Sniper's 100 ns global time steps).
+their energies are small and less certain (McPAT works on Sniper's 100 ns global time steps). The viterbi result read
+(0.123 µs) has no McPAT energy in this run (–): its end-to-end energy is the kernel energy alone; the earlier run gave
+0.156 µJ for this read, below 0.01 % of the total.
 
 ## References
 
