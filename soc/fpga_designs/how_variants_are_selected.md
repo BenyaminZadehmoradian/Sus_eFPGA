@@ -15,10 +15,11 @@ For every eligible design:
 
 - **SoC, predicted** = (`T_compute` + `IO`) x 10 ns + CPU reading the result from DRAM
   - `T_compute`: cycles of the computation of the design (DSE co-simulation);
-  - `IO`: cycles of moving the inputs and the result through the whole path (crossbar, clock converter, adapter, ACP,
-    DRAM latencies) = stage-2 total cycles - `T_compute`, measured on designs already simulated. It is the same for
-    every design of a benchmark, because every design moves the same data in the same AXI transactions
-    (gemm, gemm_blocked 2884, stencil2d 4167, stencil3d 8263, aes 144 cycles);
+  - `IO`: cycles of moving the inputs and the result through the whole path (fixed interface, clock converter,
+    adapter, ACP, DRAM latencies) = stage-2 total cycles - `T_compute`, measured on the 41 designs already simulated
+    with the fixed interface. It is the same for every design of a benchmark (checked: identical for all of them),
+    because every design moves the same data in the same AXI transactions (gemm, gemm_blocked 1597, stencil2d 2111,
+    stencil3d 4158, aes 130, knn 867 cycles; with the earlier interface 2884, 4167, 8263, 144, 1334);
   - CPU reading the result from DRAM: `../cpu_reads_result/cpu_reads_result.csv`, -O3.
 - **CPU alone** = kernel with cold caches + reading the result from its own cache, -O3
   (`../../cpu_alone/cpu_dram_case_end_to_end.csv`).
@@ -56,15 +57,15 @@ One row per selected design. The column "example" is the row of gemm, design V10
 | `n_rules` | how many of the 25 rules (R01–R24, R25) pick this design | `6` |
 | `rules` | which rules, each with its priority order | `R01 (speed > BRAM > DSP > LUT); R02 (...); ...` |
 | `T_compute_cycles` | cycles of the computation of the design | `8229` |
-| `io_cycles` | cycles of moving all data through the whole path to the processor (same for every design of the benchmark) | `2884` |
-| `soc_compute_us_predicted` | FPGA side, predicted: (`T_compute` + IO) x 10 ns | `111.13` |
+| `io_cycles` | cycles of moving all data through the whole path to the processor (same for every design of the benchmark) | `1597` |
+| `soc_compute_us_predicted` | FPGA side, predicted: (`T_compute` + IO) x 10 ns | `98.26` |
 | `cpu_reads_result_us` | the CPU reading the result from DRAM, -O3 (`../cpu_reads_result/cpu_reads_result.csv`) | `12.99` |
-| `soc_end_to_end_us_predicted` | sum of the two: the SoC time used for the selection | `124.12` |
+| `soc_end_to_end_us_predicted` | sum of the two: the SoC time used for the selection | `111.25` |
 | `cpu_alone_end_to_end_us` | CPU alone, -O3: kernel with cold caches + reading the result from its own cache | `817.79` |
-| `speedup_vs_cpu_predicted` | CPU alone / SoC predicted (> 1 = the SoC is faster) | `6.59` |
-| `soc_compute_us_simulated` | FPGA side from the stage-2 simulation of this design (accelerator + whole path); empty when not run yet. Close to the predicted value when the prediction is right | `111.14` |
-| `WNS_100MHz_ns` | worst setup slack of the routed accelerator + crossbar at 100 MHz; >= 0 = the design runs at 100 MHz | `0.803` |
-| `timing_and_power_on_this_part` | `done` = path simulated, Vivado timing met and power measured on this part; otherwise "not run yet on this part" | `done` |
+| `speedup_vs_cpu_predicted` | CPU alone / SoC predicted (> 1 = the SoC is faster) | `7.35` |
+| `soc_compute_us_simulated` | FPGA side from the stage-2 simulation of this design (accelerator + whole path); empty when not run yet. Close to the predicted value when the prediction is right | `98.26` |
+| `WNS_100MHz_ns` | worst setup slack of the routed FPGA part at 100 MHz; >= 0 = the design runs at 100 MHz | `0.594` |
+| `timing_and_power_on_this_part` | `done` = path simulated, Vivado timing met and power measured on this part; otherwise "in progress (fixed interface, main data set)" | `done` |
 | `BRAM`, `BRAM_pct` | 18-Kbit block RAMs (HLS estimate) and % of the part | `74`, `27` |
 | `DSP`, `DSP_pct` | DSP blocks and % | `137`, `57` |
 | `LUT`, `LUT_pct` | look-up tables and % | `15846`, `38` |
@@ -72,6 +73,6 @@ One row per selected design. The column "example" is the row of gemm, design V10
 | `pragma_summary` | short description of the directives | "V37 + bram ..." |
 | `pragmas` | the exact Vitis HLS directives | `set_directive_pipeline gemm/inner ; set_directive_unroll -factor 32 gemm/inner ; ...` |
 
-Example, gemm V1000: `T_compute` 8229 + IO 2884 = 11113 cycles = 111.13 µs; + 12.99 µs reading the result from DRAM
-= 124.12 µs, against 817.79 µs for the CPU alone: 6.59 times faster (predicted). Simulated stage-2 time: 111.14 µs,
-0.01 µs (1 cycle) more than predicted. [calculation]
+Example, gemm V1000: `T_compute` 8229 + IO 1597 = 9826 cycles = 98.26 µs; + 12.99 µs reading the result from DRAM
+= 111.25 µs, against 817.79 µs for the CPU alone: 7.35 times faster (predicted). Simulated stage-2 time: 98.26 µs,
+equal to the prediction. [calculation]

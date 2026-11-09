@@ -1,10 +1,12 @@
 # Sustainability of one design on the FPGA, and the implementation results of every design
 
-> **Status (2026-11-09):** the tables and figures here use ONLY runs with the data of `../../benchmarks/` (main coverage
-> set) on both sides, and FPGA power from ONE activity file (SAIF) for the whole run, from start to done, with no delay
-> assumed anywhere (`../estimation_method_dram_case.md` §7, §8). Included: the selected designs of gemm (7),
-> gemm_blocked (8), aes (5), stencil2d (2). **In progress:** knn (4), the 7 stencil2d designs that replace
-> Vivado-rejected picks, viterbi.
+> **Status (2026-11-09):** the tables and figures here use ONLY runs with the fixed interface
+> (`../estimation_method_dram_case.md` §4, §5: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port
+> buffers in LUT RAM, conservative mode off), the data of `../../benchmarks/` (main coverage set) on both sides, and
+> FPGA power from ONE activity file (SAIF) for the whole run, from start to done, with no delay assumed anywhere
+> (§7, §8). Included: the selected designs of gemm (7), gemm_blocked (8 of 9), aes (5), knn (4), stencil2d (1 of 7),
+> stencil3d (1 of 8), and the other designs already run with the fixed interface (`implementation_results.csv`,
+> column `selected_O3` empty). **In progress:** the 14 selected designs still running, viterbi.
 
 Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the scenario "everything
 in DRAM":
@@ -31,7 +33,7 @@ A_fpga = s · A_die
 
 - **NCF < 1**: CPU + FPGA has the smaller footprint. **NCF > 1**: the CPU alone is better.
 - **α** = share of the embodied (manufacturing) footprint: 0.2, 0.5, 0.8.
-- **s** = the largest utilization among LUT, FF, BRAM and DSP of the routed FPGA design (accelerator + crossbar).
+- **s** = the largest utilization among LUT, FF, BRAM and DSP of the routed FPGA design (the accelerator).
   The design uses only this fraction of the chip, so only this fraction of the area is charged to it.
 - **A_die = 5.99 mm × 9.68 mm = 57.98 mm²**, the measured die of the XC7K70T. Source: AMD UG475 [2] *7 Series FPGAs
   Packaging and Pinout* v1.20 (March 13, 2024), page 280, "Figure 4-26: XC7K70T FB676, FBG676, and FBV676 Die
@@ -42,7 +44,7 @@ A_fpga = s · A_die
   (`../../cpu_alone/`).
   McPAT has no 28 nm data: this area is its linear interpolation between the 32 nm and 22 nm tables (weights 0.6 and
   0.4), see `../../cpu_alone/cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V".
-- **E_soc** = SoC energy of the kernel, "low" estimate: FPGA dynamic energy (accelerator + crossbar, from Vivado
+- **E_soc** = SoC energy of the kernel, "low" estimate: FPGA dynamic energy (the accelerator, from Vivado
   `report_power` with the switching activity of a simulation of the routed netlist) + FPGA static power × s × time +
   the L2 / DRAM events of the transfers. The clock converter and the ACE5-Lite adapter are processor-side logic and are
   not counted (they are listed in `implementation_results.csv`, columns `E_cdc_*` and `E_adapter_*`, and in `E_soc_high_uJ`).

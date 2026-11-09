@@ -3,8 +3,9 @@
 This file follows ONE design, **gemm V144**, from the files in this repository through every step of
 `estimation_method_dram_case.md`. The last section lists what changes for another benchmark or another design.
 
-> **Status (2026-11-08):** the power and energy numbers (steps 6 and 7) are being re-measured with ONE activity file
-> (SAIF) for the whole run; they will be added here when the runs finish. All other numbers below are final.
+> **Status (2026-11-09):** every number below is for the fixed interface (no crossbar, 16 outstanding reads and
+> writes, 32-bit addresses, port buffers in LUT RAM, conservative mode off; `estimation_method_dram_case.md` §4, §5),
+> the main data set of `../benchmarks/gemm/`, and FPGA power from ONE activity file (SAIF) for the whole run.
 
 Tools: AMD Vitis HLS [1] and Vivado 2025.2.1 (the project ran them on Linux), part **xc7k70tfbg676-1**. The RTL of the
 path to the processor (ACE5-Lite adapter, ACP memory model, test bench of stage 2) and the scripts that drive the steps
@@ -22,15 +23,16 @@ belong to the eFPGA-CPU project; the commands they run are written out below.
 | the design's speed pragmas (V144) | `fpga_designs/selected_variants.csv`, column `pragmas` (6 lines, below) |
 | memory latencies of this case (section 3 of the method) | `accelerator_wrapper/stall_R-U__W-full-EM-dw.json` (read 6, write 7 cycles, all else 0) |
 
-The interface pragmas are in the wrapper and are the same for every design. They give 64-byte bursts (2 × 256 bits) and
-32 outstanding reads and writes. The pragmas of a design only change the speed of the computation.
+The interface pragmas are in the wrapper and are the same for every design. They give 64-byte bursts (2 × 256 bits);
+the number of outstanding reads and writes is set with `-DNUM_OUTSTANDING=16`, and the rest of the fixed interface with
+the three `config_interface` lines of step 2. The pragmas of a design only change the speed of the computation.
 
 Quick check without Vitis (C level, with the open-source AMD `ap_int` headers, github Xilinx/HLS_arbitrary_Precision_Types [3]):
 
 ```bash
 gcc -O1 -DGEMM_INT32 -I$SUS/benchmarks/gemm -c $SUS/benchmarks/gemm/gemm.c -o gemm.o
 gcc -O1 -DGEMM_INT32 -I$SUS/benchmarks/gemm -c $SUS/benchmarks/common/support.c -o support.o
-g++ -O1 -DGEMM_INT32 -DNUM_OUTSTANDING=32 -I<ap_int include> -I$SUS/benchmarks/gemm -I$SUS/soc/accelerator_wrapper/gemm/src \
+g++ -O1 -DGEMM_INT32 -DNUM_OUTSTANDING=16 -I<ap_int include> -I$SUS/benchmarks/gemm -I$SUS/soc/accelerator_wrapper/gemm/src \
     $SUS/soc/accelerator_wrapper/gemm/src/gemm_top.cpp $SUS/soc/accelerator_wrapper/gemm/tb/tb_gemm.cpp gemm.o support.o -o tb
 ./tb $SUS/benchmarks/gemm/input.data $SUS/benchmarks/gemm/check.data
 # PASS (0 / 4096 mismatches, int32)
@@ -43,7 +45,7 @@ Run with `vitis-run --mode hls --tcl run.tcl`:
 ```tcl
 open_project -reset prj
 set_top gemm_top
-set cfl "-DGEMM_INT32 -I$SUS/benchmarks/gemm -I$SUS/soc/accelerator_wrapper/gemm/src -DNUM_OUTSTANDING=32"
+set cfl "-DGEMM_INT32 -I$SUS/benchmarks/gemm -I$SUS/soc/accelerator_wrapper/gemm/src -DNUM_OUTSTANDING=16"
 add_files $SUS/soc/accelerator_wrapper/gemm/src/gemm_top.cpp -cflags $cfl
 add_files $SUS/benchmarks/gemm/gemm.c               -cflags $cfl
 add_files -tb $SUS/soc/accelerator_wrapper/gemm/tb/tb_gemm.cpp -cflags $cfl
@@ -53,7 +55,9 @@ add_files -tb $SUS/benchmarks/gemm/check.data
 open_solution -reset sol -flow_target vivado
 set_part xc7k70tfbg676-1
 create_clock -period 10 -name default
-config_interface -m_axi_addr64=true
+config_interface -m_axi_addr64=false
+config_interface -m_axi_buffer_impl lutram
+config_interface -m_axi_conservative_mode=false
 # design V144 (fpga_designs/selected_variants.csv, column pragmas)
 set_directive_pipeline -II 4 gemm/inner
 set_directive_unroll -factor 16 gemm/inner
@@ -75,17 +79,17 @@ Result: `T_compute` = **65,557** cycles of the accelerator's computation (column
 ## 3. Stage 2: the path to the processor (Vivado simulator)
 
 The RTL from step 2 is simulated together with these blocks:
-- the **AXI Crossbar** (AMD IP `axi_crossbar`) [4]: `NUM_SI 2`, `NUM_MI 1`, `PROTOCOL AXI4`, `DATA_WIDTH 256`,
-  `ADDR_WIDTH 64`, read and write acceptance and issuing 32;
-- the **AXI Clock Converter** (AMD IP `axi_clock_converter`): `ACLK_ASYNC 1`, `SYNCHRONIZATION_STAGES 3`, 100 MHz → 2 GHz;
+- **no crossbar**: the read channels of `gmem_rd` and the write channels of `gmem_wr` are joined by wires into one
+  AXI port (the port number becomes the top ID bit), because one port only reads and the other only writes;
+- the **AXI Clock Converter** (AMD IP `axi_clock_converter`) [4]: `ACLK_ASYNC 1`, `SYNCHRONIZATION_STAGES 3`, 100 MHz → 2 GHz;
 - the ACE5-Lite **adapter**;
 - the **ACP memory model**, with latencies 51.28 ns (read) and 62.28 ns (write), counted in 2 GHz cycles.
 
 | quantity | value | column of `fpga_designs/selected_variants.csv` |
 |---|---:|---|
-| extra cycles of moving the data through the path (`IO`, measured once per benchmark) | 2,884 | `io_cycles` |
-| predicted SoC time (65,557 + 2,884) × 10 ns | 684.41 µs | `soc_compute_us_predicted` |
-| simulated SoC time (chain1 of this design) | **684.42 µs** | `soc_compute_us_simulated` |
+| extra cycles of moving the data through the path (`IO`, measured once per benchmark) | 1,597 | `io_cycles` |
+| predicted SoC time (65,557 + 1,597) × 10 ns | 671.54 µs | `soc_compute_us_predicted` |
+| simulated SoC time (chain1 of this design) | **671.54 µs** | `soc_compute_us_simulated` |
 
 The chain0 run (no path) must give the stage-1 cycle count exactly. The output written through the path must equal
 `check.data`. Every protocol error counter of the memory model must be 0.
@@ -94,19 +98,19 @@ The chain0 run (no path) must give the stage-1 cycle count exactly. The output w
 
 | | time |
 |---|---:|
-| SoC: 684.41 µs + the CPU reading the result from DRAM 12.99 µs (`cpu_reads_result/`) | **697.40 µs** (`soc_end_to_end_us_predicted`) |
+| SoC: 671.54 µs + the CPU reading the result from DRAM 12.99 µs (`cpu_reads_result/`) | **684.53 µs** (`soc_end_to_end_us_predicted`) |
 | CPU alone: kernel `cold` 811.579 µs + reading the result from its cache 6.2145 µs (`../cpu_alone/`) | **817.79 µs** |
-| ratio | 817.79 / 697.40 = **1.17×** faster (`speedup_vs_cpu_predicted`) |
+| ratio | 817.79 / 684.53 = **1.19×** faster (`speedup_vs_cpu_predicted`) |
 
 The design is faster than the CPU, so it goes on to steps 5 and 6.
 
-## 5. Place and route at 100 MHz (Vivado, the FPGA part = accelerator + crossbar)
+## 5. Place and route at 100 MHz (Vivado, the FPGA part = the accelerator, its two ports joined by wires)
 
 ```tcl
 create_project -in_memory -part xc7k70tfbg676-1
-# crossbar IP created with the same settings as in step 3
 read_verilog [glob <HLS solution>/syn/verilog/*.v]
-read_verilog acp_path_top.v          ;# accelerator + crossbar, one clock ap_clk
+read_verilog acp_xbar_wire.v         ;# the wires that join the read port and the write port (no logic)
+read_verilog acp_path_top.v          ;# accelerator + wires, one clock ap_clk
 read_xdc clock.xdc                   ;# the ONLY constraint: create_clock -name ap_clk -period 10 [get_ports ap_clk]
 synth_design -top acp_path_top -part xc7k70tfbg676-1 -mode out_of_context
 opt_design
@@ -122,9 +126,10 @@ write_verilog -mode funcsim -force acp_path_funcsim.v
 The design has **no input or output delay**, no other timing exception and no extra clock uncertainty. It passes only
 if WNS ≥ 0 and WHS ≥ 0.
 
-V144: **WNS = +1.184 ns** at 100 MHz (column `WNS_100MHz_ns`). The HLS estimate of its resources is BRAM 64 (23 %),
-DSP 12 (5 %), LUT 6,304 (15 %), FF 4,530 (5 %) (columns `BRAM` … `FF_pct`). The routed numbers will come with the
-results table of `sustainability/`.
+V144: **WNS = +1.601 ns**, WHS = +0.021 ns at 100 MHz (column `WNS_100MHz_ns`). The HLS estimate of its resources is
+BRAM 64 (23 %), DSP 12 (5 %), LUT 6,304 (15 %), FF 4,530 (5 %) (columns `BRAM` … `FF_pct`); the routed design uses
+LUT 2,659 (6.49 %), FF 4,406 (5.37 %), BRAM 24 tiles (17.78 %), DSP 12 (5.00 %)
+(`sustainability/implementation_results.csv`), so s = 17.78 % (BRAM).
 
 The clock converter and the adapter are implemented the same way, alone, with only their clocks (100 MHz and 2 GHz).
 They do not meet 2 GHz, so they count for time only (method §7).
@@ -150,18 +155,22 @@ They do not meet 2 GHz, so they count for time only (method §7).
    set_operating_conditions -ambient_temp 25.0
    report_power -file power_whole.rpt
    ```
-4. FPGA dynamic power = rows `dut` + `u_xbar` of the report. FPGA static power = the device static power × the largest
-   utilization of the routed design.
+4. FPGA dynamic power = row `dut` of the report (no crossbar). FPGA static power = the device static power × the
+   largest utilization of the routed design.
 
-*(V144 numbers: added when the runs with one SAIF finish.)*
+V144 (`sustainability/implementation_results.csv`): device static power 0.0816 W; [calculation] scaled static
+0.0816 W × 17.78 % = 14.5 mW. At least 80 % of the design's nets are annotated from the SAIF.
 
 ## 7. Energy
 
-- FPGA energy = (dynamic + scaled static power) × 684.42 µs.
+- FPGA energy over 671.54 µs: dynamic **95.441 µJ** (row `dut`) + scaled static **9.743 µJ**.
 - Memory energy = 512 reads × 4.096 nJ + 256 writes × (0.255 + 4.096) nJ = **3.211 µJ** (gemm, method §9).
-- SoC low = FPGA + memory. End to end, add the CPU reading the result from DRAM (`cpu_reads_result/`).
-
-*(V144 FPGA power, energy and NCF: added when the runs with one SAIF finish.)*
+- [calculation] SoC low = 95.441 + 9.743 + 3.211 = **108.395 µJ** (column `E_soc_low_uJ`), against **1180.035 µJ** for the
+  CPU alone (kernel, cold caches). End to end, the CPU reading the result is added on both sides: 124.796 µJ against
+  1189.573 µJ.
+- NCF (`sustainability/single_design_ncf.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =
+  8.52 mm²; [calculation] at α = 0.5: 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 108.395 / 1180.035 = 1.105 + 0.046 =
+  **1.151** (> 1: at this weight of the chip area the extra FPGA area costs more than the energy it saves).
 
 ## 8. Another benchmark or another design: what changes
 

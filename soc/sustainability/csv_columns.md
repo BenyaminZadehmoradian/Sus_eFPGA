@@ -33,7 +33,7 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | column | meaning |
 |---|---|
 | `benchmark`, `part`, `variant`, `selected_O3` | as above |
-| `source` | `data_cover` = FPGA run with the main coverage data set of `../../benchmarks/` (every row here) |
+| `source` | `ifc_final` = FPGA run with the fixed interface and the main coverage data set of `../../benchmarks/` (every row here) |
 | `n_rules_O3` | how many of the selection rules (R01–R24, R25 = smallest s) pick the design (`../fpga_designs/how_variants_are_selected.md`) |
 | `T_compute_cycles` | compute cycles of the accelerator from the design-space search |
 | `soc_cycles_100MHz` | cycles of the whole SoC run at 100 MHz (start → done, with the path to the processor) |
@@ -43,8 +43,8 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | column | step |
 |---|---|
 | `status_cosim` | C/RTL co-simulation, output compared with the expected result |
-| `status_acp` | simulation of the accelerator with the path to the processor (crossbar, clock converter, adapter) |
-| `status_path_timing` | Vivado place and route of accelerator + crossbar at 100 MHz; `STOPPED` = timing not met or design did not finish |
+| `status_acp` | simulation of the accelerator with the path to the processor (clock converter, adapter; no crossbar) |
+| `status_path_timing` | Vivado place and route of the accelerator (FPGA part) at 100 MHz; `STOPPED` = timing not met or design did not finish |
 | `status_power` | simulation of the routed netlist + Vivado `report_power` |
 | `pt_effort` | Vivado directives used (`effort default` or the documented high-effort ones) |
 
@@ -52,10 +52,10 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 
 | column | meaning |
 |---|---|
-| `WNS_100MHz_ns`, `WHS_100MHz_ns` | worst setup / hold slack of accelerator + crossbar at 100 MHz (≥ 0 = met) |
+| `WNS_100MHz_ns`, `WHS_100MHz_ns` | worst setup / hold slack of the FPGA part at 100 MHz (≥ 0 = met) |
 | `cdc_*_ns`, `adapter_*_ns` | slack of the clock converter and the adapter implemented alone on the FPGA (AP = 100 MHz side, DSU = 2 GHz processor side). Reported only: they are processor-side hard logic, 2 GHz cannot be met in FPGA fabric |
 
-**Resources** (routed accelerator + crossbar, Vivado `report_utilization`)
+**Resources** (routed FPGA part, Vivado `report_utilization`)
 
 | column | meaning |
 |---|---|
@@ -70,7 +70,7 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 |---|---|
 | `power_T_ns` | simulated time the power covers (start → done) |
 | `E_fpga_clocks/logic/signals/bram/dsp_uJ` | dynamic energy per Vivado category |
-| `E_dut_dyn_uJ`, `E_xbar_dyn_uJ` | dynamic energy of the accelerator and of the crossbar |
+| `E_dut_dyn_uJ`, `E_xbar_dyn_uJ` | dynamic energy of the accelerator; of the crossbar (empty: no crossbar in the fixed interface) |
 | `P_PL_dyn_W` | average dynamic power of the whole programmable logic |
 | `P_PL_static_device_W` | static power of the whole device (not scaled) |
 | `Tj_max_C` | highest junction temperature Vivado computed |
@@ -82,7 +82,7 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | column | meaning |
 |---|---|
 | `T_soc_us` | SoC kernel time |
-| `E_fpga_dyn_uJ` | accelerator + crossbar dynamic |
+| `E_fpga_dyn_uJ` | dynamic energy of the FPGA part (= `E_dut_dyn_uJ`) |
 | `E_fpga_static_scaled_uJ` | device static × `u_max` × time |
 | `E_cdc_dyn_uJ`, `E_cdc_static_scaled_uJ` | clock converter (FPGA-fabric estimate of processor-side logic) |
 | `E_adapter_dyn_uJ`, `E_adapter_static_scaled_uJ` | ACE5-Lite adapter (same) |

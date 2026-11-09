@@ -32,14 +32,13 @@ soc/                              system 2: CPU + FPGA
 | part | status |
 |---|---|
 | CPU alone, all eight benchmarks | done |
-| FPGA designs: gemm, gemm_blocked, stencil2d, aes | done (`soc/fpga_designs/`) |
-| FPGA designs: stencil3d, fft | done; no design faster than the CPU (`soc/why_stencil3d_and_fft_are_not_faster.md`) |
-| FPGA designs: knn | search done (`soc/fpga_designs/dse/knn_dse.csv`); selected designs with the main data set **in progress** |
+| data interface (one fixed interface for all designs) | done: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port buffers in LUT RAM, conservative mode off (`soc/estimation_method_dram_case.md` §4, §5) |
+| FPGA designs, fixed interface + data of `benchmarks/`: gemm, aes, knn | done (`soc/fpga_designs/`) |
+| FPGA designs, fixed interface + data of `benchmarks/`: gemm_blocked, stencil2d, stencil3d | 8 of 9, 1 of 7, 1 of 8 selected designs done; the rest **in progress** |
+| FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`soc/why_stencil3d_and_fft_are_not_faster.md`) |
+| FPGA designs: fft | done; no design faster than the CPU |
 | FPGA designs: viterbi | **in progress**: reference design re-running (`soc/fpga_designs/README.md`) |
-| every result on the data of `benchmarks/` | done for CPU alone and for the selected FPGA designs of gemm, gemm_blocked, aes, stencil2d (2); the rest **in progress** |
-| stencil2d: designs replacing Vivado-rejected picks | **in progress** |
-| data interface (one fixed interface for all designs) | **in progress**: being evaluated |
-| sustainability | done for gemm, gemm_blocked, aes, stencil2d (2); knn, stencil2d (7), viterbi **in progress** (`soc/sustainability/`) |
+| sustainability | done for every selected design run so far (26 of 40); the 14 still running and viterbi **in progress** (`soc/sustainability/`) |
 
 ## References
 

@@ -4,7 +4,9 @@ Byte-identical copies of the eFPGA-CPU project's `benchmarks/<benchmark>/src/` (
 `benchmarks/<benchmark>/tb/` (the C test bench). They are used with the unchanged kernel of `../../benchmarks/<folder>/`
 and `../../benchmarks/common/support.c`. The wrapper is the part around the unchanged kernel: its `INTERFACE` pragmas
 define the data interface to the processor (two AXI master ports, `gmem_rd` reads and `gmem_wr` writes, and the
-AXI-Lite control port); it reads all inputs, calls the kernel and writes all outputs. How they are compiled and run: `../worked_example.md`. Comments in the files
+AXI-Lite control port); it reads all inputs, calls the kernel and writes all outputs. The rest of the fixed interface is set
+outside these files: `-DNUM_OUTSTANDING=16` (16 outstanding reads and writes) and three `config_interface` lines
+(32-bit addresses, port buffers in LUT RAM, conservative mode off), see `../worked_example.md` step 2. How they are compiled and run: `../worked_example.md`. Comments in the files
 that point to `docs/report_fa.md` refer to the eFPGA-CPU project's report.
 
 | folder | top function | wrapper | test bench |

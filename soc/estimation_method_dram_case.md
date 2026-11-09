@@ -24,14 +24,15 @@ CPU cache and then reach DRAM. In the project it is the case named `R-U__W-full-
 ## 2. The modelled system
 
 ```
- FPGA (100 MHz)                                    processor side (2 GHz)
- +-------------+    +----------+    +-----------+    +-----------+    +----------------------------------+
- | accelerator | -> | AXI      | -> | AXI clock | -> | AXI4 ->   | -> | ACP of the Arm DSU-110            |
- | (Vitis HLS) |    | crossbar |    | converter |    | ACE5-Lite |    | (directory, L2 of the CPU, DRAM)  |
- +-------------+    | 2:1      |    | (async)   |    | adapter   |    | = latency model, section 3        |
-                    +----------+    +-----------+    +-----------+    +----------------------------------+
- |<---- FPGA part: implemented, timed, power measured ---->|<- hard logic of the processor: cycles simulated,
-                                                              power only estimated on FPGA fabric (section 7) ->|
+ FPGA (100 MHz)                      processor side (2 GHz)
+ +-------------+  read port   +-----------+    +-----------+    +----------------------------------+
+ | accelerator | ===========> | AXI clock | -> | AXI4 ->   | -> | ACP of the Arm DSU-110            |
+ | (Vitis HLS) |  write port  | converter |    | ACE5-Lite |    | (directory, L2 of the CPU, DRAM)  |
+ +-------------+              | (async)   |    | adapter   |    | = latency model, section 3        |
+                              +-----------+    +-----------+    +----------------------------------+
+ |<- FPGA part: implemented, ->|<- hard logic of the processor: cycles simulated,
+ |   timed, power measured     |   power only estimated on FPGA fabric (section 7) ->|
+ (no crossbar: the read port only reads and the write port only writes, so their channels are joined by wires)
 ```
 
 - **CPU:** the same Arm Cortex-A510 / DSU-110 configuration as the CPU-alone runs (`../cpu_alone/config/cortex-a510-FSC.cfg`):
@@ -88,10 +89,13 @@ Simplifications **[assumption]**:
 ## 4. Stage 1: the accelerator alone, with these latencies (C/RTL co-simulation)
 
 - The benchmark kernel (`../benchmarks/<b>/`, unchanged) is compiled to RTL by AMD Vitis HLS 2025.2.1 [2], inside a wrapper
-  with two AXI master ports, one only for reading (`gmem_rd`) and one only for writing (`gmem_wr`): 64-byte bursts
-  (`max_*_burst_length=2` x 256 bits), 64-bit addresses, 32 outstanding reads and 32 outstanding writes ("mode B").
-  The AXI crossbar of stage 2 joins the two ports into the one port of the processor. Only the speed pragmas change between design variants; the interface is the
-  same for all.
+  with the fixed interface of every design (chosen 2026-11-09 by an interface study: the fastest of the variants
+  tried in all four tested benchmarks, and among the fastest the one with the least energy): two AXI master ports,
+  one only for reading (`gmem_rd`) and one only for writing (`gmem_wr`); 64-byte bursts (`max_*_burst_length=2` x
+  256 bits); 16 outstanding reads and 16 outstanding writes; 32-bit addresses (`config_interface -m_axi_addr64=false`);
+  the data buffers of the ports in LUT RAM (`config_interface -m_axi_buffer_impl lutram`); conservative mode off
+  (`config_interface -m_axi_conservative_mode=false`) [2]. Only the speed pragmas change between design variants;
+  the interface is the same for all.
 - The RTL is simulated with the benchmark's own test bench (C/RTL co-simulation). The memory delays of section 3 are
   inserted with the Vitis co-simulation stall feature: read latency 6 on the read-address channel, write latency 7 on
   the write-response channel, all other channels 0.
@@ -103,7 +107,12 @@ Simplifications **[assumption]**:
 Stage 1 puts the delay directly on the accelerator's port. Stage 2 simulates the real blocks between the accelerator
 and the processor, in one RTL simulation (Vivado simulator):
 
-1. **AXI Crossbar 2:1** (AMD IP, the FPGA's arbiter), acceptance and issuing 32.
+1. **No crossbar.** The read port only reads and the write port only writes, so nothing has to be arbitrated: the
+   read channels of `gmem_rd` and the write channels of `gmem_wr` are joined by wires into the one AXI port of the
+   next block; the port number is added as the top ID bit. (An AXI Crossbar was used before 2026-11-09; with 2-beat
+   transactions it accepts a new request from the same port only every 3 cycles. [quote] AMD PG059 [3]: "Each
+   arbitration also causes 2 bubble cycles, resulting in 3 cycles (minimum) between successive arbitrations by the
+   same SI slot.")
 2. **AXI Clock Converter** (AMD IP), asynchronous mode, 100 MHz to 2 GHz. Asynchronous because the ratio 1:20 is outside
    the synchronous range of the IP. [quote] AMD PG059 Table 3-12 [3], `ACLK_RATIO`: "String ("16:1"…"2:1", "1:2"…"1:16")".
 3. **AXI4 to ACE5-Lite adapter** (written in this project, combinational, **[assumption M29]**). It gives every open
@@ -142,7 +151,7 @@ Stage 2 only adds cycles to stage 1, so a design that is not faster already afte
 
 ## 7. Timing check, and why the clock converter and the adapter have cycles but no power or area in the NCF
 
-The accelerator and the crossbar (the **FPGA part**) are synthesized, placed and routed together by Vivado 2025.2.1 for
+The accelerator with its two ports joined by wires (the **FPGA part**) is synthesized, placed and routed together by Vivado 2025.2.1 for
 xc7k70tfbg676-1, with one 100 MHz clock. The design is used only if worst setup slack (WNS) >= 0 and worst hold slack
 (WHS) >= 0.
 
@@ -247,7 +256,8 @@ Limit: functional simulation has no glitches. [quote] AMD UG907 [5]: "Functional
 activity." Every FPGA power number therefore excludes glitch power.
 
 From the reports:
-- **FPGA dynamic power** = the accelerator (`dut`) + the crossbar (`u_xbar`) rows.
+- **FPGA dynamic power** = the accelerator (`dut`) row (there is no crossbar; the wires that join the two ports
+  have no logic).
 - **FPGA static power** = `P_PL_static` of the report x the largest utilization of the routed FPGA part (the highest of
   LUT %, FF %, BRAM tile %, DSP %) **[assumption M43]**. Vivado reports the static power of the whole programmable
   logic of the chip; scaling it by the used share is a modelling choice without a document.
@@ -278,7 +288,6 @@ parts, each counted where it happens:
 | part of the transfer | how it is counted | in `E_soc_low_uJ` (NCF) |
 |---|---|---|
 | the accelerator's own AXI master logic (request queues, data buffers) | inside the `dut` row of Vivado (section 8) | yes |
-| the AXI crossbar (arbiter of the read and write port) | the `u_xbar` row of Vivado (section 8) | yes |
 | L2 and DRAM accesses | per transaction, as above (column `E_mem_sniper_fork_uJ`) | yes |
 | static power of the FPGA while the data moves | FPGA scaled static × the whole time, which includes the transfer time | yes |
 | clock converter and ACE5-Lite adapter | FPGA-fabric estimate only (section 7) | no, only in `E_soc_high_uJ` |

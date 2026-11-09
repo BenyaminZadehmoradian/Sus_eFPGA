@@ -1,5 +1,12 @@
 # Why stencil3d and fft are not faster than the CPU, and what could change it
 
+> **Update 2026-11-09: stencil3d IS faster than the CPU with the fixed interface.** The analysis below was made with the
+> earlier interface (AXI crossbar, 32 outstanding, IO = 8263 cycles). It found that the data movement, not the
+> computation, was the problem; the fixed interface (no crossbar, `estimation_method_dram_case.md` §4–§5) moves the same
+> data in 4158 cycles. [calculation] V801: (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < 144.07 µs (CPU), 1.28 times
+> faster, also in the simulation of the whole path (`fpga_designs/selected_variants.csv`). For fft nothing changes:
+> its fastest design needs 169.13 µs already without any path, CPU 62.82 µs.
+
 Rules of the project: the benchmark code, the wrapper, the FPGA (xc7k70tfbg676-1) and the path to the processor are
 fixed; only the HLS directives (pragmas) of the computation may change. So only `T_compute` can change; the data
 movement (IO) and the CPU reading the result stay as they are.

@@ -9,9 +9,9 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 - **FPGA:** AMD Kintex-7 **xc7k70tfbg676-1** (28 nm, speed grade -1, package FBG676; die 5.99 x 9.68 mm = 57.98 mm²,
   AMD UG475 v1.20, Figure 4-26 [2]).
 - **Tools:** Vitis HLS and Vivado 2025.2.1; accelerator clock 100 MHz.
-- **Fixed for every design:** the data interface (two AXI master ports, one for reading and one for writing, 64-byte
-  bursts, 32 outstanding reads and 32 outstanding writes) and the C code. Only the directives of the computation change, so every design moves the same
-  data in the same AXI transactions.
+- **Fixed for every design:** the C code and the data interface, the **fixed interface (2026-11-09)**: two AXI master ports, one only for reading (`gmem_rd`) and one only for writing (`gmem_wr`), 64-byte bursts, 16 outstanding reads and 16 outstanding writes, 32-bit addresses, the ports' data buffers in LUT RAM, conservative mode off, and no AXI crossbar
+  (`../estimation_method_dram_case.md` §4, §5). Only the directives of the computation change, so every design moves
+  the same data in the same AXI transactions.
 
 ## Files
 
@@ -23,45 +23,44 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | `how_variants_are_selected.md` | the selection rule step by step, and the columns of `selected_variants.csv` |
 | `../why_stencil3d_and_fft_are_not_faster.md` | analysis: where the time of these two benchmarks goes (computation or data movement) and what could make them faster |
 
-## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, updated 2026-11-09)
+## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, fixed interface, updated 2026-11-09)
 
-Every time, power and energy here uses the data of `../../benchmarks/` (main coverage set): the CPU times
-(`../../cpu_alone/`) and every selected design marked "done" (FPGA side re-run with it, 2026-11-09). A selected design
-not yet run with this data set is marked "not run yet with the main data set" (**in progress**). A design that Vivado rejected (100 MHz timing
-not met, also after a second try with the documented high-effort directives) is replaced by the next design of the same
-rule, as the selection method says; the new picks that have not been simulated yet are marked "not run yet on this part"
-in `selected_variants.csv` (**in progress**).
+Every time, power and energy here uses the data of `../../benchmarks/` (main coverage set) and the fixed interface: the
+CPU times (`../../cpu_alone/`) and every selected design marked "done" (FPGA side run with both, 2026-11-09). With the
+fixed interface the data moves faster (no crossbar), so `IO` is smaller and the selection was redone
+(`how_variants_are_selected.md`): designs that are now selected and still running are marked "in progress (fixed
+interface, main data set)" in `selected_variants.csv`. A design that Vivado rejected (100 MHz timing not met, also after
+a second try with the documented high-effort directives, or the design does not fit) is replaced by the next design of
+the same rule, as the selection method says.
 
-| benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done (main data set) |
+| benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
 |---|---:|---:|---:|---:|---:|---:|
-| gemm | 263 | 193 | 5 | 51 | 9 | 9 |
-| gemm_blocked | 271 | 243 | 4 | 107 | 10 | 10 |
-| stencil2d | 258 | 235 | 26 | 45 | 10 | 2 (8 in progress) |
-| stencil3d | 255 | 237 | 25 | 0 | 0 | — |
+| gemm | 263 | 193 | 5 | 51 | 7 | 7 |
+| gemm_blocked | 271 | 243 | 3 | 108 | 9 | 8 (1 in progress) |
+| stencil2d | 258 | 235 | 25 | 70 | 7 | 1 (6 in progress) |
+| stencil3d | 255 | 237 | 25 | 81 | 8 | 1 (7 in progress) |
 | fft | 253 | 159 | 0 | 0 | 0 | — |
-| aes | 231 | 231 | 0 | 29 | 6 | 6 |
-| knn | 212 | 146 | 3 | 58 | 5 | 0 (in progress) |
+| aes | 231 | 231 | 0 | 31 | 5 | 5 |
+| knn | 212 | 146 | 3 | 58 | 4 | 4 |
 | viterbi | **in progress** (see below) | | | | | |
 
-- **stencil3d, fft:** no design is faster than the CPU in the everything-in-DRAM scenario (full analysis:
-  `../why_stencil3d_and_fft_are_not_faster.md`). [calculation] Fastest
-  stencil3d design that Vivado accepted (V801, 1953 cycles): (1953 + 8263) x 10 ns + 51.632 µs = 153.79 µs > CPU
-  144.07 µs. Of these 153.79 µs, the computation is only 19.53 µs; moving the data through the path (8263 cycles =
-  82.63 µs) and the CPU reading the result from DRAM (51.632 µs) take the rest. fft: the fastest design (V1114) needs
-  169.13 µs already without the path to the processor, CPU 62.82 µs.
-- **Designs marked "not run yet with the main data set"** in `selected_variants.csv` (**in progress**): stencil2d 8 (the
-  picks that replaced designs Vivado rejected) and knn 5 (its earlier runs used the earlier data set).
+- **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
+  (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
+  61.11 µs + 51.632 µs = 112.74 µs). Moving the data through the path now takes 4158 cycles instead of 8263.
+- **fft:** no design is faster than the CPU: the fastest design (V1114) needs 169.13 µs already without the path to the
+  processor, CPU 62.82 µs (`../why_stencil3d_and_fft_are_not_faster.md`).
+- **Rejected by Vivado with the fixed interface (stencil2d):** V1108 and V1109 do not fit (more LUT RAM than the
+  xc7k70t has: 24,384 and 13,824 cells needed, 13,400 available); V1019 does not meet 100 MHz (worst slack −0.768 ns
+  after the high-effort try); V117 met 100 MHz only with high effort (+0.019 ns), but the separate implementation of the
+  adapter (processor-side logic) did not finish, so its flow stopped. They are replaced by the next design of their rules.
 - **viterbi (in progress, 2026-11-09):** on this FPGA the reference design V0 did not finish in HLS within the time
   limit (1.5 h), so the checks "same interface as V0" and "same AXI transactions as V0" fail for every design. V0 alone
   is being run again, with unchanged directives and a 24 h limit; the table follows after that.
-- **knn (2026-11-09):** the search with the integer kernel of `../../benchmarks/knn/` is in `dse/knn_dse.csv`; its 5
-  selected designs are being run with the main data set (**in progress**).
-- **In progress for every benchmark (2026-11-09):** a study of the data interface (number of outstanding requests, AXI
-  crossbar or none), whose result will become the one fixed interface of every design.
-- The design-space search (`dse/`) ran with an earlier data set of the same range (not kept here). It gives only cycle
-  counts, resource estimates and correctness checks; a design's cycle count does not depend on the input values
-  (checked: the 15 selected designs run with both data sets have identical cycle counts). Every selected design is
-  re-run with the main data set before its timing, power and energy are reported.
+- The design-space search (`dse/`) ran with an earlier data set of the same range and the earlier interface (not kept
+  here). It gives only cycle counts, resource estimates and correctness checks; a design's cycle count of the
+  computation does not depend on the input values (checked: the 15 selected designs run with both data sets have
+  identical cycle counts). Every selected design is re-run with the main data set and the fixed interface before its
+  timing, power and energy are reported.
 
 ## References
 
