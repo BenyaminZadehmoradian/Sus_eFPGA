@@ -33,7 +33,7 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | column | meaning |
 |---|---|
 | `benchmark`, `part`, `variant`, `selected_O3` | as above |
-| `source` | `base flow` = the base design flow; `ncf` = the study of the smallest designs (round ncf) |
+| `source` | `data_cover` = FPGA run with the main coverage data set; `base flow (int32_full data)` = the base design flow with the earlier data set; `ncf` = the study of the smallest designs (round ncf); `buf_lutram` = the AXI read buffer in LUTRAM |
 | `n_rules_O3` | how many of the selection rules (R01–R24, R25 = smallest s) pick the design (`../fpga_designs/how_variants_are_selected.md`) |
 | `T_compute_cycles` | compute cycles of the accelerator from the design-space search |
 | `soc_cycles_100MHz` | cycles of the whole SoC run at 100 MHz (start → done, with the path to the processor) |

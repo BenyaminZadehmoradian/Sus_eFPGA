@@ -1,12 +1,14 @@
 # Sustainability of one design on the FPGA, and the implementation results of every design
 
-> **Status (2026-11-08): the result tables are not here yet.** The earlier tables were made with an FPGA power that
-> summed three separate activity files (read, compute, write phases). They were removed. Every design is being run
-> again from the start (co-simulation, path to the processor, place and route, power) with **one activity file (SAIF)
-> for the whole run, from start to done**, and no delay assumed anywhere (`../estimation_method_dram_case.md` §7, §8).
-> The tables and figures below will be added when all runs have finished.
+> **Status (2026-11-09):** the tables and figures are here. Every FPGA power result in them comes from ONE activity file
+> (SAIF) for the whole run, from start to done, with no delay assumed anywhere (`../estimation_method_dram_case.md` §7,
+> §8); results made from three per-phase files are left out. Column `source` of `implementation_results.csv` says
+> which data set the FPGA run used: `data_cover` = the main coverage data set (all selected designs that have power),
+> `base flow (int32_full data)` = the earlier data set. CPU side: the main coverage data set (`../../cpu_alone/`).
+> **In progress:** knn (power only from per-phase files so far), the stencil2d designs that replace Vivado-rejected
+> picks, viterbi.
 
-Planned content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the scenario "everything
+Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the scenario "everything
 in DRAM":
 
 | file | one row per | content |

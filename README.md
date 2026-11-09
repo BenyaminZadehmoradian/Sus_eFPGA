@@ -23,7 +23,7 @@ soc/                              system 2: CPU + FPGA
   cpu_reads_result/                 CPU reading the result from DRAM
   worked_example.md                 one design, every step and command
   hls_sources/                      HLS wrapper + test bench per benchmark
-  sustainability/                   carbon footprint + implementation/power (being regenerated with one SAIF)
+  sustainability/                   carbon footprint + implementation/power (one SAIF per run)
   why_stencil3d_and_fft_are_not_faster.md
 ```
 
@@ -34,11 +34,12 @@ soc/                              system 2: CPU + FPGA
 | CPU alone, all eight benchmarks | done |
 | FPGA designs: gemm, gemm_blocked, stencil2d, aes | done (`soc/fpga_designs/`) |
 | FPGA designs: stencil3d, fft | done; no design faster than the CPU (`soc/why_stencil3d_and_fft_are_not_faster.md`) |
-| FPGA designs: knn | **in progress**: finished, tables being added |
+| FPGA designs: knn | done (`soc/fpga_designs/dse/knn_dse.csv`); power with one activity file **in progress** |
 | FPGA designs: viterbi | **in progress**: reference design re-running (`soc/fpga_designs/README.md`) |
-| FPGA side with the main coverage data set | **in progress**: finished, tables being updated |
+| FPGA side with the main coverage data set | done for every selected design with timing + power |
+| stencil2d: designs replacing Vivado-rejected picks | **in progress** |
 | data interface (one fixed interface for all designs) | **in progress**: being evaluated |
-| sustainability | **in progress**: being regenerated (`soc/sustainability/`) |
+| sustainability | done for gemm, gemm_blocked, stencil2d, aes (+ studies); knn, viterbi **in progress** (`soc/sustainability/`) |
 
 ## References
 
