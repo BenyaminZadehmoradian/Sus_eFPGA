@@ -33,8 +33,8 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | stencil3d | 255 | 237 | 25 | 0 | 0 | — |
 | fft | 253 | 159 | 0 | 0 | 0 | — |
 | aes | 231 | 231 | 0 | 29 | 6 | 4 |
-| viterbi | not yet | | | | | |
-| knn | not yet | | | | | |
+| viterbi | **in progress** (see below) | | | | | |
+| knn | **in progress**: search finished, tables being added | | | | | |
 
 - **stencil3d, fft:** no design is faster than the CPU in the everything-in-DRAM scenario (full analysis:
   `../why_stencil3d_and_fft_are_not_faster.md`). [calculation] Fastest
@@ -48,10 +48,14 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
   V1121, aes V1215; (2) the selection now uses the -O3 CPU times (the earlier selection used -O2: gemm_blocked 1133.30 µs, stencil2d 297.80 µs,
   aes 4.37 µs; -O3: 843.28, 93.12, 5.20 µs). This changed which designs are faster than the CPU, and these designs
   have not yet gone through the simulation of the path, timing and power on this FPGA.
-- **viterbi:** on this FPGA the reference design V0 did not finish in HLS within the time limit, so the check "same
-  interface as V0" fails for every design; a further round of designs is running. The table will be added after that.
-- **knn:** the designs are being run again with the integer kernel of `../../benchmarks/knn/` (the earlier run used a
-  kernel with a floating-point division).
+- **viterbi (in progress, 2026-11-09):** on this FPGA the reference design V0 did not finish in HLS within the time
+  limit (1.5 h), so the checks "same interface as V0" and "same AXI transactions as V0" fail for every design. V0 alone
+  is being run again, with unchanged directives and a 24 h limit; the table follows after that.
+- **knn (in progress, 2026-11-09):** the search with the integer kernel of `../../benchmarks/knn/` is finished on this
+  FPGA, including the path simulation, timing and power of its selected designs; the tables are being added.
+- **In progress for every benchmark (2026-11-09):** (1) the FPGA side with the main coverage data set of
+  `../../benchmarks/` (finished, tables being updated); (2) a study of the data interface (number of outstanding
+  requests, AXI crossbar or none), whose result will become the one fixed interface of every design.
 - The DSE used the earlier data set (`../../cpu_alone/data_used/`); the cycle count of a design does not depend on the input
   values.
 

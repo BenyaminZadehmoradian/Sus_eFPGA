@@ -27,6 +27,19 @@ soc/                              system 2: CPU + FPGA
   why_stencil3d_and_fft_are_not_faster.md
 ```
 
+## Status (2026-11-09)
+
+| part | status |
+|---|---|
+| CPU alone, all eight benchmarks | done |
+| FPGA designs: gemm, gemm_blocked, stencil2d, aes | done (`soc/fpga_designs/`) |
+| FPGA designs: stencil3d, fft | done; no design faster than the CPU (`soc/why_stencil3d_and_fft_are_not_faster.md`) |
+| FPGA designs: knn | **in progress**: finished, tables being added |
+| FPGA designs: viterbi | **in progress**: reference design re-running (`soc/fpga_designs/README.md`) |
+| FPGA side with the main coverage data set | **in progress**: finished, tables being updated |
+| data interface (one fixed interface for all designs) | **in progress**: being evaluated |
+| sustainability | **in progress**: being regenerated (`soc/sustainability/`) |
+
 ## References
 
 [1] T. E. Carlson, W. Heirman, and L. Eeckhout, "Sniper: Exploring the level of abstraction for scalable and accurate parallel multi-core simulation," in *Proc. Int. Conf. High Performance Computing, Networking, Storage and Analysis (SC)*, Seattle, WA, USA, 2011, Art. no. 52.
