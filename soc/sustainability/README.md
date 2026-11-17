@@ -1,12 +1,22 @@
 # Sustainability of one design on the FPGA, and the implementation results of every design
 
-> **Status (2026-11-09):** the tables and figures here use ONLY runs with the fixed interface
+> **Status (2026-11-17):** the tables use ONLY runs with the fixed interface
 > (`../estimation_method_dram_case.md` §4, §5: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port
-> buffers in LUT RAM, conservative mode off), the data of `../../benchmarks/` (main coverage set) on both sides, and
-> FPGA power from ONE activity file (SAIF) for the whole run, from start to done, with no delay assumed anywhere
-> (§7, §8). Included: the selected designs of gemm (7), gemm_blocked (9), aes (5), knn (4), stencil2d (8),
-> stencil3d (6), and the other designs already run with the fixed interface (`implementation_results.csv`,
-> column `selected_O3` empty). **In progress:** viterbi.
+> buffers in LUT RAM, conservative mode off), FPGA power from ONE activity file (SAIF) for the whole run, from start to
+> done, with no delay assumed anywhere (§7, §8), and the plain Vivado commands (no tool directives).
+> 2026-11-17 update: 45 more designs (100 in `single_design_ncf.csv`, 169 rows in `implementation_results.csv`), every
+> earlier row unchanged: the later design rounds of gemm, gemm_blocked, aes, stencil2d (one-step neighbours, smallest-s
+> "floor" designs, aes with its byte copies unrolled) and three more benchmarks that beat the CPU: viterbi, nw and
+> spmv_ellpack. Lowest NCF_fw at α = 0.5 among designs faster than the CPU: aes V3300 0.768, gemm_blocked V3201 0.826,
+> gemm V3001 0.854, knn V266 0.889, spmv_ellpack V3001 1.004, nw V3102 1.234, stencil2d V3202 1.249, stencil3d V1120
+> 1.370, viterbi V1018 1.500. The designs of the later rounds are not picks of the selection rules (column
+> `selected_O3` empty; `../fpga_designs/selected_variants.csv` is unchanged).
+> Data: gemm, gemm_blocked, aes, knn, stencil2d, stencil3d use the main coverage set on both sides; viterbi uses it on
+> the FPGA side, its CPU run uses the full-range data set (no CPU run with the coverage set yet); nw and spmv_ellpack have
+> no coverage set: both sides use their full-range data.
+> `multi_design_ncf.csv`: with 9 benchmarks every combination of designs is too many to enumerate (about 10^8 per
+> set), so each benchmark enters the sets with its strongest designs only: the two lowest NCF_fw and the lowest NCF_ft at
+> α = 0.5 and the smallest s (2 designs per benchmark here). `min_ncf` and `min_fabric` are the optimum among these.
 
 Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the scenario "everything
 in DRAM":
@@ -73,7 +83,8 @@ is counted once.
   as 0). s_set = the largest s of the designs; time is summed; energy = the sum over the designs of (FPGA dynamic + L2 /
   DRAM energy + device static × s_set × the design's time).
 - **Policies**: `best_sustainable` = each benchmark keeps its own lowest-NCF design; `min_fabric` = the combination
-  with the smallest s_set; `min_ncf` = the combination with the lowest NCF (exhaustive search, the optimum).
+  with the smallest s_set; `min_ncf` = the combination with the lowest NCF (exhaustive search over the designs each
+  benchmark brings to the sets, see the status note above).
 
 ## References
 
