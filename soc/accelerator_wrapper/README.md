@@ -15,7 +15,6 @@ that point to `docs/report_fa.md` refer to the eFPGA-CPU project's report.
 | `gemm_blocked/` | `bbgemm_top` | `src/bbgemm_top.cpp`, `src/bbgemm_top.h` | `tb/tb_bbgemm.cpp` |
 | `stencil2d/` | `stencil2d_top` | `src/stencil2d_top.cpp`, `src/stencil2d_top.h` | `tb/tb_stencil2d.cpp` |
 | `stencil3d/` | `stencil3d_top` | `src/stencil3d_top.cpp`, `src/stencil3d_top.h` | `tb/tb_stencil3d.cpp` |
-| `fft/` | `fft_top` | `src/fft_top.cpp`, `src/fft_top.h` | `tb/tb_fft.cpp` |
 | `viterbi/` | `viterbi_top` | `src/viterbi_top.cpp`, `src/viterbi_top.h` | `tb/tb_viterbi.cpp` |
 | `knn/` | `md_top` | `src/md_top.cpp`, `src/md_top.h` | `tb/tb_md.cpp` |
 | `aes/` | `aes_top` | `src/aes_top.cpp`, `src/aes_top.h` | `tb/tb_aes.cpp` |

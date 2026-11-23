@@ -187,7 +187,6 @@ Vivado and power commands):
 | gemm_blocked | `bbgemm_top` | `src/bbgemm_top.cpp`, `tb/tb_bbgemm.cpp` | `gemm.c` | `-DGEMM_INT32` | `PASS (0 / 4096 mismatches, int32)` |
 | stencil2d | `stencil2d_top` | `src/stencil2d_top.cpp`, `tb/tb_stencil2d.cpp` | `stencil.c` | none | `PASS (0 / 8192 mismatches, int32)` |
 | stencil3d | `stencil3d_top` | `src/stencil3d_top.cpp`, `tb/tb_stencil3d.cpp` | `stencil.c` | none | `PASS (0 / 16384 mismatches, int32)` |
-| fft | `fft_top` | `src/fft_top.cpp`, `tb/tb_fft.cpp` | `fft.c` | none | `PASS (0 / 2048 mismatches, int32)` |
 | viterbi | `viterbi_top` | `src/viterbi_top.cpp`, `tb/tb_viterbi.cpp` | `viterbi.c` | none | `PASS (0 / 140 mismatches, int32)` |
 | knn | `md_top` | `src/md_top.cpp`, `tb/tb_md.cpp` | `md.c` | none | `PASS (0 / 768 mismatches, int32)` |
 | aes | `aes_top` | `src/aes_top.cpp`, `tb/tb_aes.cpp` | `aes.c` | none | `PASS (0 / 16 mismatches, uint8)` |
@@ -201,7 +200,7 @@ Also per benchmark:
 
 The memory latencies (6 and 7 cycles) are the same for every benchmark, because they depend only on the case.
 
-The quick C check of step 1 was run with the files of this repository for all eight benchmarks: all print their PASS
+The quick C check of step 1 was run with the files of this repository for every benchmark: all print their PASS
 line.
 
 ## References

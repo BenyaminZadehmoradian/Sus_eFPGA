@@ -126,7 +126,6 @@ exactly the same.
 | gemm_blocked | `gemm_blocked/gemm.c` | `-DGEMM_INT32` | `spec_gemm_blocked.h` | `gemm_blocked_cpu` | `PASS (0 / 4096 mismatches, int32)` |
 | stencil2d | `stencil2d/stencil.c` | none | `spec_stencil2d.h` | `stencil2d_cpu` | `PASS (0 / 8192 mismatches, int32)` |
 | stencil3d | `stencil3d/stencil.c` | none | `spec_stencil3d.h` | `stencil3d_cpu` | `PASS (0 / 16384 mismatches, int32)` |
-| fft | `fft/fft.c` | none | `spec_fft_strided.h` | `fft_strided_cpu` | `PASS (0 / 2048 mismatches, int32)` |
 | viterbi | `viterbi/viterbi.c` | none | `spec_viterbi.h` | `viterbi_cpu` | `PASS (0 / 140 mismatches, int32)` |
 | knn | `knn/md.c` | none | `spec_md_knn.h` | `md_knn_cpu` | `PASS (0 / 768 mismatches, int32)` |
 | aes | `aes/aes.c` | none | `spec_aes.h` | `aes_cpu` | `PASS (0 / 16 mismatches, int32)` |
@@ -143,7 +142,7 @@ cp $SUS/benchmarks/stencil2d/*.data .
 ```
 
 and then steps 3–7 with `./stencil2d_cpu`. The `-I` folder must be the benchmark's own folder, because each kernel has
-its own `support.h` / header next to it. Every one of the eight builds above was checked on the host (step 3) with the
+its own `support.h` / header next to it. Every one of the builds above was checked on the host (step 3) with the
 files of this repository: all print their PASS line.
 
 The data: these results used the main coverage set, `../benchmarks/<benchmark>/input.data` and `check.data`. For another

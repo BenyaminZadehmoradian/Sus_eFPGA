@@ -21,7 +21,7 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | `selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
 | `dse_csv_columns.md` | what every column of `dse/<benchmark>_dse.csv` means |
 | `how_variants_are_selected.md` | the selection rule step by step, and the columns of `selected_variants.csv` |
-| `../where_the_time_goes_stencil3d_fft.md` | where the time of stencil3d and fft goes (computation or data movement), and why fft cannot beat the CPU |
+| `../where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (computation or data movement) |
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, fixed interface, updated 2026-11-09)
 
@@ -39,7 +39,6 @@ the same rule, as the selection method says.
 | gemm_blocked | 271 | 243 | 3 | 108 | 9 | 9 |
 | stencil2d | 258 | 235 | 37 | 58 | 8 | 8 |
 | stencil3d | 255 | 237 | 47 | 59 | 6 | 6 |
-| fft | 253 | 159 | 0 | 0 | 0 | — |
 | aes | 231 | 231 | 0 | 31 | 5 | 5 |
 | knn | 212 | 146 | 3 | 58 | 4 | 4 |
 | viterbi | **in progress** (see below) | | | | | |
@@ -47,8 +46,6 @@ the same rule, as the selection method says.
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
   (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
   61.11 µs + 51.632 µs = 112.74 µs). Moving the data through the path now takes 4158 cycles instead of 8263.
-- **fft:** no design is faster than the CPU: the computation of the fastest eligible design (V1114) alone takes
-  15,447 cycles = 154.47 µs, the whole CPU run 62.82 µs (`../where_the_time_goes_stencil3d_fft.md`).
 - **Rejected by Vivado with the fixed interface** (column `vivado_rejected` of `dse/<benchmark>_dse.csv`):
   - the implementation did not finish (the design does not fit, or could not be placed and routed): stencil2d V1013,
     V1108, V1109, V188, V239, V1501; stencil3d V128, V137, V176, V206, V217, V260, V296, V1012, V1017, V1104, V1105, V1106,

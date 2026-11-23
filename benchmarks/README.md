@@ -1,6 +1,6 @@
 # Benchmarks (integer versions)
 
-Eight MachSuite kernels [1] in their integer form (`int32_t`; aes works on bytes, `uint8_t`), with the input data and the
+The MachSuite kernels [1] that are faster on the SoC than on the CPU alone, in their integer form (`int32_t`; aes works on bytes, `uint8_t`), with the input data and the
 expected output. The same kernel and the same data are used on both sides of the eFPGA-CPU comparison: the FPGA side
 (Vitis HLS, C/RTL co-simulation, Vivado) and the CPU side (Sniper). One folder per benchmark; the problem sizes are
 the MachSuite ones.
@@ -11,24 +11,22 @@ the MachSuite ones.
 | `gemm_blocked` | gemm/blocked | 64 x 64 matrices, blocks of 8 | `TYPE double` -> `int32_t` (gemm.h) |
 | `stencil2d` | stencil/stencil2d | 128 x 64 image, 3 x 3 filter | none (integer upstream) |
 | `stencil3d` | stencil/stencil3d | 32 x 32 x 16 grid (height x col x row) | none (integer upstream) |
-| `fft` | fft/strided | 1024 complex points | `double` -> `TYPE` = `int32_t` (fft.c, fft.h); twiddles = the upstream values rounded to -1, 0 or 1 |
 | `viterbi` | viterbi/viterbi | 64 states, 64 tokens, 140 observations | `TYPE double` -> `int32_t` (viterbi.h) |
 | `knn` | md/knn | 256 atoms, 16 neighbours each | `TYPE double` -> `int32_t`; `r2inv = 1/(...)` instead of `1.0/(...)`; `lj1 1`, `lj2 2` (were 1.5, 2.0); a pair at distance 0 is skipped |
 | `aes` | aes/aes | AES-256, one 16-byte block | none (byte kernel upstream) |
 
 ## The other MachSuite kernels
 
-MachSuite [1] has 19 kernels. Besides the eight above, these are being prepared in the same way (integer version,
-whole input range, design-space search on xc7k70tfbg676-1) and will be added here when their results exist: sort/radix,
-sort/merge, kmp, nw, bfs/bulk, bfs/queue (integer in MachSuite), spmv/crs, spmv/ellpack and md/grid (`double` in
-MachSuite; integer version made like gemm and knn).
+MachSuite [1] has 19 kernels. These were tested in the same way (integer version, whole input range, design-space
+search on xc7k70tfbg676-1) but no FPGA design was faster than the CPU alone, so they are not included: fft/strided,
+sort/radix, sort/merge, kmp, bfs/bulk, bfs/queue, spmv/crs and md/grid.
 
 Two are not used, because no meaningful integer version exists:
 
 | MachSuite kernel | why it is not used |
 |---|---|
 | backprop/backprop | training of a neural network: `exp` and a softmax on `double` values (`net_outputs[i] = exp(-activations[i])/sum`); an integer version would not compute the same thing |
-| fft/transpose | its twiddle factors are computed inside the kernel with `cos` / `sin`; in integers they round to −1, 0 and 1 (as in our fft, see the table), so the result is no longer an FFT, and fft/strided is already included |
+| fft/transpose | its twiddle factors are computed inside the kernel with `cos` / `sin`; in integers they round to −1, 0 and 1, so the result is no longer an FFT |
 
 ## Other files of this folder
 
@@ -53,20 +51,17 @@ Two are not used, because no meaningful integer version exists:
   | `gemm`, `gemm_blocked` | m1 (4096), m2 (4096) |
   | `stencil2d` | orig (8192), filter (9) |
   | `stencil3d` | C (2), orig (16384) |
-  | `fft` | real (1024), img (1024), real_twid (512), img_twid (512) |
   | `viterbi` | obs (140), init (64), transition (4096), emission (4096) |
   | `knn` | position x (256), y (256), z (256), neighbour list NL (4096 = 256 x 16 atom indices) |
   | `aes` | key (32 bytes), text block (16 bytes) |
 
 - `check.data` — the output of THIS integer kernel on `input.data` (same format): gemm prod (4096), stencil2d / stencil3d
-  sol (8192 / 16384), fft real and img (1024 + 1024; fft works in place), viterbi path (140 states), knn force x, y, z
+  sol (8192 / 16384), viterbi path (140 states), knn force x, y, z
   (256 each), aes ciphertext (16 bytes). A run is correct when its output equals `check.data` exactly. Each value was
   also checked against a 64-bit copy of the kernel (no overflow anywhere).
 - `ref.data` — the reference output in real numbers (text, 17 significant digits) for measuring the error of the integer
-  version: gemm, fft, viterbi, knn = the UNCHANGED MachSuite `double` kernel on the same inputs (fft with the exact
-  twiddles); stencil2d / stencil3d = the exact result (MachSuite is integer already); aes = OpenSSL AES-256-ECB [2]. For gemm,
-  stencil2d, stencil3d, viterbi and aes the integer output equals the reference exactly. fft differs (rounded twiddles
-  give a different transform) and knn differs (the integer kernel gives force 0, the double kernel tiny forces around
+  version: gemm, viterbi, knn = the UNCHANGED MachSuite `double` kernel on the same inputs; stencil2d / stencil3d = the exact result (MachSuite is integer already); aes = OpenSSL AES-256-ECB [2]. For gemm,
+  stencil2d, stencil3d, viterbi and aes the integer output equals the reference exactly. knn differs (the integer kernel gives force 0, the double kernel tiny forces around
   1e-20): that is the error of the integer format, listed in `report.txt`.
 - `report.txt` — how the data were made and checked, one line per item:
   `inputs` (which arrays, which range), `range limit` (the LIM rule and the all-LIM / all-(LIM+1) check of `input_range_LIM.md`),

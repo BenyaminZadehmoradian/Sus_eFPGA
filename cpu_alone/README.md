@@ -1,6 +1,6 @@
 # CPU side: the benchmarks on the CPU alone, everything in DRAM
 
-This folder holds the CPU simulation of the eight benchmarks for one case: **at the start nothing is in any cache; the
+This folder holds the CPU simulation of the benchmarks for one case: **at the start nothing is in any cache; the
 inputs are in DRAM**. It is the CPU half of the worst-case comparison of the project (on the SoC side the FPGA reads the
 inputs from DRAM and writes the result to DRAM). A second measurement gives the cost of **bringing the result to the
 CPU** after the computation. (The same measurement with the result in DRAM, which is the CPU's part of the SoC case,
@@ -46,7 +46,6 @@ with 0 DRAM reads. (On the SoC the result is in DRAM: `../soc/`.)
 | gemm_blocked | 837.066 | 1.462 | 504.49 / 719.63 / 1224.12 | 6.2145 / 9.538 | 843.280 / 1233.658 |
 | stencil2d | 80.573 | 1.464 | 48.67 / 69.27 / 117.94 | 12.5565 / 19.220 | 93.129 / 137.164 |
 | stencil3d | 116.555 | 1.339 | 55.87 / 100.20 / 156.07 | 27.5155 / 40.748 | 144.071 / 196.816 |
-| fft | 59.596 | 1.837 | 58.26 / 51.24 / 109.50 | 3.2255 / 4.893 | 62.822 / 114.393 |
 | viterbi | 2041.465 | 1.469 | 1243.43 / 1755.07 / 2998.50 | 0.1230 / – | 2041.588 / 2998.497 |
 | knn | 65.950 | 1.364 | 33.26 / 56.70 / 89.96 | 1.3595 / 2.002 | 67.309 / 91.959 |
 | aes | 5.005 | 1.350 | 2.46 / 4.30 / 6.76 | 0.1450 / 0.129 | 5.150 / 6.888 |

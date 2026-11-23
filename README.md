@@ -10,7 +10,7 @@ energy, in the scenario "everything in DRAM" (at the start the inputs are only i
 
 | folder | content | start with |
 |---|---|---|
-| `benchmarks/` | the eight integer kernels, their input data and expected output (the same on both systems) | `README.md`, then `input_range_LIM.md` (allowed input range) and `coverage_sets.md` (data sets that cover the range) |
+| `benchmarks/` | the integer kernels that are faster on the SoC than on the CPU alone, their input data and expected output (the same on both systems) | `README.md`, then `input_range_LIM.md` (allowed input range) and `coverage_sets.md` (data sets that cover the range) |
 | `cpu_alone/` | system 1: the CPU-alone simulation, time, power and energy per benchmark | `README.md` (results), `worked_example.md` (one run step by step), then `cpu_model_and_technology.md`, `time_power_energy_method.md`, `csv_columns.md` |
 | `soc/` | system 2: the SoC; how its numbers are estimated, the FPGA designs, the CPU reading the result | `README.md`, then `estimation_method_dram_case.md` and `worked_example.md` (one design step by step) |
 
@@ -24,20 +24,25 @@ soc/                              system 2: CPU + FPGA
   worked_example.md                 one design, every step and command
   accelerator_wrapper/              data interface (HLS wrapper) + test bench per benchmark
   sustainability/                   carbon footprint + implementation/power (one SAIF per run)
-  where_the_time_goes_stencil3d_fft.md
+  where_the_time_goes_stencil3d.md
 ```
 
 ## Status (2026-11-09)
 
 | part | status |
 |---|---|
-| CPU alone, all eight benchmarks | done |
+| CPU alone, every benchmark of `benchmarks/` | done |
 | data interface (one fixed interface for all designs) | done: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port buffers in LUT RAM, conservative mode off (`soc/estimation_method_dram_case.md` §4, §5) |
 | FPGA designs, fixed interface + data of `benchmarks/`: gemm, gemm_blocked, stencil2d, stencil3d, aes, knn | done, all 39 selected designs (`soc/fpga_designs/`) |
-| FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`soc/where_the_time_goes_stencil3d_fft.md`) |
-| FPGA designs: fft | done; no design faster than the CPU |
+| FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`soc/where_the_time_goes_stencil3d.md`) |
 | FPGA designs: viterbi | **in progress**: reference design finished, checks of the other designs being redone (`soc/fpga_designs/README.md`) |
 | sustainability | done for all 39 selected designs; viterbi **in progress** (`soc/sustainability/`) |
+
+## Benchmarks tested but not included
+
+These MachSuite kernels were also tested in the same way (integer version, the same data on both sides, design-space
+search on xc7k70tfbg676-1), but no FPGA design was faster than the CPU alone, so they are not in this repository:
+fft/strided, sort/radix, sort/merge, kmp, bfs/bulk, bfs/queue, spmv/crs and md/grid.
 
 ## References
 

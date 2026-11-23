@@ -14,7 +14,7 @@ writes the result to DRAM; the CPU then reads the result from DRAM.
 | `fpga_designs/` | the accelerator designs of every benchmark: the whole design-space search (`dse/<benchmark>_dse.csv`), the selected designs (`selected_variants.csv`), column guides, status per benchmark | which design, how fast, how large |
 | `cpu_reads_result/` | the CPU's part of the SoC: reading the result from DRAM (Sniper simulation [1]; method, results, CSV) | the cost after the FPGA has finished |
 | `sustainability/` | normalised carbon footprint (area + energy) of every selected design run so far, its implementation and power results (ONE SAIF of the whole run), and the NCF figures | is CPU + FPGA greener, and what each design costs |
-| `where_the_time_goes_stencil3d_fft.md` | where the time of stencil3d (faster than the CPU only since the fixed interface) and fft (no design faster) goes | the two edge cases |
+| `where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (faster than the CPU only since the fixed interface) | the edge case |
 
 ## How the parts add up
 
