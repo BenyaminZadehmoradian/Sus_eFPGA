@@ -20,9 +20,11 @@ is in `../soc/`.)
 | `time_power_energy_method.md` | how time, power and energy are computed (McPAT, DRAM model) |
 | `csv_columns.md` | every column of the CSV files |
 
-The CPU runs use the main coverage data set of each benchmark, `../benchmarks/<benchmark>/input.data` and
+The CPU runs use the main coverage data set of each benchmark (nw and spmv_ellpack: their full-range data set, they
+have no coverage sets; `../benchmarks/README.md`), `../benchmarks/<benchmark>/input.data` and
 `check.data` (no value repeated inside the set, `±LIM` included; `../benchmarks/coverage_sets.md`). Every row of the CSV
-files names them in `data_files` (`variants/int32_cover/set_0/...` in the project repository) and gives their sha1 in
+files names them in `data_files` (`variants/int32_cover/set_0/...` or, for nw and spmv_ellpack, `variants/int32_full/...` in
+the project repository) and gives their sha1 in
 `cpu_dram_case_all_columns.csv` (`data_sha1`), which equals the files of `../benchmarks/`.
 
 ## The two measurements
@@ -49,6 +51,8 @@ with 0 DRAM reads. (On the SoC the result is in DRAM: `../soc/`.)
 | viterbi | 2041.465 | 1.469 | 1243.43 / 1755.07 / 2998.50 | 0.1230 / – | 2041.588 / 2998.497 |
 | knn | 65.950 | 1.364 | 33.26 / 56.70 / 89.96 | 1.3595 / 2.002 | 67.309 / 91.959 |
 | aes | 5.005 | 1.350 | 2.46 / 4.30 / 6.76 | 0.1450 / 0.129 | 5.150 / 6.888 |
+| nw | 163.871 | 1.592 | 120.00 / 140.88 / 260.88 | 0.3460 / 0.533 | 164.217 / 261.413 |
+| spmv_ellpack | 36.052 | 1.201 | 12.30 / 30.99 / 43.29 | 0.8160 / 1.290 | 36.868 / 44.583 |
 
 The -O2 rows are in the CSV files (column `opt`).
 

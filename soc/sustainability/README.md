@@ -9,10 +9,13 @@
 > "floor" designs, aes with its byte copies unrolled) and three more benchmarks that beat the CPU: viterbi, nw and
 > spmv_ellpack. Lowest NCF_fw at α = 0.5 among designs faster than the CPU: aes V3300 0.768, gemm_blocked V3201 0.826,
 > gemm V3001 0.854, knn V266 0.889, spmv_ellpack V3001 1.004, nw V3102 1.234, stencil2d V3202 1.249, stencil3d V1120
-> 1.370, viterbi V1018 1.500. The designs of the later rounds are not picks of the selection rules (column
-> `selected_O3` empty; `../fpga_designs/selected_variants.csv` is unchanged).
+> 1.370, viterbi V1018 1.500. The designs of the later rounds of gemm, gemm_blocked, aes and stencil2d
+> are not picks of the selection rules (column `selected_O3` empty). 2026-11-23: nw and spmv_ellpack were added to
+> `../fpga_designs/` (search tables + selected designs), so their selected designs that are done (nw V3102, V3113;
+> spmv_ellpack V100, V3001) now have `selected_O3` = yes; no number changed. viterbi designs were chosen by hand
+> (`../fpga_designs/README.md`).
 > Data: gemm, gemm_blocked, aes, knn, stencil2d, stencil3d use the main coverage set on both sides; viterbi uses it on
-> the FPGA side, its CPU run uses the full-range data set (no CPU run with the coverage set yet); nw and spmv_ellpack have
+> both sides too (its CPU run with the coverage set, 2041.465 µs, is the one used here); nw and spmv_ellpack have
 > no coverage set: both sides use their full-range data.
 > `multi_design_ncf.csv`: with 9 benchmarks every combination of designs is too many to enumerate (about 10^8 per
 > set), so each benchmark enters the sets with its strongest designs only: the two lowest NCF_fw and the lowest NCF_ft at

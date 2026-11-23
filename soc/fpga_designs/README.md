@@ -41,7 +41,9 @@ the same rule, as the selection method says.
 | stencil3d | 255 | 237 | 47 | 59 | 6 | 6 |
 | aes | 231 | 231 | 0 | 31 | 5 | 5 |
 | knn | 212 | 146 | 3 | 58 | 4 | 4 |
-| viterbi | **in progress** (see below) | | | | | |
+| viterbi | 270 | 0 (see below) | 0 | 0 | 0 | — (4 designs chosen by hand, done; see below) |
+| nw | 222 | 222 | 25 | 4 | 2 | 2 |
+| spmv_ellpack | 249 | 200 | 4 | 55 | 6 | 2 |
 
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
   (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
@@ -58,10 +60,20 @@ the same rule, as the selection method says.
     did not finish, so their flow stopped.
 
   Each is replaced by the next design of its rules; to save rounds, the next designs were run at the same time.
-- **viterbi (in progress, 2026-11-09):** on this FPGA the reference design V0 did not finish in HLS within the first
-  time limit (1.5 h), so the checks "same interface as V0" and "same AXI transactions as V0" failed for every design.
-  V0 was run again with unchanged directives and a 24 h limit: it finished (about 4 h 40 min) and its output is correct.
-  The checks of the other designs against it are being redone; the table follows after that.
+- **viterbi:** on this FPGA the reference design V0 did not finish in HLS within the time limit of the search, so the
+  checks "same interface as V0" and "same AXI transactions as V0" failed for every design and `dse/viterbi_dse.csv` has
+  no eligible design (V0 was later run alone with a 24 h limit: it finished, about 4 h 40 min, and its output is correct;
+  the table was not rebuilt against it). The selection rules therefore pick nothing. Four designs with a correct output
+  that fit the FPGA and are faster than the CPU in their co-simulation, V1011, V1013, V1016 and V1018, were chosen by
+  hand and run with the fixed interface: all four meet 100 MHz and are faster than the CPU alone (V1011: 967.03 µs
+  against 2041.59 µs). Their timing, power and energy are in `../sustainability/implementation_results.csv`.
+- **nw and spmv_ellpack** (added 2026-11-23): their searches have the round `space_int32` (MachSuite's pragmas + our own,
+  201 designs) and one more round each, `extra_int32_tim` (nw: the timing-safe variants of the fastest structure) and
+  `extra_int32_nbr` (spmv_ellpack: one-step neighbours of the designs with the smallest FPGA share). Their data are the
+  full-range data sets of `../../benchmarks/` on both sides, with the fixed interface. nw: the rules first picked V3100,
+  which Vivado rejected (100 MHz not met, worst slack −0.388 ns), and the next design of its rules, V3113, is done.
+  spmv_ellpack: V3000, V3002, V3005 and V3040 are selected but were not implemented on this FPGA ("not run yet on this
+  part" in `selected_variants.csv`).
 - The design-space search (`dse/`) ran with an earlier data set of the same range and the earlier interface (not kept
   here). It gives only cycle counts, resource estimates and correctness checks; a design's cycle count of the
   computation does not depend on the input values (checked: the 15 selected designs run with both data sets have

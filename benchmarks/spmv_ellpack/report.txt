@@ -1,0 +1,7 @@
+spmv/ellpack int32 full-range data (variants/int32_full/gen_data.c)
+inputs                       nzval (the 1666 real slots), vec: every integer in [-14654, 14654], exactly uniform (MachSuite PRNG, seed 1); padding slots 0; cols: upstream input.data (494-bus matrix, L 10)
+range limit                  R * LIM^2 <= INT32_MAX, R = longest row = 10; all-LIM input: max |intermediate| 2147397160 <= 2147483647, all-(LIM+1): 2147690250 > INT32_MAX
+rejected raw draws           0
+largest |intermediate| seen  449066930; output range [-449066930, 383896256]
+check.data                   int32 kernel output == int64 copy of the kernel (no overflow)
+int32 vs ref.data (double)   n 494, not equal 0, max abs err 0.000e+00, max |ref| 4.49067e+08, err/max|ref| 0.000e+00, rel L2 0.000e+00

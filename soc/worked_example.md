@@ -190,6 +190,8 @@ Vivado and power commands):
 | viterbi | `viterbi_top` | `src/viterbi_top.cpp`, `tb/tb_viterbi.cpp` | `viterbi.c` | none | `PASS (0 / 140 mismatches, int32)` |
 | knn | `md_top` | `src/md_top.cpp`, `tb/tb_md.cpp` | `md.c` | none | `PASS (0 / 768 mismatches, int32)` |
 | aes | `aes_top` | `src/aes_top.cpp`, `tb/tb_aes.cpp` | `aes.c` | none | `PASS (0 / 16 mismatches, uint8)` |
+| nw | `nw_top` | `src/nw_top.cpp`, `tb/tb_nw.cpp` | `nw.c` | none | `PASS (0 / 512 mismatches, char)` |
+| spmv_ellpack | `spmv_ellpack_top` | `src/spmv_ellpack_top.cpp`, `tb/tb_spmv_ellpack.cpp` | `spmv.c` | none | `PASS (0 / 494 mismatches, int32)` |
 
 Also per benchmark:
 - the `-I` folders: `../benchmarks/<folder>` and `accelerator_wrapper/<folder>/src`;

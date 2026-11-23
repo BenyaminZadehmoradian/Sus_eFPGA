@@ -15,6 +15,8 @@ range is as large as possible ("tight") and still safe.
 | `viterbi` | init, transition, emission | path cost after 140 steps (only additions): 280 LIM | 7,669,584 | 2,147,483,520 / 2,147,483,800 |
 | `knn` | x, y, z | squared distance of two opposite corners: 12 LIM² | 13,377 | 2,147,329,548 / 2,147,650,608 |
 | `aes` | key, text | bytes, no arithmetic overflow possible | 0 .. 255 | — |
+| `nw` | SEQA, SEQB | characters, compared for equality only; scores \|M\| <= 256 | {a, c, g, t} | — |
+| `spmv_ellpack` | nzval, vec | sum of the products of the longest row (10 slots): 10 LIM² | 14,654 | 2,147,397,160 / 2,147,690,250 |
 
 Values that are constants of the problem are NOT replaced by random values and are not part of the range: the stencil3d
 coefficients `C = {6, -1}` (3-D Laplacian). The viterbi observations are token numbers, so their range is simply all tokens, `[0, 63]`; the knn neighbour

@@ -14,6 +14,8 @@ the MachSuite ones.
 | `viterbi` | viterbi/viterbi | 64 states, 64 tokens, 140 observations | `TYPE double` -> `int32_t` (viterbi.h) |
 | `knn` | md/knn | 256 atoms, 16 neighbours each | `TYPE double` -> `int32_t`; `r2inv = 1/(...)` instead of `1.0/(...)`; `lj1 1`, `lj2 2` (were 1.5, 2.0); a pair at distance 0 is skipped |
 | `aes` | aes/aes | AES-256, one 16-byte block | none (byte kernel upstream) |
+| `nw` | nw/nw | two DNA sequences of 128 characters (Needleman-Wunsch alignment, 129 x 129 score matrix) | none (char + int upstream) |
+| `spmv_ellpack` | spmv/ellpack | 494 x 494 sparse matrix (IEEE 494-bus), 10 slots per row, 1666 nonzeros | `TYPE double` -> `int32_t` (spmv.h) |
 
 ## The other MachSuite kernels
 
@@ -27,6 +29,11 @@ Two are not used, because no meaningful integer version exists:
 |---|---|
 | backprop/backprop | training of a neural network: `exp` and a softmax on `double` values (`net_outputs[i] = exp(-activations[i])/sum`); an integer version would not compute the same thing |
 | fft/transpose | its twiddle factors are computed inside the kernel with `cos` / `sin`; in integers they round to −1, 0 and 1, so the result is no longer an FFT |
+
+**nw and spmv_ellpack** have no coverage sets: their `input.data` / `check.data` are the full-range data set (every
+value of the allowed range equally likely, drawn independently, MachSuite PRNG seed 1), the same data on both sides
+(CPU and FPGA). For nw the "range" is the alphabet {a, c, g, t} of MachSuite's `generate.c`; spmv_ellpack keeps the
+upstream matrix structure (`cols`) and draws `nzval` and `vec` in `[-LIM, LIM]` (`input_range_LIM.md`).
 
 ## Other files of this folder
 
@@ -54,14 +61,18 @@ Two are not used, because no meaningful integer version exists:
   | `viterbi` | obs (140), init (64), transition (4096), emission (4096) |
   | `knn` | position x (256), y (256), z (256), neighbour list NL (4096 = 256 x 16 atom indices) |
   | `aes` | key (32 bytes), text block (16 bytes) |
+  | `nw` | SEQA (one line of 128 characters), SEQB (one line of 128 characters) |
+  | `spmv_ellpack` | nzval (4940 = 494 x 10 slots, padding slots 0), cols (4940 column indices, the upstream matrix), vec (494) |
 
 - `check.data` — the output of THIS integer kernel on `input.data` (same format): gemm prod (4096), stencil2d / stencil3d
   sol (8192 / 16384), viterbi path (140 states), knn force x, y, z
-  (256 each), aes ciphertext (16 bytes). A run is correct when its output equals `check.data` exactly. Each value was
+  (256 each), aes ciphertext (16 bytes), nw alignedA and alignedB (one line of 256 characters each; `check_u8.data` = the
+  same characters as 512 numbers, read by the check of the FPGA output), spmv_ellpack out (494). A run is correct when its output equals `check.data` exactly. Each value was
   also checked against a 64-bit copy of the kernel (no overflow anywhere).
 - `ref.data` — the reference output in real numbers (text, 17 significant digits) for measuring the error of the integer
-  version: gemm, viterbi, knn = the UNCHANGED MachSuite `double` kernel on the same inputs; stencil2d / stencil3d = the exact result (MachSuite is integer already); aes = OpenSSL AES-256-ECB [2]. For gemm,
-  stencil2d, stencil3d, viterbi and aes the integer output equals the reference exactly. knn differs (the integer kernel gives force 0, the double kernel tiny forces around
+  version: gemm, viterbi, knn = the UNCHANGED MachSuite `double` kernel on the same inputs; stencil2d / stencil3d = the exact result (MachSuite is integer already); spmv_ellpack = the UNCHANGED MachSuite `double`
+  kernel; nw = an independent textbook Needleman-Wunsch (in `gen_data.c`); aes = OpenSSL AES-256-ECB [2]. For gemm,
+  stencil2d, stencil3d, viterbi, aes, nw and spmv_ellpack the integer output equals the reference exactly. knn differs (the integer kernel gives force 0, the double kernel tiny forces around
   1e-20): that is the error of the integer format, listed in `report.txt`.
 - `report.txt` — how the data were made and checked, one line per item:
   `inputs` (which arrays, which range), `range limit` (the LIM rule and the all-LIM / all-(LIM+1) check of `input_range_LIM.md`),

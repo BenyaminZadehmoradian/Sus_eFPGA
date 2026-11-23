@@ -1,0 +1,10 @@
+nw integer full-range data (variants/int32_full/gen_data.c)
+inputs                       SEQA (128 chars), SEQB (128 chars) over the alphabet of MachSuite generate.c {a, c, g, t}; exactly uniform (MachSuite PRNG, seed 1)
+range limit                  chars compared for equality only; int scores |M| <= 256: no overflow
+counts a/c/g/t               SEQA 40/31/28/29, SEQB 38/32/28/30
+rejected raw draws           0
+upstream data                kernel output == machsuite/check.data
+check.data                   alignedA, alignedB of the unchanged machsuite/nw.c
+alignment                    score 5, traceback steps 155 (kernel trip count of 'trace': data dependent, 128..256)
+traceback reaches row 0 with a_idx > 0 (kernel ptr row 0 never written): no
+kernel vs ref.data            n 512, not equal 0 (ref.data = textbook Needleman-Wunsch, gen_data.c)

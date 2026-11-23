@@ -18,6 +18,8 @@ that point to `docs/report_fa.md` refer to the eFPGA-CPU project's report.
 | `viterbi/` | `viterbi_top` | `src/viterbi_top.cpp`, `src/viterbi_top.h` | `tb/tb_viterbi.cpp` |
 | `knn/` | `md_top` | `src/md_top.cpp`, `src/md_top.h` | `tb/tb_md.cpp` |
 | `aes/` | `aes_top` | `src/aes_top.cpp`, `src/aes_top.h` | `tb/tb_aes.cpp` |
+| `nw/` | `nw_top` | `src/nw_top.cpp`, `src/nw_top.h` | `tb/tb_nw.cpp` |
+| `spmv_ellpack/` | `spmv_ellpack_top` | `src/spmv_ellpack_top.cpp`, `src/spmv_ellpack_top.h` | `tb/tb_spmv_ellpack.cpp` |
 
 `stall_R-U__W-full-EM-dw.json` = the memory latencies of the case "everything in DRAM" for the Vitis HLS
 co-simulation (`cosim_design -user_stall`): read 6 cycles (`gmem_rd rd`), write 7 cycles (`gmem_wr wr`), every other

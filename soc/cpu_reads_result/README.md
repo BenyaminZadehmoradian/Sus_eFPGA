@@ -30,8 +30,10 @@ several line reads in flight.
 | viterbi | 140 bytes | 0.228 | 4 | 1.389 | 0.12 / 0.20 / 0.32 |
 | knn | 3 x 256 words | 3.606 | 52 | 1.139 | 1.01 / 3.10 / 4.11 |
 | aes | 16 bytes | 0.145 | 1 | 0.896 | 0.01 / 0.12 / 0.13 |
+| nw | 2 x 256 bytes | 0.661 | 10 | 1.107 | 0.16 / 0.57 / 0.73 |
+| spmv_ellpack | 494 words | 1.709 | 33 | 1.236 | 0.64 / 1.47 / 2.11 |
 
-The data are those of `../../benchmarks/<benchmark>/` (main coverage set, the same as `../../cpu_alone/`); every row
+The data are those of `../../benchmarks/<benchmark>/` (main coverage set; nw and spmv_ellpack: full-range set; the same as `../../cpu_alone/`); every row
 names them in `data_files` and gives their sha1 in `cpu_reads_result_all_columns.csv` (`data_sha1`).
 
 ## References

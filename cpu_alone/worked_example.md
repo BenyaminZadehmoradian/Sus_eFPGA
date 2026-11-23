@@ -129,6 +129,8 @@ exactly the same.
 | viterbi | `viterbi/viterbi.c` | none | `spec_viterbi.h` | `viterbi_cpu` | `PASS (0 / 140 mismatches, int32)` |
 | knn | `knn/md.c` | none | `spec_md_knn.h` | `md_knn_cpu` | `PASS (0 / 768 mismatches, int32)` |
 | aes | `aes/aes.c` | none | `spec_aes.h` | `aes_cpu` | `PASS (0 / 16 mismatches, int32)` |
+| nw | `nw/nw.c` | none | `spec_nw.h` | `nw_cpu` | `PASS (0 / 512 mismatches, int32)` |
+| spmv_ellpack | `spmv_ellpack/spmv.c` | none | `spec_spmv_ellpack.h` | `spmv_ellpack_cpu` | `PASS (0 / 494 mismatches, int32)` |
 
 So, for example, stencil2d:
 
