@@ -14,6 +14,13 @@
 > `../fpga_designs/` (search tables + selected designs), so their selected designs that are done (nw V3102, V3113;
 > spmv_ellpack V100, V3001) now have `selected_O3` = yes; no number changed. viterbi designs were chosen by hand
 > (`../fpga_designs/README.md`).
+> 2026-11-25 update: 11 more rows (330 in `single_design_ncf.csv` = 110 designs x 3 α, 180 rows in
+> `implementation_results.csv`), every earlier number unchanged: spmv_ellpack V3000, V3002, V3005, V3040 (selected, now
+> implemented), gemm_blocked V3022, V3030 and spmv_ellpack V3700, V3701, V3703, V3712 (later rounds), and stencil2d V2111
+> (rejected: 100 MHz not met). New lowest NCF_fw for spmv_ellpack: V3700 0.955 (s = LUT 11.40 %, 2 % faster than the CPU
+> end to end: 36.13 µs against 36.87 µs). Vivado settings are the default ones for every design; nw V3700 met 100 MHz
+> only with the high-effort directives, so it is left out (`../fpga_designs/README.md`). Columns `T_compute_cycles` and
+> `n_rules_O3` are now filled for nw, spmv_ellpack and viterbi too (from `../fpga_designs/`).
 > Data: gemm, gemm_blocked, aes, knn, stencil2d, stencil3d use the main coverage set on both sides; viterbi uses it on
 > both sides too (its CPU run with the coverage set, 2041.465 µs, is the one used here); nw and spmv_ellpack have
 > no coverage set: both sides use their full-range data.

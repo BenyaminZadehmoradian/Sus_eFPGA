@@ -46,10 +46,10 @@ says `effort high`, and their slack is the one of that second try).
 | stencil2d | 258 | 235 | 37 | 58 | 8 | 8 |
 | stencil3d | 255 | 237 | 47 | 59 | 6 | 6 |
 | aes | 231 | 231 | 0 | 31 | 5 | 5 |
-| knn | 212 | 146 | 3 | 58 | 4 | 4 |
-| viterbi | 270 | 0 (see below) | 0 | 0 | 0 | — (4 designs chosen by hand, done; see below) |
-| nw | 222 | 222 | 25 | 4 | 2 | 2 |
-| spmv_ellpack | 249 | 200 | 4 | 55 | 6 | 2 |
+| knn | 254 | 181 | 3 | 92 | 4 | 4 |
+| viterbi | 335 | 54 (round `extra_int32_k82` only, see below) | 0 | 50 | 0 | — (4 designs chosen by hand, done; see below) |
+| nw | 266 | 264 | 27 | 41 | 2 | 2 |
+| spmv_ellpack | 295 | 239 | 4 | 94 | 6 | 6 |
 
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
   (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
@@ -78,8 +78,15 @@ says `effort high`, and their slack is the one of that second try).
   `extra_int32_nbr` (spmv_ellpack: one-step neighbours of the designs with the smallest FPGA share). Their data are the
   full-range data sets of `../../benchmarks/` on both sides, with the fixed interface. nw: the rules first picked V3100,
   which Vivado rejected (100 MHz not met, worst slack −0.388 ns), and the next design of its rules, V3113, is done.
-  spmv_ellpack: V3000, V3002, V3005 and V3040 are selected but were not implemented on this FPGA ("not run yet on this
-  part" in `selected_variants.csv`).
+  spmv_ellpack: V3000, V3002, V3005 and V3040 are selected; they were implemented on 2026-11-24 (all meet 100 MHz with
+  the default settings, done).
+- **Round `extra_int32_k82`** (added 2026-11-25, nw, spmv_ellpack, knn, viterbi): one-step neighbours of the designs with
+  the lowest NCF, a few hand variants (nw: storage of `ptr` and `M`, unroll of `trace`; viterbi: loop `L_backtrack` not
+  pipelined), and for viterbi the reference V0 and 29 earlier designs run again in the same round, so in this round the
+  checks against V0 are valid for viterbi too. The selection rules were not run again on these rows (column `selected`
+  empty); the counts in the table above include them. Designs of this round that were implemented: spmv_ellpack V3700 (lowest
+  NCF of spmv_ellpack, 0.955 at α = 0.5), V3701, V3703, V3712; nw V3700 met 100 MHz only with the high-effort directives
+  (worst slack with the default settings −0.042 ns), so it is rejected here; nw V3704 does not fit (LUT RAM).
 - The design-space search (`dse/`) ran with an earlier data set of the same range and the earlier interface (not kept
   here). It gives only cycle counts, resource estimates and correctness checks; a design's cycle count of the
   computation does not depend on the input values (checked: the 15 selected designs run with both data sets have

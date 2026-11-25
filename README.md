@@ -27,7 +27,7 @@ soc/                              system 2: CPU + FPGA
   where_the_time_goes_stencil3d.md
 ```
 
-## Status (2026-11-23)
+## Status (2026-11-25)
 
 Benchmarks (all faster on the SoC than on the CPU alone): gemm, gemm_blocked, stencil2d, stencil3d, viterbi, knn, aes,
 nw and spmv_ellpack.
@@ -40,7 +40,7 @@ nw and spmv_ellpack.
 | FPGA designs, fixed interface + data of `benchmarks/`: gemm, gemm_blocked, stencil2d, stencil3d, aes, knn | done, all 39 selected designs (`soc/fpga_designs/`) |
 | FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`soc/where_the_time_goes_stencil3d.md`) |
 | FPGA designs: viterbi | done: 4 designs chosen by hand (the search table has no eligible design, `soc/fpga_designs/README.md`), all faster than the CPU |
-| FPGA designs: nw, spmv_ellpack | done for 4 of their 8 selected designs; spmv_ellpack V3000, V3002, V3005, V3040 not implemented (`soc/fpga_designs/README.md`) |
+| FPGA designs: nw, spmv_ellpack | done, all 8 selected designs, plus the later round `extra_int32_k82` (`soc/fpga_designs/README.md`) |
 | sustainability | done for every implemented design of the nine benchmarks (`soc/sustainability/`) |
 
 ## Benchmarks tested but not included
