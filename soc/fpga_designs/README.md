@@ -29,9 +29,15 @@ Every time, power and energy here uses the data of `../../benchmarks/` (main cov
 CPU times (`../../cpu_alone/`) and every selected design marked "done" (FPGA side run with both, 2026-11-09). With the
 fixed interface the data moves faster (no crossbar), so `IO` is smaller and the selection was redone
 (`how_variants_are_selected.md`): designs that are now selected and still running are marked "in progress (fixed
-interface, main data set)" in `selected_variants.csv`. A design that Vivado rejected (100 MHz timing not met, also after
-a second try with the documented high-effort directives, or the design does not fit) is replaced by the next design of
+interface, main data set)" in `selected_variants.csv`. A design that Vivado rejected (100 MHz timing not met, or the design does not fit) is replaced by the next design of
 the same rule, as the selection method says.
+
+Vivado settings are fixed and default for every design: `synth_design -mode out_of_context`, then `opt_design`,
+`place_design` and `route_design` with no directive or option. Every time, resource, power and energy number in this
+repository comes from that default run (column `pt_effort` = `effort default` in `../sustainability/implementation_results.csv`).
+Some designs that missed 100 MHz with the default settings were tried once more with documented high-effort directives;
+none of them met timing in that try either, so they stay rejected and no reported number depends on it (their `pt_effort`
+says `effort high`, and their slack is the one of that second try).
 
 | benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
 |---|---:|---:|---:|---:|---:|---:|

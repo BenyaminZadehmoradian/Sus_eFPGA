@@ -35,6 +35,7 @@ nw and spmv_ellpack.
 | part | status |
 |---|---|
 | CPU alone, every benchmark of `benchmarks/` | done |
+| Vivado synthesis and implementation settings | fixed and default for every design in this repository: `synth_design -mode out_of_context`, `opt_design`, `place_design`, `route_design` with no directive or option (`soc/fpga_designs/README.md`) |
 | data interface (one fixed interface for all designs) | done: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port buffers in LUT RAM, conservative mode off (`soc/estimation_method_dram_case.md` §4, §5) |
 | FPGA designs, fixed interface + data of `benchmarks/`: gemm, gemm_blocked, stencil2d, stencil3d, aes, knn | done, all 39 selected designs (`soc/fpga_designs/`) |
 | FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`soc/where_the_time_goes_stencil3d.md`) |
