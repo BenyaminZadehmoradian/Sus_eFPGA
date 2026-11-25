@@ -41,15 +41,15 @@ says `effort high`, and their slack is the one of that second try).
 
 | benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
 |---|---:|---:|---:|---:|---:|---:|
-| gemm | 263 | 193 | 5 | 51 | 7 | 7 |
-| gemm_blocked | 271 | 243 | 3 | 108 | 9 | 9 |
-| stencil2d | 258 | 235 | 37 | 58 | 8 | 8 |
-| stencil3d | 255 | 237 | 47 | 59 | 6 | 6 |
-| aes | 231 | 231 | 0 | 31 | 5 | 5 |
-| knn | 254 | 181 | 3 | 92 | 4 | 4 |
-| viterbi | 335 | 54 (round `extra_int32_k82` only, see below) | 0 | 50 | 0 | — (4 designs chosen by hand, done; see below) |
-| nw | 266 | 264 | 27 | 41 | 2 | 2 |
-| spmv_ellpack | 295 | 239 | 4 | 94 | 6 | 6 |
+| gemm | 332 | 231 | 5 | 79 | 7 | 7 |
+| gemm_blocked | 363 | 314 | 3 | 164 | 9 | 9 |
+| stencil2d | 323 | 293 | 42 | 107 | 8 | 8 |
+| stencil3d | 294 | 269 | 48 | 84 | 6 | 6 |
+| aes | 325 | 315 | 0 | 105 | 5 | 5 |
+| knn | 273 | 189 | 3 | 99 | 4 | 4 |
+| viterbi | 335 | 54 (round `extra_int32_k82` only, see below) | 5 | 50 | 0 | — (4 designs chosen by hand, done; see below) |
+| nw | 276 | 274 | 30 | 41 | 2 | 2 |
+| spmv_ellpack | 318 | 256 | 5 | 106 | 6 | 6 |
 
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
   (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
@@ -80,6 +80,17 @@ says `effort high`, and their slack is the one of that second try).
   which Vivado rejected (100 MHz not met, worst slack −0.388 ns), and the next design of its rules, V3113, is done.
   spmv_ellpack: V3000, V3002, V3005 and V3040 are selected; they were implemented on 2026-11-24 (all meet 100 MHz with
   the default settings, done).
+- **Every round is in the search tables now (2026-11-25)**, including the later ones that were missing here: `nbr`
+  (one-step neighbours of the lowest-NCF designs), `floor` (smallest s), `ncf`, `lita` (directives of published area
+  studies), `litx` (loop structures of published designs), `adse` (directive twins of AutoDSE designs), `copy` (aes byte
+  copies unrolled), `perf` (stencil3d), `k82` and `k85` (one-step neighbours of the best design of aes, gemm,
+  gemm_blocked, stencil2d and spmv_ellpack). The counts in the table above include them.
+- **The selection rules over all rounds (2026-11-25):** the 30 rules (R01–R24, R25, R26, R27–R30) were applied once more to
+  ALL rounds of each benchmark together (viterbi: only round `k82`, the first with a valid reference V0). Every design they
+  pick was implemented with the default Vivado settings; a design Vivado rejects leaves the pool and the rule picks again,
+  until no rule picks a design that was not implemented (two passes, 42 designs). None of them has a lower NCF than the
+  best design found before, except two ties: stencil2d V3803 (NCF_fw 1.2483 against V3202 1.2487) and nw V3703 (1.2335,
+  the same as V3102). Column `selected` and `selected_variants.csv` still list the picks of the first selection.
 - **Round `extra_int32_k82`** (added 2026-11-25, nw, spmv_ellpack, knn, viterbi): one-step neighbours of the designs with
   the lowest NCF, a few hand variants (nw: storage of `ptr` and `M`, unroll of `trace`; viterbi: loop `L_backtrack` not
   pipelined), and for viterbi the reference V0 and 29 earlier designs run again in the same round, so in this round the

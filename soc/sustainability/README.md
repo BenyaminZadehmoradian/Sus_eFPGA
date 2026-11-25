@@ -21,6 +21,9 @@
 > end to end: 36.13 µs against 36.87 µs). Vivado settings are the default ones for every design; nw V3700 met 100 MHz
 > only with the high-effort directives, so it is left out (`../fpga_designs/README.md`). Columns `T_compute_cycles` and
 > `n_rules_O3` are now filled for nw, spmv_ellpack and viterbi too (from `../fpga_designs/`).
+> 2026-11-25 (later): 42 more designs (142 in `single_design_ncf.csv` = 426 rows, 222 rows in `implementation_results.csv`),
+> every earlier number unchanged: every design the selection rules pick over all rounds (`../fpga_designs/README.md`), default
+> Vivado settings only. No lower NCF_fw except two ties: stencil2d V3803 1.248 (V3202 1.249) and nw V3703 1.233 (V3102 1.234).
 > Data: gemm, gemm_blocked, aes, knn, stencil2d, stencil3d use the main coverage set on both sides; viterbi uses it on
 > both sides too (its CPU run with the coverage set, 2041.465 µs, is the one used here); nw and spmv_ellpack have
 > no coverage set: both sides use their full-range data.
