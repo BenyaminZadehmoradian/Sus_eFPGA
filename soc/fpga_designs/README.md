@@ -47,7 +47,7 @@ says `effort high`, and their slack is the one of that second try).
 | stencil3d | 294 | 269 | 48 | 84 | 6 | 6 |
 | aes | 325 | 315 | 0 | 105 | 5 | 5 |
 | knn | 273 | 189 | 3 | 99 | 4 | 4 |
-| viterbi | 335 | 54 (round `extra_int32_k82` only, see below) | 5 | 50 | 0 | — (4 designs chosen by hand, done; see below) |
+| viterbi | 306 | 54 (round `extra_int32_k82` only, see below) | 3 | 50 | 0 | — (4 designs chosen by hand, done; see below) |
 | nw | 276 | 274 | 30 | 41 | 2 | 2 |
 | spmv_ellpack | 318 | 256 | 5 | 106 | 6 | 6 |
 
@@ -94,7 +94,8 @@ says `effort high`, and their slack is the one of that second try).
 - **Round `extra_int32_k82`** (added 2026-11-25, nw, spmv_ellpack, knn, viterbi): one-step neighbours of the designs with
   the lowest NCF, a few hand variants (nw: storage of `ptr` and `M`, unroll of `trace`; viterbi: loop `L_backtrack` not
   pipelined), and for viterbi the reference V0 and 29 earlier designs run again in the same round, so in this round the
-  checks against V0 are valid for viterbi too. The selection rules were not run again on these rows (column `selected`
+  checks against V0 are valid for viterbi too. The table `dse/viterbi_dse.csv` keeps only that later run of these 30
+  designs (same cycles and resources; 2026-11-28: the column `round` was removed from the search tables). The selection rules were not run again on these rows (column `selected`
   empty); the counts in the table above include them. Designs of this round that were implemented: spmv_ellpack V3700 (lowest
   NCF of spmv_ellpack, 0.955 at α = 0.5), V3701, V3703, V3712; nw V3700 met 100 MHz only with the high-effort directives
   (worst slack with the default settings −0.042 ns), so it is rejected here; nw V3704 does not fit (LUT RAM).
