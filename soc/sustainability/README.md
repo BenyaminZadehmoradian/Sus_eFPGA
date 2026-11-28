@@ -24,6 +24,11 @@
 > 2026-11-25 (later): 42 more designs (142 in `single_design_ncf.csv` = 426 rows, 222 rows in `implementation_results.csv`),
 > every earlier number unchanged: every design the selection rules pick over all rounds (`../fpga_designs/README.md`), default
 > Vivado settings only. No lower NCF_fw except two ties: stencil2d V3803 1.248 (V3202 1.249) and nw V3703 1.233 (V3102 1.234).
+> 2026-11-28 update: 20 more designs (162 in `single_design_ncf.csv` = 486 rows, 242 rows in `implementation_results.csv`),
+> every earlier number unchanged (41 empty `T_compute_cycles` cells are now filled from `../fpga_designs/dse/`): the picks of
+> the newer selection rules, default Vivado settings only. New lowest NCF_fw: aes V3301 0.764 (V3300 0.768; s = LUT 7.66 %,
+> 1.825 µs against 5.150 µs for the CPU end to end) and spmv_ellpack V3801 0.942 (V3700 0.955; s = LUT 10.98 %, 36.13 µs
+> against 36.87 µs). The sets in `multi_design_ncf.csv` change with them, since each benchmark brings its strongest designs.
 > Data: gemm, gemm_blocked, aes, knn, stencil2d, stencil3d use the main coverage set on both sides; viterbi uses it on
 > both sides too (its CPU run with the coverage set, 2041.465 µs, is the one used here); nw and spmv_ellpack have
 > no coverage set: both sides use their full-range data.
