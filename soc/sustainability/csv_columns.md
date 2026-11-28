@@ -91,6 +91,20 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | `T_cpu_e2e_us`, `E_cpu_e2e_uJ` | CPU + reading the result from its cache |
 | `faster_than_cpu_e2e` | `yes` when the SoC end to end is faster |
 
+**HLS estimate vs the implemented design (BRAM / DSP check)**
+
+Vivado may build a design with fewer Block RAMs or DSP48s than the HLS report counts. Every implemented design was checked
+memory by memory and multiplier by multiplier (cell names of the routed design, or the synthesis log tables of older runs).
+
+| column | meaning |
+|---|---|
+| `hls_BRAM18`, `hls_DSP` | BRAM (18 Kb units) and DSP48 of the HLS report of the accelerator |
+| `routed_BRAM18`, `routed_DSP` | the same after routing (`BRAM` above is in 36 Kb units: `routed_BRAM18` = 2 × `BRAM`) |
+| `BRAM_below_HLS`, `DSP_below_HLS` | `yes` when the routed design has fewer than HLS |
+| `resource_change` | what changed: `fewer blocks, all bits kept` (HLS counts one block per read-port copy; Vivado packs the copies, every bit of the memory still fits), `identical BRAM copy merged` (Vivado message Synth 8-223 "decloning"), `DSP in logic` (a 32 × 32 multiplication with a 32-bit result built with 2 DSP48 instead of 3, the third partial product in LUT / carry logic; or a small address multiplier merged), `removed (dead code)` (aes only: loop `ecb2` computes the decryption key, which the encryption never reads), `merged into other logic` (no cell left under the HLS name, the instance was flattened; the function is still there) |
+| `netlist_output_vs_RTL` | `PASS` = the simulation of the routed netlist gave the same AXI output as the RTL, edge by edge |
+| `resource_check` | `same or more than HLS`, or `fewer than HLS, every change found (output = RTL)`; empty for designs that were not implemented |
+
 ## `multi_design_ncf.csv` (one row per set of benchmarks × policy × α × basis)
 
 | column | meaning |
