@@ -86,13 +86,10 @@ def write(name, rows):
 
 
 # ---------------------------------------------------------------- 1. co-resident
-def co(members, shared=True):
-    """All accelerators resident, ONE used at a time (one data interface to the processor), one run of each.
-    shared: the interface is built once, s = max_r ( sum_b (u_b - i_b) + max_b i_b ); else s = max_r sum_b u_b."""
-    if shared:
-        s = max(sum(c["u"][k] - c["i"][k] for c in members) + max(c["i"][k] for c in members) for k in RES)
-    else:
-        s = max(sum(c["u"][k] for c in members) for k in RES)
+def co(members):
+    """All accelerators resident, ONE used at a time, one run of each. The project builds ONE interface (m_axi read +
+    write + AXI-Lite) for all of them: s = max_r ( sum_b (u_b - i_b) + max_b i_b )."""
+    s = max(sum(c["u"][k] - c["i"][k] for c in members) + max(c["i"][k] for c in members) for k in RES)
     T = sum(c["T"] for c in members)
     P = statistics.fmean(c["P_st"] for c in members)
     Ed = sum(c["E_dyn"] for c in members)
@@ -141,25 +138,6 @@ ax.set_xlabel("NCF above the optimum of the same set [%]")
 ax.set_title("Co-resident, alpha = 0.5, all 2- and 3-benchmark sets")
 ax.grid(axis="x", alpha=.3)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/policy_gap_k1to3.png")); plt.close(fig)
-
-# figure 2: what sharing the interface saves (optimum of each pair, alpha 0.5): s with an interface per accelerator
-# vs s with one shared interface
-fig, ax = plt.subplots(figsize=(6, 3.4))
-xs, ys, cs = [], [], []
-for r in rows_co:
-    if r["alpha"] == 0.5 and r["policy"] == "optimum (min_ncf)" and r["k"] == 2:
-        comb = [next(c for c in cands[b] if c["v"] == v) for b, v in zip(r["subset"].split(), r["variants"].split())]
-        s_own = co(comb, shared=False)["s"]
-        lim = max(RES, key=lambda k: sum(c["u"][k] for c in comb))
-        xs.append(100 * s_own); ys.append(100 * (s_own - r["s_set"])); cs.append("tab:blue" if lim in ("LUT", "FF") else "tab:gray")
-ax.scatter(xs, ys, s=16, c=cs)
-ax.scatter([], [], c="tab:blue", s=16, label="limit LUT or FF")
-ax.scatter([], [], c="tab:gray", s=16, label="limit BRAM or DSP")
-ax.set_xlabel("s_set, every accelerator with its own interface [%]")
-ax.set_ylabel("saved by one shared interface [points of %]")
-ax.set_title("Co-resident pairs (alpha 0.5): what the shared interface saves")
-ax.legend(fontsize=8); ax.grid(alpha=.3)
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/interface_saving.png")); plt.close(fig)
 
 # figure 2b: the worked example aes + nw: each accelerator without its interface, plus the one shared interface
 fig, axs = plt.subplots(1, 2, figsize=(6.2, 3.2), sharey=True)

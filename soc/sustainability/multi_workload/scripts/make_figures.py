@@ -29,7 +29,6 @@ LAB = {"own": "each benchmark's own best, judged alone", "min_fabric": "smallest
 POL = ("own", "min_fabric", "min_ncf", "best_rule")
 ALPHAS = (0.2, 0.5, 0.8)
 SCN = {"coresident": "all resident, one used at a time, one shared interface",
-       "coresident_own_ifc": "all resident, one used at a time, an interface each",
        "reprogram": "one loaded at a time (T_cfg = 0)"}
 
 rows = list(csv.DictReader(open(os.path.join(DATA, "sets_full.csv"))))
@@ -159,7 +158,7 @@ def policy_gap(sc, name, note):
 # ---------- 5. the four ways of sharing compared (optimum, best subset of each size, alpha 0.2)
 def scenarios_compare(name):
     fig, axs = plt.subplots(2, 1, figsize=(6.2, 8), sharex=True)
-    sty = {"coresident": ("#2e7d4f", "-"), "coresident_own_ifc": ("#8e44ad", "--"), "reprogram": ("#d95f0e", "-.")}
+    sty = {"coresident": ("#2e7d4f", "-"), "reprogram": ("#d95f0e", "-.")}
     for ax, a in zip(axs, (0.2, 0.5)):
         for sc, (c_, ls) in sty.items():
             ys = [min(c["min_ncf"]["NCF_fw"] for (s_, X, a_), c in cell.items() if s_ == sc and a_ == a and len(X.split()) == k)
@@ -169,7 +168,7 @@ def scenarios_compare(name):
         ax.set_title("fixed work · α = %g" % a, fontsize=10); ax.set_ylabel("NCF (optimum)"); ax.grid(alpha=.35)
     axs[-1].set_xlabel("benchmarks on the fabric (k)")
     fig.tight_layout(rect=(0, 0.1, 1, 0.94))
-    finish(fig, "Three ways to share one FPGA", "best subset of each size · lowest-NCF designs for that way",
+    finish(fig, "Two ways to share one FPGA", "best subset of each size · lowest-NCF designs for that way",
            axs[0].get_legend_handles_labels()[0], ncol=1)
     save(fig, name)
 

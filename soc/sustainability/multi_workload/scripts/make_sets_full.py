@@ -8,7 +8,6 @@ Scenarios (formulas in 01_coresident.md and 02_reprogram.md):
   coresident          all resident, ONE active at a time (one data interface to the processor), one run each:
                       T = sum T_b; the m_axi + control interface is built once and shared:
                       s_set = max_r ( sum_b (u_b(r) - i_b(r)) + max_b i_b(r) )
-  coresident_own_ifc  the same, but every accelerator keeps its own interface: s_set = max_r sum_b u_b(r)
   reprogram           one loaded at a time, reprogramming cost 0 (owner 2026-11-29: no board, T_cfg = 0)
   (all resident AND running together is not possible with one interface: owner 2026-11-29)
 Interface resources i_b: Vivado utilization_hier of the routed design, instances gmem_rd_m_axi_U, gmem_wr_m_axi_U,
@@ -249,7 +248,7 @@ def reprogram_opt(X, a):
 
 own = {(b, a): min(cands[b], key=lambda c: (ncf(a, c["s"], c["E"], c["Ec"]), c["v"])) for b in B for a in ALPHAS}
 rows = []
-SC = ("coresident", "coresident_own_ifc", "reprogram")
+SC = ("coresident", "reprogram")
 for k in range(1, len(B) + 1):
     for X in itertools.combinations(B, k):
         for sc in SC:
