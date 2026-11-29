@@ -278,7 +278,7 @@ def embodied_limit(sc, name):
 
 
 ncf_vs_k("coresident", "coresident/ncf_vs_k.png", pols=("own", "min_fabric"))
-fabric_vs_k("coresident", "coresident/fabric_vs_k.png")
+# fabric_vs_k: removed from 01_coresident.md (owner 2026-11-29 19:10), not drawn any more
 subset_spread("coresident", "coresident/subset_spread.png")
 NOTE = {}
 for sc in SCN:
