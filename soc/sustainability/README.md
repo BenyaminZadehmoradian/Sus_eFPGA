@@ -32,9 +32,12 @@
 > Data: gemm, gemm_blocked, aes, knn, stencil2d, stencil3d use the main coverage set on both sides; viterbi uses it on
 > both sides too (its CPU run with the coverage set, 2041.465 µs, is the one used here); nw and spmv_ellpack have
 > no coverage set: both sides use their full-range data.
-> `multi_design_ncf.csv`: with 9 benchmarks every combination of designs is too many to enumerate (about 10^8 per
-> set), so each benchmark enters the sets with its strongest designs only: the two lowest NCF_fw and the lowest NCF_ft at
-> α = 0.5 and the smallest s (2 designs per benchmark here). `min_ncf` and `min_fabric` are the optimum among these.
+> 2026-11-29 update: FPGA power of all 162 designs re-run (the same routed designs; only the power step changed): the net
+> names of the activity file (SAIF) are rewritten so they match the routed design (`../method/estimation_method_dram_case.md`
+> §8.2). SAIF coverage 73–100 % of the nets (100 % in 89 designs; before 55–90 %). FPGA dynamic energy moves by −2.7 % to
+> +2.2 % (SoC energy, median −0.3 %), NCF by at most 0.5 %; the lowest-NCF design of every benchmark and the number of designs
+> with NCF < 1 are unchanged. Timing and resources are identical. `multi_design_ncf.csv` is now an exact search over every
+> design with the corrected model of sets (one interface, one design used at a time), see "Several benchmarks on one FPGA".
 
 Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the scenario "everything
 in DRAM":
@@ -43,8 +46,8 @@ in DRAM":
 |---|---|---|
 | `single_design_ncf.csv` | design × α | normalised carbon footprint (NCF) of CPU + FPGA against the CPU alone when ONE design is on the FPGA |
 | `implementation_results.csv` | design | every design that reached the FPGA flow: status of each step, timing, resources of the routed design, power and energy of every part |
-| `multi_design_ncf.csv` | set × policy × α × basis | NCF when SEVERAL benchmarks use the FPGA (all at once, or one at a time) |
-| `multi_workload/` | scenario | three multi-workload scenarios built from scratch on the designs here (all designs resident, one at a time with reprogramming, FPGA used part of the time): formulas with a numeric example under each, an exact search over all 511 benchmark sets (04_full_search.md: all accelerators resident but one used at a time, since only one AXI interface is built, which is shared and counted once; per-benchmark test, one rule for all), figures; in Persian, phone-readable. Built from the current tables; rebuilt when the power re-run (SAIF net-name fix) is done |
+| `multi_design_ncf.csv` | set × scenario × α × policy | NCF when SEVERAL benchmarks use the FPGA (all resident and one used at a time, or one loaded at a time), exact search over every design |
+| `multi_workload/` | scenario | three multi-workload scenarios built from scratch on the designs here (all designs resident, one at a time with reprogramming, FPGA used part of the time): formulas with a numeric example under each, an exact search over all 511 benchmark sets (04_full_search.md: all accelerators resident but one used at a time, since only one AXI interface is built, which is shared and counted once; per-benchmark test, one rule for all), figures; in Persian, phone-readable. Built from the current tables |
 | `figures/` | benchmark | `ncf_for_<benchmark>.png`: NCF of every selected design (rules R01–R24 and R25), 6 panels = basis FW (energy) / FT (power) × α 0.2 / 0.5 / 0.8; each bar = embodied part (bottom) + operational part (top); the box under each panel names the lowest-NCF design, how much faster than the CPU it is, and its s max (largest utilization of the routed design and which resource) |
 | `figures/s_max_limit_embodied.png`, `figures/s_max_limit_embodied_gemm.png` | benchmark (one figure: gemm) | largest s_max with the embodied part alone: α (A_cpu + s_max · A_die) / A_cpu < 1 ⇔ s_max < (1 − α)/α · A_cpu / A_die, α 0.1–0.9 (black curve, the same for every design); dashed = s_max of each selected design, dot = the largest α at which it stays below the limit |
 
@@ -94,22 +97,21 @@ A_fpga = s · A_die
 ## Several benchmarks on one FPGA
 
 `multi_design_ncf.csv` uses the same model for a SET of benchmarks that share the FPGA, with only designs that are
-faster than the CPU. The CPU alone runs the same benchmarks one after another (energy and time summed), and the CPU area
-is counted once.
+faster than the CPU. Every set of the 9 benchmarks (511 sets) is searched exactly over every design
+(`multi_workload/scripts/make_sets_full.py`). The CPU alone runs the same benchmarks one after another (energy and time
+summed), and the CPU area is counted once. Formulas with a worked example: `multi_workload/` (in Persian).
 
-- **co-resident**: all designs are on the FPGA at the same time. The shared fabric is
-  s_set = the largest, over LUT / FF / BRAM / DSP, of the SUM of the designs' utilizations; time = the slowest design;
-  energy = the designs' FPGA dynamic energy and L2 / DRAM energy + FPGA chip static × s_set × time.
-  Correction (2026-11-29): only ONE AXI interface to the processor is built, so the accelerators cannot run together.
-  The right model is all resident, one used at a time: time = the SUM of the designs' times, and the interface
-  (m_axi read + write + AXI-Lite) is counted once, s_set = max_r [ sum_b (u_b - i_b) + max_b i_b ]. multi_workload/
-  already uses it (01_coresident.md); multi_design_ncf.csv still has the old model and is rebuilt with the power re-run.
-- **reprogrammed**: one design at a time, the FPGA is reprogrammed between them (reprogramming time and energy taken
-  as 0). s_set = the largest s of the designs; time is summed; energy = the sum over the designs of (FPGA dynamic + L2 /
-  DRAM energy + FPGA chip static × s_set × the design's time).
-- **Policies**: `best_sustainable` = each benchmark keeps its own lowest-NCF design; `min_fabric` = the combination
-  with the smallest s_set; `min_ncf` = the combination with the lowest NCF (exhaustive search over the designs each
-  benchmark brings to the sets, see the status note above).
+- **co-resident** (`coresident`): all designs are on the FPGA, but only ONE is used at a time, because only one AXI
+  interface to the processor is built. The interface (m_axi read + write + AXI-Lite, measured in the routed designs) is
+  counted once: s_set = max over LUT / FF / BRAM / DSP of [ sum_b (u_b − i_b) + max_b i_b ], u_b = utilization of design b,
+  i_b = its interface. Time = the sum of the designs' times; energy = the designs' FPGA dynamic and L2 / DRAM energy +
+  the FPGA chip static power (mean of the designs' reports) × s_set × time.
+- **reprogrammed** (`reprogram`): one design at a time, the FPGA is reprogrammed between them (reprogramming time,
+  power and energy taken as 0: no board to measure them). s_set = the largest s of the designs; time is summed;
+  energy = the sum over the designs of (FPGA dynamic + L2 / DRAM energy + FPGA chip static × s_set × the design's time).
+- **Policies**: `own` = each benchmark keeps its own lowest-NCF design; `min_fabric` = the combination with the
+  smallest s_set; `min_ncf` = the combination with the lowest NCF (the optimum); `best_rule` = one selection rule for
+  every benchmark of the set, the best of R01–R25.
 
 ## References
 

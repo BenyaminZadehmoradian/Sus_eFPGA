@@ -2,7 +2,7 @@
 """Sets of benchmarks on one FPGA, EXACT search over ALL designs (every subset of the 9 benchmarks, k = 1..9).
 
   python3 scripts/make_sets_full.py          (from the multi_workload folder; reads ../single_design_ncf.csv, ../implementation_results.csv,
-                                      ../../fpga_designs/selected_variants.csv)
+                                      ../../fpga_designs/selected_variants.csv; writes data/sets_full.csv and ../multi_design_ncf.csv)
 
 Scenarios (formulas in 01_coresident.md and 02_reprogram.md):
   coresident          all resident, ONE active at a time (one data interface to the processor), one run each:
@@ -280,10 +280,24 @@ for k in range(1, len(B) + 1):
                                      variants=" ".join(c["v"] for c in mem), s_set=s, A_fpga_mm2=s * A_DIE,
                                      embodied=a * (1 + s * C), operational=(1 - a) * E / Ec, NCF_fw=v,
                                      gap_pct=100 * (v / opt - 1), NCF_ft=a * (1 + s * C) + (1 - a) * (E / T) / (Ec / Tc),
-                                     worst_kernel_NCF=per_kernel(sc, a, mem, s)))
+                                     worst_kernel_NCF=per_kernel(sc, a, mem, s), E_soc_total_uJ=E, T_soc_us=T,
+                                     E_cpu_total_uJ=Ec, T_cpu_us=Tc))
     print("k=%d done" % k, file=sys.stderr)
 
 with open(os.path.join(DATA, "sets_full.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, list(rows[0]), lineterminator="\n"); w.writeheader()
     for r in rows:
         w.writerow({k_: ("%.6g" % v if isinstance(v, float) else v) for k_, v in r.items()})
+
+# ../multi_design_ncf.csv (owner 2026-11-29 19:19: the Sus table of benchmark sets = this exact search over EVERY design,
+# with the current models; it replaces the earlier limited search of sus_sustain_tables.py). One row per set x scenario
+# x alpha x policy, fixed-work NCF (NCF_fw) and fixed-time NCF (NCF_ft) of the same assignment.
+MD = ("scenario", "k", "subset", "alpha", "policy", "rule", "variants", "s_set", "A_fpga_mm2", "A_cpu_mm2", "A_die_mm2",
+      "E_soc_total_uJ", "T_soc_us", "E_cpu_total_uJ", "T_cpu_us", "embodied", "operational", "NCF_fw", "NCF_ft", "gap_pct",
+      "worst_kernel_NCF", "part")
+PART = single[0]["part"]
+with open(os.path.join(UP, "multi_design_ncf.csv"), "w", newline="") as f:
+    w = csv.DictWriter(f, MD, lineterminator="\n"); w.writeheader()
+    for r in rows:
+        d = dict(r, A_cpu_mm2=A_CPU, A_die_mm2=A_DIE, part=PART)
+        w.writerow({k_: ("%.6g" % d[k_] if isinstance(d[k_], float) else d[k_]) for k_ in MD})

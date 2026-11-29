@@ -219,8 +219,7 @@ vectorless analysis with default switching rates to compute the activity on un-m
 file."
 
 The share of design nets that matched, as printed by `report_power`, is given for every design in the results table
-(`../sustainability/`). It is below 100 % in every design (61 % to 90 % of the nets in the current table); the other nets
-got Vivado's default rates. Two causes are known and documented:
+(`../sustainability/`). Two causes of unmatched nets are known and documented:
 
 - **Names with special characters.** For a Verilog escaped identifier (a net name such as `rdata[26]_i_2_n_6`), the
   simulator writes the leading backslash and the terminating blank into the SAIF, and `read_saif` keeps them, so the
@@ -229,9 +228,18 @@ got Vivado's default rates. Two causes are known and documented:
 - **Encrypted IP.** [quote] AMD UG907 [5]: "If your design contains any encrypted IP/Blocks, your simulator will not dump
   the SAIF information for those IP/Blocks".
 
-What was **not** done, because AMD does not document it: rewriting the names inside the SAIF, or giving switching rates
-by hand (`set_switching_activity`) without a source. The coverage is therefore a stated limit of every FPGA power number
-here, like the missing glitch power below.
+Since 2026-11-29 the names inside the SAIF are rewritten before `read_saif`: the leading backslash and the terminating
+blank are removed from every escaped name, as the IEEE 1364 rule above says, so the names equal the design nets. Only the
+names change, never the switching activity; on one design per benchmark every rewritten name was checked to appear only
+once in the SAIF, so no activity is merged or lost. This step is not an AMD command (AMD does not document a rewrite);
+it is the project's own choice, stated here. With it, the coverage is 73 % to 100 % of the nets (100 % in 89 of the 162
+designs; before the rewrite 55 % to 90 %). Every net that is still unmatched is a net inside a LUT-RAM cell (a small
+memory that Vivado builds from LUTs: the internal outputs such as `O0`, `OA`, `DPO0`, `SPO0` of a cell like
+`ram_reg_256_511_9_9`); designs with many LUT-RAM memories have the lowest coverage. These nets get Vivado's default
+rates. The FPGA part (accelerator) has no encrypted IP.
+
+What was **not** done: giving switching rates by hand (`set_switching_activity`) without a source. The remaining
+coverage gap is therefore a stated limit of every FPGA power number here, like the missing glitch power below.
 
 ### 8.3 Operating conditions
 

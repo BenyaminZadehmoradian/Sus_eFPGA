@@ -125,21 +125,27 @@ memory by memory and multiplier by multiplier (cell names of the routed design, 
 | `netlist_output_vs_RTL` | `PASS` = the simulation of the routed netlist gave the same AXI output as the RTL, edge by edge |
 | `resource_check` | `same or more than HLS`, or `fewer than HLS, every change found (output = RTL)`; empty for designs that were not implemented |
 
-## `multi_design_ncf.csv` (one row per set of benchmarks × policy × α × basis)
+## `multi_design_ncf.csv` (one row per set of benchmarks × scenario × α × policy)
+
+Made by `multi_workload/scripts/make_sets_full.py`: an exact search over every design faster than the CPU, for every set
+of the 9 benchmarks (511 sets). The same rows are in `multi_workload/data/sets_full.csv`.
 
 | column | meaning |
 |---|---|
-| `scenario` | `coresident` (all designs at once) or `reprogram` (one at a time) |
+| `scenario` | `coresident` (all designs on the FPGA, one used at a time: only one interface to the processor is built, shared and counted once) or `reprogram` (one design loaded at a time, reprogramming cost 0) |
 | `k`, `subset` | number of benchmarks in the set, and which |
-| `policy` | `best_sustainable`, `min_fabric` or `min_ncf` (README) |
-| `alpha`, `basis` | α, and `fw` (fixed work, energy) or `ft` (fixed time, power) |
+| `alpha` | α |
+| `policy` | `own` = each benchmark its own lowest-NCF design (judged alone); `min_fabric` = the smallest shared fabric (ties: lowest NCF); `min_ncf` = the lowest NCF of the set (the optimum); `best_rule` = the best of the selection rules R01–R25 used for every benchmark of the set |
+| `rule` | for `best_rule`: which rule |
 | `variants` | the design of each benchmark, in the order of `subset` |
-| `s_set` | shared fabric share of the set (README) |
+| `s_set` | fabric share of the set (README, "Several benchmarks on one FPGA") |
 | `A_fpga_mm2`, `A_cpu_mm2`, `A_die_mm2` | `s_set × A_die`, CPU area, XC7K70T die area |
-| `E_soc_total_uJ`, `T_soc_us` | energy (dynamic + static) and time of the set on the SoC |
+| `E_soc_total_uJ`, `T_soc_us` | energy (dynamic + static) and time of the set on the SoC, one run of each benchmark |
 | `E_cpu_total_uJ`, `T_cpu_us` | the same benchmarks on the whole CPU system alone, one after another (dynamic + static) |
-| `NCF` | the NCF of the set on the chosen basis |
-| `T_cfg_us`, `P_cfg_static_W` | reprogramming time and the static power of the eFPGA (`s_set` × the FPGA chip leakage) during it (0 in this table: reprogramming not counted) |
+| `embodied`, `operational` | the two parts of `NCF_fw`: α (A_cpu + A_fpga) / A_cpu and (1 − α) E_soc / E_cpu |
+| `NCF_fw`, `NCF_ft` | NCF of the set, fixed work (energy) and fixed time (power), for the same designs (chosen by `NCF_fw`) |
+| `gap_pct` | how far `NCF_fw` is above the optimum (`min_ncf`) of the same set and α, in % |
+| `worst_kernel_NCF` | each benchmark of the set judged on the shared fabric with its own energy; the largest of these |
 | `part` | FPGA |
 
 ## References

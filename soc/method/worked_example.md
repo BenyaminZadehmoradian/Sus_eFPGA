@@ -146,7 +146,9 @@ They do not meet 2 GHz, so they count for time only (method §7).
    run <done - start>ns
    close_saif
    ```
-3. Power report, per routed design [6] (here the FPGA part):
+3. The net names in `whole.saif` are rewritten: the leading backslash and the terminating blank of every escaped
+   Verilog name are removed, so the names equal the nets of the routed design (method §8.2). Only the names change.
+4. Power report, per routed design [6] (here the FPGA part):
    ```tcl
    open_checkpoint acp_path_routed.dcp
    read_saif -strip_path tb_acp_path/u_path/core -out_file unmatched_whole.txt whole.saif
@@ -155,21 +157,21 @@ They do not meet 2 GHz, so they count for time only (method §7).
    set_operating_conditions -ambient_temp 25.0
    report_power -file power_whole.rpt
    ```
-4. FPGA dynamic power = row `dut` of the report (no crossbar). FPGA static power = the FPGA chip static power (`P_fpga_static_W`) × the
+5. FPGA dynamic power = row `dut` of the report (no crossbar). FPGA static power = the FPGA chip static power (`P_fpga_static_W`) × the
    largest utilization of the routed design.
 
 V144 (`../sustainability/implementation_results.csv`): FPGA chip static power 0.0816 W; [calculation] eFPGA static
-0.0816 W × 17.78 % = 14.5 mW. At least 80 % of the design's nets are annotated from the SAIF.
+0.0816 W × 17.78 % = 14.5 mW. 100 % of the design's nets are annotated from the SAIF.
 
 ## 7. Energy
 
-- FPGA energy over 671.54 µs: dynamic **95.441 µJ** (row `dut`, column `E_accel_crossbar_dyn_uJ`) + static share **9.743 µJ** (column `E_efpga_static_uJ`).
+- FPGA energy over 671.54 µs: dynamic **95.491 µJ** (row `dut`, column `E_accel_crossbar_dyn_uJ`) + static share **9.743 µJ** (column `E_efpga_static_uJ`).
 - Memory energy (dynamic, column `E_L2_DRAM_dyn_uJ`) = 512 reads × 4.096 nJ + 256 writes × (0.255 + 4.096) nJ = **3.211 µJ** (gemm, method §9).
-- [calculation] SoC (dynamic + static) = 95.441 + 9.743 + 3.211 = **108.395 µJ** (column `E_soc_total_uJ`), against **1180.035 µJ** for the
-  CPU alone (kernel, cold caches). End to end, the CPU reading the result is added on both sides: 124.796 µJ against
+- [calculation] SoC (dynamic + static) = 95.491 + 9.743 + 3.211 = **108.445 µJ** (column `E_soc_total_uJ`), against **1180.035 µJ** for the
+  CPU alone (kernel, cold caches). End to end, the CPU reading the result is added on both sides: 124.846 µJ against
   1189.573 µJ.
 - NCF (`../sustainability/single_design_ncf.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =
-  8.52 mm²; [calculation] at α = 0.5: 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 108.395 / 1180.035 = 1.105 + 0.046 =
+  8.52 mm²; [calculation] at α = 0.5: 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 108.445 / 1180.035 = 1.105 + 0.046 =
   **1.151** (> 1: at this weight of the chip area the extra FPGA area costs more than the energy it saves).
 
 ## 8. Another benchmark or another design: what changes
