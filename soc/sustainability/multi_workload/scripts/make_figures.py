@@ -299,10 +299,6 @@ policy_gap("coresident", "coresident/policy_gap_all_sets.png",
            % (NOTE["coresident"]["own"], NOTE["coresident"]["min_fabric"], NOTE["coresident"]["best_rule"]))
 ncf_vs_k("reprogram", "reprogram/ncf_vs_k.png", pols=("own", "min_ncf"), gap=True,
          title="Own best vs the optimum of the set")
-policy_gap("reprogram", "reprogram/policy_gap_all_sets.png",
-           "CONCLUSION. With one design loaded at a time the fabric is the largest single design, so judging "
-           "each benchmark alone is within 1 %% in %.0f %% of cells and the smallest fabric in %.0f %%."
-           % (NOTE["reprogram"]["own"], NOTE["reprogram"]["min_fabric"]))
 scenarios_compare("coresident/ways_compare.png")
 fc_by_rule("intermittent/fc_by_rule.png")
 fc_models("intermittent/fc_models.png")
