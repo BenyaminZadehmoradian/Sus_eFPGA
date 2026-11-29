@@ -257,9 +257,9 @@ activity." Every FPGA power number therefore excludes glitch power.
 From the reports:
 - **FPGA dynamic power** = the accelerator (`dut`) row (there is no crossbar; the wires that join the two ports
   have no logic); column `E_accel_crossbar_dyn_uJ`.
-- **FPGA static power** = the static power of the whole chip in the report (column `P_device_static_W`) x the largest
+- **FPGA static power** = the static power of the whole chip in the report (column `P_fpga_static_W`) x the largest
   utilization of the routed FPGA part (the highest of LUT %, FF %, BRAM tile %, DSP %) **[assumption M43]**; column
-  `E_fpga_static_share_uJ`. The XC7K70T is a plain FPGA (no processor inside): Vivado reports the leakage of the whole
+  `E_efpga_static_uJ`. The XC7K70T is a plain FPGA (no processor inside): Vivado reports the leakage of the whole
   chip, every transistor whether the design uses it or not; scaling it by the used share is a modelling choice without
   a document.
 
@@ -307,7 +307,7 @@ are kept.
 | latency of directory / L2 / DRAM | CPU configuration file + assumptions M4, M13, M28, M30 |
 | timing of the FPGA part | Vivado, routed design at 100 MHz |
 | FPGA dynamic power | Vivado `report_power` with the activity of the whole run (no glitches) |
-| FPGA static power | Vivado static power of the whole chip (`P_device_static_W`) scaled by utilization (M43) |
+| FPGA static power | Vivado static power of the whole chip (`P_fpga_static_W`) scaled by utilization (M43) |
 | clock converter, adapter | only their cycles (simulated); no power, energy or area, because they are processor-side logic and the 2 GHz timing is not met in fabric (M42, section 7) |
 | switching activity for power | ONE SAIF of the whole run (start to done) of the routed netlists, no added delays (section 8.1) |
 | SAIF coverage | share of design nets with simulated activity, per design in the results table; the rest get Vivado's default rates (section 8.2) |

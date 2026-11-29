@@ -73,8 +73,8 @@ switching), static (`static`, leakage) or both (`total` = dynamic + static). The
 |---|---|
 | `accel` | the HLS accelerator alone (hierarchy `dut` of the routed design) |
 | `crossbar` | the AXI crossbar (hierarchy `u_xbar`); empty in every row: the fixed interface has no crossbar |
-| `fpga` | the whole routed FPGA design: accelerator + crossbar + the top level around them |
-| `device` | the whole XC7K70T chip. The chip is a plain FPGA (no processor inside); Vivado reports its leakage for every transistor of the chip, used or not |
+| `fpga` | the whole XC7K70T FPGA chip with the routed design on it (accelerator + crossbar + the top level around them). The chip is a plain FPGA (no processor inside). Dynamic = the switching of the design (the unused part of the chip does not switch); static = leakage of the whole chip, every transistor whether the design uses it or not |
+| `efpga` | an eFPGA of exactly the size the design needs: the share `s = u_max` of the FPGA chip (the same share as the area `A_fpga = s × A_die`) |
 | `L2_DRAM` | the L2 cache and DRAM accesses of the SoC run (the processor side reads the inputs and writes the output) |
 | `soc` | everything the SoC side is charged for one run (sum below) |
 | `cpu` | the whole CPU system of the CPU-alone run: core, L1, L2, on-chip network, DRAM (`../../cpu_alone/`) |
@@ -88,12 +88,12 @@ process, Vccint 1.0 V / Vccbram 1.0 V / Vccaux 1.8 V, 25 °C)
 | column | part | dynamic / static | meaning |
 |---|---|---|---|
 | `power_T_ns` | | | simulated time the power covers (start → done) |
-| `E_fpga_dyn_clocks/logic/signals/bram/dsp_uJ` | whole FPGA design | dynamic | dynamic energy per Vivado category (empty where the report has no such split) |
+| `E_fpga_dyn_clocks/logic/signals/bram/dsp_uJ` | FPGA chip (the design on it) | dynamic | dynamic energy per Vivado category (empty where the report has no such split) |
 | `E_accel_dyn_uJ` | accelerator | dynamic | |
 | `E_crossbar_dyn_uJ` | crossbar | dynamic | empty: no crossbar |
-| `P_fpga_dyn_W` | whole FPGA design | dynamic | average power over `power_T_ns` of the whole design (accelerator, crossbar and top level); `P_fpga_dyn_W × power_T_ns` is close to `E_accel_dyn_uJ` but not equal (whole-design total vs the accelerator hierarchy of the same report, within ±2 %); reference only, not used in the NCF |
-| `P_device_static_W` | whole chip | static | leakage of the whole XC7K70T, not scaled; it differs a little between designs because leakage grows with the junction temperature, which follows the dynamic power |
-| `Tj_max_C` | whole chip | | highest junction temperature Vivado computed |
+| `P_fpga_dyn_W` | FPGA chip (the design on it) | dynamic | average power over `power_T_ns` of the whole design (accelerator, crossbar and top level); `P_fpga_dyn_W × power_T_ns` is close to `E_accel_dyn_uJ` but not equal (whole-design total vs the accelerator hierarchy of the same report, within ±2 %); reference only, not used in the NCF |
+| `P_fpga_static_W` | whole FPGA chip | static | leakage of the whole XC7K70T, not scaled (the eFPGA share is `E_efpga_static_uJ`); it differs a little between designs because leakage grows with the junction temperature, which follows the dynamic power |
+| `Tj_max_C` | FPGA chip | | highest junction temperature Vivado computed |
 | `saif_nets_annotated_pct_min` | | | % of the design's nets that got switching activity from the simulation; the other nets get Vivado's default (vectorless) rates, see `../method/estimation_method_dram_case.md` §8.2 |
 | `power_saif`, `voltages` | | | how the activity was given, supply voltages used |
 
@@ -103,9 +103,9 @@ process, Vccint 1.0 V / Vccbram 1.0 V / Vccaux 1.8 V, 25 °C)
 |---|---|---|---|
 | `T_soc_us` | SoC | | SoC kernel time |
 | `E_accel_crossbar_dyn_uJ` | accelerator + crossbar | dynamic | `E_accel_dyn_uJ + E_crossbar_dyn_uJ` (= `E_accel_dyn_uJ`, no crossbar) |
-| `E_fpga_static_share_uJ` | share of the chip taken by the design | static | `P_device_static_W × u_max × T_soc_us`: the leakage of the whole chip, charged only for the share `s = u_max` the design uses (modelling assumption: an eFPGA of exactly that size; the same share as the area `A_fpga = s × A_die`) |
+| `E_efpga_static_uJ` | eFPGA (share s of the chip) | static | `P_fpga_static_W × u_max × T_soc_us`: the leakage of the whole FPGA chip scaled to the share `s = u_max` the design uses (modelling assumption M43, no document) |
 | `E_L2_DRAM_dyn_uJ` | L2 + DRAM of the SoC run | dynamic | energy per access × number of accesses (DRAM model of the CPU simulation); no L2 / DRAM leakage is charged to the SoC |
-| `E_soc_total_uJ` | SoC | dynamic + static | `E_accel_crossbar_dyn_uJ + E_fpga_static_share_uJ + E_L2_DRAM_dyn_uJ` = the `E_soc` of the NCF |
+| `E_soc_total_uJ` | SoC | dynamic + static | `E_accel_crossbar_dyn_uJ + E_efpga_static_uJ + E_L2_DRAM_dyn_uJ` = the `E_soc` of the NCF |
 | `T_cpu_us`, `E_cpu_total_uJ` | whole CPU system | dynamic + static | CPU alone, cold caches, `-O3` (dynamic and static apart: `../../cpu_alone/cpu_dram_case.csv`) |
 | `T_soc_e2e_us`, `E_soc_e2e_total_uJ` | SoC + CPU | dynamic + static | `E_soc_total_uJ` + the whole CPU system reading the result from DRAM (`../cpu_reads_result/`) |
 | `T_cpu_e2e_us`, `E_cpu_e2e_total_uJ` | whole CPU system | dynamic + static | CPU alone + reading the result from its cache |
@@ -139,7 +139,7 @@ memory by memory and multiplier by multiplier (cell names of the routed design, 
 | `E_soc_total_uJ`, `T_soc_us` | energy (dynamic + static) and time of the set on the SoC |
 | `E_cpu_total_uJ`, `T_cpu_us` | the same benchmarks on the whole CPU system alone, one after another (dynamic + static) |
 | `NCF` | the NCF of the set on the chosen basis |
-| `T_cfg_us`, `P_cfg_static_W` | reprogramming time and the static power of the device share during it (0 in this table: reprogramming not counted) |
+| `T_cfg_us`, `P_cfg_static_W` | reprogramming time and the static power of the eFPGA (`s_set` × the FPGA chip leakage) during it (0 in this table: reprogramming not counted) |
 | `part` | FPGA |
 
 ## References

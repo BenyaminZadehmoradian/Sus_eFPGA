@@ -155,15 +155,15 @@ They do not meet 2 GHz, so they count for time only (method §7).
    set_operating_conditions -ambient_temp 25.0
    report_power -file power_whole.rpt
    ```
-4. FPGA dynamic power = row `dut` of the report (no crossbar). FPGA static power = the device static power × the
+4. FPGA dynamic power = row `dut` of the report (no crossbar). FPGA static power = the FPGA chip static power (`P_fpga_static_W`) × the
    largest utilization of the routed design.
 
-V144 (`../sustainability/implementation_results.csv`): device static power 0.0816 W; [calculation] scaled static
+V144 (`../sustainability/implementation_results.csv`): FPGA chip static power 0.0816 W; [calculation] eFPGA static
 0.0816 W × 17.78 % = 14.5 mW. At least 80 % of the design's nets are annotated from the SAIF.
 
 ## 7. Energy
 
-- FPGA energy over 671.54 µs: dynamic **95.441 µJ** (row `dut`, column `E_accel_crossbar_dyn_uJ`) + static share **9.743 µJ** (column `E_fpga_static_share_uJ`).
+- FPGA energy over 671.54 µs: dynamic **95.441 µJ** (row `dut`, column `E_accel_crossbar_dyn_uJ`) + static share **9.743 µJ** (column `E_efpga_static_uJ`).
 - Memory energy (dynamic, column `E_L2_DRAM_dyn_uJ`) = 512 reads × 4.096 nJ + 256 writes × (0.255 + 4.096) nJ = **3.211 µJ** (gemm, method §9).
 - [calculation] SoC (dynamic + static) = 95.441 + 9.743 + 3.211 = **108.395 µJ** (column `E_soc_total_uJ`), against **1180.035 µJ** for the
   CPU alone (kernel, cold caches). End to end, the CPU reading the result is added on both sides: 124.796 µJ against

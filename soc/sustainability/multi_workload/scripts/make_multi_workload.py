@@ -44,7 +44,7 @@ for r in single:
     cands.setdefault(r["benchmark"], []).append(dict(
         b=r["benchmark"], v=r["variant"], u={k: float(i[k + "_pct"]) / 100 for k in RES}, s=s, T=T, E=E,
         E_dyn=float(i["E_accel_crossbar_dyn_uJ"]) + float(i["E_L2_DRAM_dyn_uJ"]),
-        P_st=float(i["P_device_static_W"]), E_cpu=float(i["E_cpu_total_uJ"]), T_cpu=float(i["T_cpu_us"])))
+        P_st=float(i["P_fpga_static_W"]), E_cpu=float(i["E_cpu_total_uJ"]), T_cpu=float(i["T_cpu_us"])))
 B = sorted(cands)
 
 # interface (m_axi read + write + AXI-Lite control) of each design, routed Vivado utilization_hier

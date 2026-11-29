@@ -68,7 +68,7 @@ f_c = 0.2 × 0.5214
 <img src="figures/formulas/in_leaky.png" width="217" alt="in leaky">
 
 مثال (aes V3301، α = 0.2؛ `P_st` = 0.0806 W
-از ستونِ `P_device_static_W`):
+از ستونِ `P_fpga_static_W`):
 
 ```
 L_n = 0.0766 × 0.0806

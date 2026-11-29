@@ -81,7 +81,7 @@ y هرگز در بهینه لازم نیست.
 - عددِ `E_work` = ستونِ `E_accel_crossbar_dyn_uJ` به‌اضافه‌ی
   `E_L2_DRAM_dyn_uJ` در `../implementation_results.csv`.
 - عددِ `T` = ستونِ `T_soc_us` همان فایل.
-- عددِ `P̄` = میانگینِ ستونِ `P_device_static_W` ِ اعضا.
+- عددِ `P̄` = میانگینِ ستونِ `P_fpga_static_W` ِ اعضا.
 
 ### ۲.۱ نتیجه: همه روی FPGA در برابرِ بازبرنامه‌ریزی
 

@@ -76,8 +76,8 @@ A_fpga = s · A_die
   0.4), see `../../cpu_alone/cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V".
 - **E_soc** (`E_soc_total_uJ`) = SoC energy of the kernel, dynamic + static:
   dynamic energy of the accelerator (`E_accel_crossbar_dyn_uJ`, from Vivado `report_power` with the switching activity
-  of a simulation of the routed netlist) + leakage of the whole XC7K70T chip × s × time (`E_fpga_static_share_uJ`,
-  from `P_device_static_W`) + dynamic energy of the L2 / DRAM accesses of the transfers (`E_L2_DRAM_dyn_uJ`).
+  of a simulation of the routed netlist) + leakage of the whole XC7K70T chip × s × time (`E_efpga_static_uJ`,
+  from `P_fpga_static_W`) + dynamic energy of the L2 / DRAM accesses of the transfers (`E_L2_DRAM_dyn_uJ`).
   Every column name is explained in `csv_columns.md`. The clock converter and the ACE5-Lite adapter are processor-side logic: only their
   cycles count (inside the time); their power and energy are not counted anywhere.
   The method is `../method/estimation_method_dram_case.md`.
@@ -99,14 +99,14 @@ is counted once.
 
 - **co-resident**: all designs are on the FPGA at the same time. The shared fabric is
   s_set = the largest, over LUT / FF / BRAM / DSP, of the SUM of the designs' utilizations; time = the slowest design;
-  energy = the designs' FPGA dynamic energy and L2 / DRAM energy + device static × s_set × time.
+  energy = the designs' FPGA dynamic energy and L2 / DRAM energy + FPGA chip static × s_set × time.
   Correction (2026-11-29): only ONE AXI interface to the processor is built, so the accelerators cannot run together.
   The right model is all resident, one used at a time: time = the SUM of the designs' times, and the interface
   (m_axi read + write + AXI-Lite) is counted once, s_set = max_r [ sum_b (u_b - i_b) + max_b i_b ]. multi_workload/
   already uses it (01_coresident.md); multi_design_ncf.csv still has the old model and is rebuilt with the power re-run.
 - **reprogrammed**: one design at a time, the FPGA is reprogrammed between them (reprogramming time and energy taken
   as 0). s_set = the largest s of the designs; time is summed; energy = the sum over the designs of (FPGA dynamic + L2 /
-  DRAM energy + device static × s_set × the design's time).
+  DRAM energy + FPGA chip static × s_set × the design's time).
 - **Policies**: `best_sustainable` = each benchmark keeps its own lowest-NCF design; `min_fabric` = the combination
   with the smallest s_set; `min_ncf` = the combination with the lowest NCF (exhaustive search over the designs each
   benchmark brings to the sets, see the status note above).

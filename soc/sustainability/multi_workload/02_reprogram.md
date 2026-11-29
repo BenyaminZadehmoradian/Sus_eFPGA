@@ -83,7 +83,7 @@ E_cfg = 7528 µs × 0.00885 W
       = 66.6 µJ
 ```
 
-عددِ `0.0806` = میانگینِ ستونِ `P_device_static_W` ِ سه طرح
+عددِ `0.0806` = میانگینِ ستونِ `P_fpga_static_W` ِ سه طرح
 (روش در بخشِ ۲ ِ [01_coresident.md](01_coresident.md)).
 
 در حالتِ اصلی (A): `T_cfg = 0` پس `E_cfg = 0`.
@@ -95,7 +95,7 @@ E_cfg = 7528 µs × 0.00885 W
 <img src="figures/formulas/rp_round.png" width="331" alt="rp round">
 
 مثال (`E_work` = `E_accel_crossbar_dyn_uJ` + `E_L2_DRAM_dyn_uJ`،
-نشتی = s_set × P_st,b × T_b با `P_st,b` = `P_device_static_W`):
+نشتی = s_set × P_st,b × T_b با `P_st,b` = `P_fpga_static_W`):
 
 ```
 aes:  0.0408 + 0.0149
