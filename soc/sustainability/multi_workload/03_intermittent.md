@@ -25,7 +25,7 @@
 
 <img src="figures/formulas/in_ncf.png" width="350" alt="in ncf">
 
-مثال (aes V3301؛ ستون‌های `u_max_pct`، `E_soc_low_uJ`،
+مثال (aes V3301؛ ستون‌های `u_max_pct`، `E_soc_total_uJ`،
 `E_cpu_total_uJ` در `../implementation_results.csv`):
 
 ```
@@ -68,7 +68,7 @@ f_c = 0.2 × 0.5214
 <img src="figures/formulas/in_leaky.png" width="217" alt="in leaky">
 
 مثال (aes V3301، α = 0.2؛ `P_st` = 0.0806 W
-از ستونِ `P_PL_static_device_W`):
+از ستونِ `P_device_static_W`):
 
 ```
 L_n = 0.0766 × 0.0806

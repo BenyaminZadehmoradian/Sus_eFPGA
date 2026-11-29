@@ -1,4 +1,4 @@
-benchmark,opt,kernel_time_us,kernel_P_total_W,kernel_E_total_uJ,read_result_time_us,read_result_P_total_W,read_result_E_total_uJ,end_to_end_time_us,end_to_end_P_total_W,end_to_end_E_total_uJ
+benchmark,opt,kernel_time_us,kernel_P_cpu_total_W,kernel_E_cpu_total_uJ,read_result_time_us,read_result_P_cpu_total_W,read_result_E_cpu_total_uJ,end_to_end_time_us,end_to_end_P_cpu_total_W,end_to_end_E_cpu_total_uJ
 gemm,O3,811.579,1.453999,1180.0349,6.2145,1.534845,9.5383,817.7935,1.454613,1189.5732
 gemm_blocked,O3,837.0655,1.462394,1224.12,6.2145,1.534845,9.5383,843.2800,1.462928,1233.6583
 stencil2d,O3,80.5725,1.463821,117.9437,12.5565,1.530672,19.2199,93.1290,1.472834,137.1636

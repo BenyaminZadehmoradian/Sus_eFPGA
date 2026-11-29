@@ -74,12 +74,14 @@ A_fpga = s · A_die
   (`../../cpu_alone/`).
   McPAT has no 28 nm data: this area is its linear interpolation between the 32 nm and 22 nm tables (weights 0.6 and
   0.4), see `../../cpu_alone/cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V".
-- **E_soc** = SoC energy of the kernel, "low" estimate: FPGA dynamic energy (the accelerator, from Vivado
-  `report_power` with the switching activity of a simulation of the routed netlist) + FPGA static power × s × time +
-  the L2 / DRAM events of the transfers. The clock converter and the ACE5-Lite adapter are processor-side logic: only their
+- **E_soc** (`E_soc_total_uJ`) = SoC energy of the kernel, dynamic + static:
+  dynamic energy of the accelerator (`E_accel_crossbar_dyn_uJ`, from Vivado `report_power` with the switching activity
+  of a simulation of the routed netlist) + leakage of the whole XC7K70T chip × s × time (`E_fpga_static_share_uJ`,
+  from `P_device_static_W`) + dynamic energy of the L2 / DRAM accesses of the transfers (`E_L2_DRAM_dyn_uJ`).
+  Every column name is explained in `csv_columns.md`. The clock converter and the ACE5-Lite adapter are processor-side logic: only their
   cycles count (inside the time); their power and energy are not counted anywhere.
   The method is `../method/estimation_method_dram_case.md`.
-- **E_cpu** = CPU-alone energy of the same kernel with cold caches, `-O3`, dynamic + static of the whole CPU system
+- **E_cpu** (`E_cpu_total_uJ`) = CPU-alone energy of the same kernel with cold caches, `-O3`, dynamic + static of the whole CPU system
   (core, L1, L2, DRAM), from `../../cpu_alone/`.
 - **Faster than the CPU** (`faster_than_cpu_e2e`) uses the same test as the design selection
   (`../fpga_designs/how_variants_are_selected.md`): end to end, SoC time + the CPU reading the result from DRAM, against

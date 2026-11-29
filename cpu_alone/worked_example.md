@@ -93,12 +93,12 @@ components:
 
 | | power (W) | × time (µs) | energy (µJ) | column |
 |---|---:|---:|---:|---|
-| dynamic | 0.594290 | 811.579 | 0.594290 × 811.579 = **482.31** | `P_dynamic_W`, `E_dynamic_uJ` |
-| static | 0.859709 | 811.579 | 0.859709 × 811.579 = **697.72** | `P_static_W`, `E_static_uJ` |
-| total | 1.453999 | 811.579 | **1180.03** | `P_total_W`, `E_total_uJ` |
+| dynamic | 0.594290 | 811.579 | 0.594290 × 811.579 = **482.31** | `P_cpu_dyn_W`, `E_cpu_dyn_uJ` |
+| static | 0.859709 | 811.579 | 0.859709 × 811.579 = **697.72** | `P_cpu_static_W`, `E_cpu_static_uJ` |
+| total | 1.453999 | 811.579 | **1180.03** | `P_cpu_total_W`, `E_cpu_total_uJ` |
 
 Inside these totals, DRAM (the simulator's own model, `time_power_energy_method.md`): dynamic 775 reads × 4.096 nJ ≈
-3.17 µJ (`E_dynamic_dram_uJ`), static 0.5 W × 811.579 µs = 405.79 µJ (`E_static_dram_uJ`). The energy of every
+3.17 µJ (`E_dram_dyn_uJ`), static 0.5 W × 811.579 µs = 405.79 µJ (`E_dram_static_uJ`). The energy of every
 component is in `cpu_dram_case_all_columns.csv`.
 
 ## 7. The second measurement: reading the result (`consume_cached`)

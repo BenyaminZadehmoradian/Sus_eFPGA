@@ -37,10 +37,10 @@ for r in single:
     if r["alpha"] != "0.200000" or r["faster_than_cpu_e2e"] != "yes":
         continue
     i = impl[(r["benchmark"], r["variant"])]
-    s = float(i["u_max_pct"]) / 100; T = float(i["T_soc_us"]); E = float(i["E_soc_low_uJ"])
+    s = float(i["u_max_pct"]) / 100; T = float(i["T_soc_us"]); E = float(i["E_soc_total_uJ"])
     cands.setdefault(r["benchmark"], []).append(dict(
-        b=r["benchmark"], v=r["variant"], u=tuple(float(i[k + "_pct"]) / 100 for k in RES), s=s, T=T, Ed=float(i["E_fpga_dyn_uJ"]) + float(i["E_mem_sniper_fork_uJ"]),
-        P=float(i["P_PL_static_device_W"]), E=E, Ec=float(i["E_cpu_total_uJ"]), Tc=float(i["T_cpu_us"])))
+        b=r["benchmark"], v=r["variant"], u=tuple(float(i[k + "_pct"]) / 100 for k in RES), s=s, T=T, Ed=float(i["E_accel_crossbar_dyn_uJ"]) + float(i["E_L2_DRAM_dyn_uJ"]),
+        P=float(i["P_device_static_W"]), E=E, Ec=float(i["E_cpu_total_uJ"]), Tc=float(i["T_cpu_us"])))
 IFC = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(DATA, "interface_measured.csv")))}
 _med = {k: statistics.median(float(r[k]) for r in IFC.values()) for k in ("LUT", "FF", "BRAM18", "DSP")}
 for b in cands:

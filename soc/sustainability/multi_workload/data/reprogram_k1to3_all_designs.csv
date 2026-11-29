@@ -1,4 +1,4 @@
-case,k,subset,alpha,policy,variants,s_set,NCF_inf,E_conf_uJ,E_work_per_R_uJ,E_cpu_per_R_uJ,R_star
+case,k,subset,alpha,policy,variants,s_set,NCF_inf,E_conf_static_uJ,E_soc_total_per_round_uJ,E_cpu_total_per_round_uJ,R_star
 A: T_cfg 0 (tables now),1,aes,0.2,naive (own NCF),V3301,0.0766,0.310335,0,0.0511716,6.7584,1
 A: T_cfg 0 (tables now),1,aes,0.2,naive (own area),V3301,0.0766,0.310335,0,0.0511716,6.7584,1
 A: T_cfg 0 (tables now),1,aes,0.2,min_ncf (R to infinity),V3301,0.0766,0.310335,0,0.0511716,6.7584,1

@@ -33,8 +33,8 @@ EQ = {
                 r"$A_\mathrm{fpga} = s_\mathrm{set} \times A_\mathrm{die}$"],
     "co_ineq": [r"$s_\mathrm{set} \;\leq\; \sum_b \max_r u_b(r) = \sum_b s_b$"],
     "co_time": [r"$T_\mathrm{set} = \sum_b T_b$"],
-    "co_work": [r"$E_{\mathrm{work},b} = E_{\mathrm{fpga\_dyn},b} + E_{\mathrm{mem},b}$"],
-    "co_pbar": [r"$\bar P_\mathrm{st} = \mathrm{mean}_b\; P_{\mathrm{st},b}$"],
+    "co_work": [r"$E_{\mathrm{work},b} = E_{\mathrm{accel+crossbar,\,dyn},b} + E_{\mathrm{L2/DRAM,\,dyn},b}$"],
+    "co_pbar": [r"$\bar P_\mathrm{st} = \mathrm{mean}_b\; P_{\mathrm{device,\,static},b}$"],
     "co_esoc": [r"$E_\mathrm{soc} = \sum_b E_{\mathrm{work},b} + s_\mathrm{set}\, \bar P_\mathrm{st}\, T_\mathrm{set}$"],
     "co_cpu": [r"$E_\mathrm{cpu} = \sum_b E_{\mathrm{cpu},b}, \quad T_\mathrm{cpu} = \sum_b T_{\mathrm{cpu},b}$"],
     "co_ncf": [r"$\mathrm{NCF} = \alpha\,\dfrac{A_\mathrm{cpu} + s_\mathrm{set} A_\mathrm{die}}{A_\mathrm{cpu}}"

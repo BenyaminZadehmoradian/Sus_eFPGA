@@ -40,11 +40,11 @@ for r in single:
     if r["alpha"] != "0.200000" or r["faster_than_cpu_e2e"] != "yes":
         continue
     i = impl[(r["benchmark"], r["variant"])]
-    s = float(i["u_max_pct"]) / 100; T = float(i["T_soc_us"]); E = float(i["E_soc_low_uJ"])
+    s = float(i["u_max_pct"]) / 100; T = float(i["T_soc_us"]); E = float(i["E_soc_total_uJ"])
     cands.setdefault(r["benchmark"], []).append(dict(
         b=r["benchmark"], v=r["variant"], u={k: float(i[k + "_pct"]) / 100 for k in RES}, s=s, T=T, E=E,
-        E_dyn=float(i["E_fpga_dyn_uJ"]) + float(i["E_mem_sniper_fork_uJ"]),
-        P_st=float(i["P_PL_static_device_W"]), E_cpu=float(i["E_cpu_total_uJ"]), T_cpu=float(i["T_cpu_us"])))
+        E_dyn=float(i["E_accel_crossbar_dyn_uJ"]) + float(i["E_L2_DRAM_dyn_uJ"]),
+        P_st=float(i["P_device_static_W"]), E_cpu=float(i["E_cpu_total_uJ"]), T_cpu=float(i["T_cpu_us"])))
 B = sorted(cands)
 
 # interface (m_axi read + write + AXI-Lite control) of each design, routed Vivado utilization_hier
@@ -110,8 +110,8 @@ for k in (1, 2, 3):
             for p, comb in pol.items():
                 m = co(comb); n, emb, op = ncf(a, m["s"] * A_DIE, m["E"], m["E_cpu"])
                 rows_co.append(dict(k=k, subset=" ".join(X), alpha=a, policy=p, variants=" ".join(c["v"] for c in comb),
-                                    s_set=m["s"], A_fpga_mm2=m["s"] * A_DIE, T_set_us=m["T"], E_soc_uJ=m["E"],
-                                    static_share=m["E_static"] / m["E"], E_cpu_uJ=m["E_cpu"], embodied=emb,
+                                    s_set=m["s"], A_fpga_mm2=m["s"] * A_DIE, T_set_us=m["T"], E_soc_total_uJ=m["E"],
+                                    static_share_of_E_soc=m["E_static"] / m["E"], E_cpu_total_uJ=m["E_cpu"], embodied=emb,
                                     operational=op, NCF=n, gap_pct=100 * (n / val(opt[1]) - 1),
                                     same_as_optimum="yes" if [c["v"] for c in comb] == [c["v"] for c in opt[0]] else "no"))
 write("coresident_k1to3_all_designs.csv", rows_co)
@@ -206,7 +206,7 @@ for case, (Tc, Pov) in CASES.items():
                     m = rp(comb, Tc, Pov); R = rs(m)
                     rows_rp.append(dict(case=case, k=k, subset=" ".join(X), alpha=a, policy=p,
                                         variants=" ".join(c["v"] for c in comb), s_set=m["s"], NCF_inf=inf(m),
-                                        E_conf_uJ=m["E_conf"], E_work_per_R_uJ=m["e1"], E_cpu_per_R_uJ=m["ec1"],
+                                        E_conf_static_uJ=m["E_conf"], E_soc_total_per_round_uJ=m["e1"], E_cpu_total_per_round_uJ=m["ec1"],
                                         R_star="never" if R is None else R))
 write("reprogram_k1to3_all_designs.csv", rows_rp)
 
@@ -260,7 +260,7 @@ rows_in = []
 for r in single:
     if r["faster_than_cpu_e2e"] != "yes":
         continue
-    A_n = float(r["A_fpga_mm2"]) / A_CPU; E_n = float(r["E_soc_uJ"]) / float(r["E_cpu_uJ"])
+    A_n = float(r["A_fpga_mm2"]) / A_CPU; E_n = float(r["E_soc_total_uJ"]) / float(r["E_cpu_total_uJ"])
     P_n = E_n * float(r["T_cpu_us"]) / float(r["T_soc_us"])
     rows_in.append(dict(benchmark=r["benchmark"], variant=r["variant"], alpha=float(r["alpha"]), A_n=A_n, E_n=E_n,
                         P_n=P_n, fc_energy_ideal=num(r["fc_ideal"]), fc_energy_leaky=num(r["fc_leaky"]),

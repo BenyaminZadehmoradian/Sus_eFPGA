@@ -1,4 +1,4 @@
-benchmark,part,variant,selected_O3,alpha,s,s_res,A_die_mm2,A_cpu_mm2,A_fpga_mm2,T_soc_us,T_cpu_us,T_soc_e2e_us,T_cpu_e2e_us,faster_than_cpu_e2e,E_soc_uJ,E_cpu_uJ,NCF_fw,NCF_ft,fc_ideal,fc_leaky,fc_ideal_ft,intermittent,power_saif
+benchmark,part,variant,selected_O3,alpha,s,s_res,A_die_mm2,A_cpu_mm2,A_fpga_mm2,T_soc_us,T_cpu_us,T_soc_e2e_us,T_cpu_e2e_us,faster_than_cpu_e2e,E_soc_total_uJ,E_cpu_total_uJ,NCF_fw,NCF_ft,fc_ideal,fc_leaky,fc_ideal_ft,intermittent,power_saif
 aes,xc7k70tfbg676-1,V1207,,0.200000,0.086400,LUT,57.983200,8.518660,5.009748,4.500000,5.005000,4.645000,5.150000,yes,0.132800,6.758400,0.333338,0.335102,0.149970,0.154356,0.150308,,whole
 aes,xc7k70tfbg676-1,V1207,,0.500000,0.086400,LUT,57.983200,8.518660,5.009748,4.500000,5.005000,4.645000,5.150000,yes,0.132800,6.758400,0.803870,0.804973,0.599879,0.601943,0.601231,,whole
 aes,xc7k70tfbg676-1,V1207,,0.800000,0.086400,LUT,57.983200,8.518660,5.009748,4.500000,5.005000,4.645000,5.150000,yes,0.132800,6.758400,1.274403,1.274844,,,,never,whole

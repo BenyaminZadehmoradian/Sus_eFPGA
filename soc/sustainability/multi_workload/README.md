@@ -85,7 +85,7 @@ embodied
 
 <img src="figures/formulas/op_fw.png" width="219" alt="op fw">
 
-مثال: ستون‌های `E_soc_low_uJ` = 0.0513
+مثال: ستون‌های `E_soc_total_uJ` = 0.0513
 و `E_cpu_total_uJ` = 6.7584 ِ همان ردیف:
 
 ```

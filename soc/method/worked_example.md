@@ -163,9 +163,9 @@ V144 (`../sustainability/implementation_results.csv`): device static power 0.081
 
 ## 7. Energy
 
-- FPGA energy over 671.54 µs: dynamic **95.441 µJ** (row `dut`) + scaled static **9.743 µJ**.
-- Memory energy = 512 reads × 4.096 nJ + 256 writes × (0.255 + 4.096) nJ = **3.211 µJ** (gemm, method §9).
-- [calculation] SoC low = 95.441 + 9.743 + 3.211 = **108.395 µJ** (column `E_soc_low_uJ`), against **1180.035 µJ** for the
+- FPGA energy over 671.54 µs: dynamic **95.441 µJ** (row `dut`, column `E_accel_crossbar_dyn_uJ`) + static share **9.743 µJ** (column `E_fpga_static_share_uJ`).
+- Memory energy (dynamic, column `E_L2_DRAM_dyn_uJ`) = 512 reads × 4.096 nJ + 256 writes × (0.255 + 4.096) nJ = **3.211 µJ** (gemm, method §9).
+- [calculation] SoC (dynamic + static) = 95.441 + 9.743 + 3.211 = **108.395 µJ** (column `E_soc_total_uJ`), against **1180.035 µJ** for the
   CPU alone (kernel, cold caches). End to end, the CPU reading the result is added on both sides: 124.796 µJ against
   1189.573 µJ.
 - NCF (`../sustainability/single_design_ncf.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =

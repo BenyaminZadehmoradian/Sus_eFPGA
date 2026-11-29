@@ -1,4 +1,4 @@
-scenario,k,subset,policy,alpha,basis,variants,s_set,A_fpga_mm2,A_cpu_mm2,E_soc_uJ,T_soc_us,E_cpu_uJ,T_cpu_us,NCF,T_cfg_us,P_cfg_W,part,A_die_mm2
+scenario,k,subset,policy,alpha,basis,variants,s_set,A_fpga_mm2,A_cpu_mm2,E_soc_total_uJ,T_soc_us,E_cpu_total_uJ,T_cpu_us,NCF,T_cfg_us,P_cfg_static_W,part,A_die_mm2
 coresident,1,aes,best_sustainable,0.2000,fw,V3301,0.0766,4.4415,8.5187,0.0513,1.6800,6.7584,5.0050,0.3103,0.0000,0.0000,xc7k70tfbg676-1,57.9832
 coresident,1,aes,min_fabric,0.2000,fw,V3301,0.0766,4.4415,8.5187,0.0513,1.6800,6.7584,5.0050,0.3103,0.0000,0.0000,xc7k70tfbg676-1,57.9832
 coresident,1,aes,min_ncf,0.2000,fw,V3301,0.0766,4.4415,8.5187,0.0513,1.6800,6.7584,5.0050,0.3103,0.0000,0.0000,xc7k70tfbg676-1,57.9832
