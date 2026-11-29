@@ -61,16 +61,17 @@ def pol_handles(pols):
 
 
 # ---------- 1. NCF as benchmarks are added (best subset of each size), one scenario
-def ncf_vs_k(sc, name):
+def ncf_vs_k(sc, name, pols=("own", "min_fabric", "min_ncf")):
+    """owner 2026-11-29 18:41: the co-resident figure shows only 'own' and 'smallest shared fabric' (the optimum line
+    lies on it: same NCF at every k for alpha 0.5 and 0.8, at most 1.3 % lower at alpha 0.2)"""
     fig, axs = plt.subplots(3, 1, figsize=(6.2, 10.5), sharex=True)
-    pols = ("own", "min_fabric", "min_ncf")
     for ax, a in zip(axs, ALPHAS):
         for p in pols:
             ys = []
             for k in range(1, KMAX + 1):
                 v = [c[p]["NCF_fw"] for (s_, X, a_), c in cell.items() if s_ == sc and a_ == a and len(X.split()) == k and p in c]
                 ys.append(min(v))
-            if p == "min_fabric":
+            if p == "min_fabric" and "min_ncf" in pols:
                 ax.plot(range(1, KMAX + 1), ys, "-", color=COL[p], lw=5, alpha=.45, zorder=1)
             else:
                 ax.plot(range(1, KMAX + 1), ys, "-o", color=COL[p], lw=2, ms=4, zorder=3 if p == "min_ncf" else 2)
@@ -88,11 +89,12 @@ def ncf_vs_k(sc, name):
 def fabric_vs_k(sc, name):
     fig, ax = plt.subplots(figsize=(6.2, 5.2))
     A_cpu = 8.51866
-    for p, a in (("min_fabric", 0.5), ("min_ncf", 0.5), ("own", 0.5)):
+    # owner 2026-11-29 18:41: only 'smallest shared fabric' and 'own' (no optimum line)
+    for p, a in (("min_fabric", 0.5), ("own", 0.5)):
         ys = [min(c[p]["A_fpga_mm2"] for (s_, X, a_), c in cell.items() if s_ == sc and a_ == a and len(X.split()) == k)
               for k in range(1, KMAX + 1)]
         if p == "min_fabric":
-            ax.plot(range(1, KMAX + 1), ys, "-", color=COL[p], lw=6, alpha=.45, label=LAB[p])
+            ax.plot(range(1, KMAX + 1), ys, "-o", ms=4, color=COL[p], lw=2, label=LAB[p])
         else:
             ax.plot(range(1, KMAX + 1), ys, "-o", ms=4, color=COL[p], lw=2, label=LAB[p] + " (α = %g)" % a)
     ax.axhline(A_cpu, color="#c0392b", lw=1.5)
@@ -275,7 +277,7 @@ def embodied_limit(sc, name):
     save(fig, name)
 
 
-ncf_vs_k("coresident", "coresident/ncf_vs_k.png")
+ncf_vs_k("coresident", "coresident/ncf_vs_k.png", pols=("own", "min_fabric"))
 fabric_vs_k("coresident", "coresident/fabric_vs_k.png")
 subset_spread("coresident", "coresident/subset_spread.png")
 NOTE = {}
