@@ -28,9 +28,7 @@
 فقط یک طرح در هر لحظه هست.
 پس FPGA باید به اندازه‌ی بزرگ‌ترین طرح باشد:
 
-```
-s_set = max over b of s_b
-```
+<img src="figures/eq/rp_sset.png" width="114" alt="rp sset">
 
 مثال (ستونِ `u_max_pct`):
 
@@ -44,14 +42,7 @@ s_set = max(7.66, 9.63, 10.98)
 
 ### هزینه‌ی یک بازبرنامه‌ریزی
 
-```
-T_cfg = T_setup
-      + bits / (bus × f_CCLK)
-
-P_cfg = s_set × P_st + P_over
-
-E_cfg = T_cfg × P_cfg
-```
+<img src="figures/eq/rp_cfg.png" width="222" alt="rp cfg">
 
 مثال، حالت C:
 
@@ -81,15 +72,7 @@ E_cfg = 34528 µs × 0.2029 W
 
 با k بنچمارک و R اجرا از هر کدام:
 
-```
-E_soc(R) = E_conf + R × e1
-E_cpu(R) =          R × ec1
-
-E_conf = k × E_cfg
-e1  = sum over b of
-      ( E_dyn,b + s_set × P_st,b × T_b )
-ec1 = sum over b of E_cpu,b
-```
+<img src="figures/eq/rp_round.png" width="331" alt="rp round">
 
 مثال (`E_dyn` = `E_soc_low_uJ` − `E_fpga_static_scaled_uJ`،
 نشتی = s_set × P_st,b × T_b):
@@ -114,14 +97,7 @@ FPGA در همه‌ی این زمان‌ها به اندازه‌ی s_set نشت
 
 ### مقدارِ NCF برحسب R
 
-```
-op(R) = E_conf / (R × ec1)
-      + e1 / ec1
-
-NCF(R) = emb + (1−α) × op(R)
-
-emb = α (A_cpu + s_set A_die) / A_cpu
-```
+<img src="figures/eq/rp_ncf.png" width="261" alt="rp ncf">
 
 مثال، حالت C، R = 100:
 
@@ -147,15 +123,7 @@ NCF(100) = 0.8737 + 0.5 × 0.2260
 
 بودجه‌ی operational را `B` می‌نامیم:
 
-```
-B = (1 − emb) / (1 − α)
-
-E_conf / (R ec1) + e1/ec1 < B
-
-R > E_conf / (B × ec1 − e1)
-
-R* = floor( E_conf / (B ec1 − e1) ) + 1
-```
+<img src="figures/eq/rp_rstar.png" width="280" alt="rp rstar">
 
 مثال، حالت C:
 

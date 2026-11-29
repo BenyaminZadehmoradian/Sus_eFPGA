@@ -70,12 +70,7 @@ A_fpga = 0.0766 × 57.983
 
 ### فرمول NCF
 
-```
-NCF = embodied + operational
-
-embodied
-  = α × (A_cpu + A_fpga) / A_cpu
-```
+<img src="figures/eq/ncf_def.png" width="258" alt="ncf def">
 
 مثال (aes V3301، α = 0.5):
 
@@ -89,9 +84,7 @@ embodied
 
 کار ثابت (fw):
 
-```
-operational = (1 − α) × E_soc / E_cpu
-```
+<img src="figures/eq/op_fw.png" width="219" alt="op fw">
 
 مثال: ستون‌های `E_soc_low_uJ` = 0.0513
 و `E_cpu_total_uJ` = 6.7584 ِ همان ردیف:
@@ -109,9 +102,7 @@ NCF = 0.7607 + 0.0038
 
 زمان ثابت (ft)، با `P = E / T`:
 
-```
-operational = (1 − α) × P_soc / P_cpu
-```
+<img src="figures/eq/op_ft.png" width="308" alt="op ft">
 
 مثال: زمان‌ها از ستون‌های `T_soc_us` = 1.68
 و `T_cpu_us` = 5.005:
@@ -137,10 +128,7 @@ CPU + FPGA از CPU تنها پایدارتر است.
 
 جمله‌ی embodied را باز کنیم:
 
-```
-embodied = α + α × s × (A_die / A_cpu)
-         = α + α × s × 6.807
-```
+<img src="figures/eq/emb_lin.png" width="206" alt="emb lin">
 
 مثال: `6.807 = 57.983 / 8.5187`.
 برای aes V3301: `0.5 + 0.5 × 0.0766 × 6.807 = 0.7607`
@@ -151,11 +139,7 @@ embodied = α + α × s × (A_die / A_cpu)
 پس NCF تقریباً فقط به s بستگی دارد.
 برای اینکه NCF < 1 بشود، باید:
 
-```
-α × (1 + 6.807 s) + (1−α) × op < 1
-
-s < (1−α)(1−op) / (6.807 α)
-```
+<img src="figures/eq/s_ceiling.png" width="254" alt="s ceiling">
 
 اینجا `op = E_soc / E_cpu` است (بدونِ ضریب).
 مثال (aes V3301، α = 0.5، op = 0.0513/6.7584 = 0.0076):
@@ -186,6 +170,7 @@ s < 0.5 × (1 − 0.0076)
 - سناریوی ۳: `intermittent_*.csv`
 - جست‌وجوی کامل (همه‌ی ۵۱۱ مجموعه): `make_sets_full.py` ← `sets_full.csv`
 - شکل‌ها به سبکِ پروژه‌ی قبلی: `make_figures_pm.py` ← `figures/pm_*.png`
+- تصویرِ فرمول‌ها: `make_formula_images.py` ← `figures/eq/`
 - شکل‌های دیگر: `figures/`
 
 ساختن دوباره، از داخل همین پوشه:
@@ -194,6 +179,7 @@ s < 0.5 × (1 − 0.0076)
 python3 make_multi_workload.py
 python3 make_sets_full.py
 python3 make_figures_pm.py
+python3 make_formula_images.py
 ```
 
 اسکریپت اول چک می‌کند که NCF ِ تک‌طرحی‌اش
@@ -227,3 +213,9 @@ python3 make_figures_pm.py
    یک قانونِ DSE برای همه فقط در ۴ % حالت‌ها نزدیکِ بهینه است
    (نتیجه‌ی R7 ِ پروژه‌ی قبلی تکرار نشد).
    در ۲۱ مجموعه‌ی پایدار (α = 0.2) یک عضو به‌تنهایی ناپایدار است.
+6. **فرمول‌های تازه** (بخش ۶ ِ [04_full_search.md](04_full_search.md)):
+   پایداری را تقریباً فقط s تعیین می‌کند (op ≈ 0.1).
+   از جدولِ منابع، بدونِ جست‌وجو، سقفِ تعداد بنچمارک پیدا می‌شود
+   (α = 0.2: ۷، α = 0.5: ۲).
+   بازبرنامه‌ریزی از حدود ۱۷ اجرا بینِ دو بارگذاری
+   از «همه با هم» بهتر می‌شود (حتی در بدبینانه‌ترین حالت).

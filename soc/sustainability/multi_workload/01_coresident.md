@@ -27,12 +27,7 @@
 
 سهمِ بنچمارک b از منبع r را `u_b(r)` می‌نامیم (LUT، FF، BRAM، DSP):
 
-```
-s_set = max over r of
-          ( sum over b of u_b(r) )
-
-A_fpga = s_set × A_die
-```
+<img src="figures/eq/co_sset.png" width="162" alt="co sset">
 
 مثال (ستون‌های `LUT_pct`، `FF_pct`، `BRAM_pct`، `DSP_pct`):
 
@@ -54,11 +49,7 @@ A_fpga = 0.2074 × 57.983
 
 **ساده‌سازی مهم:** چون
 
-```
-max_r ( sum_b u_b(r) )
-   ≤ sum_b ( max_r u_b(r) )
-   = sum_b s_b
-```
+<img src="figures/eq/co_ineq.png" width="304" alt="co ineq">
 
 مثال: `s_aes + s_nw = 9.70 + 20.74 = 30.44 %`
 ولی `s_set = 20.74 %`.
@@ -68,22 +59,14 @@ max_r ( sum_b u_b(r) )
 
 ### زمان و انرژی
 
-```
-T_set = max over b of T_b
-
-E_soc = sum over b of E_dyn,b
-        + s_set × P_st × T_set
-```
+<img src="figures/eq/co_time_energy.png" width="241" alt="co time energy">
 
 اینجا `P_st` میانگینِ توانِ استاتیکِ کلِ دستگاه
 در گزارش‌های Vivado ِ اعضاست (حدود 0.0806 W).
 
 برای هر طرح:
 
-```
-P_st,b = E_static,b / (s_b × T_b)
-E_dyn,b = E_soc,b − E_static,b
-```
+<img src="figures/eq/co_pst.png" width="202" alt="co pst">
 
 - عددِ `E_static,b`: ستونِ `E_fpga_static_scaled_uJ`
 - عددِ `E_soc,b`: ستونِ `E_soc_low_uJ`
@@ -118,10 +101,7 @@ E_soc = 0.0442 + 12.2447
 
 ### طرفِ CPU
 
-```
-E_cpu = sum over b of E_cpu,b
-T_cpu = sum over b of T_cpu,b
-```
+<img src="figures/eq/co_cpu.png" width="284" alt="co cpu">
 
 مثال (ستون‌های `E_cpu_total_uJ` و `T_cpu_us`):
 
@@ -134,10 +114,7 @@ T_cpu = 5.005 + 163.871
 
 ### مقدارِ NCF ِ مجموعه
 
-```
-NCF = α (A_cpu + s_set A_die) / A_cpu
-    + (1−α) E_soc / E_cpu
-```
+<img src="figures/eq/co_ncf.png" width="316" alt="co ncf">
 
 مثال:
 
@@ -156,10 +133,7 @@ NCF = 0.5 × (8.5187 + 12.026)
 
 با ساده‌سازیِ [README.md](README.md):
 
-```
-NCF < 1
-⟺ s_set < (1−α)(1−op) / (6.807 α)
-```
+<img src="figures/eq/co_ceiling.png" width="284" alt="co ceiling">
 
 مثال (op = 14.4565/267.6387 = 0.0540):
 
@@ -208,11 +182,7 @@ s_set < 0.5 × (1 − 0.0540)
 
 **درست.** از NCF < 1 مستقیم به دست می‌آید:
 
-```
-α(1 + A/A_cpu) + (1−α)op < 1
-α A/A_cpu < (1−α)(1−op)
-A < A_cpu (1−α)(1−op) / α
-```
+<img src="figures/eq/co_area_ceiling.png" width="258" alt="co area ceiling">
 
 ### ۳.۴ «مساحت همه‌چیز را تعیین می‌کند»
 
