@@ -5,10 +5,14 @@
                                       ../../fpga_designs/selected_variants.csv)
 
 Scenarios (formulas in 01_coresident.md and 02_reprogram.md):
-  co_concurrent  all resident, all start together, one run each         T = max T_b
-  co_serial      all resident, one active at a time, one run each       T = sum T_b
-  co_busy        all resident, all busy all the time (steady rates)     per second of the window
-  reprogram      one loaded at a time, reprogramming cost 0 (owner 2026-11-29: no board, T_cfg = 0)
+  coresident          all resident, ONE active at a time (one data interface to the processor), one run each:
+                      T = sum T_b; the m_axi + control interface is built once and shared:
+                      s_set = max_r ( sum_b (u_b(r) - i_b(r)) + max_b i_b(r) )
+  coresident_own_ifc  the same, but every accelerator keeps its own interface: s_set = max_r sum_b u_b(r)
+  reprogram           one loaded at a time, reprogramming cost 0 (owner 2026-11-29: no board, T_cfg = 0)
+  (all resident AND running together is not possible with one interface: owner 2026-11-29)
+Interface resources i_b: Vivado utilization_hier of the routed design, instances gmem_rd_m_axi_U, gmem_wr_m_axi_U,
+control_s_axi_U (data/interface_measured.csv); a design without a measurement gets the median of the measured ones.
 Policies per subset x alpha (fixed work, fw):
   own            each benchmark its own lowest single-design NCF (judged alone)
   min_fabric     the smallest shared fabric (ties: lowest NCF)
@@ -38,6 +42,17 @@ for r in single:
     cands.setdefault(r["benchmark"], []).append(dict(
         b=r["benchmark"], v=r["variant"], u=tuple(float(i[k + "_pct"]) / 100 for k in RES), s=s, T=T, Ed=float(i["E_fpga_dyn_uJ"]) + float(i["E_mem_sniper_fork_uJ"]),
         P=float(i["P_PL_static_device_W"]), E=E, Ec=float(i["E_cpu_total_uJ"]), Tc=float(i["T_cpu_us"])))
+IFC = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(DATA, "interface_measured.csv")))}
+_med = {k: statistics.median(float(r[k]) for r in IFC.values()) for k in ("LUT", "FF", "BRAM18", "DSP")}
+for b in cands:
+    for c in cands[b]:
+        i = impl[(c["b"], c["v"])]; m = IFC.get((c["b"], c["v"]))
+        src = {k: float(m[k]) if m else _med[k] for k in _med}
+        # interface share of the device, per resource (BRAM column of the table = RAMB36 = 2 x BRAM18)
+        c["i"] = (src["LUT"] / float(i["LUT_available"]), src["FF"] / float(i["FF_available"]),
+                  src["BRAM18"] / 2 / float(i["BRAM_available"]), src["DSP"] / float(i["DSP_available"]))
+        c["i_measured"] = bool(m)
+        c["x"] = tuple(c["u"][k] - c["i"][k] for k in range(4))
 B = sorted(cands)
 for b in B:
     cands[b].sort(key=lambda c: (c["s"], c["v"]))
@@ -49,23 +64,31 @@ for r in csv.DictReader(open(os.path.join(UP, "..", "fpga_designs", "selected_va
 byv = {(c["b"], c["v"]): c for b in B for c in cands[b]}
 
 
-def ev(sc, mem):
-    """s, E (uJ), E_cpu (uJ), T (us), T_cpu (us) of one assignment."""
-    s = max(sum(c["u"][k] for c in mem) for k in range(4))
+def vec(sc, c):
+    """The resource vector of one design that is summed over the set (the interface is added once, see ifc)."""
+    return c["x"] if sc == "coresident" else c["u"]
+
+
+def ifc(sc, mem):
+    return [max(c["i"][k] for c in mem) if sc == "coresident" else 0.0 for k in range(4)]
+
+
+def fabric(sc, mem):
     if sc == "reprogram":
-        s = max(c["s"] for c in mem)
-        return s, sum(c["Ed"] + s * c["P"] * c["T"] for c in mem), sum(c["Ec"] for c in mem), \
-            sum(c["T"] for c in mem), sum(c["Tc"] for c in mem)
-    P = statistics.fmean(c["P"] for c in mem)
-    if sc == "co_concurrent":
-        T = max(c["T"] for c in mem)
-        return s, sum(c["Ed"] for c in mem) + s * P * T, sum(c["Ec"] for c in mem), T, sum(c["Tc"] for c in mem)
-    if sc == "co_serial":
-        T = sum(c["T"] for c in mem)
-        return s, sum(c["Ed"] for c in mem) + s * P * T, sum(c["Ec"] for c in mem), T, sum(c["Tc"] for c in mem)
-    # co_busy: per 1 us of the window every accelerator runs 1/T_b times; the CPU does the same work
-    return s, sum(c["Ed"] / c["T"] for c in mem) + s * P, sum(c["Ec"] / c["T"] for c in mem), 1.0, \
-        sum(c["Tc"] / c["T"] for c in mem)
+        return max(c["s"] for c in mem)
+    J = ifc(sc, mem)
+    return max(sum(vec(sc, c)[k] for c in mem) + J[k] for k in range(4))
+
+
+def ev(sc, mem):
+    """s, E (uJ), E_cpu (uJ), T (us), T_cpu (us) of one assignment; one run of each benchmark, one after another."""
+    s = fabric(sc, mem)
+    T = sum(c["T"] for c in mem)
+    if sc == "reprogram":
+        E = sum(c["Ed"] + s * c["P"] * c["T"] for c in mem)
+    else:
+        E = sum(c["Ed"] for c in mem) + s * statistics.fmean(c["P"] for c in mem) * T
+    return s, E, sum(c["Ec"] for c in mem), T, sum(c["Tc"] for c in mem)
 
 
 def ncf(a, s, E, Ec):
@@ -81,9 +104,13 @@ def per_kernel(sc, a, mem, s):
     return max(out)
 
 
+def _key(d):
+    return (d["u"], d["i"], d["Ed"], d["T"], d["P"])
+
+
 def _dominated(c, l):
-    key = lambda d: (d["u"], d["Ed"], d["T"], d["P"])
-    return any(d is not c and key(d) != key(c) and all(d["u"][k] <= c["u"][k] for k in range(4))
+    return any(d is not c and _key(d) != _key(c) and all(d["u"][k] <= c["u"][k] and d["i"][k] <= c["i"][k]
+               and d["x"][k] <= c["x"][k] for k in range(4))
                and d["Ed"] <= c["Ed"] and d["T"] <= c["T"] and d["P"] <= c["P"] for d in l)
 
 
@@ -95,7 +122,7 @@ for b in B:
     for c in cands[b]:
         if _dominated(c, cands[b]):
             continue
-        if any((d["u"], d["Ed"], d["T"], d["P"]) == (c["u"], c["Ed"], c["T"], c["P"]) for d in DC[b]):
+        if any(_key(d) == _key(c) for d in DC[b]):
             continue
         DC[b].append(c)
 
@@ -124,7 +151,8 @@ def local(sc, a, X, start, smax=None):
 def bnb(sc, X, a, inc, smax=None):
     """Exact minimum of the set NCF over every assignment of designs to the benchmarks X (fixed work), optionally
     only among assignments with s <= smax. Depth-first branch and bound; the bound takes, for the benchmarks not yet
-    chosen, each one's smallest resource of every kind, smallest E_dyn and T and the smallest P of all designs."""
+    chosen, each one's smallest summed resource of every kind, smallest E_work and T and the smallest P of all designs;
+    the shared interface term is bounded by the largest interface chosen so far (it can only grow)."""
     L = [DC[b] for b in X]
     order = sorted(range(len(X)), key=lambda i: -max(max(c["u"]) for c in L[i]))
     L = [L[i] for i in order]
@@ -132,44 +160,34 @@ def bnb(sc, X, a, inc, smax=None):
     L = [sorted(l, key=lambda c: (a * C * c["s"] + (1 - a) * (c["Ed"] + c["s"] * c["P"] * c["T"]) / Ec_fix, c["v"]))
          for l in L]
     Pmin = min(c["P"] for l in L for c in l)
-    minu = [[min(c["u"][k] for c in l) for k in range(4)] for l in L]
+    minx = [[min(vec(sc, c)[k] for c in l) for k in range(4)] for l in L]
     minEd = [min(c["Ed"] for c in l) for l in L]
-    minEdT = [min(c["Ed"] / c["T"] for c in l) for l in L]
     minT = [min(c["T"] for c in l) for l in L]
-    maxEcT = [max(c["Ec"] / c["T"] for c in l) for l in L]
-    sufu = [[sum(minu[j][k] for j in range(i, n)) for k in range(4)] for i in range(n + 1)]
+    sufx = [[sum(minx[j][k] for j in range(i, n)) for k in range(4)] for i in range(n + 1)]
     sufEd = [sum(minEd[i:]) for i in range(n + 1)]
-    sufEdT = [sum(minEdT[i:]) for i in range(n + 1)]
     sufT = [sum(minT[i:]) for i in range(n + 1)]
-    sufmaxT = [max(minT[i:]) if i < n else 0 for i in range(n + 1)]
-    sufEcT = [sum(maxEcT[i:]) for i in range(n + 1)]
     best = [inc[0], inc[1]]
+    shared = sc == "coresident"
 
-    def rec(i, ch, u, Ed, T, EdT, EcT):
+    def rec(i, ch, x, im, Ed, T):
         if i == n:
             v = val(sc, a, ch)
             if v < best[0] - 1e-12:
                 best[0], best[1] = v, list(ch)
             return
         for c in L[i]:
-            u2 = [u[k] + c["u"][k] for k in range(4)]
-            s = max(u2[k] + sufu[i + 1][k] for k in range(4))
+            x2 = [x[k] + vec(sc, c)[k] for k in range(4)]
+            im2 = [max(im[k], c["i"][k]) for k in range(4)] if shared else im
+            s = max(x2[k] + sufx[i + 1][k] + im2[k] for k in range(4))
             if smax is not None and s > smax + 1e-12:
                 continue
-            T2 = max(T, c["T"]) if sc == "co_concurrent" else T + c["T"]
-            Ed2 = Ed + c["Ed"]; EdT2 = EdT + c["Ed"] / c["T"]; EcT2 = EcT + c["Ec"] / c["T"]
-            if sc == "co_concurrent":
-                lb = ncf(a, s, Ed2 + sufEd[i + 1] + s * Pmin * max(T2, sufmaxT[i + 1]), Ec_fix)
-            elif sc == "co_serial":
-                lb = ncf(a, s, Ed2 + sufEd[i + 1] + s * Pmin * (T2 + sufT[i + 1]), Ec_fix)
-            else:
-                lb = ncf(a, s, EdT2 + sufEdT[i + 1] + s * Pmin, EcT2 + sufEcT[i + 1])
+            T2 = T + c["T"]; Ed2 = Ed + c["Ed"]
+            lb = ncf(a, s, Ed2 + sufEd[i + 1] + s * Pmin * (T2 + sufT[i + 1]), Ec_fix)
             if lb > best[0] - 1e-12:
                 continue
-            rec(i + 1, ch + [c], u2, Ed2, T2, EdT2, EcT2)
+            rec(i + 1, ch + [c], x2, im2, Ed2, T2)
 
-    rec(0, [], [0.0] * 4, 0.0, 0.0, 0.0, 0.0)
-    # back to the order of X
+    rec(0, [], [0.0] * 4, [0.0] * 4, 0.0, 0.0)
     m = {c["b"]: c for c in best[1]}
     return [m[b] for b in X]
 
@@ -180,20 +198,21 @@ def min_fabric(sc, X):
         return max(min(c["s"] for c in DC[b]) for b in X)
     L = sorted((DC[b] for b in X), key=lambda l: -max(max(c["u"]) for c in l))
     L = [sorted(l, key=lambda c: c["s"]) for l in L]
-    n = len(L)
-    minu = [[min(c["u"][k] for c in l) for k in range(4)] for l in L]
-    suf = [[sum(minu[j][k] for j in range(i, n)) for k in range(4)] for i in range(n + 1)]
-    best = [max(sum(l[0]["u"][k] for l in L) for k in range(4))]
+    n = len(L); shared = sc == "coresident"
+    minx = [[min(vec(sc, c)[k] for c in l) for k in range(4)] for l in L]
+    suf = [[sum(minx[j][k] for j in range(i, n)) for k in range(4)] for i in range(n + 1)]
+    best = [fabric(sc, [l[0] for l in L])]
 
-    def rec(i, u):
+    def rec(i, x, im):
         if i == n:
-            best[0] = min(best[0], max(u)); return
+            best[0] = min(best[0], max(x[k] + im[k] for k in range(4))); return
         for c in L[i]:
-            u2 = [u[k] + c["u"][k] for k in range(4)]
-            if max(u2[k] + suf[i + 1][k] for k in range(4)) >= best[0] - 1e-12:
+            x2 = [x[k] + vec(sc, c)[k] for k in range(4)]
+            im2 = [max(im[k], c["i"][k]) for k in range(4)] if shared else im
+            if max(x2[k] + suf[i + 1][k] + im2[k] for k in range(4)) >= best[0] - 1e-12:
                 continue
-            rec(i + 1, u2)
-    rec(0, [0.0] * 4)
+            rec(i + 1, x2, im2)
+    rec(0, [0.0] * 4, [0.0] * 4)
     return best[0]
 
 
@@ -230,7 +249,7 @@ def reprogram_opt(X, a):
 
 own = {(b, a): min(cands[b], key=lambda c: (ncf(a, c["s"], c["E"], c["Ec"]), c["v"])) for b in B for a in ALPHAS}
 rows = []
-SC = ("co_concurrent", "co_serial", "co_busy", "reprogram")
+SC = ("coresident", "coresident_own_ifc", "reprogram")
 for k in range(1, len(B) + 1):
     for X in itertools.combinations(B, k):
         for sc in SC:

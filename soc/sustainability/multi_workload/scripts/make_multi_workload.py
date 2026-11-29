@@ -47,6 +47,18 @@ for r in single:
         P_st=float(i["P_PL_static_device_W"]), E_cpu=float(i["E_cpu_total_uJ"]), T_cpu=float(i["T_cpu_us"])))
 B = sorted(cands)
 
+# interface (m_axi read + write + AXI-Lite control) of each design, routed Vivado utilization_hier
+# (data/interface_measured.csv); a design without a measurement gets the median of the measured ones
+IFC = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(DATA, "interface_measured.csv")))}
+IFC_MED = {k: statistics.median(float(r[k]) for r in IFC.values()) for k in ("LUT", "FF", "BRAM18", "DSP")}
+for b in B:
+    for c in cands[b]:
+        i = impl[(c["b"], c["v"])]; m = IFC.get((c["b"], c["v"]))
+        src = {k: float(m[k]) if m else IFC_MED[k] for k in IFC_MED}
+        c["i"] = {"LUT": src["LUT"] / float(i["LUT_available"]), "FF": src["FF"] / float(i["FF_available"]),
+                  "BRAM": src["BRAM18"] / 2 / float(i["BRAM_available"]), "DSP": src["DSP"] / float(i["DSP_available"])}
+        c["i_measured"] = bool(m)
+
 
 def ncf(a, A_f, E, E_cpu):
     emb = a * (A_CPU + A_f) / A_CPU
@@ -74,9 +86,14 @@ def write(name, rows):
 
 
 # ---------------------------------------------------------------- 1. co-resident
-def co(members):
-    s = max(sum(c["u"][k] for c in members) for k in RES)
-    T = max(c["T"] for c in members)
+def co(members, shared=True):
+    """All accelerators resident, ONE used at a time (one data interface to the processor), one run of each.
+    shared: the interface is built once, s = max_r ( sum_b (u_b - i_b) + max_b i_b ); else s = max_r sum_b u_b."""
+    if shared:
+        s = max(sum(c["u"][k] - c["i"][k] for c in members) + max(c["i"][k] for c in members) for k in RES)
+    else:
+        s = max(sum(c["u"][k] for c in members) for k in RES)
+    T = sum(c["T"] for c in members)
     P = statistics.fmean(c["P_st"] for c in members)
     Ed = sum(c["E_dyn"] for c in members)
     return dict(s=s, T=T, E=Ed + s * P * T, E_static=s * P * T, E_cpu=sum(c["E_cpu"] for c in members),
@@ -125,35 +142,44 @@ ax.set_title("Co-resident, alpha = 0.5, all 2- and 3-benchmark sets")
 ax.grid(axis="x", alpha=.3)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/policy_gap_k1to3.png")); plt.close(fig)
 
-# figure 2: leakage share of the set energy vs how unequal the run times are (optimum, alpha 0.5, k = 2)
+# figure 2: what sharing the interface saves (optimum of each pair, alpha 0.5): s with an interface per accelerator
+# vs s with one shared interface
 fig, ax = plt.subplots(figsize=(6, 3.4))
-xs, ys = [], []
+xs, ys, cs = [], [], []
 for r in rows_co:
     if r["alpha"] == 0.5 and r["policy"] == "optimum (min_ncf)" and r["k"] == 2:
-        ts = [next(c for c in cands[b] if c["v"] == v)["T"] for b, v in zip(r["subset"].split(), r["variants"].split())]
-        xs.append(max(ts) / min(ts)); ys.append(100 * r["static_share"])
-ax.scatter(xs, ys, s=14)
-ax.set_xscale("log"); ax.set_xlabel("slowest / fastest run time in the set")
-ax.set_ylabel("fabric leakage share of E_soc [%]")
-ax.set_title("Co-resident pairs: the slowest member sets the leakage time")
-ax.grid(alpha=.3)
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/leakage_vs_time_ratio.png")); plt.close(fig)
+        comb = [next(c for c in cands[b] if c["v"] == v) for b, v in zip(r["subset"].split(), r["variants"].split())]
+        s_own = co(comb, shared=False)["s"]
+        lim = max(RES, key=lambda k: sum(c["u"][k] for c in comb))
+        xs.append(100 * s_own); ys.append(100 * (s_own - r["s_set"])); cs.append("tab:blue" if lim in ("LUT", "FF") else "tab:gray")
+ax.scatter(xs, ys, s=16, c=cs)
+ax.scatter([], [], c="tab:blue", s=16, label="limit LUT or FF")
+ax.scatter([], [], c="tab:gray", s=16, label="limit BRAM or DSP")
+ax.set_xlabel("s_set, every accelerator with its own interface [%]")
+ax.set_ylabel("saved by one shared interface [points of %]")
+ax.set_title("Co-resident pairs (alpha 0.5): what the shared interface saves")
+ax.legend(fontsize=8); ax.grid(alpha=.3)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/interface_saving.png")); plt.close(fig)
 
-# figure 2b: the worked example aes + nw, utilization of each resource summed over the set
+# figure 2b: the worked example aes + nw: each accelerator without its interface, plus the one shared interface
 fig, axs = plt.subplots(1, 2, figsize=(6.2, 3.2), sharey=True)
 nw = next(c for c in cands["nw"] if c["v"] == "V3703")
 for ax, av in zip(axs, ("V3301", "V3809")):
     a_ = next(c for c in cands["aes"] if c["v"] == av)
     x = range(len(RES))
-    ax.bar(x, [100 * nw["u"][k] for k in RES], color="tab:gray", label="nw V3703")
-    ax.bar(x, [100 * a_["u"][k] for k in RES], bottom=[100 * nw["u"][k] for k in RES], color="tab:blue",
-           label="aes " + av)
-    s_ = max(nw["u"][k] + a_["u"][k] for k in RES)
+    b1 = [100 * (nw["u"][k] - nw["i"][k]) for k in RES]
+    b2 = [100 * (a_["u"][k] - a_["i"][k]) for k in RES]
+    b3 = [100 * max(nw["i"][k], a_["i"][k]) for k in RES]
+    ax.bar(x, b1, color="tab:gray", label="nw V3703 (no interface)")
+    ax.bar(x, b2, bottom=b1, color="tab:blue", label="aes %s (no interface)" % av)
+    ax.bar(x, b3, bottom=[p + q for p, q in zip(b1, b2)], color="white", edgecolor="black", hatch="//",
+           label="one shared interface")
+    s_ = co([nw, a_])["s"]
     ax.axhline(100 * s_, color="tab:red", ls="--", lw=1)
     ax.set_xticks(list(x)); ax.set_xticklabels(RES)
     ax.set_title("aes %s: s_set = %.1f %%" % (av, 100 * s_), fontsize=10)
-    ax.legend(fontsize=7, loc="upper left"); ax.grid(axis="y", alpha=.3)
-axs[0].set_ylabel("share of the device [%]")
+    ax.legend(fontsize=6.5, loc="upper left"); ax.grid(axis="y", alpha=.3)
+axs[0].set_ylabel("share of the device [%]"); axs[0].set_ylim(0, 32)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/example_aes_nw.png")); plt.close(fig)
 
 # ---------------------------------------------------------------- 2. reprogrammed

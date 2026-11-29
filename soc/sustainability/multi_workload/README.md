@@ -23,10 +23,10 @@
 
 | سناریو | فایل |
 |---|---|
-| همه با هم روی FPGA | [01_coresident.md](01_coresident.md) |
+| همه روی FPGA، یکی در هر لحظه (یک اینترفیسِ مشترک) | [01_coresident.md](01_coresident.md) |
 | یکی‌یکی، با بازبرنامه‌ریزی | [02_reprogram.md](02_reprogram.md) |
 | FPGA فقط بخشی از وقت | [03_intermittent.md](03_intermittent.md) |
-| جست‌وجوی کامل، حالت‌های تازه | [04_full_search.md](04_full_search.md) |
+| جست‌وجوی کامل، اینترفیسِ مشترک یا جدا | [04_full_search.md](04_full_search.md) |
 
 زیرِ هر فرمول یک **مثالِ عددی** آمده
 و گفته شده هر عدد از کدام فایل و کدام ستون می‌آید.
@@ -135,7 +135,7 @@ CPU + FPGA از CPU تنها پایدارتر است.
 (همان عددِ بالا).
 
 جمله‌ی operational در طرح‌های ما کوچک است
-(0.02 تا 0.07 برای α = 0.5).
+(0.02 تا 0.12 برای α = 0.5).
 پس NCF تقریباً فقط به s بستگی دارد.
 برای اینکه NCF < 1 بشود، باید:
 
@@ -167,7 +167,7 @@ s < 0.5 × (1 − 0.0076)
 ```
 multi_workload/
   README.md            this page
-  01_coresident.md     all at once
+  01_coresident.md     all resident, one used
   02_reprogram.md      one at a time
   03_intermittent.md   part of the time
   04_full_search.md    all 511 sets

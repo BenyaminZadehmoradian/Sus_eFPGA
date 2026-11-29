@@ -28,8 +28,9 @@ LAB = {"own": "each benchmark's own best, judged alone", "min_fabric": "smallest
        "min_ncf": "lowest NCF (the optimum)", "best_rule": "best single rule for every benchmark"}
 POL = ("own", "min_fabric", "min_ncf", "best_rule")
 ALPHAS = (0.2, 0.5, 0.8)
-SCN = {"co_concurrent": "all resident, run together", "co_serial": "all resident, one at a time",
-       "co_busy": "all resident, all busy all the time", "reprogram": "one loaded at a time (T_cfg = 0)"}
+SCN = {"coresident": "all resident, one used at a time, one shared interface",
+       "coresident_own_ifc": "all resident, one used at a time, an interface each",
+       "reprogram": "one loaded at a time (T_cfg = 0)"}
 
 rows = list(csv.DictReader(open(os.path.join(DATA, "sets_full.csv"))))
 for r in rows:
@@ -158,8 +159,7 @@ def policy_gap(sc, name, note):
 # ---------- 5. the four ways of sharing compared (optimum, best subset of each size, alpha 0.2)
 def scenarios_compare(name):
     fig, axs = plt.subplots(2, 1, figsize=(6.2, 8), sharex=True)
-    sty = {"co_concurrent": ("#2e7d4f", "-"), "co_serial": ("#8e44ad", "--"), "co_busy": ("#2c6fbb", ":"),
-           "reprogram": ("#d95f0e", "-.")}
+    sty = {"coresident": ("#2e7d4f", "-"), "coresident_own_ifc": ("#8e44ad", "--"), "reprogram": ("#d95f0e", "-.")}
     for ax, a in zip(axs, (0.2, 0.5)):
         for sc, (c_, ls) in sty.items():
             ys = [min(c["min_ncf"]["NCF_fw"] for (s_, X, a_), c in cell.items() if s_ == sc and a_ == a and len(X.split()) == k)
@@ -169,7 +169,7 @@ def scenarios_compare(name):
         ax.set_title("fixed work · α = %g" % a, fontsize=10); ax.set_ylabel("NCF (optimum)"); ax.grid(alpha=.35)
     axs[-1].set_xlabel("benchmarks on the fabric (k)")
     fig.tight_layout(rect=(0, 0.1, 1, 0.94))
-    finish(fig, "Four ways to share one FPGA", "best subset of each size · lowest-NCF designs for that way",
+    finish(fig, "Three ways to share one FPGA", "best subset of each size · lowest-NCF designs for that way",
            axs[0].get_legend_handles_labels()[0], ncol=1)
     save(fig, name)
 
@@ -236,24 +236,24 @@ def fc_models(name):
     save(fig, name)
 
 
-ncf_vs_k("co_concurrent", "coresident/ncf_vs_k.png")
-fabric_vs_k("co_concurrent", "coresident/fabric_vs_k.png")
-subset_spread("co_concurrent", "coresident/subset_spread.png")
+ncf_vs_k("coresident", "coresident/ncf_vs_k.png")
+fabric_vs_k("coresident", "coresident/fabric_vs_k.png")
+subset_spread("coresident", "coresident/subset_spread.png")
 NOTE = {}
 for sc in SCN:
     c = [v for (s_, X, a), v in cell.items() if s_ == sc]
     NOTE[sc] = {p: 100 * sum(1 for x in c if p in x and x[p]["gap_pct"] <= 1) / sum(1 for x in c if p in x) for p in POL}
-policy_gap("co_concurrent", "coresident/policy_gap_all_sets.png",
+policy_gap("coresident", "coresident/policy_gap_all_sets.png",
            "CONCLUSION. Judging each benchmark alone is within 1 %% of the set's optimum in only %.0f %% of cells; "
            "the smallest shared fabric is within 1 %% in %.0f %%. What pays is looking at the shared fabric, "
            "not the rule: the best single rule is within 1 %% in %.0f %%."
-           % (NOTE["co_concurrent"]["own"], NOTE["co_concurrent"]["min_fabric"], NOTE["co_concurrent"]["best_rule"]))
+           % (NOTE["coresident"]["own"], NOTE["coresident"]["min_fabric"], NOTE["coresident"]["best_rule"]))
 ncf_vs_k("reprogram", "reprogram/ncf_vs_k.png")
 policy_gap("reprogram", "reprogram/policy_gap_all_sets.png",
            "CONCLUSION. With one design loaded at a time the fabric is the largest single design, so judging "
            "each benchmark alone is within 1 %% in %.0f %% of cells and the smallest fabric in %.0f %%."
            % (NOTE["reprogram"]["own"], NOTE["reprogram"]["min_fabric"]))
-scenarios_compare("coresident/four_ways_compare.png")
+scenarios_compare("coresident/ways_compare.png")
 fc_by_rule("intermittent/fc_by_rule.png")
 fc_models("intermittent/fc_models.png")
 for sc in SCN:

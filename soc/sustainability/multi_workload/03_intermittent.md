@@ -65,7 +65,7 @@ f_c = 0.2 × 0.5214
 
 وقتی CPU کار را انجام می‌دهد، FPGA روشن است و نشت دارد:
 
-<img src="figures/formulas/in_leaky.png" width="218" alt="in leaky">
+<img src="figures/formulas/in_leaky.png" width="217" alt="in leaky">
 
 مثال (aes V3301، α = 0.2؛ `P_st` = 0.0806 W
 از ستونِ `P_PL_static_device_W`):
