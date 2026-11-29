@@ -236,6 +236,46 @@ def fc_models(name):
     save(fig, name)
 
 
+# ---------- 8. embodied part only (as ../figures/s_max_limit_embodied.png): the largest shared fabric that the embodied part
+# alone allows, alpha (A_cpu + s A_die) / A_cpu < 1  <=>  s < (1 - alpha) / alpha x A_cpu / A_die; dashed = the smallest s_set of
+# each number of benchmarks k (min_fabric over every subset of that size), dot = the largest alpha it stays below the limit
+def embodied_limit(name):
+    sd = next(csv.DictReader(open(os.path.join(HERE, "..", "single_design_ncf.csv"))))
+    A_cpu, A_die = float(sd["A_cpu_mm2"]), float(sd["A_die_mm2"])
+    al = [0.1 + 0.8 * i / 400 for i in range(401)]
+    lim = [min(100.0, 100 * (1 - a) / a * A_cpu / A_die) for a in al]
+    short = {"gemm_blocked": "gemmb", "spmv_ellpack": "spmv", "stencil2d": "st2d", "stencil3d": "st3d", "viterbi": "vit"}
+    cmap = plt.get_cmap("viridis")
+    fig, axs = plt.subplots(2, 1, figsize=(6.4, 11), sharex=True)
+    for ax, sc in zip(axs, ("coresident", "reprogram")):
+        ax.fill_between(al, 0, lim, color="#d9efd9", lw=0)
+        ax.fill_between(al, lim, 100, color="#f4d6d2", lw=0)
+        ax.plot(al, lim, color="black", lw=2, label="limit: α (A_cpu + s A_die) / A_cpu = 1")
+        for k in range(1, KMAX + 1):
+            c = min((r for r in rows if r["scenario"] == sc and r["policy"] == "min_fabric" and r["k"] == k and r["alpha"] == 0.5),
+                    key=lambda r: (r["s_set"], r["subset"]))
+            s = 100 * c["s_set"]
+            a_max = 1 / (1 + c["s_set"] * A_die / A_cpu)
+            col = cmap((k - 1) / max(1, KMAX - 1))
+            names = " + ".join(short.get(b, b) for b in c["subset"].split()) if k <= 3 else "%d benchmarks" % k
+            if s <= 100:
+                ax.axhline(s, color=col, ls="--", lw=1.4,
+                           label="k=%d  %s: s %.1f %%, up to α = %.2f" % (k, names, s, a_max))
+                ax.plot([a_max], [s], "o", color=col, ms=6, zorder=5)
+            else:
+                ax.plot([], [], color=col, ls="--", label="k=%d: s %.1f %% > 100 %% (does not fit)" % (k, s))
+        ax.set_ylim(0, 100); ax.set_xlim(0.1, 0.9)
+        ax.set_ylabel("s (% of the FPGA)"); ax.grid(alpha=.3)
+        ax.set_title(SCN[sc], fontsize=10)
+        ax.legend(fontsize=6.8, loc="upper right", framealpha=.85)
+    axs[-1].set_xlabel("α (share of the embodied footprint)")
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    finish(fig, "Largest shared fabric, embodied part only",
+           "black: s = (1 − α)/α × A_cpu / A_die = (1 − α)/α / 6.807\n"
+           "dashed: smallest s_set of k benchmarks · dot: largest α below the limit", [])
+    save(fig, name)
+
+
 ncf_vs_k("coresident", "coresident/ncf_vs_k.png")
 fabric_vs_k("coresident", "coresident/fabric_vs_k.png")
 subset_spread("coresident", "coresident/subset_spread.png")
@@ -256,5 +296,6 @@ policy_gap("reprogram", "reprogram/policy_gap_all_sets.png",
 scenarios_compare("coresident/ways_compare.png")
 fc_by_rule("intermittent/fc_by_rule.png")
 fc_models("intermittent/fc_models.png")
+embodied_limit("coresident/embodied_limit.png")
 for sc in SCN:
     print(sc, {p: round(v, 1) for p, v in NOTE[sc].items()})
