@@ -61,27 +61,35 @@ def pol_handles(pols):
 
 
 # ---------- 1. NCF as benchmarks are added (best subset of each size), one scenario
-def ncf_vs_k(sc, name, pols=("own", "min_fabric", "min_ncf")):
+def ncf_vs_k(sc, name, pols=("own", "min_fabric", "min_ncf"), gap=False, title="NCF as benchmarks are added"):
     """owner 2026-11-29 18:41: the co-resident figure shows only 'own' and 'smallest shared fabric' (the optimum line
     lies on it: same NCF at every k for alpha 0.5 and 0.8, at most 1.3 % lower at alpha 0.2)"""
     fig, axs = plt.subplots(3, 1, figsize=(6.2, 10.5), sharex=True)
     for ax, a in zip(axs, ALPHAS):
+        Y = {}
         for p in pols:
             ys = []
             for k in range(1, KMAX + 1):
                 v = [c[p]["NCF_fw"] for (s_, X, a_), c in cell.items() if s_ == sc and a_ == a and len(X.split()) == k and p in c]
                 ys.append(min(v))
+            Y[p] = ys
             if p == "min_fabric" and "min_ncf" in pols:
                 ax.plot(range(1, KMAX + 1), ys, "-", color=COL[p], lw=5, alpha=.45, zorder=1)
             else:
                 ax.plot(range(1, KMAX + 1), ys, "-o", color=COL[p], lw=2, ms=4, zorder=3 if p == "min_ncf" else 2)
+        if gap:   # owner 2026-11-29 22:48: the gap of 'own' to the optimum written at every k
+            for k, (o, m) in enumerate(zip(Y["own"], Y["min_ncf"]), 1):
+                g = 100 * (o / m - 1)
+                ax.annotate("%.2f %%" % g if g >= 0.005 else "0", (k, max(o, m)), textcoords="offset points",
+                            xytext=(0, 7), ha="center", fontsize=7.5, color="#444")
+            ax.margins(y=0.12)
         ax.axhline(1, color="#c0392b", lw=1.8)
         ax.set_title("fixed work · α = %g" % a, fontsize=10)
         ax.set_ylabel("NCF of the best set")
         ax.grid(alpha=.35)
     axs[-1].set_xlabel("benchmarks on the fabric (k)")
     fig.tight_layout(rect=(0, 0.07, 1, 0.95))
-    finish(fig, "NCF as benchmarks are added", SCN[sc] + " · the BEST subset of each size · all designs", pol_handles(pols))
+    finish(fig, title, SCN[sc] + " · the BEST subset of each size · all designs", pol_handles(pols))
     save(fig, name)
 
 
@@ -289,7 +297,8 @@ policy_gap("coresident", "coresident/policy_gap_all_sets.png",
            "the smallest shared fabric is within 1 %% in %.0f %%. What pays is looking at the shared fabric, "
            "not the rule: the best single rule is within 1 %% in %.0f %%."
            % (NOTE["coresident"]["own"], NOTE["coresident"]["min_fabric"], NOTE["coresident"]["best_rule"]))
-ncf_vs_k("reprogram", "reprogram/ncf_vs_k.png")
+ncf_vs_k("reprogram", "reprogram/ncf_vs_k.png", pols=("own", "min_ncf"), gap=True,
+         title="Own best vs the optimum of the set")
 policy_gap("reprogram", "reprogram/policy_gap_all_sets.png",
            "CONCLUSION. With one design loaded at a time the fabric is the largest single design, so judging "
            "each benchmark alone is within 1 %% in %.0f %% of cells and the smallest fabric in %.0f %%."
