@@ -41,10 +41,10 @@ for r in single:
         continue
     i = impl[(r["benchmark"], r["variant"])]
     s = float(i["u_max_pct"]) / 100; T = float(i["T_soc_us"]); E = float(i["E_soc_low_uJ"])
-    Est = float(i["E_fpga_static_scaled_uJ"])
     cands.setdefault(r["benchmark"], []).append(dict(
         b=r["benchmark"], v=r["variant"], u={k: float(i[k + "_pct"]) / 100 for k in RES}, s=s, T=T, E=E,
-        E_dyn=E - Est, P_st=Est / s / T, E_cpu=float(i["E_cpu_total_uJ"]), T_cpu=float(i["T_cpu_us"])))
+        E_dyn=float(i["E_fpga_dyn_uJ"]) + float(i["E_mem_sniper_fork_uJ"]),
+        P_st=float(i["P_PL_static_device_W"]), E_cpu=float(i["E_cpu_total_uJ"]), T_cpu=float(i["T_cpu_us"])))
 B = sorted(cands)
 
 

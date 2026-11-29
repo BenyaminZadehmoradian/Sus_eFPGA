@@ -35,10 +35,9 @@ for r in single:
         continue
     i = impl[(r["benchmark"], r["variant"])]
     s = float(i["u_max_pct"]) / 100; T = float(i["T_soc_us"]); E = float(i["E_soc_low_uJ"])
-    Est = float(i["E_fpga_static_scaled_uJ"])
     cands.setdefault(r["benchmark"], []).append(dict(
-        b=r["benchmark"], v=r["variant"], u=tuple(float(i[k + "_pct"]) / 100 for k in RES), s=s, T=T, Ed=E - Est,
-        P=Est / s / T, E=E, Ec=float(i["E_cpu_total_uJ"]), Tc=float(i["T_cpu_us"])))
+        b=r["benchmark"], v=r["variant"], u=tuple(float(i[k + "_pct"]) / 100 for k in RES), s=s, T=T, Ed=float(i["E_fpga_dyn_uJ"]) + float(i["E_mem_sniper_fork_uJ"]),
+        P=float(i["P_PL_static_device_W"]), E=E, Ec=float(i["E_cpu_total_uJ"]), Tc=float(i["T_cpu_us"])))
 B = sorted(cands)
 for b in B:
     cands[b].sort(key=lambda c: (c["s"], c["v"]))
