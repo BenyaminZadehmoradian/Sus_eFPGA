@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sets of benchmarks on one FPGA, EXACT search over ALL designs (every subset of the 9 benchmarks, k = 1..9).
 
-  python3 make_sets_full.py          (from this folder; reads ../single_design_ncf.csv, ../implementation_results.csv,
+  python3 scripts/make_sets_full.py          (from the multi_workload folder; reads ../single_design_ncf.csv, ../implementation_results.csv,
                                       ../../fpga_designs/selected_variants.csv)
 
 Scenarios (formulas in 01_coresident.md and 02_reprogram.md):
@@ -21,7 +21,8 @@ Deterministic.
 """
 import csv, itertools, os, re, statistics, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the multi_workload folder
+DATA = os.path.join(HERE, "data")
 UP = os.path.dirname(HERE)
 RES = ("LUT", "FF", "BRAM", "DSP")
 ALPHAS = (0.2, 0.5, 0.8)
@@ -265,7 +266,7 @@ for k in range(1, len(B) + 1):
                                      worst_kernel_NCF=per_kernel(sc, a, mem, s)))
     print("k=%d done" % k, file=sys.stderr)
 
-with open(os.path.join(HERE, "sets_full.csv"), "w", newline="") as f:
+with open(os.path.join(DATA, "sets_full.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, list(rows[0]), lineterminator="\n"); w.writeheader()
     for r in rows:
         w.writerow({k_: ("%.6g" % v if isinstance(v, float) else v) for k_, v in r.items()})

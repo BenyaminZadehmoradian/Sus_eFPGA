@@ -27,7 +27,7 @@
 
 سهمِ بنچمارک b از منبع r را `u_b(r)` می‌نامیم (LUT، FF، BRAM، DSP):
 
-<img src="figures/eq/co_sset.png" width="162" alt="co sset">
+<img src="figures/formulas/co_sset.png" width="162" alt="co sset">
 
 مثال (ستون‌های `LUT_pct`، `FF_pct`، `BRAM_pct`، `DSP_pct`):
 
@@ -49,7 +49,7 @@ A_fpga = 0.2074 × 57.983
 
 **ساده‌سازی مهم:** چون
 
-<img src="figures/eq/co_ineq.png" width="304" alt="co ineq">
+<img src="figures/formulas/co_ineq.png" width="304" alt="co ineq">
 
 مثال: `s_aes + s_nw = 9.70 + 20.74 = 30.44 %`
 ولی `s_set = 20.74 %`.
@@ -59,14 +59,14 @@ A_fpga = 0.2074 × 57.983
 
 ### زمان و انرژی
 
-<img src="figures/eq/co_time_energy.png" width="241" alt="co time energy">
+<img src="figures/formulas/co_time_energy.png" width="241" alt="co time energy">
 
 اینجا `P_st` میانگینِ توانِ استاتیکِ کلِ دستگاه
 در گزارش‌های Vivado ِ اعضاست (حدود 0.0806 W).
 
 برای هر طرح:
 
-<img src="figures/eq/co_pst.png" width="202" alt="co pst">
+<img src="figures/formulas/co_pst.png" width="202" alt="co pst">
 
 - عددِ `E_static,b`: ستونِ `E_fpga_static_scaled_uJ`
 - عددِ `E_soc,b`: ستونِ `E_soc_low_uJ`
@@ -101,7 +101,7 @@ E_soc = 0.0442 + 12.2447
 
 ### طرفِ CPU
 
-<img src="figures/eq/co_cpu.png" width="284" alt="co cpu">
+<img src="figures/formulas/co_cpu.png" width="284" alt="co cpu">
 
 مثال (ستون‌های `E_cpu_total_uJ` و `T_cpu_us`):
 
@@ -114,7 +114,7 @@ T_cpu = 5.005 + 163.871
 
 ### مقدارِ NCF ِ مجموعه
 
-<img src="figures/eq/co_ncf.png" width="316" alt="co ncf">
+<img src="figures/formulas/co_ncf.png" width="316" alt="co ncf">
 
 مثال:
 
@@ -126,14 +126,14 @@ NCF = 0.5 × (8.5187 + 12.026)
     = 1.2329
 ```
 
-همین عدد در `sets_full.csv` آمده:
+همین عدد در `data/sets_full.csv` آمده:
 ردیفِ `co_concurrent`، `aes nw`، α = 0.5، `min_ncf`.
 
 ### سقفِ تعداد بنچمارک‌ها
 
 با ساده‌سازیِ [README.md](README.md):
 
-<img src="figures/eq/co_ceiling.png" width="284" alt="co ceiling">
+<img src="figures/formulas/co_ceiling.png" width="284" alt="co ceiling">
 
 مثال (op = 14.4565/267.6387 = 0.0540):
 
@@ -173,7 +173,7 @@ s_set < 0.5 × (1 − 0.0540)
 بنچمارکِ کند خودش بزرگ است.
 پس این اثر در داده‌ی ما ضعیف‌تر از ادعای آن‌هاست.
 
-![leakage share](figures/co_leakage_vs_time_ratio.png)
+![leakage share](figures/coresident/leakage_vs_time_ratio.png)
 
 *شکل ۲: سهم نشتی در زوج‌های بهینه (α = 0.5)،
 در برابر نسبتِ کندترین به سریع‌ترین زمان.*
@@ -182,7 +182,7 @@ s_set < 0.5 × (1 − 0.0540)
 
 **درست.** از NCF < 1 مستقیم به دست می‌آید:
 
-<img src="figures/eq/co_area_ceiling.png" width="258" alt="co area ceiling">
+<img src="figures/formulas/co_area_ceiling.png" width="258" alt="co area ceiling">
 
 ### ۳.۴ «مساحت همه‌چیز را تعیین می‌کند»
 
@@ -214,7 +214,7 @@ s_set < 0.5 × (1 − 0.0540)
 | کمترین مساحت به‌تنهایی | 24 از 120 | 22.0 % |
 | کوچک‌ترین FPGA ِ مشترک | 120 از 120 | 0.6 % |
 
-![policy gap](figures/co_policy_gap.png)
+![policy gap](figures/coresident/policy_gap_k1to3.png)
 
 *شکل ۱: NCF ِ هر انتخاب، چند درصد بالاتر از بهینه‌ی همان مجموعه.*
 
@@ -276,12 +276,12 @@ s_set < 0.5 × (1 − 0.0540)
 - در جدولِ فعلیِ `../multi_design_ncf.csv` هم
   بزرگ‌ترین مجموعه‌ی پایدار در α = 0.2، **۵ بنچمارک** است.
 
-![ncf vs k](figures/pm_co_ncf_vs_k.png)
+![ncf vs k](figures/coresident/ncf_vs_k.png)
 
 *شکل ۴: بهترین مجموعه‌ی هر اندازه، سه انتخاب، سه α.
 خط قرمز = NCF ِ 1. آبیِ کم‌رنگ زیرِ سبز پنهان است.*
 
-![fabric vs k](figures/pm_co_fabric_vs_k.png)
+![fabric vs k](figures/coresident/fabric_vs_k.png)
 
 *شکل ۵: مساحتِ FPGA ِ کوچک‌ترین مجموعه‌ی هر اندازه.
 از دو بنچمارک به بعد از خودِ CPU (8.52 mm²) بزرگ‌تر است.*
@@ -345,7 +345,7 @@ s_set = 20.74 %
 
 گلوگاه باز هم BRAM است، ولی کوچک‌تر.
 
-![aes + nw](figures/co_example_aes_nw.png)
+![aes + nw](figures/coresident/example_aes_nw.png)
 
 *شکل ۳: جمعِ منابع؛ خط قرمز = s_set.*
 
@@ -379,11 +379,11 @@ NCF = 1.2059 + 0.0270 = 1.2329
 
 ## ۶. فایل‌ها
 
-- فایلِ `coresident_k1to3_all_designs.csv`:
+- فایلِ `data/coresident_k1to3_all_designs.csv`:
   هر مجموعه‌ی ۱ تا ۳ عضوی × α × انتخاب
-- فایلِ `coresident_policy_summary.csv`:
+- فایلِ `data/coresident_policy_summary.csv`:
   خلاصه‌ی جدول بخش ۳.۵
-- فایلِ `sets_full.csv`: همه‌ی ۵۱۱ مجموعه
+- فایلِ `data/sets_full.csv`: همه‌ی ۵۱۱ مجموعه
   (ستونِ `scenario` = `co_concurrent`)
 
 ستون‌های مهم:

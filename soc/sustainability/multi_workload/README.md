@@ -70,7 +70,7 @@ A_fpga = 0.0766 × 57.983
 
 ### فرمول NCF
 
-<img src="figures/eq/ncf_def.png" width="258" alt="ncf def">
+<img src="figures/formulas/ncf_def.png" width="258" alt="ncf def">
 
 مثال (aes V3301، α = 0.5):
 
@@ -84,7 +84,7 @@ embodied
 
 کار ثابت (fw):
 
-<img src="figures/eq/op_fw.png" width="219" alt="op fw">
+<img src="figures/formulas/op_fw.png" width="219" alt="op fw">
 
 مثال: ستون‌های `E_soc_low_uJ` = 0.0513
 و `E_cpu_total_uJ` = 6.7584 ِ همان ردیف:
@@ -102,7 +102,7 @@ NCF = 0.7607 + 0.0038
 
 زمان ثابت (ft)، با `P = E / T`:
 
-<img src="figures/eq/op_ft.png" width="308" alt="op ft">
+<img src="figures/formulas/op_ft.png" width="308" alt="op ft">
 
 مثال: زمان‌ها از ستون‌های `T_soc_us` = 1.68
 و `T_cpu_us` = 5.005:
@@ -128,7 +128,7 @@ CPU + FPGA از CPU تنها پایدارتر است.
 
 جمله‌ی embodied را باز کنیم:
 
-<img src="figures/eq/emb_lin.png" width="206" alt="emb lin">
+<img src="figures/formulas/emb_lin.png" width="206" alt="emb lin">
 
 مثال: `6.807 = 57.983 / 8.5187`.
 برای aes V3301: `0.5 + 0.5 × 0.0766 × 6.807 = 0.7607`
@@ -139,7 +139,7 @@ CPU + FPGA از CPU تنها پایدارتر است.
 پس NCF تقریباً فقط به s بستگی دارد.
 برای اینکه NCF < 1 بشود، باید:
 
-<img src="figures/eq/s_ceiling.png" width="254" alt="s ceiling">
+<img src="figures/formulas/s_ceiling.png" width="254" alt="s ceiling">
 
 اینجا `op = E_soc / E_cpu` است (بدونِ ضریب).
 مثال (aes V3301، α = 0.5، op = 0.0513/6.7584 = 0.0076):
@@ -164,22 +164,40 @@ s < 0.5 × (1 − 0.0076)
 
 ## فایل‌های این پوشه
 
-- سازنده‌ی همه‌ی جدول‌ها و شکل‌ها: `make_multi_workload.py`
-- سناریوی ۱: `coresident_*.csv`
-- سناریوی ۲: `reprogram_*.csv`
-- سناریوی ۳: `intermittent_*.csv`
-- جست‌وجوی کامل (همه‌ی ۵۱۱ مجموعه): `make_sets_full.py` ← `sets_full.csv`
-- شکل‌ها به سبکِ پروژه‌ی قبلی: `make_figures_pm.py` ← `figures/pm_*.png`
-- تصویرِ فرمول‌ها: `make_formula_images.py` ← `figures/eq/`
-- شکل‌های دیگر: `figures/`
+```
+multi_workload/
+  README.md            this page
+  01_coresident.md     all at once
+  02_reprogram.md      one at a time
+  03_intermittent.md   part of the time
+  04_full_search.md    all 511 sets
+  data/                every table (csv)
+  figures/
+    coresident/
+    reprogram/
+    intermittent/
+    formulas/          formula pictures
+  scripts/             makes data/, figures/
+```
+
+- پوشه‌ی `data/`:
+  - سناریوی ۱: `coresident_*.csv` (مجموعه‌های ۱ تا ۳ عضوی)
+  - سناریوی ۲: `reprogram_*.csv`
+  - سناریوی ۳: `intermittent_*.csv`
+  - جست‌وجوی کامل، همه‌ی ۵۱۱ مجموعه: `sets_full.csv`
+- پوشه‌ی `scripts/`:
+  - جدول‌ها و شکل‌های فایل‌های ۱ تا ۳: `make_multi_workload.py`
+  - جست‌وجوی کامل: `make_sets_full.py` ← `data/sets_full.csv`
+  - شکل‌ها به سبکِ پروژه‌ی قبلی: `make_figures_pm.py`
+  - تصویرِ فرمول‌ها: `make_formula_images.py` ← `figures/formulas/`
 
 ساختن دوباره، از داخل همین پوشه:
 
 ```
-python3 make_multi_workload.py
-python3 make_sets_full.py
-python3 make_figures_pm.py
-python3 make_formula_images.py
+python3 scripts/make_multi_workload.py
+python3 scripts/make_sets_full.py
+python3 scripts/make_figures_pm.py
+python3 scripts/make_formula_images.py
 ```
 
 اسکریپت اول چک می‌کند که NCF ِ تک‌طرحی‌اش

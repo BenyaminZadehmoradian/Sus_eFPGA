@@ -23,7 +23,7 @@
 
 از N اجرا، n تا روی FPGA است و `f = n / N`:
 
-<img src="figures/eq/in_ncf.png" width="350" alt="in ncf">
+<img src="figures/formulas/in_ncf.png" width="350" alt="in ncf">
 
 مثال (aes V3301؛ ستون‌های `u_max_pct`، `E_soc_low_uJ`،
 `E_cpu_total_uJ` در `../implementation_results.csv`):
@@ -46,7 +46,7 @@ NCF = 0.2 × 1.5214
 
 نامساویِ NCF < 1 را برای f حل می‌کنیم:
 
-<img src="figures/eq/in_fc.png" width="292" alt="in fc">
+<img src="figures/formulas/in_fc.png" width="292" alt="in fc">
 
 مثال (aes V3301، α = 0.2):
 
@@ -56,7 +56,7 @@ f_c = 0.2 × 0.5214
     = 0.1313   (13.1 %)
 ```
 
-همین عدد در ستونِ `fc_energy_ideal` ِ `intermittent_fc.csv` است.
+همین عدد در ستونِ `fc_energy_ideal` ِ `data/intermittent_fc.csv` است.
 
 - اگر `E_n ≥ 1`: FPGA ارزان‌تر کار نمی‌کند؛ هرگز.
 - اگر `f_c > 1`: باید بیشتر از همه‌ی وقت کار کند؛ هرگز.
@@ -65,7 +65,7 @@ f_c = 0.2 × 0.5214
 
 وقتی CPU کار را انجام می‌دهد، FPGA روشن است و نشت دارد:
 
-<img src="figures/eq/in_leaky.png" width="218" alt="in leaky">
+<img src="figures/formulas/in_leaky.png" width="218" alt="in leaky">
 
 مثال (aes V3301، α = 0.2؛ `P_st` = 0.0104 / (0.0766 × 1.68)
 = 0.0808 W از ستونِ `E_fpga_static_scaled_uJ`):
@@ -93,7 +93,7 @@ f_c = (0.10428 + 0.8 × 0.00458)
 اگر f را سهمِ **زمان** بگیریم، به‌جای E_n
 نسبتِ توان می‌آید:
 
-<img src="figures/eq/in_power.png" width="212" alt="in power">
+<img src="figures/formulas/in_power.png" width="212" alt="in power">
 
 مثال (aes V3301، `T_soc_us` = 1.68، `T_cpu_us` = 5.005):
 
@@ -134,11 +134,11 @@ f_c = 0.10428
 - «سهمِ اجراها» ← پایه‌ی انرژی (`fc_ideal`، `fc_leaky` در جدول)
 - «سهمِ زمان» ← پایه‌ی توان (`fc_ideal_ft`)
 
-![two bases](figures/in_energy_vs_power_basis.png)
+![two bases](figures/intermittent/energy_vs_power_basis.png)
 
 *شکل ۶: f_c ِ هر طرح با دو پایه (α = 0.2). خط‌چین = برابر.*
 
-![fc models](figures/pm_in_fc_models.png)
+![fc models](figures/intermittent/fc_models.png)
 
 *شکل ۶ب: کمترین f_c ِ هر بنچمارک با سه روشِ شمردن (α = 0.2).
 فرق‌ها کوچک‌اند؛ بیشترین فرق stencil3d است (46.2 % در برابرِ 49.7 %).*
@@ -152,7 +152,7 @@ f_c = 0.10428
 **درست، در داده‌ی ما هم.**
 در طرح‌های ما E_n بین 0.008 و 0.30 است، پس:
 
-<img src="figures/eq/in_approx.png" width="211" alt="in approx">
+<img src="figures/formulas/in_approx.png" width="211" alt="in approx">
 
 یعنی f_c تقریباً متناسب با A_n است، یعنی با s.
 
@@ -177,7 +177,7 @@ f_c = 0.10428
 
 همان شکلِ پروژه‌ی قبلی، با طرحی که هر قانون R1..R25 برمی‌گزیند:
 
-![fc by rule](figures/pm_in_fc_by_rule.png)
+![fc by rule](figures/intermittent/fc_by_rule.png)
 
 *شکل ۷ب: f_c برای طرحِ هر قانون. هاشورِ قرمز = هیچ سهمی کافی نیست.
 viterbi در هیچ قانونی طرح ندارد؛ α = 0.8 برای همه «هرگز» است.*
@@ -188,7 +188,7 @@ viterbi در هیچ قانونی طرح ندارد؛ α = 0.8 برای همه «
 - قانون‌هایی که سرعت را اول می‌گذارند (R1..R6) در gemm، gemm_blocked
   و stencil2d طرح‌های بزرگی می‌دهند که هرگز جبران نمی‌کنند.
 
-![fc range](figures/in_fc_range.png)
+![fc range](figures/intermittent/fc_range.png)
 
 *شکل ۷: بازه‌ی f_c ِ همه‌ی طرح‌های هر بنچمارک
 (α = 0.2، پایه‌ی انرژی، مدلِ ایده‌آل). نقطه = بهترین طرح.*
@@ -273,10 +273,10 @@ f_c = (0.10428 + 0.8 × 0.00458)
 
 ## ۶. فایل‌ها
 
-- فایلِ `intermittent_fc.csv`:
+- فایلِ `data/intermittent_fc.csv`:
   هر طرح × α: A_n، E_n، P_n و سه f_c
-- فایلِ `intermittent_fc_summary.csv`:
+- فایلِ `data/intermittent_fc_summary.csv`:
   کمترین و بیشترین f_c ِ هر بنچمارک
 
-در `intermittent_fc.csv`، مقدارِ `never` یعنی
+در `data/intermittent_fc.csv`، مقدارِ `never` یعنی
 هیچ سهمی کافی نیست.

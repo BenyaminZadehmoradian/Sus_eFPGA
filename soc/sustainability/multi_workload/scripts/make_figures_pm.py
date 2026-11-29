@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figures in the style of the earlier project (pragma_mach, results/Multi_Workload) from this folder's tables.
 
-  python3 make_figures_pm.py      (after make_multi_workload.py and make_sets_full.py; reads sets_full.csv,
+  python3 scripts/make_figures_pm.py      (after make_multi_workload.py and make_sets_full.py; reads sets_full.csv,
                                    intermittent_fc.csv, ../../fpga_designs/selected_variants.csv)
 
 Style kept from that project: one panel per alpha, red line at NCF = 1, colours
@@ -17,9 +17,11 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the multi_workload folder
+DATA = os.path.join(HERE, "data")
 FIG = os.path.join(HERE, "figures")
-os.makedirs(FIG, exist_ok=True)
+for _d in ("coresident", "reprogram", "intermittent"):
+    os.makedirs(os.path.join(FIG, _d), exist_ok=True)
 plt.rcParams.update({"font.size": 10, "svg.hashsalt": "sus", "figure.dpi": 150})
 COL = {"own": "#d95f0e", "min_fabric": "#2c6fbb", "min_ncf": "#2e7d4f", "best_rule": "#6b7b8c"}
 LAB = {"own": "each benchmark's own best, judged alone", "min_fabric": "smallest shared fabric",
@@ -29,7 +31,7 @@ ALPHAS = (0.2, 0.5, 0.8)
 SCN = {"co_concurrent": "all resident, run together", "co_serial": "all resident, one at a time",
        "co_busy": "all resident, all busy all the time", "reprogram": "one loaded at a time (T_cfg = 0)"}
 
-rows = list(csv.DictReader(open(os.path.join(HERE, "sets_full.csv"))))
+rows = list(csv.DictReader(open(os.path.join(DATA, "sets_full.csv"))))
 for r in rows:
     for k in ("k", ):
         r[k] = int(r[k])
@@ -174,7 +176,7 @@ def scenarios_compare(name):
 
 # ---------- 6. intermittent: f_c per uniform rule (as fc_by_rule_ideal)
 def fc_by_rule(name):
-    fc = {(r["benchmark"], r["variant"], float(r["alpha"])): r for r in csv.DictReader(open(os.path.join(HERE, "intermittent_fc.csv")))}
+    fc = {(r["benchmark"], r["variant"], float(r["alpha"])): r for r in csv.DictReader(open(os.path.join(DATA, "intermittent_fc.csv")))}
     rules = defaultdict(dict)
     for r in csv.DictReader(open(os.path.join(HERE, "..", "..", "fpga_designs", "selected_variants.csv"))):
         for m in re.finditer(r"\b(R\d+)\b", r["rules"]):
@@ -211,7 +213,7 @@ def fc_by_rule(name):
 
 # ---------- 7. intermittent: three models for the best design of each benchmark (as fc_models)
 def fc_models(name):
-    fc = list(csv.DictReader(open(os.path.join(HERE, "intermittent_fc.csv"))))
+    fc = list(csv.DictReader(open(os.path.join(DATA, "intermittent_fc.csv"))))
     a = 0.2
     best = {}
     for r in fc:
@@ -234,25 +236,25 @@ def fc_models(name):
     save(fig, name)
 
 
-ncf_vs_k("co_concurrent", "pm_co_ncf_vs_k.png")
-fabric_vs_k("co_concurrent", "pm_co_fabric_vs_k.png")
-subset_spread("co_concurrent", "pm_co_subset_spread.png")
+ncf_vs_k("co_concurrent", "coresident/ncf_vs_k.png")
+fabric_vs_k("co_concurrent", "coresident/fabric_vs_k.png")
+subset_spread("co_concurrent", "coresident/subset_spread.png")
 NOTE = {}
 for sc in SCN:
     c = [v for (s_, X, a), v in cell.items() if s_ == sc]
     NOTE[sc] = {p: 100 * sum(1 for x in c if p in x and x[p]["gap_pct"] <= 1) / sum(1 for x in c if p in x) for p in POL}
-policy_gap("co_concurrent", "pm_co_policy_gap.png",
+policy_gap("co_concurrent", "coresident/policy_gap_all_sets.png",
            "CONCLUSION. Judging each benchmark alone is within 1 %% of the set's optimum in only %.0f %% of cells; "
            "the smallest shared fabric is within 1 %% in %.0f %%. What pays is looking at the shared fabric, "
            "not the rule: the best single rule is within 1 %% in %.0f %%."
            % (NOTE["co_concurrent"]["own"], NOTE["co_concurrent"]["min_fabric"], NOTE["co_concurrent"]["best_rule"]))
-ncf_vs_k("reprogram", "pm_rp_ncf_vs_k.png")
-policy_gap("reprogram", "pm_rp_policy_gap.png",
+ncf_vs_k("reprogram", "reprogram/ncf_vs_k.png")
+policy_gap("reprogram", "reprogram/policy_gap_all_sets.png",
            "CONCLUSION. With one design loaded at a time the fabric is the largest single design, so judging "
            "each benchmark alone is within 1 %% in %.0f %% of cells and the smallest fabric in %.0f %%."
            % (NOTE["reprogram"]["own"], NOTE["reprogram"]["min_fabric"]))
-scenarios_compare("pm_co_scenarios_compare.png")
-fc_by_rule("pm_in_fc_by_rule.png")
-fc_models("pm_in_fc_models.png")
+scenarios_compare("coresident/four_ways_compare.png")
+fc_by_rule("intermittent/fc_by_rule.png")
+fc_models("intermittent/fc_models.png")
 for sc in SCN:
     print(sc, {p: round(v, 1) for p, v in NOTE[sc].items()})

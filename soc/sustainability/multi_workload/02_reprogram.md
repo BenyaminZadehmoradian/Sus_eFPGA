@@ -28,7 +28,7 @@
 فقط یک طرح در هر لحظه هست.
 پس FPGA باید به اندازه‌ی بزرگ‌ترین طرح باشد:
 
-<img src="figures/eq/rp_sset.png" width="114" alt="rp sset">
+<img src="figures/formulas/rp_sset.png" width="114" alt="rp sset">
 
 مثال (ستونِ `u_max_pct`):
 
@@ -42,7 +42,7 @@ s_set = max(7.66, 9.63, 10.98)
 
 ### هزینه‌ی یک بازبرنامه‌ریزی
 
-<img src="figures/eq/rp_cfg.png" width="222" alt="rp cfg">
+<img src="figures/formulas/rp_cfg.png" width="222" alt="rp cfg">
 
 مثال، حالت C:
 
@@ -72,7 +72,7 @@ E_cfg = 34528 µs × 0.2029 W
 
 با k بنچمارک و R اجرا از هر کدام:
 
-<img src="figures/eq/rp_round.png" width="331" alt="rp round">
+<img src="figures/formulas/rp_round.png" width="331" alt="rp round">
 
 مثال (`E_dyn` = `E_soc_low_uJ` − `E_fpga_static_scaled_uJ`،
 نشتی = s_set × P_st,b × T_b):
@@ -97,7 +97,7 @@ FPGA در همه‌ی این زمان‌ها به اندازه‌ی s_set نشت
 
 ### مقدارِ NCF برحسب R
 
-<img src="figures/eq/rp_ncf.png" width="261" alt="rp ncf">
+<img src="figures/formulas/rp_ncf.png" width="261" alt="rp ncf">
 
 مثال، حالت C، R = 100:
 
@@ -123,7 +123,7 @@ NCF(100) = 0.8737 + 0.5 × 0.2260
 
 بودجه‌ی operational را `B` می‌نامیم:
 
-<img src="figures/eq/rp_rstar.png" width="280" alt="rp rstar">
+<img src="figures/formulas/rp_rstar.png" width="280" alt="rp rstar">
 
 مثال، حالت C:
 
@@ -269,7 +269,7 @@ s = 27.4 % (یکی‌یکی) در برابرِ 128.9 % (همه با هم).
 | 0.5 | 31 | 5 بنچمارک |
 | 0.8 | 0 | — |
 
-![rp ncf vs k](figures/pm_rp_ncf_vs_k.png)
+![rp ncf vs k](figures/reprogram/ncf_vs_k.png)
 
 *شکل ۶: بهترین مجموعه‌ی هر اندازه، T_cfg = 0.*
 
@@ -279,7 +279,7 @@ s = 27.4 % (یکی‌یکی) در برابرِ 128.9 % (همه با هم).
 قانونِ مشترک (بهترینِ R01..R25) فقط در ۵۲ % حالت‌ها
 نزدیکِ بهینه است و تا ۳۵ % بدتر می‌شود.
 
-![rp policy gap](figures/pm_rp_policy_gap.png)
+![rp policy gap](figures/reprogram/policy_gap_all_sets.png)
 
 *شکل ۷: فاصله تا بهینه در بازبرنامه‌ریزی (T_cfg = 0).*
 
@@ -296,11 +296,11 @@ gap = 100 × (0.6531/0.6475 − 1)
 بهینه سه طرح را عوض کرده که زیرِ همان سقف
 انرژیِ کمتری دارند (gemm V1015، gemm_blocked V255،
 spmv V3738)؛ s تغییری نمی‌کند.
-(ردیف‌های `reprogram`، k = 9 در `sets_full.csv`)
+(ردیف‌های `reprogram`، k = 9 در `data/sets_full.csv`)
 
 ### ۵.۲ حساسیت به زمانِ بارگذاری (حالت‌های B و C، تا ۳ بنچمارک)
 
-![R star by k](figures/rp_rstar_by_k.png)
+![R star by k](figures/reprogram/rstar_by_k.png)
 
 *شکل ۴: میانه‌ی R* روی مجموعه‌ها، حالت C.
 خط پر = کمترین R*، نقطه‌چین = انتخابِ تک‌تک (روی هم افتاده‌اند).*
@@ -390,15 +390,15 @@ R* = floor(21013 / 242.94) + 1
 
 **حالت B:** E_conf = 200 µJ و R* = 1.
 
-![NCF vs R](figures/rp_ncf_vs_R.png)
+![NCF vs R](figures/reprogram/ncf_vs_R.png)
 
 *شکل ۵: NCF برحسب R برای همین مثال. خط‌چین = 1.*
 
 ## ۷. فایل‌ها
 
-- فایلِ `reprogram_k1to3_all_designs.csv`:
+- فایلِ `data/reprogram_k1to3_all_designs.csv`:
   هر مجموعه‌ی ۱ تا ۳ عضوی × حالت × α × انتخاب
-- فایلِ `reprogram_rstar_summary.csv`:
+- فایلِ `data/reprogram_rstar_summary.csv`:
   کمترین، میانه و بیشترین R*
 
 ستون‌های مهم:

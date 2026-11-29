@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Review of the three multi-workload scenarios (co-resident, reprogrammed, intermittent) on the designs of this repository.
 
-  python3 make_multi_workload.py            (from this folder; reads ../single_design_ncf.csv, ../implementation_results.csv)
+  python3 scripts/make_multi_workload.py            (from the multi_workload folder; reads ../single_design_ncf.csv, ../implementation_results.csv)
 
-Writes the csv files and figures/ next to this script. Every number comes from the two csv files above; the only extra
+Writes data/*.csv and figures/. Every number comes from the two csv files above; the only extra
 constants are the configuration-time inputs of the reprogrammed scenario (02_reprogram.md, with their sources).
 Deterministic: the same inputs give the same files.
 """
@@ -12,11 +12,15 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the multi_workload folder
+DATA = os.path.join(HERE, "data")
 UP = os.path.dirname(HERE)
 FIG = os.path.join(HERE, "figures")
 RES = ("LUT", "FF", "BRAM", "DSP")
 ALPHAS = (0.2, 0.5, 0.8)
+for _d in ("coresident", "reprogram", "intermittent", "formulas"):
+    os.makedirs(os.path.join(HERE, "figures", _d), exist_ok=True)
+os.makedirs(DATA, exist_ok=True)
 plt.rcParams.update({"font.size": 10, "svg.hashsalt": "sus", "figure.dpi": 150})
 
 
@@ -62,7 +66,7 @@ own_area = {b: min(cands[b], key=lambda c: (c["s"], c["v"])) for b in B}
 
 
 def write(name, rows):
-    with open(os.path.join(HERE, name), "w", newline="") as f:
+    with open(os.path.join(DATA, name), "w", newline="") as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
         w.writeheader()
         for r in rows:
@@ -119,7 +123,7 @@ ax.boxplot(data, orientation="horizontal", tick_labels=["own NCF\n(each alone)",
 ax.set_xlabel("NCF above the optimum of the same set [%]")
 ax.set_title("Co-resident, alpha = 0.5, all 2- and 3-benchmark sets")
 ax.grid(axis="x", alpha=.3)
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "co_policy_gap.png")); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/policy_gap_k1to3.png")); plt.close(fig)
 
 # figure 2: leakage share of the set energy vs how unequal the run times are (optimum, alpha 0.5, k = 2)
 fig, ax = plt.subplots(figsize=(6, 3.4))
@@ -133,7 +137,7 @@ ax.set_xscale("log"); ax.set_xlabel("slowest / fastest run time in the set")
 ax.set_ylabel("fabric leakage share of E_soc [%]")
 ax.set_title("Co-resident pairs: the slowest member sets the leakage time")
 ax.grid(alpha=.3)
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "co_leakage_vs_time_ratio.png")); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/leakage_vs_time_ratio.png")); plt.close(fig)
 
 # figure 2b: the worked example aes + nw, utilization of each resource summed over the set
 fig, axs = plt.subplots(1, 2, figsize=(6.2, 3.2), sharey=True)
@@ -150,7 +154,7 @@ for ax, av in zip(axs, ("V3301", "V3809")):
     ax.set_title("aes %s: s_set = %.1f %%" % (av, 100 * s_), fontsize=10)
     ax.legend(fontsize=7, loc="upper left"); ax.grid(axis="y", alpha=.3)
 axs[0].set_ylabel("share of the device [%]")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "co_example_aes_nw.png")); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/example_aes_nw.png")); plt.close(fig)
 
 # ---------------------------------------------------------------- 2. reprogrammed
 BITS = 24090592          # UG470 v1.10 Table 1-1, 7K70T
@@ -229,7 +233,7 @@ ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("R = runs of each benchmark per reconfiguration"); ax.set_ylabel("NCF_fw (alpha 0.5)")
 ax.set_title("Reprogrammed: aes + gemm + spmv_ellpack")
 ax.legend(title="case", fontsize=8); ax.grid(alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "rp_ncf_vs_R.png")); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "reprogram/ncf_vs_R.png")); plt.close(fig)
 
 # figure 4: smallest R* per set size, case C, min_R vs naive
 fig, ax = plt.subplots(figsize=(6, 3.4))
@@ -246,7 +250,7 @@ ax.set_yscale("log"); ax.set_xticks((1, 2, 3))
 ax.set_xlabel("benchmarks sharing the fabric (k)"); ax.set_ylabel("median R* over the sets")
 ax.set_title("Reprogrammed, case C: runs needed to pay back")
 ax.legend(fontsize=8); ax.grid(alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "rp_rstar_by_k.png")); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "reprogram/rstar_by_k.png")); plt.close(fig)
 
 # ---------------------------------------------------------------- 3. intermittent
 rows_in = []
@@ -285,7 +289,7 @@ ax.set_xlabel("f_c [% of the runs on the FPGA], alpha 0.2"); ax.set_xscale("log"
 ax.set_xticks([10, 20, 30, 50, 100]); ax.set_xticklabels(["10", "20", "30", "50", "100"]); ax.minorticks_off()
 ax.set_title("Intermittent: least and most use needed (all designs)")
 ax.grid(axis="x", alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "in_fc_range.png")); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "intermittent/fc_range.png")); plt.close(fig)
 
 # figure 6: energy basis vs power basis, alpha 0.2
 fig, ax = plt.subplots(figsize=(5, 4))
@@ -298,5 +302,5 @@ ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("f_c, energy basis [%]"); ax.set_ylabel("f_c, power basis [%]")
 ax.set_title("Same designs, two bases (alpha 0.2)")
 ax.grid(alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "in_energy_vs_power_basis.png")); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "intermittent/energy_vs_power_basis.png")); plt.close(fig)
 print("designs %d, benchmarks %d, T_load %.1f us" % (sum(len(v) for v in cands.values()), len(B), T_LOAD))

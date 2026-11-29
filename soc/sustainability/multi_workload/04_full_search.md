@@ -46,7 +46,7 @@ all nine:
 و توانِ نشتی کمتر یا مساوی طرح y باشد،
 y هرگز در بهینه لازم نیست.
 
-<img src="figures/eq/fs_dominance.png" width="300" alt="fs dominance">
+<img src="figures/formulas/fs_dominance.png" width="300" alt="fs dominance">
 
 مثال: در nw از ۷ طرح ۳ تا می‌مانند.
 همه با هم: ۱۰^۱۱ به ۱.۳ × ۱۰^۱۰ کم می‌شود.
@@ -70,7 +70,7 @@ y هرگز در بهینه لازم نیست.
 جوابِ این روش با شمردنِ همه‌ی ترکیب‌ها یکی بود.
 کوچک‌ترین FPGA هم در همه یکی بود.
 
-اجرای کامل: ۳ دقیقه و ۲۴ ثانیه، ۲۱۴۵۶ ردیف در `sets_full.csv`.
+اجرای کامل: ۳ دقیقه و ۲۴ ثانیه، ۲۱۴۵۶ ردیف در `data/sets_full.csv`.
 
 ## ۲. دو حالتِ تازه برای «همه با هم»
 
@@ -97,7 +97,7 @@ E_cpu: 6.7584 + 260.8803 µJ
 
 همه با هم شروع می‌کنند؛ FPGA تا آخرین روشن است.
 
-<img src="figures/eq/fs_concurrent.png" width="230" alt="fs concurrent">
+<img src="figures/formulas/fs_concurrent.png" width="230" alt="fs concurrent">
 
 مثال:
 
@@ -117,7 +117,7 @@ NCF = 1.2059 + 0.5 × 14.4565/267.6387
 همه روی FPGA هستند ولی یکی پس از دیگری کار می‌کنند
 (مثلاً چون داده‌ی هر کدام از قبلی می‌آید).
 
-<img src="figures/eq/fs_serial.png" width="230" alt="fs serial">
+<img src="figures/formulas/fs_serial.png" width="230" alt="fs serial">
 
 مثال:
 
@@ -142,7 +142,7 @@ NCF = 1.2059 + 0.5 × 14.4843/267.6387
 در این مدت بنچمارک b به تعدادِ `1/T_b` بار اجرا می‌شود
 و CPU باید همان تعداد اجرا را انجام دهد.
 
-<img src="figures/eq/fs_busy.png" width="258" alt="fs busy">
+<img src="figures/formulas/fs_busy.png" width="258" alt="fs busy">
 
 مثال:
 
@@ -182,7 +182,7 @@ NCF = 1.2059 + 0.0113
 
 ### ۲.۴ نتیجه‌ی سه حالت
 
-![four ways](figures/pm_co_scenarios_compare.png)
+![four ways](figures/coresident/four_ways_compare.png)
 
 *شکل ۱: NCF ِ بهترین مجموعه‌ی هر اندازه، در چهار حالت.
 سه حالتِ «همه با هم» روی هم افتاده‌اند.*
@@ -200,13 +200,13 @@ NCF = 1.2059 + 0.0113
   تقریباً هیچ اثری ندارد، چون NCF را s تعیین می‌کند.
   نقدِ بخش ۳.۲ ِ فایل ۱ (اثرِ نشتی) در داده‌ی ما کوچک است.
 - طرح‌های بهینه در هر سه حالت برای همه‌ی ۹ بنچمارک یکی‌اند
-  (ردیف‌های k = 9 در `sets_full.csv`).
+  (ردیف‌های k = 9 در `data/sets_full.csv`).
 
 ## ۳. جست‌وجوی کامل چه چیزی را عوض کرد
 
 ### ۳.۱ فاصله‌ی «بهترینِ تک‌تک» تا بهینه
 
-<img src="figures/eq/fs_gap.png" width="282" alt="fs gap">
+<img src="figures/formulas/fs_gap.png" width="282" alt="fs gap">
 
 مثال (aes + nw، α = 0.5، هم‌زمان):
 
@@ -215,10 +215,10 @@ gap = 100 × (1.48652/1.23285 − 1)
     = 20.58 %
 ```
 
-(از `sets_full.csv`: ستونِ `NCF_fw` ِ ردیف‌های
+(از `data/sets_full.csv`: ستونِ `NCF_fw` ِ ردیف‌های
 `own` و `min_ncf` ِ همین مجموعه)
 
-![policy gap](figures/pm_co_policy_gap.png)
+![policy gap](figures/coresident/policy_gap_all_sets.png)
 
 *شکل ۲: هر نقطه یک مجموعه × α. صفر = بهینه.*
 
@@ -248,7 +248,7 @@ gap = 100 × (1.48652/1.23285 − 1)
 پس **۳۰ مجموعه** فقط وقتی پایدارند
 که طرح‌ها با هم انتخاب شوند.
 
-![subset spread](figures/pm_co_subset_spread.png)
+![subset spread](figures/coresident/subset_spread.png)
 
 *شکل ۳: NCF ِ بهینه‌ی هر ۵۱۱ مجموعه. سبز = زیرِ ۱.*
 
@@ -273,12 +273,12 @@ gap = 100 × (1.48652/1.23285 − 1)
 ولی یکی از اعضا به‌تنهایی بالای ۱ باشد.
 برای هر عضو، با **کلِ** مساحتِ مشترک و انرژیِ خودش:
 
-<img src="figures/eq/fs_member.png" width="334" alt="fs member">
+<img src="figures/formulas/fs_member.png" width="334" alt="fs member">
 
 (در بازبرنامه‌ریزی به‌جای P̄ همان P_st,b می‌آید.)
 
 مثال: aes + gemm + nw + stencil3d، α = 0.2، بهینه:
-طرح‌ها V3809، V1015، V3703، V1120 (از `sets_full.csv`).
+طرح‌ها V3809، V1015، V3703، V1120 (از `data/sets_full.csv`).
 
 ```
 BRAM = 0 + 9.26 + 20.74 + 23.70
@@ -311,7 +311,7 @@ stencil3d V1120:
 | همیشه مشغول | 206 | 32 |
 | بازبرنامه‌ریزی | 511 | 0 |
 
-ستونِ `worst_kernel_NCF` در `sets_full.csv` همین عدد است.
+ستونِ `worst_kernel_NCF` در `data/sets_full.csv` همین عدد است.
 اگر هر کار باید جداگانه توجیه شود،
 فقط مجموعه‌هایی با `worst_kernel_NCF < 1` قابل‌قبول‌اند.
 
@@ -363,10 +363,10 @@ gap = 100 × (1.24564/1.23285 − 1)
 بینِ 0.008 و 0.16 است و میانگینش حدود 0.1.
 پس می‌شود آن را ثابت گرفت و فقط s_set را با یک سقف مقایسه کرد:
 
-<img src="figures/eq/nf_sonly.png" width="234" alt="s only">
+<img src="figures/formulas/nf_sonly.png" width="234" alt="s only">
 
 مثال: aes + gemm + spmv_ellpack، α = 0.5، بهینه
-(`sets_full.csv`، ردیفِ `co_concurrent`، `min_ncf`):
+(`data/sets_full.csv`، ردیفِ `co_concurrent`، `min_ncf`):
 
 ```
 s_set = 25.93 %  > 13.2 %
@@ -386,7 +386,7 @@ real NCF = 1.4132   (> 1)
 (بینِ همه‌ی طرح‌هایش) برمی‌داریم و جمع می‌زنیم.
 هیچ ترکیبی نمی‌تواند از این کمتر شود:
 
-<img src="figures/eq/nf_bound.png" width="334" alt="bound">
+<img src="figures/formulas/nf_bound.png" width="334" alt="bound">
 
 برای اینکه حکمِ «هرگز» مطمئن باشد،
 اینجا `s*` با `op = 0` حساب می‌شود
@@ -415,7 +415,7 @@ sum                19.75 %
 
 شرطِ بخش ۴، به شکلِ یک سقف روی s_set:
 
-<img src="figures/eq/nf_member.png" width="348" alt="member">
+<img src="figures/formulas/nf_member.png" width="348" alt="member">
 
 پس عضوی که `op_b` ِ بزرگ‌تری دارد
 (کمترین صرفه‌جوییِ انرژی نسبت به CPU) سقف را تعیین می‌کند.
@@ -438,7 +438,7 @@ s_set = 0.5370 → stencil3d above 1
 
 نسبتِ FPGA ِ مشترک به جمعِ چند FPGA ِ جدا:
 
-<img src="figures/eq/nf_share.png" width="252" alt="share">
+<img src="figures/formulas/nf_share.png" width="252" alt="share">
 
 مثال: aes V3809 + nw V3703 (ستونِ `u_max_pct`):
 
@@ -460,10 +460,10 @@ s_set = 0.5370 → stencil3d above 1
 (فرمول‌های [02_reprogram.md](02_reprogram.md))
 در برابرِ همه با هم:
 
-<img src="figures/eq/nf_switch.png" width="318" alt="switch">
+<img src="figures/formulas/nf_switch.png" width="318" alt="switch">
 
 مثال: aes + gemm + spmv_ellpack، α = 0.5
-(`sets_full.csv`، `min_ncf`؛ e_c1 و E_conf از بخش ۶ ِ فایل ۲):
+(`data/sets_full.csv`، `min_ncf`؛ e_c1 و E_conf از بخش ۶ ِ فایل ۲):
 
 ```
 NCF_co      = 1.4132  (s 25.93 %)
@@ -492,12 +492,12 @@ case A: E_conf = 0 → always
 
 ## ۷. فایل‌ها
 
-- اسکریپت جست‌وجو: `make_sets_full.py`
-- فایلِ `sets_full.csv`: هر سناریو × مجموعه × α × انتخاب
-- اسکریپت شکل‌ها: `make_figures_pm.py`
-- تصویرِ فرمول‌ها: `make_formula_images.py` ← `figures/eq/`
+- اسکریپت جست‌وجو: `scripts/make_sets_full.py`
+- فایلِ `data/sets_full.csv`: هر سناریو × مجموعه × α × انتخاب
+- اسکریپت شکل‌ها: `scripts/make_figures_pm.py`
+- تصویرِ فرمول‌ها: `scripts/make_formula_images.py` ← `figures/formulas/`
 
-ستون‌های `sets_full.csv`:
+ستون‌های `data/sets_full.csv`:
 
 - ستونِ `scenario`: `co_concurrent`، `co_serial`، `co_busy`، `reprogram`
 - ستونِ `policy`: `own` (تک‌تک)، `min_fabric`، `min_ncf` (بهینه)، `best_rule`

@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Every formula of the multi_workload md files as a small picture (figures/eq/<id>.png), so it reads the same on a
+"""Every formula of the multi_workload md files as a small picture (figures/formulas/<id>.png), so it reads the same on a
 phone as on a desktop (plain-text formulas mix with the right-to-left Persian text).
 
-  python3 make_formula_images.py      (from this folder)
+  python3 scripts/make_formula_images.py      (from the multi_workload folder)
 
-The md files link figures/eq/<id>.png; the numeric examples under the formulas stay as text. Deterministic.
+The md files link figures/formulas/<id>.png; the numeric examples under the formulas stay as text. Deterministic.
 """
 import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "figures", "eq")
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the multi_workload folder
+DATA = os.path.join(HERE, "data")
+OUT = os.path.join(HERE, "figures", "formulas")
 os.makedirs(OUT, exist_ok=True)
 plt.rcParams.update({"mathtext.fontset": "cm", "figure.dpi": 100})
 
