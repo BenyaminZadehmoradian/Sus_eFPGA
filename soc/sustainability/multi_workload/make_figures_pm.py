@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Figures in the style of the earlier project (pragma_mach, results/Multi_Workload) from this folder's tables.
+
+  python3 make_figures_pm.py      (after make_multi_workload.py and make_sets_full.py; reads sets_full.csv,
+                                   intermittent_fc.csv, ../../fpga_designs/selected_variants.csv)
+
+Style kept from that project: one panel per alpha, red line at NCF = 1, colours
+orange = each benchmark's own best judged alone, blue = smallest shared fabric, green = lowest NCF (the optimum),
+grey = one uniform rule for every benchmark; legend at the bottom; title + subtitle.
+Changed for phone screens: panels stacked vertically, few lines per panel. Deterministic.
+"""
+import csv, os, random, re
+from collections import defaultdict
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIG = os.path.join(HERE, "figures")
+os.makedirs(FIG, exist_ok=True)
+plt.rcParams.update({"font.size": 10, "svg.hashsalt": "sus", "figure.dpi": 150})
+COL = {"own": "#d95f0e", "min_fabric": "#2c6fbb", "min_ncf": "#2e7d4f", "best_rule": "#6b7b8c"}
+LAB = {"own": "each benchmark's own best, judged alone", "min_fabric": "smallest shared fabric",
+       "min_ncf": "lowest NCF (the optimum)", "best_rule": "best single rule for every benchmark"}
+POL = ("own", "min_fabric", "min_ncf", "best_rule")
+ALPHAS = (0.2, 0.5, 0.8)
+SCN = {"co_concurrent": "all resident, run together", "co_serial": "all resident, one at a time",
+       "co_busy": "all resident, all busy all the time", "reprogram": "one loaded at a time (T_cfg = 0)"}
+
+rows = list(csv.DictReader(open(os.path.join(HERE, "sets_full.csv"))))
+for r in rows:
+    for k in ("k", ):
+        r[k] = int(r[k])
+    for k in ("alpha", "s_set", "A_fpga_mm2", "NCF_fw", "gap_pct", "worst_kernel_NCF"):
+        r[k] = float(r[k])
+cell = defaultdict(dict)          # (scenario, subset, alpha) -> policy -> row
+for r in rows:
+    cell[(r["scenario"], r["subset"], r["alpha"])][r["policy"]] = r
+KMAX = max(r["k"] for r in rows)
+
+
+def finish(fig, title, sub, handles, ncol=1, legend_y=0.0):
+    H = fig.get_figheight()
+    fig.text(0.5, 1 - 0.08 / H, title, ha="center", va="top", fontsize=13)
+    fig.text(0.5, 1 - 0.36 / H, sub, ha="center", va="top", fontsize=8.5, color="#555")
+    fig.legend(handles=handles, loc="lower center", ncol=ncol, fontsize=8.5, frameon=False,
+               bbox_to_anchor=(0.5, legend_y))
+
+
+def save(fig, name):
+    fig.savefig(os.path.join(FIG, name), bbox_inches="tight", metadata={"Software": None})
+    plt.close(fig)
+
+
+def pol_handles(pols):
+    return [Line2D([], [], color=COL[p], marker="o", lw=2, label=LAB[p]) for p in pols]
+
+
+# ---------- 1. NCF as benchmarks are added (best subset of each size), one scenario
+def ncf_vs_k(sc, name):
+    fig, axs = plt.subplots(3, 1, figsize=(6.2, 10.5), sharex=True)
+    pols = ("own", "min_fabric", "min_ncf")
+    for ax, a in zip(axs, ALPHAS):
+        for p in pols:
+            ys = []
+            for k in range(1, KMAX + 1):
+                v = [c[p]["NCF_fw"] for (s_, X, a_), c in cell.items() if s_ == sc and a_ == a and len(X.split()) == k and p in c]
+                ys.append(min(v))
+            if p == "min_fabric":
+                ax.plot(range(1, KMAX + 1), ys, "-", color=COL[p], lw=5, alpha=.45, zorder=1)
+            else:
+                ax.plot(range(1, KMAX + 1), ys, "-o", color=COL[p], lw=2, ms=4, zorder=3 if p == "min_ncf" else 2)
+        ax.axhline(1, color="#c0392b", lw=1.8)
+        ax.set_title("fixed work · α = %g" % a, fontsize=10)
+        ax.set_ylabel("NCF of the best set")
+        ax.grid(alpha=.35)
+    axs[-1].set_xlabel("benchmarks on the fabric (k)")
+    fig.tight_layout(rect=(0, 0.07, 1, 0.95))
+    finish(fig, "NCF as benchmarks are added", SCN[sc] + " · the BEST subset of each size · all designs", pol_handles(pols))
+    save(fig, name)
+
+
+# ---------- 2. fabric area as benchmarks are added
+def fabric_vs_k(sc, name):
+    fig, ax = plt.subplots(figsize=(6.2, 5.2))
+    A_cpu = 8.51866
+    for p, a in (("min_fabric", 0.5), ("min_ncf", 0.5), ("own", 0.5)):
+        ys = [min(c[p]["A_fpga_mm2"] for (s_, X, a_), c in cell.items() if s_ == sc and a_ == a and len(X.split()) == k)
+              for k in range(1, KMAX + 1)]
+        if p == "min_fabric":
+            ax.plot(range(1, KMAX + 1), ys, "-", color=COL[p], lw=6, alpha=.45, label=LAB[p])
+        else:
+            ax.plot(range(1, KMAX + 1), ys, "-o", ms=4, color=COL[p], lw=2, label=LAB[p] + " (α = %g)" % a)
+    ax.axhline(A_cpu, color="#c0392b", lw=1.5)
+    ax.text(6.2, A_cpu - 5, "one CPU = 8.52 mm²", color="#c0392b", fontsize=8.5)
+    ax.set_xlabel("benchmarks on the fabric (k)"); ax.set_ylabel("FPGA area  s × A_die  [mm²]")
+    ax.grid(alpha=.35)
+    fig.tight_layout(rect=(0, 0.17, 1, 0.9))
+    finish(fig, "Fabric needed as benchmarks are added", SCN[sc] + " · smallest set of each size",
+           ax.get_legend_handles_labels()[0])
+    save(fig, name)
+
+
+# ---------- 3. every subset under the optimum
+def subset_spread(sc, name):
+    fig, axs = plt.subplots(3, 1, figsize=(6.2, 10.5), sharex=True)
+    rnd = random.Random(7)
+    for ax, a in zip(axs, ALPHAS):
+        xs, ys, cs = [], [], []
+        for (s_, X, a_), c in sorted(cell.items()):
+            if s_ != sc or a_ != a:
+                continue
+            k = len(X.split()); v = c["min_ncf"]["NCF_fw"]
+            xs.append(k + rnd.uniform(-.25, .25)); ys.append(v); cs.append("#2e7d4f" if v < 1 else "#c0392b")
+        ax.scatter(xs, ys, c=cs, s=9, alpha=.75, lw=0)
+        ax.axhline(1, color="#c0392b", lw=1.5)
+        n1 = sum(1 for y in ys if y < 1)
+        ax.set_title("α = %g · %d of %d subsets below 1" % (a, n1, len(ys)), fontsize=10)
+        ax.set_ylabel("NCF (optimum)"); ax.grid(alpha=.35)
+    axs[-1].set_xlabel("benchmarks on the fabric (k)"); axs[-1].set_xticks(range(1, KMAX + 1))
+    fig.tight_layout(rect=(0, 0.05, 1, 0.95))
+    finish(fig, "Every subset, best designs for the set", SCN[sc] + " · one dot per subset (511)",
+           [Line2D([], [], ls="", marker="o", color="#2e7d4f", label="NCF < 1: CPU + FPGA is greener"),
+            Line2D([], [], ls="", marker="o", color="#c0392b", label="NCF ≥ 1: CPU alone is greener")], ncol=1)
+    save(fig, name)
+
+
+# ---------- 4. what choosing per set is worth (gap to the optimum)
+def policy_gap(sc, name, note):
+    fig, ax = plt.subplots(figsize=(6.4, 7.4))
+    rnd = random.Random(3)
+    off = {"own": -.27, "min_fabric": -.09, "best_rule": .09, "min_ncf": .27}
+    handles = []
+    for p in ("own", "min_fabric", "best_rule", "min_ncf"):
+        xs, ys = [], []
+        for (s_, X, a_), c in sorted(cell.items()):
+            if s_ == sc and p in c:
+                xs.append(len(X.split()) + off[p] + rnd.uniform(-.06, .06)); ys.append(c[p]["gap_pct"])
+        within = 100 * sum(1 for y in ys if y <= 1) / len(ys)
+        ax.scatter(xs, ys, s=7, alpha=.55, color=COL[p], lw=0)
+        handles.append(Line2D([], [], ls="", marker="o", color=COL[p],
+                              label="%s — within 1 %% in %.0f %% of %d cells" % (LAB[p], within, len(ys))))
+    ax.axhline(0, color="#c0392b", lw=1.5)
+    ax.set_xlabel("benchmarks on the fabric (k)"); ax.set_ylabel("NCF above the optimum of that set [%]")
+    ax.set_xticks(range(1, KMAX + 1)); ax.grid(alpha=.35)
+    fig.tight_layout(rect=(0, 0.27, 1, 0.92))
+    finish(fig, "What choosing designs for the set is worth", SCN[sc] + " · 511 subsets × 3 α", handles,
+           legend_y=0.115)
+    fig.text(0.5, 0.012, note, fontsize=8.3, wrap=True, va="bottom", ha="center",
+             bbox=dict(boxstyle="round,pad=0.5", fc="#f6f2ea", ec="#b9ad97"))
+    save(fig, name)
+
+
+# ---------- 5. the four ways of sharing compared (optimum, best subset of each size, alpha 0.2)
+def scenarios_compare(name):
+    fig, axs = plt.subplots(2, 1, figsize=(6.2, 8), sharex=True)
+    sty = {"co_concurrent": ("#2e7d4f", "-"), "co_serial": ("#8e44ad", "--"), "co_busy": ("#2c6fbb", ":"),
+           "reprogram": ("#d95f0e", "-.")}
+    for ax, a in zip(axs, (0.2, 0.5)):
+        for sc, (c_, ls) in sty.items():
+            ys = [min(c["min_ncf"]["NCF_fw"] for (s_, X, a_), c in cell.items() if s_ == sc and a_ == a and len(X.split()) == k)
+                  for k in range(1, KMAX + 1)]
+            ax.plot(range(1, KMAX + 1), ys, ls, marker="o", ms=4, color=c_, lw=2, label=SCN[sc])
+        ax.axhline(1, color="#c0392b", lw=1.5)
+        ax.set_title("fixed work · α = %g" % a, fontsize=10); ax.set_ylabel("NCF (optimum)"); ax.grid(alpha=.35)
+    axs[-1].set_xlabel("benchmarks on the fabric (k)")
+    fig.tight_layout(rect=(0, 0.1, 1, 0.94))
+    finish(fig, "Four ways to share one FPGA", "best subset of each size · lowest-NCF designs for that way",
+           axs[0].get_legend_handles_labels()[0], ncol=1)
+    save(fig, name)
+
+
+# ---------- 6. intermittent: f_c per uniform rule (as fc_by_rule_ideal)
+def fc_by_rule(name):
+    fc = {(r["benchmark"], r["variant"], float(r["alpha"])): r for r in csv.DictReader(open(os.path.join(HERE, "intermittent_fc.csv")))}
+    rules = defaultdict(dict)
+    for r in csv.DictReader(open(os.path.join(HERE, "..", "..", "fpga_designs", "selected_variants.csv"))):
+        for m in re.finditer(r"\b(R\d+)\b", r["rules"]):
+            if int(m.group(1)[1:]) <= 25:
+                rules[r["benchmark"]][int(m.group(1)[1:])] = r["variant"]
+    bs = sorted(b for b in {k[0] for k in fc} if rules.get(b))
+    fig, axs = plt.subplots(len(bs), 2, figsize=(6.4, 1.55 * len(bs) + 1.2), sharex=True, sharey=True)
+    for i, b in enumerate(bs):
+        for j, a in enumerate((0.2, 0.5)):
+            ax = axs[i][j]
+            for R in range(1, 26):
+                v = rules[b].get(R)
+                r = fc.get((b, v, a)) if v else None
+                if r is None:
+                    continue
+                x = r["fc_energy_ideal"]
+                if x == "never":
+                    ax.bar(R, 100, color="none", edgecolor="#c0392b", hatch="///", lw=.8)
+                else:
+                    ax.bar(R, 100 * float(x), color="#2c6fbb")
+            ax.set_ylim(0, 105); ax.grid(axis="y", alpha=.3)
+            ax.set_title("%s · α = %g" % (b, a), fontsize=8.5)
+            if j == 0:
+                ax.set_ylabel("f_c [%]", fontsize=8)
+    for ax in axs[-1]:
+        ax.set_xticks([1, 5, 9, 13, 17, 21, 25]); ax.set_xticklabels(["R1", "R5", "R9", "R13", "R17", "R21", "R25"], fontsize=7.5)
+    fig.tight_layout(rect=(0, 0.035, 1, 0.965))
+    finish(fig, "Share of runs that must be on the FPGA",
+           "design picked by each uniform rule R1..R25 · idle FPGA costs nothing · α = 0.8: never for every design",
+           [Patch(color="#2c6fbb", label="share of runs needed on the FPGA (f_c)"),
+            Patch(fc="none", ec="#c0392b", hatch="///", label="no share works — never sustainable")], ncol=1)
+    save(fig, name)
+
+
+# ---------- 7. intermittent: three models for the best design of each benchmark (as fc_models)
+def fc_models(name):
+    fc = list(csv.DictReader(open(os.path.join(HERE, "intermittent_fc.csv"))))
+    a = 0.2
+    best = {}
+    for r in fc:
+        if float(r["alpha"]) != a or r["fc_energy_ideal"] == "never":
+            continue
+        if r["benchmark"] not in best or float(r["fc_energy_ideal"]) < float(best[r["benchmark"]]["fc_energy_ideal"]):
+            best[r["benchmark"]] = r
+    bs = sorted(best)
+    fig, ax = plt.subplots(figsize=(6.2, 5.4))
+    w = .27
+    for j, (key, lab, c) in enumerate((("fc_energy_ideal", "share of runs, idle FPGA free", "#2c6fbb"),
+                                       ("fc_energy_leaky", "share of runs, idle FPGA leaks", "#d95f0e"),
+                                       ("fc_power_ideal", "share of time, idle FPGA free", "#6b7b8c"))):
+        ax.barh([i + (j - 1) * w for i in range(len(bs))], [100 * float(best[b][key]) for b in bs], height=w, color=c, label=lab)
+    ax.set_yticks(range(len(bs))); ax.set_yticklabels(["%s %s" % (b, best[b]["variant"]) for b in bs], fontsize=8.5)
+    ax.invert_yaxis(); ax.set_xlabel("f_c [%]"); ax.grid(axis="x", alpha=.35)
+    fig.tight_layout(rect=(0, 0.12, 1, 0.92))
+    finish(fig, "Three ways to count f_c", "lowest-f_c design of each benchmark · α = 0.2",
+           ax.get_legend_handles_labels()[0])
+    save(fig, name)
+
+
+ncf_vs_k("co_concurrent", "pm_co_ncf_vs_k.png")
+fabric_vs_k("co_concurrent", "pm_co_fabric_vs_k.png")
+subset_spread("co_concurrent", "pm_co_subset_spread.png")
+NOTE = {}
+for sc in SCN:
+    c = [v for (s_, X, a), v in cell.items() if s_ == sc]
+    NOTE[sc] = {p: 100 * sum(1 for x in c if p in x and x[p]["gap_pct"] <= 1) / sum(1 for x in c if p in x) for p in POL}
+policy_gap("co_concurrent", "pm_co_policy_gap.png",
+           "CONCLUSION. Judging each benchmark alone is within 1 %% of the set's optimum in only %.0f %% of cells; "
+           "the smallest shared fabric is within 1 %% in %.0f %%. What pays is looking at the shared fabric, "
+           "not the rule: the best single rule is within 1 %% in %.0f %%."
+           % (NOTE["co_concurrent"]["own"], NOTE["co_concurrent"]["min_fabric"], NOTE["co_concurrent"]["best_rule"]))
+ncf_vs_k("reprogram", "pm_rp_ncf_vs_k.png")
+policy_gap("reprogram", "pm_rp_policy_gap.png",
+           "CONCLUSION. With one design loaded at a time the fabric is the largest single design, so judging "
+           "each benchmark alone is within 1 %% in %.0f %% of cells and the smallest fabric in %.0f %%."
+           % (NOTE["reprogram"]["own"], NOTE["reprogram"]["min_fabric"]))
+scenarios_compare("pm_co_scenarios_compare.png")
+fc_by_rule("pm_in_fc_by_rule.png")
+fc_models("pm_in_fc_models.png")
+for sc in SCN:
+    print(sc, {p: round(v, 1) for p, v in NOTE[sc].items()})
