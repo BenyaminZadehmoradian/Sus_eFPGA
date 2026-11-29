@@ -3,8 +3,7 @@
 
   python3 scripts/make_multi_workload.py            (from the multi_workload folder; reads ../single_design_ncf.csv, ../implementation_results.csv)
 
-Writes data/*.csv and figures/. Every number comes from the two csv files above; the only extra
-constants are the configuration-time inputs of the reprogrammed scenario (02_reprogram.md, with their sources).
+Writes data/*.csv and figures/. Every number comes from the two csv files above.
 Deterministic: the same inputs give the same files.
 """
 import csv, itertools, math, os, statistics
@@ -152,99 +151,31 @@ axs[0].set_ylabel("share of the device [%]"); axs[0].set_ylim(0, 32)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/example_aes_nw.png")); plt.close(fig)
 
 # ---------------------------------------------------------------- 2. reprogrammed
-BITS = 24090592          # UG470 v1.10 Table 1-1, 7K70T
-BUS, CCLK = 32, 100e6    # UG470 Table 2-1 Slave SelectMAP x32; DS182 v2.17 Table 71 FSCCK 100 MHz
-T_LOAD = BITS / BUS / CCLK * 1e6        # us
-CASES = {"A: T_cfg 0 (tables now)": (0.0, 0.0),
-         "B: full bitstream load": (T_LOAD, 0.0)}
+# owner 2026-11-29: reprogramming costs nothing (time, power and energy 0: no board to measure it);
+# the earlier sensitivity case with the full xc7k70t bitstream (and R*, the runs to pay it back) was removed (19:52).
 
 
-def rp(members, Tc, Pov):
-    s = max(c["s"] for c in members); k = len(members)
-    P = statistics.fmean(c["P_st"] for c in members)
+def rp(members):
+    s = max(c["s"] for c in members)
     e1 = sum(c["E_dyn"] + s * c["P_st"] * c["T"] for c in members)
-    return dict(s=s, e1=e1, ec1=sum(c["E_cpu"] for c in members), E_conf=k * Tc * (s * P + Pov),
-                t1=sum(c["T"] for c in members))
-
-
-def r_star(m, a):
-    emb = a * (A_CPU + m["s"] * A_DIE) / A_CPU
-    if emb >= 1:
-        return None
-    Bud = (1 - emb) / (1 - a)
-    den = Bud * m["ec1"] - m["e1"]
-    if den <= 0:
-        return None
-    if m["E_conf"] == 0:
-        return 1
-    return max(1, math.floor(m["E_conf"] / den) + 1)
+    return dict(s=s, e1=e1, ec1=sum(c["E_cpu"] for c in members))
 
 
 rows_rp = []
-for case, (Tc, Pov) in CASES.items():
-    for k in (1, 2, 3):
-        for X in itertools.combinations(B, k):
-            allc = [(comb, rp(comb, Tc, Pov)) for comb in itertools.product(*[cands[b] for b in X])]
-            for a in ALPHAS:
-                inf = lambda m: ncf(a, m["s"] * A_DIE, m["e1"], m["ec1"])[0]
-                rs = lambda m: r_star(m, a)
-                opt = min(allc, key=lambda t: (inf(t[1]), [c["v"] for c in t[0]]))
-                okR = [t for t in allc if rs(t[1]) is not None]
-                minR = min(okR, key=lambda t: (rs(t[1]), inf(t[1]))) if okR else opt
-                for p, comb in (("naive (own NCF)", [own[(b, a)] for b in X]),
-                                ("naive (own area)", [own_area[b] for b in X]),
-                                ("min_ncf (R to infinity)", opt[0]), ("min_R", minR[0])):
-                    m = rp(comb, Tc, Pov); R = rs(m)
-                    rows_rp.append(dict(case=case, k=k, subset=" ".join(X), alpha=a, policy=p,
-                                        variants=" ".join(c["v"] for c in comb), s_set=m["s"], NCF_inf=inf(m),
-                                        E_conf_static_uJ=m["E_conf"], E_soc_total_per_round_uJ=m["e1"], E_cpu_total_per_round_uJ=m["ec1"],
-                                        R_star="never" if R is None else R))
+for k in (1, 2, 3):
+    for X in itertools.combinations(B, k):
+        allc = [(comb, rp(comb)) for comb in itertools.product(*[cands[b] for b in X])]
+        for a in ALPHAS:
+            f = lambda m: ncf(a, m["s"] * A_DIE, m["e1"], m["ec1"])[0]
+            opt = min(allc, key=lambda t: (f(t[1]), [c["v"] for c in t[0]]))
+            for p, comb in (("naive (own NCF)", [own[(b, a)] for b in X]),
+                            ("naive (own area)", [own_area[b] for b in X]),
+                            ("min_ncf", opt[0])):
+                m = rp(comb)
+                rows_rp.append(dict(k=k, subset=" ".join(X), alpha=a, policy=p,
+                                    variants=" ".join(c["v"] for c in comb), s_set=m["s"], NCF=f(m),
+                                    E_soc_total_per_round_uJ=m["e1"], E_cpu_total_per_round_uJ=m["ec1"]))
 write("reprogram_k1to3_all_designs.csv", rows_rp)
-
-summ = []
-for case in CASES:
-    for a in ALPHAS:
-        for k in (1, 2, 3):
-            for p in ("naive (own NCF)", "naive (own area)", "min_R"):
-                rr = [r for r in rows_rp if r["case"] == case and r["alpha"] == a and r["k"] == k and r["policy"] == p]
-                Rs = [r["R_star"] for r in rr if r["R_star"] != "never"]
-                summ.append(dict(case=case, alpha=a, k=k, policy=p, sets=len(rr), pay_back=len(Rs),
-                                 R_star_min=min(Rs) if Rs else "never", R_star_median=statistics.median(Rs) if Rs else "never",
-                                 R_star_max=max(Rs) if Rs else "never"))
-write("reprogram_rstar_summary.csv", summ)
-
-# figure 3: NCF as a function of R for one example set
-EX = ("aes", "gemm", "spmv_ellpack")
-fig, ax = plt.subplots(figsize=(6, 3.4))
-Rv = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 100000]
-comb = [own[(b, 0.5)] for b in EX]
-for case, (Tc, Pov) in list(CASES.items())[1:]:
-    m = rp(comb, Tc, Pov)
-    ax.plot(Rv, [ncf(0.5, m["s"] * A_DIE, m["E_conf"] / R + m["e1"], m["ec1"])[0] for R in Rv], marker="o", ms=3,
-            label=case.split(":")[0])
-ax.axhline(1, color="k", lw=.8, ls="--")
-ax.set_xscale("log"); ax.set_yscale("log")
-ax.set_xlabel("R = runs of each benchmark per reconfiguration"); ax.set_ylabel("NCF_fw (alpha 0.5)")
-ax.set_title("Reprogrammed: aes + gemm + spmv_ellpack")
-ax.legend(title="case", fontsize=8); ax.grid(alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "reprogram/ncf_vs_R.png")); plt.close(fig)
-
-# figure 4: smallest R* per set size, case B, min_R vs naive
-fig, ax = plt.subplots(figsize=(6, 3.4))
-for p, mk in (("min_R", "o"), ("naive (own NCF)", "x")):
-    for a, col in ((0.2, "tab:green"), (0.5, "tab:orange")):
-        ys = []
-        for k in (1, 2, 3):
-            Rs = [r["R_star"] for r in rows_rp if r["case"].startswith("B") and r["alpha"] == a and r["k"] == k
-                  and r["policy"] == p and r["R_star"] != "never"]
-            ys.append(statistics.median(Rs) if Rs else float("nan"))
-        ax.plot((1, 2, 3), ys, marker=mk, color=col, ls="-" if p == "min_R" else ":",
-                label="%s, alpha %.1f" % ("min_R" if p == "min_R" else "naive", a))
-ax.set_yscale("log"); ax.set_xticks((1, 2, 3))
-ax.set_xlabel("benchmarks sharing the fabric (k)"); ax.set_ylabel("median R* over the sets")
-ax.set_title("Reprogrammed, case B: runs needed to pay back")
-ax.legend(fontsize=8); ax.grid(alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "reprogram/rstar_by_k.png")); plt.close(fig)
 
 # ---------------------------------------------------------------- 3. intermittent
 rows_in = []
@@ -297,4 +228,4 @@ ax.set_xlabel("f_c, energy basis [%]"); ax.set_ylabel("f_c, power basis [%]")
 ax.set_title("Same designs, two bases (alpha 0.2)")
 ax.grid(alpha=.3, which="both")
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "intermittent/energy_vs_power_basis.png")); plt.close(fig)
-print("designs %d, benchmarks %d, T_load %.1f us" % (sum(len(v) for v in cands.values()), len(B), T_LOAD))
+print("designs %d, benchmarks %d" % (sum(len(v) for v in cands.values()), len(B)))

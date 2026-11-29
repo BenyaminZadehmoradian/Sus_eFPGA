@@ -42,20 +42,10 @@ EQ = {
     "co_ceiling": [r"$\mathrm{NCF} < 1 \;\Leftrightarrow\; s_\mathrm{set} < \dfrac{(1-\alpha)(1-\mathrm{op})}{6.807\,\alpha}$"],
     # 02 reprogram
     "rp_sset": [r"$s_\mathrm{set} = \max_b s_b$"],
-    "rp_cfg": [r"$T_\mathrm{cfg} = \dfrac{\mathrm{bits}}{\mathrm{bus} \times f_\mathrm{CCLK}}$",
-               r"$P_\mathrm{cfg} = s_\mathrm{set}\, \bar P_\mathrm{st}$",
-               r"$E_\mathrm{cfg} = T_\mathrm{cfg} \times P_\mathrm{cfg}$"],
-    "rp_round": [r"$E_\mathrm{soc}(R) = E_\mathrm{conf} + R\, e_1, \quad E_\mathrm{cpu}(R) = R\, e_{c1}$",
-                 r"$E_\mathrm{conf} = k\, E_\mathrm{cfg}$",
-                 r"$e_1 = \sum_b \left( E_{\mathrm{work},b} + s_\mathrm{set}\, P_{\mathrm{st},b}\, T_b \right)$",
+    "rp_round": [r"$e_1 = \sum_b \left( E_{\mathrm{work},b} + s_\mathrm{set}\, P_{\mathrm{st},b}\, T_b \right)$",
                  r"$e_{c1} = \sum_b E_{\mathrm{cpu},b}$"],
-    "rp_ncf": [r"$\mathrm{op}(R) = \dfrac{E_\mathrm{conf}}{R\, e_{c1}} + \dfrac{e_1}{e_{c1}}$",
-               r"$\mathrm{NCF}(R) = \mathrm{emb} + (1-\alpha)\,\mathrm{op}(R)$",
-               r"$\mathrm{emb} = \alpha\,\dfrac{A_\mathrm{cpu} + s_\mathrm{set} A_\mathrm{die}}{A_\mathrm{cpu}}$"],
-    "rp_rstar": [r"$B = \dfrac{1 - \mathrm{emb}}{1-\alpha}$",
-                 r"$\dfrac{E_\mathrm{conf}}{R\, e_{c1}} + \dfrac{e_1}{e_{c1}} < B \;\Leftrightarrow\;"
-                 r" R > \dfrac{E_\mathrm{conf}}{B\, e_{c1} - e_1}$",
-                 r"$R^* = \left\lfloor \dfrac{E_\mathrm{conf}}{B\, e_{c1} - e_1} \right\rfloor + 1$"],
+    "rp_ncf": [r"$\mathrm{NCF} = \alpha\,\dfrac{A_\mathrm{cpu} + s_\mathrm{set} A_\mathrm{die}}{A_\mathrm{cpu}}"
+               r" + (1-\alpha)\,\dfrac{e_1}{e_{c1}}$"],
     # 03 intermittent
     "in_ncf": [r"$\mathrm{NCF} = \alpha\,(1 + A_n) + (1-\alpha)\left[\, f E_n + (1-f) \,\right]$",
                r"$A_n = A_\mathrm{fpga}/A_\mathrm{cpu}, \quad E_n = E_\mathrm{soc}/E_\mathrm{cpu}$"],
@@ -87,9 +77,6 @@ EQ = {
                   r"$s_\mathrm{set} < \dfrac{(1-\alpha)\,(1 - \max_b \mathrm{op}_b)}{6.807\,\alpha}, \quad"
                   r" \mathrm{op}_b = \dfrac{E_b}{E_{\mathrm{cpu},b}}$"],
     "nf_share": [r"$\eta = \dfrac{s_\mathrm{set}}{\sum_b s_b} \approx 0.66 \quad (0.55 \ldots 1.00)$"],
-    "nf_switch": [r"$\mathrm{NCF}_\mathrm{rp}(R) = \mathrm{NCF}_\mathrm{rp}(\infty) + (1-\alpha)\,\dfrac{E_\mathrm{conf}}{R\, e_{c1}}$",
-                  r"$\mathrm{NCF}_\mathrm{rp}(R) < \mathrm{NCF}_\mathrm{co} \;\Leftrightarrow$",
-                  r"$R > \dfrac{(1-\alpha)\, E_\mathrm{conf}}{e_{c1}\,(\mathrm{NCF}_\mathrm{co} - \mathrm{NCF}_\mathrm{rp}(\infty))}$"],
 }
 
 
