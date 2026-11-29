@@ -40,13 +40,10 @@ EQ = {
     "co_ncf": [r"$\mathrm{NCF} = \alpha\,\dfrac{A_\mathrm{cpu} + s_\mathrm{set} A_\mathrm{die}}{A_\mathrm{cpu}}"
                r" + (1-\alpha)\,\dfrac{E_\mathrm{soc}}{E_\mathrm{cpu}}$"],
     "co_ceiling": [r"$\mathrm{NCF} < 1 \;\Leftrightarrow\; s_\mathrm{set} < \dfrac{(1-\alpha)(1-\mathrm{op})}{6.807\,\alpha}$"],
-    "co_area_ceiling": [r"$\alpha\,(1 + A/A_\mathrm{cpu}) + (1-\alpha)\,\mathrm{op} < 1$",
-                        r"$\alpha\, A/A_\mathrm{cpu} < (1-\alpha)(1-\mathrm{op})$",
-                        r"$A < A_\mathrm{cpu}\,(1-\alpha)(1-\mathrm{op})\,/\,\alpha$"],
     # 02 reprogram
     "rp_sset": [r"$s_\mathrm{set} = \max_b s_b$"],
-    "rp_cfg": [r"$T_\mathrm{cfg} = T_\mathrm{setup} + \dfrac{\mathrm{bits}}{\mathrm{bus} \times f_\mathrm{CCLK}}$",
-               r"$P_\mathrm{cfg} = s_\mathrm{set}\, \bar P_\mathrm{st} + P_\mathrm{over}$",
+    "rp_cfg": [r"$T_\mathrm{cfg} = \dfrac{\mathrm{bits}}{\mathrm{bus} \times f_\mathrm{CCLK}}$",
+               r"$P_\mathrm{cfg} = s_\mathrm{set}\, \bar P_\mathrm{st}$",
                r"$E_\mathrm{cfg} = T_\mathrm{cfg} \times P_\mathrm{cfg}$"],
     "rp_round": [r"$E_\mathrm{soc}(R) = E_\mathrm{conf} + R\, e_1, \quad E_\mathrm{cpu}(R) = R\, e_{c1}$",
                  r"$E_\mathrm{conf} = k\, E_\mathrm{cfg}$",

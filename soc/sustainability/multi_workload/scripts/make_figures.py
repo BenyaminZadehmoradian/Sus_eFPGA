@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Figures in the style of the earlier project (pragma_mach, results/Multi_Workload) from this folder's tables.
+"""Figures of the multi-workload scenarios from this folder's tables.
 
-  python3 scripts/make_figures_pm.py      (after make_multi_workload.py and make_sets_full.py; reads sets_full.csv,
+  python3 scripts/make_figures.py      (after make_multi_workload.py and make_sets_full.py; reads sets_full.csv,
                                    intermittent_fc.csv, ../../fpga_designs/selected_variants.csv)
 
-Style kept from that project: one panel per alpha, red line at NCF = 1, colours
+Style: one panel per alpha, red line at NCF = 1, colours
 orange = each benchmark's own best judged alone, blue = smallest shared fabric, green = lowest NCF (the optimum),
 grey = one uniform rule for every benchmark; legend at the bottom; title + subtitle.
-Changed for phone screens: panels stacked vertically, few lines per panel. Deterministic.
+For phone screens: panels stacked vertically, few lines per panel. Deterministic.
 """
 import csv, os, random, re
 from collections import defaultdict

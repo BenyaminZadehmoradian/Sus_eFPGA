@@ -187,8 +187,7 @@ BITS = 24090592          # UG470 v1.10 Table 1-1, 7K70T
 BUS, CCLK = 32, 100e6    # UG470 Table 2-1 Slave SelectMAP x32; DS182 v2.17 Table 71 FSCCK 100 MHz
 T_LOAD = BITS / BUS / CCLK * 1e6        # us
 CASES = {"A: T_cfg 0 (tables now)": (0.0, 0.0),
-         "B: full bitstream load": (T_LOAD, 0.0),
-         "C: B + 27 ms setup + 0.194 W": (T_LOAD + 27000.0, 0.194)}
+         "B: full bitstream load": (T_LOAD, 0.0)}
 
 
 def rp(members, Tc, Pov):
@@ -261,20 +260,20 @@ ax.set_title("Reprogrammed: aes + gemm + spmv_ellpack")
 ax.legend(title="case", fontsize=8); ax.grid(alpha=.3, which="both")
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "reprogram/ncf_vs_R.png")); plt.close(fig)
 
-# figure 4: smallest R* per set size, case C, min_R vs naive
+# figure 4: smallest R* per set size, case B, min_R vs naive
 fig, ax = plt.subplots(figsize=(6, 3.4))
 for p, mk in (("min_R", "o"), ("naive (own NCF)", "x")):
     for a, col in ((0.2, "tab:green"), (0.5, "tab:orange")):
         ys = []
         for k in (1, 2, 3):
-            Rs = [r["R_star"] for r in rows_rp if r["case"].startswith("C") and r["alpha"] == a and r["k"] == k
+            Rs = [r["R_star"] for r in rows_rp if r["case"].startswith("B") and r["alpha"] == a and r["k"] == k
                   and r["policy"] == p and r["R_star"] != "never"]
             ys.append(statistics.median(Rs) if Rs else float("nan"))
         ax.plot((1, 2, 3), ys, marker=mk, color=col, ls="-" if p == "min_R" else ":",
                 label="%s, alpha %.1f" % ("min_R" if p == "min_R" else "naive", a))
 ax.set_yscale("log"); ax.set_xticks((1, 2, 3))
 ax.set_xlabel("benchmarks sharing the fabric (k)"); ax.set_ylabel("median R* over the sets")
-ax.set_title("Reprogrammed, case C: runs needed to pay back")
+ax.set_title("Reprogrammed, case B: runs needed to pay back")
 ax.legend(fontsize=8); ax.grid(alpha=.3, which="both")
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "reprogram/rstar_by_k.png")); plt.close(fig)
 
