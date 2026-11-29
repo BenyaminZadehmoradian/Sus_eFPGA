@@ -128,14 +128,15 @@ for a in ALPHAS:
                                                  and r["policy"] == "optimum (min_ncf)")))
 write("coresident_policy_summary.csv", summ)
 
-# figure 1: how far each policy is from the optimum, alpha = 0.5, k = 2 and 3
+# figure 1: how far each policy is from the optimum, alpha = 0.2 (owner 2026-11-29 17:41: section 3.2 of
+# 01_coresident.md uses alpha 0.2), k = 2 and 3
 fig, ax = plt.subplots(figsize=(6, 3.4))
 pols = ["naive (own NCF)", "naive (own area)", "min_fabric"]
-data = [[r["gap_pct"] for r in rows_co if r["alpha"] == 0.5 and r["policy"] == p and r["k"] > 1] for p in pols]
+data = [[r["gap_pct"] for r in rows_co if r["alpha"] == 0.2 and r["policy"] == p and r["k"] > 1] for p in pols]
 ax.boxplot(data, orientation="horizontal", tick_labels=["own NCF\n(each alone)", "own area\n(each alone)", "smallest\nshared fabric"],
            showfliers=True, flierprops=dict(markersize=3))
 ax.set_xlabel("NCF above the optimum of the same set [%]")
-ax.set_title("Co-resident, alpha = 0.5, all 2- and 3-benchmark sets")
+ax.set_title("Co-resident, alpha = 0.2, all 2- and 3-benchmark sets")
 ax.grid(axis="x", alpha=.3)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/policy_gap_k1to3.png")); plt.close(fig)
 
