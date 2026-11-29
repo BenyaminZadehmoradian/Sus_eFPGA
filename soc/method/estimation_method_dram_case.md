@@ -1,9 +1,9 @@
 # How the SoC numbers are estimated: the "everything in DRAM" scenario
 
 This file explains, step by step, how the time, power and energy of the SoC (CPU + FPGA accelerator) are obtained for
-the scenario **everything in DRAM**. The CPU-alone side of the same comparison is explained in `../cpu_alone/README.md`;
-the CPU's own part of the SoC (reading the result from DRAM) in `cpu_reads_result/README.md`; the FPGA designs
-in `fpga_designs/`.
+the scenario **everything in DRAM**. The CPU-alone side of the same comparison is explained in `../../cpu_alone/README.md`;
+the CPU's own part of the SoC (reading the result from DRAM) in `../cpu_reads_result/README.md`; the FPGA designs
+in `../fpga_designs/`.
 
 Tags used below: **[quote]** = exact text of a document, **[calculation]** = arithmetic shown here,
 **[assumption Mx]** = a modelling choice of the project (numbered, with its reason).
@@ -35,7 +35,7 @@ CPU cache and then reach DRAM. In the project it is the case named `R-U__W-full-
  (no crossbar: the read port only reads and the write port only writes, so their channels are joined by wires)
 ```
 
-- **CPU:** the same Arm Cortex-A510 / DSU-110 configuration as the CPU-alone runs (`../cpu_alone/config/cortex-a510-FSC.cfg`):
+- **CPU:** the same Arm Cortex-A510 / DSU-110 configuration as the CPU-alone runs (`../../cpu_alone/config/cortex-a510-FSC.cfg`):
   2 GHz, L2 512 KiB, no L3, DRAM 45 ns, 50 GB/s.
 - **FPGA:** AMD Kintex-7 xc7k70tfbg676-1 (28 nm), accelerator at 100 MHz.
 - **Port:** the accelerator reaches memory through the Accelerator Coherency Port (ACP) of the DSU, so its reads and
@@ -88,7 +88,7 @@ Simplifications **[assumption]**:
 
 ## 4. Stage 1: the accelerator alone, with these latencies (C/RTL co-simulation)
 
-- The benchmark kernel (`../benchmarks/<b>/`, unchanged) is compiled to RTL by AMD Vitis HLS 2025.2.1 [2], inside a wrapper
+- The benchmark kernel (`../../benchmarks/<b>/`, unchanged) is compiled to RTL by AMD Vitis HLS 2025.2.1 [2], inside a wrapper
   with the fixed interface of every design (chosen 2026-11-09 by an interface study: the fastest of the variants
   tried in all four tested benchmarks, and among the fastest the one with the least energy): two AXI master ports,
   one only for reading (`gmem_rd`) and one only for writing (`gmem_wr`); 64-byte bursts (`max_*_burst_length=2` x
@@ -135,16 +135,16 @@ Two runs per design:
 Only designs that beat the CPU in this scenario go on to timing and power:
 
 - **SoC end to end** = `T_soc_compute` (section 5) + the CPU reading the result once from DRAM (`consume_dram`,
-  `cpu_reads_result/cpu_reads_result.csv`).
+  `../cpu_reads_result/cpu_reads_result.csv`).
 - **CPU alone end to end** = the kernel with cold caches (`cold`) + the CPU reading the result from its own cache
-  (`consume_cached`), both -O3 (`../cpu_alone/cpu_dram_case_end_to_end.csv`).
+  (`consume_cached`), both -O3 (`../../cpu_alone/cpu_dram_case_end_to_end.csv`).
 
 A design is kept when SoC end to end < CPU alone end to end. This is used twice:
 - **to choose the designs** (before any Vivado run): the SoC time is predicted for every design of the search as
   (`T_compute` of the design + `IO`) x 10 ns + `consume_dram`, where `IO` = the extra cycles of moving the data
   through the whole path, measured in stage 2 and the same for every design of a benchmark. Among the designs predicted
-  faster, 24 selection rules and rule R25 (the design with the smallest share of the FPGA) pick the ones that go on (`fpga_designs/how_variants_are_selected.md`,
-  `fpga_designs/selected_variants.csv`);
+  faster, 24 selection rules and rule R25 (the design with the smallest share of the FPGA) pick the ones that go on (`../fpga_designs/how_variants_are_selected.md`,
+  `../fpga_designs/selected_variants.csv`);
 - **to check each chosen design** after its own stage-2 simulation, with its simulated `T_soc_compute`.
 
 Stage 2 only adds cycles to stage 1, so a design that is not faster already after stage 1 is not simulated in stage 2.
@@ -182,7 +182,7 @@ in the FPGA fabric **[assumption M42]**. How each one is treated:
 | **in the NCF** | only through the time (`T_soc_compute`) | same |
 
 Why only the cycles: FPGA fabric cannot run this logic at 2 GHz (the slacks above, measured on gemm V144; every
-design's values are listed in the results table of `sustainability/`), so a power or area number of the fabric version
+design's values are listed in the results table of `../sustainability/`), so a power or area number of the fabric version
 describes a circuit that would not work and that would not exist in the real chip. Their cycles are real path delays
 and are kept; their power, energy and area are not used in any table. The energy and the NCF therefore use only the
 FPGA part (`E_soc_low_uJ`, `A_fpga = s × A_die`).
@@ -219,7 +219,7 @@ vectorless analysis with default switching rates to compute the activity on un-m
 file."
 
 The share of design nets that matched, as printed by `report_power`, is given for every design in the results table
-(`sustainability/`). It is below 100 % in every design (61 % to 90 % of the nets in the current table); the other nets
+(`../sustainability/`). It is below 100 % in every design (61 % to 90 % of the nets in the current table); the other nets
 got Vivado's default rates. Two causes are known and documented:
 
 - **Names with special characters.** For a Verilog escaped identifier (a net name such as `rdata[26]_i_2_n_6`), the
@@ -247,7 +247,7 @@ Right before every `report_power` the operating conditions are set with the Viva
 
 Why the typical column: [quote] AMD UG907 [5]: "Xilinx recommends that the TYP voltage is used for power estimation".
 The core voltage of the FPGA (1.0 V) is the same as the voltage given to the CPU model (McPAT [8] `vdd = 1.0`, see
-`../cpu_alone/cpu_model_and_technology.md`), and both are 28 nm: the CPU and the FPGA are compared at the same
+`../../cpu_alone/cpu_model_and_technology.md`), and both are 28 nm: the CPU and the FPGA are compared at the same
 technology and the same core voltage. These settings only change the power calculation, not the timing, so they
 are not timing constraints (`.xdc`); the only constraint of the design is the 100 MHz clock.
 
@@ -269,7 +269,7 @@ All energies are time x power, over the time `T_soc_compute` of section 5.
 |---|---|
 | FPGA | `T_soc_compute` x (FPGA dynamic + FPGA scaled static) |
 | memory (L2, DRAM) | (number of read transactions x E_read) + (number of write transactions x E_write), the same energy model as the CPU run (fork of Sniper [9]): 4.096 nJ per 64-byte DRAM read or write, 0.255 nJ per L2 data access |
-| CPU reading the result from DRAM | measured, `cpu_reads_result/cpu_reads_result.csv` (dynamic + static) |
+| CPU reading the result from DRAM | measured, `../cpu_reads_result/cpu_reads_result.csv` (dynamic + static) |
 
 Energy per transaction in this scenario:
 - `R-U`: one DRAM read = **4.096 nJ**.
@@ -287,7 +287,7 @@ parts, each counted where it happens:
 | L2 and DRAM accesses | per transaction, as above (column `E_mem_sniper_fork_uJ`) | yes |
 | static power of the FPGA while the data moves | FPGA scaled static × the whole time, which includes the transfer time | yes |
 | clock converter and ACE5-Lite adapter | only their cycles, inside `T_soc_compute` (section 7) | no energy of their own |
-| the CPU reading the result from DRAM afterwards | measured with Sniper (`cpu_reads_result/`) | end to end only |
+| the CPU reading the result from DRAM afterwards | measured with Sniper (`../cpu_reads_result/`) | end to end only |
 
 **SoC energy** (`E_soc_low_uJ`) = FPGA + memory.
 
@@ -310,11 +310,11 @@ are kept.
 | switching activity for power | ONE SAIF of the whole run (start to done) of the routed netlists, no added delays (section 8.1) |
 | SAIF coverage | share of design nets with simulated activity, per design in the results table; the rest get Vivado's default rates (section 8.2) |
 | L2 / DRAM energy | the simulator's energy model per access |
-| CPU reading the result | Sniper simulation (`cpu_reads_result/README.md`) |
+| CPU reading the result | Sniper simulation (`../cpu_reads_result/README.md`) |
 
-The SoC results of every selected design that has run through timing and power are in `sustainability/`
+The SoC results of every selected design that has run through timing and power are in `../sustainability/`
 (`implementation_results.csv`: time, power, energy, timing, SAIF coverage per design); designs still running are marked
-in `fpga_designs/selected_variants.csv` (status in `fpga_designs/README.md`).
+in `../fpga_designs/selected_variants.csv` (status in `../fpga_designs/README.md`).
 
 ## References
 

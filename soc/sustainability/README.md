@@ -1,7 +1,7 @@
 # Sustainability of one design on the FPGA, and the implementation results of every design
 
 > **Status (2026-11-17):** the tables use ONLY runs with the fixed interface
-> (`../estimation_method_dram_case.md` §4, §5: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port
+> (`../method/estimation_method_dram_case.md` §4, §5: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port
 > buffers in LUT RAM, conservative mode off), FPGA power from ONE activity file (SAIF) for the whole run, from start to
 > done, with no delay assumed anywhere (§7, §8), and the plain Vivado commands (no tool directives).
 > 2026-11-17 update: 45 more designs (100 in `single_design_ncf.csv`, 169 rows in `implementation_results.csv`), every
@@ -78,7 +78,7 @@ A_fpga = s · A_die
   `report_power` with the switching activity of a simulation of the routed netlist) + FPGA static power × s × time +
   the L2 / DRAM events of the transfers. The clock converter and the ACE5-Lite adapter are processor-side logic: only their
   cycles count (inside the time); their power and energy are not counted anywhere.
-  The method is `../estimation_method_dram_case.md`.
+  The method is `../method/estimation_method_dram_case.md`.
 - **E_cpu** = CPU-alone energy of the same kernel with cold caches, `-O3`, dynamic + static of the whole CPU system
   (core, L1, L2, DRAM), from `../../cpu_alone/`.
 - **Faster than the CPU** (`faster_than_cpu_e2e`) uses the same test as the design selection

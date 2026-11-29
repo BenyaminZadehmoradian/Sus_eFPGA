@@ -4,13 +4,13 @@ Every benchmark kernel (`../../benchmarks/`, unchanged) is turned into a hardwar
 designs are made of the same kernel, each with a different set of HLS directives (pipelining, unrolling, splitting
 arrays into banks, memory type, ...). This search is the design-space exploration (DSE). From it, the designs that
 are faster than the CPU are chosen and simulated with the whole path to the processor
-(`../estimation_method_dram_case.md`).
+(`../method/estimation_method_dram_case.md`).
 
 - **FPGA:** AMD Kintex-7 **xc7k70tfbg676-1** (28 nm, speed grade -1, package FBG676; die 5.99 x 9.68 mm = 57.98 mm²,
   AMD UG475 v1.20, Figure 4-26 [2]).
 - **Tools:** Vitis HLS and Vivado 2025.2.1; accelerator clock 100 MHz.
 - **Fixed for every design:** the C code and the data interface, the **fixed interface (2026-11-09)**: two AXI master ports, one only for reading (`gmem_rd`) and one only for writing (`gmem_wr`), 64-byte bursts, 16 outstanding reads and 16 outstanding writes, 32-bit addresses, the ports' data buffers in LUT RAM, conservative mode off, and no AXI crossbar
-  (`../estimation_method_dram_case.md` §4, §5). Only the directives of the computation change, so every design moves
+  (`../method/estimation_method_dram_case.md` §4, §5). Only the directives of the computation change, so every design moves
   the same data in the same AXI transactions.
 
 ## Files
@@ -21,7 +21,7 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | `selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
 | `dse_csv_columns.md` | what every column of `dse/<benchmark>_dse.csv` means |
 | `how_variants_are_selected.md` | the selection rule step by step, and the columns of `selected_variants.csv` |
-| `../where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (computation or data movement) |
+| `where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (computation or data movement) |
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, fixed interface, updated 2026-11-09)
 

@@ -1,7 +1,7 @@
 # Columns of the two sustainability tables
 
 Units: time in µs (or ns where the name says so), energy in µJ, power in W, area in mm², slack in ns.
-Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimation_method_dram_case.md`).
+Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../method/estimation_method_dram_case.md`).
 
 ## `single_design_ncf.csv` (one row per design × α)
 
@@ -74,7 +74,7 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../estimatio
 | `P_PL_dyn_W` | average dynamic power of the whole programmable logic |
 | `P_PL_static_device_W` | static power of the whole device (not scaled) |
 | `Tj_max_C` | highest junction temperature Vivado computed |
-| `saif_nets_annotated_pct_min` | % of the design's nets that got switching activity from the simulation; the other nets get Vivado's default (vectorless) rates, see `../estimation_method_dram_case.md` §8.2 |
+| `saif_nets_annotated_pct_min` | % of the design's nets that got switching activity from the simulation; the other nets get Vivado's default (vectorless) rates, see `../method/estimation_method_dram_case.md` §8.2 |
 | `power_saif`, `voltages` | how the activity was given, supply voltages used |
 
 **Energy of the SoC and of the CPU** (kernel, then end to end)
