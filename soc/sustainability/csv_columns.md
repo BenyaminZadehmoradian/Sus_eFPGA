@@ -27,6 +27,12 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../method/es
 | `fc_ideal_ft` | `fc_ideal` on the fixed-time (power) basis |
 | `intermittent` | `never` when no fraction of use gives NCF_fw < 1 |
 | `power_saif` | `whole` = FPGA power from one activity file of the whole run (start to done) |
+| `P_dram_static_W` | DRAM static power of the CPU-side model (Sniper DRAM model: 0.5 W), from the CPU's cold -O3 run |
+| `P_cpu_static_noDRAM_W` | CPU static power without DRAM (McPAT, same run): static total minus DRAM static, over the run time |
+| `E_dram_static_fpga_run_uJ` | `P_dram_static_W × T_soc_us`: DRAM stays on while the FPGA runs |
+| `E_cpu_static_fpga_run_uJ` | `P_cpu_static_noDRAM_W × T_soc_us`: the CPU on and idle while the FPGA runs |
+| `E_soc_e2e_A_uJ`, `NCF_fw_A` | mode A: `E_soc_e2e_total_uJ` + both static energies above; NCF_fw with it |
+| `E_soc_e2e_B_uJ`, `NCF_fw_B` | mode B: `E_soc_e2e_total_uJ` + the DRAM static only (CPU off while the FPGA runs); NCF_fw with it |
 
 ## `implementation_results.csv` (one row per design)
 

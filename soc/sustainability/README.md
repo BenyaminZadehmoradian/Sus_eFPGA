@@ -1,5 +1,16 @@
 # Sustainability of one design on the FPGA, and the implementation results of every design
 
+> **2026-11-30, two changes.** (1) Every design was implemented again with the worst case R-U__W-full-U-dw (the FPGA
+> writes the result straight to DRAM, no older copy of it in the CPU cache) and with the CPU's control path: the SoC
+> time now runs from the CPU's first register write to the moment the CPU knows the result is ready (aes V3301: 2.393 us,
+> of which the control path is about 0.7 us). Effect (median per benchmark): aes time +19 % and energy +6 %, spmv_ellpack
+> +3 % / +0.3 %, knn +2 % / +0.2 %, the others below 1 % / 0.3 %. 22 designs are no longer faster than the CPU end to end,
+> all by a few percent or less, among them spmv_ellpack V3801 (36.952 vs 36.867 us) and stencil2d V3803 (93.212 vs 93.129 us);
+> the lowest-NCF design faster than the CPU is now V3001 (spmv_ellpack) and V295 (stencil2d). (2) Two accounting modes,
+> side by side, in new columns of single_design_ncf.csv and in [accounting_modes.md](accounting_modes.md): DRAM dynamic and
+> static counted in both (DRAM static 0.5 W also while the FPGA runs); mode A also counts the CPU's static power without
+> DRAM while the FPGA runs (CPU on and idle), mode B does not (CPU off). NCF_fw keeps the earlier accounting.
+>
 > **Status (2026-11-17):** the tables use ONLY runs with the fixed interface
 > (`../method/estimation_method_dram_case.md` §4, §5: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port
 > buffers in LUT RAM, conservative mode off), FPGA power from ONE activity file (SAIF) for the whole run, from start to
