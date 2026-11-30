@@ -25,3 +25,5 @@ One slide per folder, in presentation order. Each folder has:
 Slides 3, 6, 8, 9 and 12 use the accounting of 2026-11-30: DRAM not counted on either side, the CPU's static power
 (without DRAM) counted on the SoC side while the FPGA runs. The tables in `../soc/sustainability/` do not use it yet.
 Slides 11 and 14 still use the earlier accounting (published Sus tables).
+
+All slides in one deck: `all_slides.pptx` (+ `all_slides.pdf`), merged from the folders in order (one slide per folder).
