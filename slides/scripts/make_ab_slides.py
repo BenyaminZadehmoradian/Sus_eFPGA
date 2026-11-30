@@ -1,0 +1,340 @@
+"""Rebuild the data slides with the k103 tables and the two accounting modes A and B side by side
+(ab_data.py). Slides 6, 7, 9, 10, 11, 13, 14 (slide 3: make_slide03.py). Run from anywhere:
+    python3 slides/scripts/make_ab_slides.py
+Slides 12 and 15 (run ratio) are not rebuilt here."""
+import itertools
+import os
+import shutil
+import sys
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Patch
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.oxml.ns import qn
+from pptx.util import Inches as I, Pt
+from lxml import etree
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ab_data as AB  # noqa: E402
+
+SL = os.path.join(AB.SUS, 'slides')
+FRAME = os.path.join(SL, 'scripts', 'frame.pptx')
+D = AB.table()
+B = sorted({d['benchmark'] for d in D})
+cands = {b: [d for d in D if d['benchmark'] == b] for b in B}
+A_cpu, A_die = D[0]['A_cpu'], D[0]['A_die']
+plt.rcParams['savefig.dpi'] = 200
+DARK = RGBColor(31, 41, 55); WHITE = RGBColor(255, 255, 255); BLUE = RGBColor(0x1C, 0x4E, 0x9C)
+MODE_SHORT = {'A': 'A: CPU on while the FPGA runs', 'B': 'B: CPU power-gated while the FPGA runs'}
+ACCT = "DRAM dynamic + static counted on both sides; A adds the CPU's static power while the FPGA runs, B does not"
+
+
+# ------------------------------------------------------------------ pptx helpers
+def fresh(folder, num, side):
+    f = os.path.join(SL, folder, 'slide.pptx')
+    shutil.copy(FRAME, f)
+    p = Presentation(f); s = p.slides[0]
+    keep = {'334', '335', '336', '337'}
+    for x in list(s.shapes):
+        if not (';' in x.name and x.name.split(';')[1] in keep):
+            x._element.getparent().remove(x._element)
+    for x in s.shapes:
+        if x.name.endswith(';335;p17'):
+            x.text_frame.paragraphs[0].runs[0].text = num
+        if x.name.endswith(';337;p17'):
+            x.text_frame.paragraphs[0].runs[0].text = side
+    return f, p, s
+
+
+def text(s, x, y, w, h, lines):
+    b = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, I(x), I(y), I(w), I(h))
+    etree.SubElement(b._element.spPr, qn('a:effectLst'))
+    st = b._element.find(qn('p:style'))
+    if st is not None:
+        b._element.remove(st)
+    b.fill.background(); b.line.fill.background()
+    tf = b.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.TOP
+    for m in ('margin_left', 'margin_right', 'margin_top', 'margin_bottom'):
+        setattr(tf, m, I(0.02))
+    for i, (t, sz, bold) in enumerate(lines):
+        para = tf.paragraphs[0] if i == 0 else tf.add_paragraph(); para.alignment = PP_ALIGN.LEFT
+        r = para.add_run(); r.text = t; r.font.size = Pt(sz); r.font.bold = bold; r.font.name = 'Arial'
+        r.font.color.rgb = DARK
+
+
+def table(s, x, y, w, h, data, title):
+    tb = s.shapes.add_textbox(I(x), I(y - 0.5), I(w), I(0.45)).text_frame; tb.word_wrap = True
+    r = tb.paragraphs[0].add_run(); r.text = title
+    r.font.size = Pt(9); r.font.bold = True; r.font.name = 'Arial'; r.font.color.rgb = DARK
+    t = s.shapes.add_table(len(data), len(data[0]), I(x), I(y), I(w), I(h)).table
+    for ri, row in enumerate(data):
+        for ci, v in enumerate(row):
+            c = t.cell(ri, ci); c.text = v
+            para = c.text_frame.paragraphs[0]; para.alignment = PP_ALIGN.CENTER
+            c.vertical_anchor = MSO_ANCHOR.MIDDLE
+            for m in ('margin_left', 'margin_right'):
+                setattr(c, m, I(0.03))
+            for k_, para in enumerate(c.text_frame.paragraphs):
+                para.alignment = PP_ALIGN.CENTER
+                for run in para.runs:
+                    run.font.size = Pt(8 if ri == 0 else 10); run.font.bold = ri == 0 or ci == 0
+                    run.font.name = 'Arial'; run.font.color.rgb = WHITE if ri == 0 else DARK
+            run = para.runs[0]; run.font.size = Pt(8 if ri == 0 else 10); run.font.bold = ri == 0 or ci == 0
+            run.font.name = 'Arial'; run.font.color.rgb = WHITE if ri == 0 else DARK
+            if ri == 0:
+                c.fill.solid(); c.fill.fore_color.rgb = BLUE
+    return t
+
+
+def short(n):
+    return n.replace('_', '_\n', 1) if len(n) > 9 else n
+
+
+def picture(s, path, x, y, w):
+    s.shapes.add_picture(path, I(x), I(y), width=I(w))
+
+
+def two_panels(h=3.7):
+    fig, axs = plt.subplots(1, 2, figsize=(12, h), sharey=True)
+    return fig, axs
+
+
+# ------------------------------------------------------------------ slide 6: NCF of each benchmark's best design
+def slide06():
+    folder = '06_one_benchmark'
+    fig, axs = two_panels(3.9)
+    cols = {0.2: '#9cc3f5', 0.5: '#4a86e8', 0.8: '#1c4e9c'}
+    top = 0
+    for ax, m in zip(axs, AB.MODES):
+        bb = sorted(AB.best(D, m).values(), key=lambda d: d['ncf'][(m, 0.5)])
+        x = np.arange(len(bb)); w = 0.26
+        for k, a in enumerate(AB.ALPHAS):
+            v = [d['ncf'][(m, a)] for d in bb]; top = max(top, max(v))
+            ax.bar(x + (k - 1) * w, v, w, color=cols[a], label='α = %.1f' % a)
+            for xi, vi in zip(x + (k - 1) * w, v):
+                ax.text(xi, vi + 0.03, '%.2f' % vi, ha='center', va='bottom', fontsize=5.8, rotation=90)
+        ax.axhline(1, color='#b43030', lw=1.6, ls='--', label='NCF = 1')
+        ax.set_xticks(x)
+        ax.set_xticklabels(['%s\n%s\ns %.1f %%' % (short(d['name']), d['variant'], d['s'] * 100) for d in bb], fontsize=6.6)
+        ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold')
+        ax.grid(axis='y', alpha=0.3)
+    for ax in axs:
+        ax.set_ylim(0, top * 1.18)
+        ax.axhspan(0, 1, color='#d8f0dc', zorder=0); ax.axhspan(1, top * 1.18, color='#f6d8d6', zorder=0)
+    axs[0].set_ylabel('NCF (fixed work)', fontsize=9)
+    axs[0].legend(fontsize=7.5, loc='upper left', ncol=4, framealpha=0.95)
+    fig.tight_layout(); png = os.path.join(SL, folder, 'ncf_one_benchmark.png'); fig.savefig(png); plt.close(fig)
+    f, p, s = fresh(folder, '6', 'One Benchmark Scenario')
+    text(s, 0.8, 0.9, 8.8, 0.55, [("One benchmark on the SoC: is it more sustainable than the CPU alone?", 14, True),
+                                  ("NCF = α (1 + s · A_die / A_cpu) + (1 − α) E_SoC / E_CPU   ·   best design per benchmark (lowest NCF at α = 0.5, same in A and B)", 7.5, False),
+                                  (ACCT, 7.5, False)])
+    picture(s, png, 0.75, 1.62, 8.85)
+    p.save(f)
+    for m in AB.MODES:
+        print('slide 6', m, ['%s %s %.4f' % (d['name'], d['variant'], d['ncf'][(m, 0.5)])
+                             for d in sorted(AB.best(D, m).values(), key=lambda d: d['ncf'][(m, 0.5)])])
+
+
+# ------------------------------------------------------------------ slide 7: s_max of one benchmark (embodied only)
+def slide07():
+    folder = '07_one_benchmark_smax'
+    bb = AB.best(D, 'A')
+    assert {b: d['variant'] for b, d in bb.items()} == {b: d['variant'] for b, d in AB.best(D, 'B').items()}
+    a = np.linspace(0.05, 0.95, 400)
+    lim = (1 - a) / a * A_cpu / A_die * 100
+    fig, ax = plt.subplots(figsize=(8.6, 4.3))
+    ax.fill_between(a, 0, np.minimum(lim, 100), color='#d8f0dc'); ax.fill_between(a, np.minimum(lim, 100), 100, color='#f6d8d6')
+    ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_die')
+    cols = plt.get_cmap('tab10').colors
+    for i, d in enumerate(sorted(bb.values(), key=lambda d: d['s'])):
+        s = d['s'] * 100; am = A_cpu / (A_cpu + d['s'] * A_die)
+        ax.axhline(s, color=cols[i], ls='--', lw=1.3)
+        ax.plot([am], [s], 'o', color=cols[i], ms=7, zorder=5,
+                label='%s %s: s = %.1f %% (%s), up to α = %.2f' % (d['name'], d['variant'], s, d['s_res'], am))
+    ax.set_xlim(0.05, 0.95); ax.set_ylim(0, 60)
+    ax.set_xlabel('α (weight of the embodied part)', fontsize=10); ax.set_ylabel('s_max (% of the FPGA chip)', fontsize=10)
+    ax.text(0.12, 52, 'not sustainable', color='#a33', fontsize=11, weight='bold')
+    ax.text(0.12, 3, 'sustainable', color='#1e7b34', fontsize=11, weight='bold')
+    ax.grid(alpha=0.3); ax.legend(fontsize=7, loc='upper right', framealpha=0.95)
+    fig.tight_layout(); png = os.path.join(SL, folder, 'alpha_smax.png'); fig.savefig(png); plt.close(fig)
+    f, p, s = fresh(folder, '7', 'One Benchmark: Largest eFPGA')
+    text(s, 0.8, 0.9, 8.8, 0.5, [("How big may the eFPGA be?  (embodied part only)", 14, True),
+                                 ("NCF < 1 needs α (1 + s A_die / A_cpu) < 1  →  s < (1 − α)/α × A_cpu / A_die   ·   "
+                                  "same for A and B (no energy term)   ·   best design per benchmark", 7.5, False)])
+    picture(s, png, 1.7, 1.45, 7.55)
+    p.save(f)
+
+
+# ------------------------------------------------------------------ slide 9: intermittent f_c
+def slide09():
+    folder = '09_intermittent'
+    fig, axs = two_panels(3.9)
+    for ax, m in zip(axs, AB.MODES):
+        FC = {}
+        for b in B:
+            for a in (0.2, 0.5):
+                v = [(AB.fc(d, a, m), d['variant']) for d in cands[b]]
+                ok = [x for x in v if x[0] is not None]
+                FC[(b, a)] = min(ok) if ok else None
+        order = sorted(B, key=lambda b: FC[(b, 0.2)][0] if FC[(b, 0.2)] else 9)
+        x = np.arange(len(order)); w = 0.36
+        for k, (a, c) in enumerate(((0.2, '#9cc3f5'), (0.5, '#1c4e9c'))):
+            for xi, b in zip(x, order):
+                v = FC[(b, a)]; xx = xi + (k - 0.5) * w
+                if v is None:
+                    ax.bar(xx, 100, w, color='none', edgecolor='#b43030', hatch='////', lw=0.8)
+                    ax.text(xx, 50, 'never', rotation=90, ha='center', va='center', fontsize=6.5, color='#b43030',
+                            weight='bold', bbox=dict(fc='white', ec='none', pad=1))
+                else:
+                    ax.bar(xx, v[0] * 100, w, color=c)
+                    ax.text(xx, v[0] * 100 + 1.5, '%.0f' % (v[0] * 100), ha='center', fontsize=6.2)
+        ax.set_xticks(x)
+        ax.set_xticklabels(['%s\n%s' % (short(AB.NAME.get(b, b)), FC[(b, 0.2)][1] if FC[(b, 0.2)] else '') for b in order], fontsize=6.4)
+        ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold'); ax.set_ylim(0, 105); ax.grid(axis='y', alpha=0.3)
+        print('slide 9', m, [(AB.NAME.get(b, b), FC[(b, a)] and (round(FC[(b, a)][0], 3), FC[(b, a)][1])) for a in (0.2, 0.5) for b in order])
+    axs[0].set_ylabel('f_c: smallest share of the runs\non the FPGA (%)', fontsize=8.5)
+    hs = [Patch(color='#9cc3f5', label='α = 0.2'), Patch(color='#1c4e9c', label='α = 0.5'),
+          Patch(facecolor='none', edgecolor='#b43030', hatch='////', label='never (no share is enough)')]
+    fig.legend(handles=hs, fontsize=8, loc='upper center', ncol=3, frameon=False)
+    fig.tight_layout(rect=(0, 0, 1, 0.94)); png = os.path.join(SL, folder, 'fc_new.png'); fig.savefig(png); plt.close(fig)
+    f, p, s = fresh(folder, '9', 'Intermittent Scenario')
+    text(s, 0.8, 0.9, 8.8, 0.62, [("The FPGA runs only part of the work: how large must that part be?", 14, True),
+                                  ("f_c = (α A_n + (1 − α) L_n) / ((1 − α)(1 + L_n − E_n)),   A_n = s A_die / A_cpu,   E_n = E_SoC / E_CPU,   "
+                                   "L_n = leakage of the idle eFPGA while the CPU runs / E_CPU", 7.5, False),
+                                  (ACCT + "  ·  lowest f_c of each benchmark", 7.5, False)])
+    picture(s, png, 0.75, 1.62, 8.85)
+    p.save(f)
+
+
+# ------------------------------------------------------------------ slides 10 / 13: NCF of sets vs k
+def slide_sets(scen, folder, num, side, title, sub):
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4.0), sharey=True)
+    top = 0; tab = {}
+    for ax, m in zip(axs, AB.MODES):
+        R = [r for r in AB.sets(m) if r['scenario'] == scen]
+        K = range(1, len(B) + 1)
+        for a, c in ((0.2, '#7fb0f0'), (0.5, '#1c4e9c')):
+            g = lambda pol, k: min(float(r['NCF_fw']) for r in R if r['policy'] == pol and float(r['alpha']) == a and int(r['k']) == k)
+            yo = [g('own', k) for k in K]; yj = [g('min_ncf', k) for k in K]; top = max(top, max(yo))
+            ax.plot(list(K), yo, 's--', color=c, lw=1.3, ms=4, label='α = %.1f: each benchmark its own best design' % a)
+            ax.plot(list(K), yj, 'o-', color=c, lw=2.1, ms=4.5, label='α = %.1f: designs chosen together' % a)
+            for kk, yy in zip(K, yj):
+                ax.annotate('%.2f' % yy, (kk, yy), xytext=(0, -10), textcoords='offset points', ha='center', fontsize=5.8,
+                            color='#1f2937', weight='bold')
+        for a in AB.ALPHAS:
+            for pol in ('own', 'min_ncf'):
+                tab[(m, a, pol)] = max((int(r['k']) for r in R if r['policy'] == pol and float(r['alpha']) == a
+                                        and float(r['NCF_fw']) < 1), default=0)
+        ax.axhline(1, color='#b43030', ls='--', lw=1.4, label='NCF = 1')
+        ax.set_xticks(list(K)); ax.set_xlabel('k = number of benchmarks (lowest NCF of all sets with k)', fontsize=8)
+        ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold'); ax.grid(alpha=0.3)
+    for ax in axs:
+        ax.set_ylim(0, top * 1.1); ax.set_xlim(0.6, len(B) + 0.4)
+        ax.axhspan(0, 1, color='#d8f0dc', zorder=0); ax.axhspan(1, top * 1.1, color='#f6d8d6', zorder=0)
+    axs[0].set_ylabel('NCF of the set', fontsize=8.5); axs[0].legend(fontsize=6.3, loc='upper left')
+    fig.tight_layout(); png = os.path.join(SL, folder, '%s_new.png' % scen); fig.savefig(png); plt.close(fig)
+    f, p, s = fresh(folder, num, side)
+    text(s, 0.8, 0.9, 8.8, 0.62, [(title, 14, True)] + [(l, 7.2, False) for l in sub])
+    picture(s, png, 0.7, 1.62, 6.85)
+    data = [['α', 'A\nown', 'A\njoint', 'B\nown', 'B\njoint']]
+    for a in AB.ALPHAS:
+        data.append(['%.1f' % a] + [str(tab[(m, a, pol)]) for m in AB.MODES for pol in ('own', 'min_ncf')])
+    t = table(s, 7.65, 2.3, 2.0, 1.4, data, 'Most benchmarks kept with NCF < 1')
+    t.columns[0].width = I(0.4)
+    for j in range(1, 5):
+        t.columns[j].width = I(0.4)
+    text(s, 7.65, 3.8, 2.0, 0.5, [("own = each benchmark its own best design;  joint = designs chosen together for the whole set", 6.5, False)])
+    p.save(f)
+    print('slide', num, tab)
+
+
+# ------------------------------------------------------------------ slides 11 / 14: smallest s_set per k (embodied only)
+def pareto(ds):
+    key = lambda d: [d['u'][k] - d['i'][k] for k in AB.RES] + [d['i'][k] for k in AB.RES]
+    K_ = [key(d) for d in ds]
+    return [d for d, kd in zip(ds, K_) if not any(all(x <= y for x, y in zip(ko, kd)) and ko != kd for ko in K_)]
+
+
+def s_co(m):
+    return max(sum(c['u'][k] - c['i'][k] for c in m) + max(c['i'][k] for c in m) for k in AB.RES)
+
+
+def min_co(X, PC):
+    if len(X) <= 3:
+        return min(((s_co(list(c)), list(c)) for c in itertools.product(*[PC[b] for b in X])), key=lambda z: z[0])
+    best = None
+    for m in ([min(PC[b], key=lambda d: d['s']) for b in X], [min(PC[b], key=lambda d: sum(d['u'].values())) for b in X]):
+        m = list(m); cur = s_co(m); imp = True
+        while imp:
+            imp = False
+            for j, l in itertools.combinations_with_replacement(range(len(X)), 2):
+                for d in PC[X[j]]:
+                    for e in (PC[X[l]] if l != j else [None]):
+                        t = list(m); t[j] = d
+                        if e is not None:
+                            t[l] = e
+                        v = s_co(t)
+                        if v < cur - 1e-12:
+                            m, cur, imp = t, v, True
+        if best is None or cur < best[0]:
+            best = (cur, m)
+    return best
+
+
+def slides_smax():
+    PC = {b: pareto(cands[b]) for b in B}
+    res = {}
+    for k in range(1, len(B) + 1):
+        co = min((min_co(X, PC) + (X,) for X in itertools.combinations(B, k)), key=lambda z: z[0])
+        rp = min(((max(min(d['s'] for d in cands[b]) for b in X), X) for X in itertools.combinations(B, k)), key=lambda z: z[0])
+        res[k] = dict(co=co[0], rp=rp[0])
+        print('s_set k=%d co %.2f %% rp %.2f %%' % (k, co[0] * 100, rp[0] * 100))
+    a = np.linspace(0.05, 0.95, 400)
+    lim = (1 - a) / a * A_cpu / A_die * 100
+    cmap = plt.get_cmap('viridis')
+    for key, folder, num, side, title in (('co', '11_coresident_smax', '11', 'Co-Resident: Largest eFPGA',
+                                           'Co-resident: how many benchmarks can share the FPGA?'),
+                                          ('rp', '14_reprogram_smax', '14', 'Reprogramming: Largest eFPGA',
+                                           'Reprogrammed: how many benchmarks can take turns on the FPGA?')):
+        fig, ax = plt.subplots(figsize=(8.6, 4.2))
+        ax.fill_between(a, 0, np.minimum(lim, 200), color='#d8f0dc'); ax.fill_between(a, np.minimum(lim, 200), 200, color='#f6d8d6')
+        ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_die')
+        top = max(res[k][key] for k in res) * 100 * 1.12
+        for k in res:
+            s = res[k][key] * 100; am = A_cpu / (A_cpu + s / 100 * A_die); c = cmap((k - 1) / 8)
+            ax.axhline(s, color=c, ls='--', lw=1.1)
+            ax.plot([am], [s], 'o', color=c, ms=6.5, zorder=5, label='k = %d: s_set = %.1f %%, up to α = %.2f%s'
+                    % (k, s, am, '  (does not fit: > 100 %)' if s > 100 else ''))
+        if top > 100:
+            ax.axhline(100, color='#555', lw=1.2, ls=':')
+        ax.set_xlim(0.05, 0.95); ax.set_ylim(0, max(top, 30))
+        ax.set_xlabel('α (weight of the embodied part)', fontsize=9.5); ax.set_ylabel('smallest s_set (% of the FPGA chip)', fontsize=9.5)
+        ax.text(0.72, max(top, 30) * 0.4, 'not sustainable', color='#a33', fontsize=10, weight='bold')
+        ax.text(0.07, max(top, 30) * 0.03, 'sustainable', color='#1e7b34', fontsize=10, weight='bold')
+        ax.grid(alpha=0.3); ax.legend(fontsize=6.6, loc='upper right', framealpha=0.95)
+        fig.tight_layout(); png = os.path.join(SL, folder, 'smax_%s.png' % key); fig.savefig(png); plt.close(fig)
+        f, p, s = fresh(folder, num, side)
+        text(s, 0.8, 0.9, 8.8, 0.5, [(title, 14, True),
+                                     ("smallest FPGA share of any set of k benchmarks (designs faster than the CPU)   ·   "
+                                      "embodied part only: same for A and B", 7.5, False)])
+        picture(s, png, 1.7, 1.6, 7.6)
+        p.save(f)
+
+
+if __name__ == '__main__':
+    slide06(); slide07(); slide09()
+    slide_sets('coresident', '10_coresident', '10', 'Co-Resident Scenario',
+               'Several benchmarks stay on the FPGA together (one runs at a time)',
+               ["s_set = max over LUT, FF, BRAM, DSP of [ Σ (u_b − i_b) + max i_b ]   (i_b = interface, built once)   ·   "
+                "E_SoC = Σ E_work,b + s_set · P_static · Σ T_b", ACCT + "   ·   all 511 sets searched"])
+    slide_sets('reprogram', '13_reprogramming', '13', 'Reprogramming Scenario',
+               'One benchmark at a time, the FPGA is reprogrammed between them',
+               ["s_set = max s_b   (the FPGA must hold the largest design)   ·   reprogramming cost = 0   ·   "
+                "E_SoC = Σ (E_work,b + s_set · P_static · T_b)", ACCT + "   ·   all 511 sets searched"])
+    slides_smax()

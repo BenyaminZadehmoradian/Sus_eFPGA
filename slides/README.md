@@ -9,7 +9,7 @@ One slide per folder, in presentation order. Each folder has:
 |---|---|---|
 | 1 | `01_title` | Sustainability Comparison of CPU, CPU + eFPGA |
 | 2 | `02_soc_model` | SoC model |
-| 3 | `03_comparing_scenario` | Comparing Scenario (aes V3301, CPU alone vs SoC) |
+| 3 | `03_comparing_scenario` | Comparing Scenario (aes V3301, CPU alone vs SoC, energy A and B) |
 | 4 | `04_dse_rules` | Choosing a Design (our rule) |
 | 5 | `05_benchmarks` | Benchmarks (faster than the CPU or not) |
 | 6 | `06_one_benchmark` | One Benchmark Scenario (NCF of the best design, α 0.2 / 0.5 / 0.8) |
@@ -23,8 +23,15 @@ One slide per folder, in presentation order. Each folder has:
 | 14 | `14_reprogram_smax` | Reprogramming: Largest eFPGA (smallest s_set per k vs the limit) |
 | 15 | `15_reprogram_ratio` | Reprogramming: Run Ratio (4 panels, aes V3301 + gemm_blocked V3201) |
 
-Slides 3, 6, 9, 10 and 13 use the accounting of 2026-11-30: DRAM not counted on either side, the CPU's static power
-(without DRAM) counted on the SoC side while the FPGA runs. The tables in `../soc/sustainability/` do not use it yet.
-Slides 12 and 15 still use the earlier accounting (published Sus tables).
+Data (2026-11-30, rebuilt): the current tables of this repository (worst case R-U__W-full-U-dw, CPU control path
+counted). Slides 3, 6, 9, 10 and 13 show the two ways to count the SoC energy side by side
+(`../soc/sustainability/accounting_modes.md`): DRAM dynamic and static counted on both sides; **A** adds the CPU's static
+power (without DRAM) while the FPGA runs, **B** does not (CPU power-gated). Slides 7, 11 and 14 use the embodied part only,
+the same for A and B. Slide 5 lists the design with the lowest NCF (same in A and B) of each benchmark.
+Slides 12 and 15 (run ratio) are NOT rebuilt yet: they still use the earlier data and accounting.
+
+Scripts (`scripts/`, run from the repository root): `make_slide03.py`, `make_slide05.py`, `make_ab_slides.py`
+(slides 6, 7, 9, 10, 11, 13, 14; data helper `ab_data.py`, template frame `frame.pptx`), `merge_slides.py . all_slides.pptx`.
+The pictures (`slide.png`) are LibreOffice renders at 110 dpi.
 
 All slides in one deck: `all_slides.pptx` (+ `all_slides.pdf`), merged from the folders in order (one slide per folder).
