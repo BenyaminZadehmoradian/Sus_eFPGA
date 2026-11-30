@@ -170,9 +170,12 @@ V144 (`../sustainability/implementation_results.csv`): FPGA chip static power 0.
 - [calculation] SoC (dynamic + static) = 95.491 + 9.743 + 3.211 = **108.445 µJ** (column `E_soc_total_uJ`), against **1180.035 µJ** for the
   CPU alone (kernel, cold caches). End to end, the CPU reading the result is added on both sides: 124.846 µJ against
   1189.573 µJ.
+- The NCF is end to end (2026-11-30): the SoC energy adds the eFPGA leakage while the CPU reads the result,
+  [calculation] 0.1778 × 0.0816 W × (684.527 − 671.540) µs = 0.188 µJ, so 124.846 + 0.188 = **125.035 µJ**
+  (column `E_soc_e2e_total_uJ` of `../sustainability/single_design_ncf.csv`), against **1189.573 µJ**.
 - NCF (`../sustainability/single_design_ncf.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =
-  8.52 mm²; [calculation] at α = 0.5: 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 108.445 / 1180.035 = 1.105 + 0.046 =
-  **1.151** (> 1: at this weight of the chip area the extra FPGA area costs more than the energy it saves).
+  8.52 mm²; [calculation] at α = 0.5: 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 125.035 / 1189.573 = 1.105 + 0.053 =
+  **1.158** (> 1: at this weight of the chip area the extra FPGA area costs more than the energy it saves).
 
 ## 8. Another benchmark or another design: what changes
 

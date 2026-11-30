@@ -39,11 +39,14 @@ for r in single:
     if r["alpha"] != "0.200000" or r["faster_than_cpu_e2e"] != "yes":
         continue
     i = impl[(r["benchmark"], r["variant"])]
-    s = float(i["u_max_pct"]) / 100; T = float(i["T_soc_us"]); E = float(i["E_soc_total_uJ"])
+    # end to end (owner 2026-11-30): energy and time of a run include the CPU reading the result (from DRAM on the SoC,
+    # from its cache on the CPU alone) and the eFPGA leaking during that read; read from ../single_design_ncf.csv
+    s = float(i["u_max_pct"]) / 100; P = float(i["P_fpga_static_W"])
+    T, E = float(r["T_soc_e2e_us"]), float(r["E_soc_e2e_total_uJ"])
     cands.setdefault(r["benchmark"], []).append(dict(
         b=r["benchmark"], v=r["variant"], u={k: float(i[k + "_pct"]) / 100 for k in RES}, s=s, T=T, E=E,
-        E_dyn=float(i["E_accel_dyn_uJ"]) + float(i["E_L2_DRAM_dyn_uJ"]),
-        P_st=float(i["P_fpga_static_W"]), E_cpu=float(i["E_cpu_total_uJ"]), T_cpu=float(i["T_cpu_us"])))
+        E_dyn=E - s * P * T,
+        P_st=P, E_cpu=float(r["E_cpu_e2e_total_uJ"]), T_cpu=float(r["T_cpu_e2e_us"])))
 B = sorted(cands)
 
 # interface (m_axi read + write + AXI-Lite control) of each design, routed Vivado utilization_hier
@@ -109,8 +112,8 @@ for k in (1, 2, 3):
             for p, comb in pol.items():
                 m = co(comb); n, emb, op = ncf(a, m["s"] * A_DIE, m["E"], m["E_cpu"])
                 rows_co.append(dict(k=k, subset=" ".join(X), alpha=a, policy=p, variants=" ".join(c["v"] for c in comb),
-                                    s_set=m["s"], A_fpga_mm2=m["s"] * A_DIE, T_set_us=m["T"], E_soc_total_uJ=m["E"],
-                                    static_share_of_E_soc=m["E_static"] / m["E"], E_cpu_total_uJ=m["E_cpu"], embodied=emb,
+                                    s_set=m["s"], A_fpga_mm2=m["s"] * A_DIE, T_set_us=m["T"], E_soc_e2e_total_uJ=m["E"],
+                                    static_share_of_E_soc=m["E_static"] / m["E"], E_cpu_e2e_total_uJ=m["E_cpu"], embodied=emb,
                                     operational=op, NCF=n, gap_pct=100 * (n / val(opt[1]) - 1),
                                     same_as_optimum="yes" if [c["v"] for c in comb] == [c["v"] for c in opt[0]] else "no"))
 write("coresident_k1to3_all_designs.csv", rows_co)
@@ -174,7 +177,7 @@ for k in (1, 2, 3):
                 m = rp(comb)
                 rows_rp.append(dict(k=k, subset=" ".join(X), alpha=a, policy=p,
                                     variants=" ".join(c["v"] for c in comb), s_set=m["s"], NCF=f(m),
-                                    E_soc_total_per_round_uJ=m["e1"], E_cpu_total_per_round_uJ=m["ec1"]))
+                                    E_soc_e2e_per_round_uJ=m["e1"], E_cpu_e2e_per_round_uJ=m["ec1"]))
 write("reprogram_k1to3_all_designs.csv", rows_rp)
 
 # ---------------------------------------------------------------- 3. intermittent
@@ -182,8 +185,8 @@ rows_in = []
 for r in single:
     if r["faster_than_cpu_e2e"] != "yes":
         continue
-    A_n = float(r["A_fpga_mm2"]) / A_CPU; E_n = float(r["E_soc_total_uJ"]) / float(r["E_cpu_total_uJ"])
-    P_n = E_n * float(r["T_cpu_us"]) / float(r["T_soc_us"])
+    A_n = float(r["A_fpga_mm2"]) / A_CPU; E_n = float(r["E_soc_e2e_total_uJ"]) / float(r["E_cpu_e2e_total_uJ"])
+    P_n = E_n * float(r["T_cpu_e2e_us"]) / float(r["T_soc_e2e_us"])
     rows_in.append(dict(benchmark=r["benchmark"], variant=r["variant"], alpha=float(r["alpha"]), A_n=A_n, E_n=E_n,
                         P_n=P_n, fc_energy_ideal=num(r["fc_ideal"]), fc_energy_leaky=num(r["fc_leaky"]),
                         fc_power_ideal=num(r["fc_ideal_ft"])))

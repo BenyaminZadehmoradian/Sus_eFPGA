@@ -37,10 +37,12 @@ for r in single:
     if r["alpha"] != "0.200000" or r["faster_than_cpu_e2e"] != "yes":
         continue
     i = impl[(r["benchmark"], r["variant"])]
-    s = float(i["u_max_pct"]) / 100; T = float(i["T_soc_us"]); E = float(i["E_soc_total_uJ"])
+    # end to end (owner 2026-11-30): see make_multi_workload.py
+    s = float(i["u_max_pct"]) / 100; P = float(i["P_fpga_static_W"])
+    T, E = float(r["T_soc_e2e_us"]), float(r["E_soc_e2e_total_uJ"])
     cands.setdefault(r["benchmark"], []).append(dict(
-        b=r["benchmark"], v=r["variant"], u=tuple(float(i[k + "_pct"]) / 100 for k in RES), s=s, T=T, Ed=float(i["E_accel_dyn_uJ"]) + float(i["E_L2_DRAM_dyn_uJ"]),
-        P=float(i["P_fpga_static_W"]), E=E, Ec=float(i["E_cpu_total_uJ"]), Tc=float(i["T_cpu_us"])))
+        b=r["benchmark"], v=r["variant"], u=tuple(float(i[k + "_pct"]) / 100 for k in RES), s=s, T=T, Ed=E - s * P * T,
+        P=P, E=E, Ec=float(r["E_cpu_e2e_total_uJ"]), Tc=float(r["T_cpu_e2e_us"])))
 IFC = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(DATA, "interface_measured.csv")))}
 _med = {k: statistics.median(float(r[k]) for r in IFC.values()) for k in ("LUT", "FF", "BRAM18", "DSP")}
 for b in cands:
@@ -280,8 +282,8 @@ for k in range(1, len(B) + 1):
                                      variants=" ".join(c["v"] for c in mem), s_set=s, A_fpga_mm2=s * A_DIE,
                                      embodied=a * (1 + s * C), operational=(1 - a) * E / Ec, NCF_fw=v,
                                      gap_pct=100 * (v / opt - 1), NCF_ft=a * (1 + s * C) + (1 - a) * (E / T) / (Ec / Tc),
-                                     worst_kernel_NCF=per_kernel(sc, a, mem, s), E_soc_total_uJ=E, T_soc_us=T,
-                                     E_cpu_total_uJ=Ec, T_cpu_us=Tc))
+                                     worst_kernel_NCF=per_kernel(sc, a, mem, s), E_soc_e2e_total_uJ=E, T_soc_e2e_us=T,
+                                     E_cpu_e2e_total_uJ=Ec, T_cpu_e2e_us=Tc))
     print("k=%d done" % k, file=sys.stderr)
 
 with open(os.path.join(DATA, "sets_full.csv"), "w", newline="") as f:
@@ -293,7 +295,7 @@ with open(os.path.join(DATA, "sets_full.csv"), "w", newline="") as f:
 # with the current models; it replaces the earlier limited search of sus_sustain_tables.py). One row per set x scenario
 # x alpha x policy, fixed-work NCF (NCF_fw) and fixed-time NCF (NCF_ft) of the same assignment.
 MD = ("scenario", "k", "subset", "alpha", "policy", "rule", "variants", "s_set", "A_fpga_mm2", "A_cpu_mm2", "A_die_mm2",
-      "E_soc_total_uJ", "T_soc_us", "E_cpu_total_uJ", "T_cpu_us", "embodied", "operational", "NCF_fw", "NCF_ft", "gap_pct",
+      "E_soc_e2e_total_uJ", "T_soc_e2e_us", "E_cpu_e2e_total_uJ", "T_cpu_e2e_us", "embodied", "operational", "NCF_fw", "NCF_ft", "gap_pct",
       "worst_kernel_NCF", "part")
 PART = single[0]["part"]
 with open(os.path.join(UP, "multi_design_ncf.csv"), "w", newline="") as f:

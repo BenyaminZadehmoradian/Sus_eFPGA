@@ -17,9 +17,11 @@ Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../method/es
 | `T_soc_us`, `T_cpu_us` | kernel time: SoC (FPGA run with the path to the processor) and CPU alone (cold caches) |
 | `T_soc_e2e_us`, `T_cpu_e2e_us` | the same + the CPU reading the result (from DRAM on the SoC, from its cache on the CPU) |
 | `faster_than_cpu_e2e` | `yes` when `T_soc_e2e_us < T_cpu_e2e_us` (the selection test) |
-| `E_soc_total_uJ`, `E_cpu_total_uJ` | kernel energy, dynamic + static: SoC (= `E_soc_total_uJ` of `implementation_results.csv`) and the whole CPU system alone |
-| `NCF_fw` | fixed work: `α·(A_cpu+A_fpga)/A_cpu + (1−α)·E_soc/E_cpu` |
-| `NCF_ft` | fixed time: same with average power `E/T` instead of energy |
+| `E_soc_e2e_total_uJ` | end-to-end SoC energy, dynamic + static, used by the NCF (2026-11-30): `E_soc_e2e_total_uJ` of `implementation_results.csv` (kernel + the whole CPU system reading the result from DRAM) + the eFPGA leakage during that read, s × `P_fpga_static_W` × (`T_soc_e2e_us` − `T_soc_us`) |
+| `E_cpu_e2e_total_uJ` | end-to-end energy of the whole CPU system alone: kernel (cold caches) + reading the result from its cache, dynamic + static |
+| `E_cpu_e2e_note` | `M76` = the cache read has no McPAT energy (shorter than Sniper's 100 ns step, viterbi): estimated as the CPU's average total power of its kernel run × the read time |
+| `NCF_fw` | fixed work: `α·(A_cpu+A_fpga)/A_cpu + (1−α)·E_soc/E_cpu`, with the end-to-end energies |
+| `NCF_ft` | fixed time: same with average power `E/T` instead of energy, end-to-end energies and times |
 | `fc_ideal` | smallest fraction of runs that must use the FPGA for NCF_fw < 1, idle FPGA leakage ignored; empty = never |
 | `fc_leaky` | the same, counting the static energy the idle FPGA design leaks while the CPU runs instead |
 | `fc_ideal_ft` | `fc_ideal` on the fixed-time (power) basis |
@@ -102,7 +104,7 @@ process, Vccint 1.0 V / Vccbram 1.0 V / Vccaux 1.8 V, 25 °C)
 | `E_accel_dyn_uJ` | accelerator | dynamic | row `dut` of the Vivado power report with the simulated switching activity (there is no crossbar: the two ports are joined by wires, which have no logic) |
 | `E_efpga_static_uJ` | eFPGA (share s of the chip) | static | `P_fpga_static_W × u_max × T_soc_us`: the leakage of the whole FPGA chip scaled to the share `s = u_max` the design uses (modelling assumption M43, no document) |
 | `E_L2_DRAM_dyn_uJ` | L2 + DRAM of the SoC run | dynamic | energy per access × number of accesses (DRAM model of the CPU simulation); no L2 / DRAM leakage is charged to the SoC |
-| `E_soc_total_uJ` | SoC | dynamic + static | `E_accel_dyn_uJ + E_efpga_static_uJ + E_L2_DRAM_dyn_uJ` = the `E_soc` of the NCF |
+| `E_soc_total_uJ` | SoC | dynamic + static | `E_accel_dyn_uJ + E_efpga_static_uJ + E_L2_DRAM_dyn_uJ` = the kernel part of the NCF's `E_soc` |
 | `T_cpu_us`, `E_cpu_total_uJ` | whole CPU system | dynamic + static | CPU alone, cold caches, `-O3` (dynamic and static apart: `../../cpu_alone/cpu_dram_case.csv`) |
 | `T_soc_e2e_us`, `E_soc_e2e_total_uJ` | SoC + CPU | dynamic + static | `E_soc_total_uJ` + the whole CPU system reading the result from DRAM (`../cpu_reads_result/`) |
 | `T_cpu_e2e_us`, `E_cpu_e2e_total_uJ` | whole CPU system | dynamic + static | CPU alone + reading the result from its cache |
@@ -137,8 +139,8 @@ of the 9 benchmarks (511 sets). The same rows are in `multi_workload/data/sets_f
 | `variants` | the design of each benchmark, in the order of `subset` |
 | `s_set` | fabric share of the set (README, "Several benchmarks on one FPGA") |
 | `A_fpga_mm2`, `A_cpu_mm2`, `A_die_mm2` | `s_set × A_die`, CPU area, XC7K70T die area |
-| `E_soc_total_uJ`, `T_soc_us` | energy (dynamic + static) and time of the set on the SoC, one run of each benchmark |
-| `E_cpu_total_uJ`, `T_cpu_us` | the same benchmarks on the whole CPU system alone, one after another (dynamic + static) |
+| `E_soc_e2e_total_uJ`, `T_soc_e2e_us` | energy (dynamic + static) and time of the set on the SoC, one run of each benchmark, end to end (each run includes the CPU reading the result from DRAM) |
+| `E_cpu_e2e_total_uJ`, `T_cpu_e2e_us` | the same benchmarks on the whole CPU system alone, one after another, each followed by reading its result from the cache (dynamic + static) |
 | `embodied`, `operational` | the two parts of `NCF_fw`: α (A_cpu + A_fpga) / A_cpu and (1 − α) E_soc / E_cpu |
 | `NCF_fw`, `NCF_ft` | NCF of the set, fixed work (energy) and fixed time (power), for the same designs (chosen by `NCF_fw`) |
 | `gap_pct` | how far `NCF_fw` is above the optimum (`min_ncf`) of the same set and α, in % |

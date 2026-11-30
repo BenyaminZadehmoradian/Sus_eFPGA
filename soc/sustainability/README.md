@@ -38,6 +38,18 @@
 > +2.2 % (SoC energy, median −0.3 %), NCF by at most 0.5 %; the lowest-NCF design of every benchmark and the number of designs
 > with NCF < 1 are unchanged. Timing and resources are identical. `multi_design_ncf.csv` is now an exact search over every
 > design with the corrected model of sets (one interface, one design used at a time), see "Several benchmarks on one FPGA".
+> **2026-11-30 update: the NCF is now END TO END.** Energy and time of a run include the CPU reading the result once:
+> on the SoC from DRAM (`../cpu_reads_result/`), plus the leakage of the eFPGA (s × chip static power) during that read;
+> on the CPU alone from its own cache. Before, both sides counted the kernel only. `single_design_ncf.csv` now has
+> `E_soc_e2e_total_uJ` / `E_cpu_e2e_total_uJ` (the energies the NCF uses) instead of `E_soc_total_uJ` / `E_cpu_total_uJ`
+> (the kernel-only energies stay in `implementation_results.csv`). viterbi's CPU read from its cache (0.12 µs) is shorter
+> than the simulator's 100 ns energy step, so McPAT gives it no energy; it is estimated as the CPU's average total power
+> of its kernel run × that time (column `E_cpu_e2e_note` = `M76`, < 0.01 % of its CPU energy). Effect: NCF_fw rises by
+> 0–40 % (median 4.4 % at α = 0.2), most for stencil2d and stencil3d (large results, read from DRAM on the SoC but from
+> the cache on the CPU); designs with NCF_fw < 1 among those faster than the CPU: 146 → 133 at α = 0.2, 41 → 38 at
+> α = 0.5. The lowest-NCF design of every benchmark is unchanged. Lowest NCF_fw at α = 0.5: aes V3301 0.774,
+> gemm_blocked V3201 0.833, gemm V3001 0.860, knn V266 0.910, spmv_ellpack V3801 0.964, nw V3703 1.235, stencil2d V3803
+> 1.358, viterbi V1018 1.500, stencil3d V1120 1.525. The figures and `multi_workload/` are rebuilt with it.
 
 Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the scenario "everything
 in DRAM":
@@ -77,15 +89,19 @@ A_fpga = s · A_die
   (`../../cpu_alone/`).
   McPAT has no 28 nm data: this area is its linear interpolation between the 32 nm and 22 nm tables (weights 0.6 and
   0.4), see `../../cpu_alone/cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V".
-- **E_soc** (`E_soc_total_uJ`) = SoC energy of the kernel, dynamic + static:
+- **E_soc** (`E_soc_e2e_total_uJ` in `single_design_ncf.csv`) = SoC energy end to end, dynamic + static: the kernel
+  (`E_soc_total_uJ` in `implementation_results.csv`) + the whole CPU system reading the result from DRAM
+  (`../cpu_reads_result/`) + the eFPGA's leakage during that read (s × `P_fpga_static_W` × (`T_soc_e2e_us` − `T_soc_us`)).
+  The kernel part is:
   dynamic energy of the accelerator (`E_accel_dyn_uJ`, from Vivado `report_power` with the switching activity
   of a simulation of the routed netlist) + leakage of the whole XC7K70T chip × s × time (`E_efpga_static_uJ`,
   from `P_fpga_static_W`) + dynamic energy of the L2 / DRAM accesses of the transfers (`E_L2_DRAM_dyn_uJ`).
   Every column name is explained in `csv_columns.md`. The clock converter and the ACE5-Lite adapter are processor-side logic: only their
   cycles count (inside the time); their power and energy are not counted anywhere.
   The method is `../method/estimation_method_dram_case.md`.
-- **E_cpu** (`E_cpu_total_uJ`) = CPU-alone energy of the same kernel with cold caches, `-O3`, dynamic + static of the whole CPU system
-  (core, L1, L2, DRAM), from `../../cpu_alone/`.
+- **E_cpu** (`E_cpu_e2e_total_uJ`) = CPU-alone energy end to end: the same kernel with cold caches, `-O3`, then reading
+  the result from its own cache; dynamic + static of the whole CPU system (core, L1, L2, DRAM), from `../../cpu_alone/`.
+- **NCF_ft** uses the end-to-end times `T_soc_e2e_us` and `T_cpu_e2e_us` for P = E / T.
 - **Faster than the CPU** (`faster_than_cpu_e2e`) uses the same test as the design selection
   (`../fpga_designs/how_variants_are_selected.md`): end to end, SoC time + the CPU reading the result from DRAM, against
   CPU time + the CPU reading the result from its cache. A design that is slower than the CPU is not an accelerator; its
@@ -104,11 +120,12 @@ summed), and the CPU area is counted once. Formulas with a worked example: `mult
 - **co-resident** (`coresident`): all designs are on the FPGA, but only ONE is used at a time, because only one AXI
   interface to the processor is built. The interface (m_axi read + write + AXI-Lite, measured in the routed designs) is
   counted once: s_set = max over LUT / FF / BRAM / DSP of [ sum_b (u_b − i_b) + max_b i_b ], u_b = utilization of design b,
-  i_b = its interface. Time = the sum of the designs' times; energy = the designs' FPGA dynamic and L2 / DRAM energy +
-  the FPGA chip static power (mean of the designs' reports) × s_set × time.
+  i_b = its interface. Time = the sum of the designs' end-to-end times; energy = the designs' FPGA dynamic, L2 / DRAM
+  and result-read energy + the FPGA chip static power (mean of the designs' reports) × s_set × time.
 - **reprogrammed** (`reprogram`): one design at a time, the FPGA is reprogrammed between them (reprogramming time,
   power and energy taken as 0: no board to measure them). s_set = the largest s of the designs; time is summed;
-  energy = the sum over the designs of (FPGA dynamic + L2 / DRAM energy + FPGA chip static × s_set × the design's time).
+  energy = the sum over the designs of (FPGA dynamic + L2 / DRAM + result-read energy + FPGA chip static × s_set × the
+  design's end-to-end time).
 - **Policies**: `own` = each benchmark keeps its own lowest-NCF design; `min_fabric` = the combination with the
   smallest s_set; `min_ncf` = the combination with the lowest NCF (the optimum); `best_rule` = one selection rule for
   every benchmark of the set, the best of R01–R25.

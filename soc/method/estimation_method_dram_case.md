@@ -185,7 +185,7 @@ Why only the cycles: FPGA fabric cannot run this logic at 2 GHz (the slacks abov
 design's values are listed in the results table of `../sustainability/`), so a power or area number of the fabric version
 describes a circuit that would not work and that would not exist in the real chip. Their cycles are real path delays
 and are kept; their power, energy and area are not used in any table. The energy and the NCF therefore use only the
-FPGA part (`E_soc_total_uJ`, `A_fpga = s × A_die`).
+FPGA part (`E_soc_total_uJ`, `A_fpga = s × A_die`); end to end the NCF adds the CPU reading the result (see below).
 
 ## 8. Power of the FPGA part (Vivado, measured activity)
 
@@ -291,7 +291,7 @@ Energy per transaction in this scenario:
 **Energy of moving the data.** The data transfer has no single "transfer power" number; it is the sum of these
 parts, each counted where it happens:
 
-| part of the transfer | how it is counted | in `E_soc_total_uJ` (NCF) |
+| part of the transfer | how it is counted | in `E_soc_total_uJ` (kernel) |
 |---|---|---|
 | the accelerator's own AXI master logic (request queues, data buffers) | inside the `dut` row of Vivado (section 8) | yes |
 | L2 and DRAM accesses | per transaction, as above (column `E_L2_DRAM_dyn_uJ`) | yes |
@@ -303,6 +303,8 @@ parts, each counted where it happens:
 
 End to end, the CPU reading the result from DRAM is added. The static power of the CPU while the FPGA runs is
 **not** counted on the SoC side (project owner's decision); the CPU-alone side keeps its own static energy.
+Since 2026-11-30 the NCF uses the end-to-end energies (`../sustainability/README.md`): SoC = kernel + the CPU reading
+the result from DRAM + the eFPGA leakage during that read; CPU alone = kernel + reading the result from its cache.
 
 The CPU and the FPGA are compared on dynamic energy and, separately, on total (dynamic + static) energy; both columns
 are kept.
