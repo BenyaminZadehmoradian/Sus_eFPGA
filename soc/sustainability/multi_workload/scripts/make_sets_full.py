@@ -20,6 +20,10 @@ Policies per subset x alpha (fixed work, fw):
                  so sets with viterbi have no row for it)
 Per-kernel test (extra columns): each member judged on the SHARED fabric, with its own energy and the whole fabric area:
   NCF_b = a (A_cpu + A_set)/A_cpu + (1-a) E_b / E_cpu,b; worst_kernel_NCF = max over the members.
+ACCT=A|B (2026-11-30, accounting modes, ../accounting_modes.md): the energy of every design gets the static energy that mode
+counts while the FPGA runs (B: DRAM static, ../single_design_ncf.csv E_dram_static_fpga_run_uJ; A: + the CPU's static without
+DRAM, E_cpu_static_fpga_run_uJ); this does not depend on the fabric, so it joins E_work. Outputs get the suffix _A / _B
+(data/sets_full_A.csv, ../multi_design_ncf_A.csv); without ACCT the earlier accounting (NCF_fw) and the plain names.
 Deterministic.
 """
 import csv, itertools, os, re, statistics, sys
@@ -29,6 +33,9 @@ DATA = os.path.join(HERE, "data")
 UP = os.path.dirname(HERE)
 RES = ("LUT", "FF", "BRAM", "DSP")
 ALPHAS = (0.2, 0.5, 0.8)
+ACCT = os.environ.get("ACCT", "")
+assert ACCT in ("", "A", "B"), ACCT
+SFX = "_" + ACCT if ACCT else ""
 single = list(csv.DictReader(open(os.path.join(UP, "single_design_ncf.csv"))))
 impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "implementation_results.csv")))}
 A_CPU = float(single[0]["A_cpu_mm2"]); A_DIE = float(single[0]["A_die_mm2"]); C = A_DIE / A_CPU
@@ -40,6 +47,8 @@ for r in single:
     # end to end (owner 2026-11-30): see make_multi_workload.py
     s = float(i["u_max_pct"]) / 100; P = float(i["P_fpga_static_W"])
     T, E = float(r["T_soc_e2e_us"]), float(r["E_soc_e2e_total_uJ"])
+    if ACCT:
+        E += float(r["E_dram_static_fpga_run_uJ"]) + (float(r["E_cpu_static_fpga_run_uJ"]) if ACCT == "A" else 0.0)
     cands.setdefault(r["benchmark"], []).append(dict(
         b=r["benchmark"], v=r["variant"], u=tuple(float(i[k + "_pct"]) / 100 for k in RES), s=s, T=T, Ed=E - s * P * T,
         P=P, E=E, Ec=float(r["E_cpu_e2e_total_uJ"]), Tc=float(r["T_cpu_e2e_us"])))
@@ -286,7 +295,7 @@ for k in range(1, len(B) + 1):
                                      E_cpu_e2e_total_uJ=Ec, T_cpu_e2e_us=Tc))
     print("k=%d done" % k, file=sys.stderr)
 
-with open(os.path.join(DATA, "sets_full.csv"), "w", newline="") as f:
+with open(os.path.join(DATA, "sets_full%s.csv" % SFX), "w", newline="") as f:
     w = csv.DictWriter(f, list(rows[0]), lineterminator="\n"); w.writeheader()
     for r in rows:
         w.writerow({k_: ("%.6g" % v if isinstance(v, float) else v) for k_, v in r.items()})
@@ -298,7 +307,7 @@ MD = ("scenario", "k", "subset", "alpha", "policy", "rule", "variants", "s_set",
       "E_soc_e2e_total_uJ", "T_soc_e2e_us", "E_cpu_e2e_total_uJ", "T_cpu_e2e_us", "embodied", "operational", "NCF_fw", "NCF_ft", "gap_pct",
       "worst_kernel_NCF", "part")
 PART = single[0]["part"]
-with open(os.path.join(UP, "multi_design_ncf.csv"), "w", newline="") as f:
+with open(os.path.join(UP, "multi_design_ncf%s.csv" % SFX), "w", newline="") as f:
     w = csv.DictWriter(f, MD, lineterminator="\n"); w.writeheader()
     for r in rows:
         d = dict(r, A_cpu_mm2=A_CPU, A_die_mm2=A_DIE, part=PART)
