@@ -15,3 +15,4 @@ One slide per folder, in presentation order. Each folder has:
 | 6 | `06_one_benchmark` | One Benchmark Scenario |
 | 7 | `07_reprogramming` | Reprogramming Scenario |
 | 8 | `08_coresident` | Co-Resident Scenario |
+| 9 | `09_alpha_smax` | Largest eFPGA (α vs s_max, embodied part only) |
