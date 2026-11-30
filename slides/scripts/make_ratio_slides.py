@@ -112,7 +112,7 @@ def build(scen, folder, num, side, title):
 
 
 if __name__ == '__main__':
-    build('coresident', '12_coresident_ratio', '12', 'Co-Resident: Run Ratio',
+    build('coresident', '13_coresident_ratio', '13', 'Co-Resident: Run Ratio',
           'Co-resident pair: how many runs of one benchmark per run of the other?')
-    build('reprogram', '15_reprogram_ratio', '15', 'Reprogramming: Run Ratio',
+    build('reprogram', '17_reprogram_ratio', '17', 'Reprogramming: Run Ratio',
           'Reprogrammed pair: how many runs of one benchmark per run of the other?')

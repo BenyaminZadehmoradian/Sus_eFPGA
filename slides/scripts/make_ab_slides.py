@@ -298,9 +298,9 @@ def slides_smax():
     a = np.linspace(0.05, 0.95, 400)
     lim = (1 - a) / a * A_cpu / A_die * 100
     cmap = plt.get_cmap('viridis')
-    for key, folder, num, side, title in (('co', '11_coresident_smax', '11', 'Co-Resident: Largest eFPGA',
+    for key, folder, num, side, title in (('co', '12_coresident_smax', '12', 'Co-Resident: Largest eFPGA',
                                            'Co-resident: how many benchmarks can share the FPGA?'),
-                                          ('rp', '14_reprogram_smax', '14', 'Reprogramming: Largest eFPGA',
+                                          ('rp', '16_reprogram_smax', '16', 'Reprogramming: Largest eFPGA',
                                            'Reprogrammed: how many benchmarks can take turns on the FPGA?')):
         fig, ax = plt.subplots(figsize=(8.6, 4.2))
         ax.fill_between(a, 0, np.minimum(lim, 200), color='#d8f0dc'); ax.fill_between(a, np.minimum(lim, 200), 200, color='#f6d8d6')
@@ -327,14 +327,63 @@ def slides_smax():
         p.save(f)
 
 
+# ------------------------------------------------------------------ slides 11 / 15: NCF bars of the best set of each size k
+ABBR = {'aes': 'aes', 'gemm': 'gemm', 'gemm_blocked': 'gemmB', 'knn': 'knn', 'nw': 'nw', 'spmv_ellpack': 'spmv',
+        'stencil2d': 'st2d', 'stencil3d': 'st3d', 'viterbi': 'vit'}
+
+
+def slide_set_bars(scen, folder, num, side, title, sub):
+    """As slide 6, but one bar group per set size k: the lowest NCF over all sets of k benchmarks (designs chosen
+    together for the set, sets_full_<mode>.csv policy min_ncf), at alpha 0.2 / 0.5 / 0.8; under each group the set that
+    is lowest at alpha 0.5 (k <= 4)."""
+    fig, axs = two_panels(4.1)
+    cols = {0.2: '#9cc3f5', 0.5: '#4a86e8', 0.8: '#1c4e9c'}
+    K = list(range(1, len(B) + 1)); top = 0; lab = {}
+    for ax, m in zip(axs, AB.MODES):
+        R = [r for r in AB.sets(m) if r['scenario'] == scen and r['policy'] == 'min_ncf']
+        x = np.arange(len(K)); w = 0.26
+        for j, a in enumerate(AB.ALPHAS):
+            best = [min((r for r in R if abs(float(r['alpha']) - a) < 1e-9 and int(r['k']) == k), key=lambda r: float(r['NCF_fw']))
+                    for k in K]
+            v = [float(r['NCF_fw']) for r in best]; top = max(top, max(v))
+            ax.bar(x + (j - 1) * w, v, w, color=cols[a], label='α = %.1f' % a)
+            for xi, vi in zip(x + (j - 1) * w, v):
+                ax.text(xi, vi + 0.05, '%.2f' % vi, ha='center', va='bottom', fontsize=5.4, rotation=90)
+            if a == 0.5:
+                lab[m] = [[ABBR.get(b, b) for b in r['subset'].split()] for r in best]
+        ax.axhline(1, color='#b43030', lw=1.6, ls='--', label='NCF = 1')
+        ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold'); ax.grid(axis='y', alpha=0.3)
+        ax.set_xticks(x)
+        ax.set_xticklabels(['k=%d\n%s' % (k, '\n'.join(l) if k <= 4 else '') for k, l in zip(K, lab[m])], fontsize=6.3)
+    for ax in axs:
+        ax.set_ylim(0, top * 1.15)
+        ax.axhspan(0, 1, color='#d8f0dc', zorder=0); ax.axhspan(1, top * 1.15, color='#f6d8d6', zorder=0)
+    axs[0].set_ylabel('NCF of the set', fontsize=9)
+    axs[0].legend(fontsize=7.5, loc='upper left', ncol=4, framealpha=0.95)
+    fig.tight_layout(); png = os.path.join(SL, folder, '%s_ncf_bars.png' % scen); fig.savefig(png); plt.close(fig)
+    f, p, s = fresh(folder, num, side)
+    text(s, 0.8, 0.9, 8.8, 0.62, [(title, 14, True)] + [(l, 7.2, False) for l in sub])
+    picture(s, png, 0.75, 1.62, 8.85)
+    p.save(f)
+    for m in AB.MODES:
+        print('slide', num, m, lab[m][:4])
+
 if __name__ == '__main__':
     slide06(); slide07(); slide09()
     slide_sets('coresident', '10_coresident', '10', 'Co-Resident Scenario',
                'Several benchmarks stay on the FPGA together (one runs at a time)',
                ["s_set = max over LUT, FF, BRAM, DSP of [ Σ (u_b − i_b) + max i_b ]   (i_b = interface, built once)   ·   "
                 "E_SoC = Σ E_work,b + s_set · P_static · Σ T_b", ACCT + "   ·   all 511 sets searched"])
-    slide_sets('reprogram', '13_reprogramming', '13', 'Reprogramming Scenario',
+    slide_sets('reprogram', '14_reprogramming', '14', 'Reprogramming Scenario',
                'One benchmark at a time, the FPGA is reprogrammed between them',
                ["s_set = max s_b   (the FPGA must hold the largest design)   ·   reprogramming cost = 0   ·   "
                 "E_SoC = Σ (E_work,b + s_set · P_static · T_b)", ACCT + "   ·   all 511 sets searched"])
+    slide_set_bars('coresident', '11_coresident_ncf', '11', 'Co-Resident: NCF per Set Size',
+                   'Co-resident: the most sustainable set of each size',
+                   ["as slide 6, one group per number of benchmarks k: lowest NCF of all sets of k (designs chosen together), "
+                    "under k ≤ 4: the set with the lowest NCF at α = 0.5", ACCT])
+    slide_set_bars('reprogram', '15_reprogram_ncf', '15', 'Reprogramming: NCF per Set Size',
+                   'Reprogrammed: the most sustainable set of each size',
+                   ["as slide 6, one group per number of benchmarks k: lowest NCF of all sets of k (designs chosen together), "
+                    "under k ≤ 4: the set with the lowest NCF at α = 0.5", ACCT])
     slides_smax()
