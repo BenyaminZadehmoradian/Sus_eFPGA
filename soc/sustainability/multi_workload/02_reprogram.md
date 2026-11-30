@@ -88,7 +88,7 @@ s_set = max(7.66, 8.89)
 <img src="figures/formulas/rp_round.png" width="245" alt="rp round">
 
 انرژیِ کار برای هر طرح:
-جمعِ ستون‌های `E_accel_crossbar_dyn_uJ` و `E_L2_DRAM_dyn_uJ`.
+جمعِ ستون‌های `E_accel_dyn_uJ` و `E_L2_DRAM_dyn_uJ`.
 نشتی برای هر طرح: s_set ضربِ توانِ نشتیِ تراشه ضربِ زمانِ همان طرح.
 توانِ نشتیِ تراشه از ستونِ `P_fpga_static_W` می‌آید.
 

@@ -42,7 +42,7 @@ for r in single:
     s = float(i["u_max_pct"]) / 100; T = float(i["T_soc_us"]); E = float(i["E_soc_total_uJ"])
     cands.setdefault(r["benchmark"], []).append(dict(
         b=r["benchmark"], v=r["variant"], u={k: float(i[k + "_pct"]) / 100 for k in RES}, s=s, T=T, E=E,
-        E_dyn=float(i["E_accel_crossbar_dyn_uJ"]) + float(i["E_L2_DRAM_dyn_uJ"]),
+        E_dyn=float(i["E_accel_dyn_uJ"]) + float(i["E_L2_DRAM_dyn_uJ"]),
         P_st=float(i["P_fpga_static_W"]), E_cpu=float(i["E_cpu_total_uJ"]), T_cpu=float(i["T_cpu_us"])))
 B = sorted(cands)
 

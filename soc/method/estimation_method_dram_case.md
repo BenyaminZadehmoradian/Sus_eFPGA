@@ -264,7 +264,7 @@ activity." Every FPGA power number therefore excludes glitch power.
 
 From the reports:
 - **FPGA dynamic power** = the accelerator (`dut`) row (there is no crossbar; the wires that join the two ports
-  have no logic); column `E_accel_crossbar_dyn_uJ`.
+  have no logic); column `E_accel_dyn_uJ`.
 - **FPGA static power** = the static power of the whole chip in the report (column `P_fpga_static_W`) x the largest
   utilization of the routed FPGA part (the highest of LUT %, FF %, BRAM tile %, DSP %) **[assumption M43]**; column
   `E_efpga_static_uJ`. The XC7K70T is a plain FPGA (no processor inside): Vivado reports the leakage of the whole

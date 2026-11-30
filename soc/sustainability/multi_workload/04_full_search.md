@@ -77,7 +77,7 @@ y هرگز در بهینه لازم نیست.
 چون در این پروژه فقط یک اینترفیس به پردازنده هست
 (فرمول‌ها و مثال: [01_coresident.md](01_coresident.md)).
 
-- عددِ `E_work` = ستونِ `E_accel_crossbar_dyn_uJ` به‌اضافه‌ی
+- عددِ `E_work` = ستونِ `E_accel_dyn_uJ` به‌اضافه‌ی
   `E_L2_DRAM_dyn_uJ` در `../implementation_results.csv`.
 - عددِ `T` = ستونِ `T_soc_us` همان فایل.
 - عددِ `P̄` = میانگینِ ستونِ `P_fpga_static_W` ِ اعضا.

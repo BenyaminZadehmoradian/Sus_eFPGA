@@ -78,7 +78,7 @@ A_fpga = s · A_die
   McPAT has no 28 nm data: this area is its linear interpolation between the 32 nm and 22 nm tables (weights 0.6 and
   0.4), see `../../cpu_alone/cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V".
 - **E_soc** (`E_soc_total_uJ`) = SoC energy of the kernel, dynamic + static:
-  dynamic energy of the accelerator (`E_accel_crossbar_dyn_uJ`, from Vivado `report_power` with the switching activity
+  dynamic energy of the accelerator (`E_accel_dyn_uJ`, from Vivado `report_power` with the switching activity
   of a simulation of the routed netlist) + leakage of the whole XC7K70T chip × s × time (`E_efpga_static_uJ`,
   from `P_fpga_static_W`) + dynamic energy of the L2 / DRAM accesses of the transfers (`E_L2_DRAM_dyn_uJ`).
   Every column name is explained in `csv_columns.md`. The clock converter and the ACE5-Lite adapter are processor-side logic: only their
