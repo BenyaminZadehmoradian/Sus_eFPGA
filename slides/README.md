@@ -17,8 +17,11 @@ One slide per folder, in presentation order. Each folder has:
 | 8 | `08_intermittent` | Intermittent Scenario (f_c) |
 | 9 | `09_coresident` | Co-Resident Scenario (own best design vs designs chosen together) |
 | 10 | `10_coresident_smax` | Co-Resident: Largest eFPGA (smallest s_set per k vs the limit) |
-| 11 | `11_reprogramming` | Reprogramming Scenario (own best design vs designs chosen together) |
-| 12 | `12_reprogram_smax` | Reprogramming: Largest eFPGA (smallest s_set per k vs the limit) |
+| 11 | `11_coresident_ratio` | Co-Resident: Run Ratio (4 panels, aes V2115 + gemm_blocked V3201) |
+| 12 | `12_reprogramming` | Reprogramming Scenario (own best design vs designs chosen together) |
+| 13 | `13_reprogram_smax` | Reprogramming: Largest eFPGA (smallest s_set per k vs the limit) |
+| 14 | `14_reprogram_ratio` | Reprogramming: Run Ratio (4 panels, aes V3301 + gemm_blocked V3201) |
 
-Slides 3, 6, 8, 9 and 11 use the accounting of 2026-11-30: DRAM not counted on either side, the CPU's static power
+Slides 3, 6, 8, 9 and 12 use the accounting of 2026-11-30: DRAM not counted on either side, the CPU's static power
 (without DRAM) counted on the SoC side while the FPGA runs. The tables in `../soc/sustainability/` do not use it yet.
+Slides 11 and 14 still use the earlier accounting (published Sus tables).
