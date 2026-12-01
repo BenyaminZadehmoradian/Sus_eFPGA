@@ -413,7 +413,7 @@ if __name__ == '__main__':
     slide_sets('coresident', '11_coresident', '11', 'Co-Resident Scenario',
                'Several benchmarks stay on the FPGA together (one runs at a time)',
                [], rows=[
-                   (r'$s_{set} \;=$', r'$\max_{\mathrm{LUT,\,FF,\,BRAM,\,DSP}} \left[\;\mathrm{resources\ of\ all\ designs} \;+\; \mathrm{one\ interface}\;\right]$'),
+                   (r'$s_{set} \;=$', r'$\max_{\mathrm{LUT,\,FF,\,BRAM,\,DSP}} \left[\;\mathrm{Resources\ of\ All\ Designs} \;+\; \mathrm{One\ Interface}\;\right]$'),
                    (r'$E_{SoC} \;=$', r'$\sum_b E_{work,b} \;+\; s_{set}\, P_{static} \sum_b T_b$'),
                    (r'$\mathrm{NCF} \;=$', r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,'
                                         r'\dfrac{E_{SoC}}{\sum_b E_{CPU,b}}$')],
