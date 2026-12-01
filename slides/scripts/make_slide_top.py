@@ -34,7 +34,6 @@ yb = 1.4 + 4 * 0.6 - 0.02
 for a, w, lab in ((0.07, 0.27, 'T_read'), (0.34, 0.40, 'T_compute'), (0.74, 0.19, 'T_write')):
     rect(s, x0 + a * W + 0.02, yb, w * W - 0.04, 0.05, DARK, [])
     rect(s, x0 + a * W, yb + 0.06, w * W, 0.25, None, [[(lab, 9, True, DARK)]], align=PP_ALIGN.CENTER)
-rect(s, 0.8, yb + 0.4, 8.8, 0.42, PANEL, [[('One run = T_read + T_compute + T_write, one after the other (no overlap).  ', 9, True, DARK),
-                                             ('Same for every benchmark; only kernel() and the arrays change.', 8.5, False, GREY)]], **C2)
+rect(s, 0.8, yb + 0.4, 8.8, 0.42, PANEL, [[('No overlap', 10, True, DARK)]], **C2)
 p.save(f)
 print('slide 7: top module timeline')
