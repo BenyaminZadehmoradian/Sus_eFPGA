@@ -15,7 +15,7 @@ One slide per folder, in presentation order. Each folder has:
 | 6 | `06_benchmarks` | Benchmarks (faster than the CPU or not) |
 | 7 | `07_one_benchmark` | One Benchmark Scenario (NCF of the best design, α 0.2 / 0.5 / 0.8) |
 | 8 | `08_one_benchmark_smax` | One Benchmark: Largest eFPGA (α vs s_max, embodied part only) |
-| 9 | `09_critical_power` | Critical Consumption (P_c vs α for A_n 0.01 to 2, as Figure 2 of the ICCAD paper, + band of our designs' A_n) |
+| 9 | `09_critical_power` | Critical Energy Ratio (largest E_SoC / E_CPU vs α for s·A_FPGA/A_cpu 0.01 to 2, as Figure 2 of the ICCAD paper, + band of our designs) |
 | 10 | `10_intermittent` | Intermittent Scenario (f_c) |
 | 11 | `11_coresident` | Co-Resident Scenario (own best design vs designs chosen together) |
 | 12 | `12_coresident_ncf` | Co-Resident: NCF per Set Size (as slide 7, one bar group per k, A and B) |
