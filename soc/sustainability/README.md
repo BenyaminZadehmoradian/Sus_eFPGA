@@ -151,7 +151,7 @@ summed), and the CPU area is counted once. Formulas with a worked example: `mult
   interface to the processor is built. The interface (m_axi read + write + AXI-Lite, measured in the routed designs) is
   counted once: s_set = max over LUT / FF / BRAM / DSP of [ sum_b (u_b − i_b) + max_b i_b ], u_b = utilization of design b,
   i_b = its interface. Time = the sum of the designs' end-to-end times; energy = the designs' FPGA dynamic, L2 / DRAM
-  and result-read energy + the FPGA chip static power (mean of the designs' reports) × s_set × time.
+  and result-read energy + the FPGA chip static power (largest of the designs' reports, against the FPGA) × s_set × time.
 - **reprogrammed** (`reprogram`): one design at a time, the FPGA is reprogrammed between them (reprogramming time,
   power and energy taken as 0: no board to measure them). s_set = the largest s of the designs; time is summed;
   energy = the sum over the designs of (FPGA dynamic + L2 / DRAM + result-read energy + FPGA chip static × s_set × the

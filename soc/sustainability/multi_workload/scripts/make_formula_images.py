@@ -34,8 +34,8 @@ EQ = {
     "co_ineq": [r"$s_\mathrm{set} \;\leq\; \sum_b \max_r u_b(r) = \sum_b s_b$"],
     "co_time": [r"$T_\mathrm{set} = \sum_b T_b$"],
     "co_work": [r"$E_{\mathrm{work},b} = E_{\mathrm{accel,\,dyn},b} + E_{\mathrm{L2/DRAM,\,dyn},b} + E_{\mathrm{read},b}$"],
-    "co_pbar": [r"$\bar P_\mathrm{st} = \mathrm{mean}_b\; P_{\mathrm{fpga,\,static},b}$"],
-    "co_esoc": [r"$E_\mathrm{soc} = \sum_b E_{\mathrm{work},b} + s_\mathrm{set}\, \bar P_\mathrm{st}\, T_\mathrm{set}$"],
+    "co_pbar": [r"$P_\mathrm{st,max} = \max_b\; P_{\mathrm{fpga,\,static},b}$"],
+    "co_esoc": [r"$E_\mathrm{soc} = \sum_b E_{\mathrm{work},b} + s_\mathrm{set}\, P_\mathrm{st,max}\, T_\mathrm{set}$"],
     "co_cpu": [r"$E_\mathrm{cpu} = \sum_b E_{\mathrm{cpu},b}, \quad T_\mathrm{cpu} = \sum_b T_{\mathrm{cpu},b}$"],
     "co_ncf": [r"$\mathrm{NCF} = \alpha\,\dfrac{A_\mathrm{cpu} + s_\mathrm{set} A_\mathrm{die}}{A_\mathrm{cpu}}"
                r" + (1-\alpha)\,\dfrac{E_\mathrm{soc}}{E_\mathrm{cpu}}$"],
@@ -64,7 +64,7 @@ EQ = {
                      r"$T_x \leq T_y,\;\; P_{\mathrm{st},x} \leq P_{\mathrm{st},y}$"],
     "fs_gap": [r"$\mathrm{gap} = 100 \times \left( \dfrac{\mathrm{NCF}_\mathrm{policy}}{\mathrm{NCF}_\mathrm{optimum}} - 1 \right)\ \%$"],
     "fs_member": [r"$\mathrm{NCF}_b = \alpha\,(1 + 6.807\, s_\mathrm{set}) + (1-\alpha)\,\dfrac{E_b}{E_{\mathrm{cpu},b}}$",
-                  r"$E_b = E_{\mathrm{work},b} + s_\mathrm{set}\, \bar P\, T_b$"],
+                  r"$E_b = E_{\mathrm{work},b} + s_\mathrm{set}\, P_\mathrm{st,max}\, T_b$"],
     # 04 new formulas (section 6)
     "nf_sonly": [r"$\mathrm{NCF} < 1 \;\Leftrightarrow\; s_\mathrm{set} < s^*$",
                  r"$s^* = \dfrac{(1-\alpha)(1-\mathrm{op})}{6.807\,\alpha}$",

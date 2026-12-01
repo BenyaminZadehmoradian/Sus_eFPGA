@@ -2,7 +2,7 @@
 and B side by side. Left: embodied part only (same for A and B). Per mode: the smallest n_aes / n_other that keeps the
 pair sustainable, against alpha, and the NCF against that ratio at one alpha inside the window where the ratio matters.
 
-Per run of benchmark b on the set's fabric s_set: e_b = E_work,b + s_set x P_static,b x T_b (E_work = the published
+Per run of benchmark b on the set's fabric s_set: e_b = E_work,b + s_set x P_static x T_b (co-resident: largest P of the pair; reprogram: P_b) (E_work = the published
 E_soc_e2e_A/B_uJ without the eFPGA's own leakage), ec_b = E_cpu_e2e_total_uJ. For n_1 runs of b1 per run of b2:
 NCF = alpha (1 + s_set A_die / A_cpu) + (1 - alpha) (n_1 e_1 + e_2) / (n_1 ec_1 + ec_2)."""
 import math
@@ -55,7 +55,8 @@ def build(scen, folder, num, side, title):
     f1.set_title('embodied part only (same for A and B)', fontsize=11); f1.legend(fontsize=9, loc='upper right'); f1.grid(alpha=.3)
     out = []
     for row, m in enumerate(AB.MODES):
-        e = [d['E_work'][m] + s * d['P'] * d['T_soc'] for d in ds]; ec = [d['E_cpu'] for d in ds]
+        Pm = max(d['P'] for d in ds)       # co-resident: one chip, largest P of the members (owner 2026-12-01)
+        e = [d['E_work'][m] + s * (Pm if scen == 'coresident' else d['P']) * d['T_soc'] for d in ds]; ec = [d['E_cpu'] for d in ds]
         o = sorted(range(2), key=lambda j: e[j] / ec[j]); i1, i2 = o
         n1, n2 = ds[i1]['name'], ds[i2]['name']
         e1, c1, e2, c2 = e[i1], ec[i1], e[i2], ec[i2]

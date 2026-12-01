@@ -97,7 +97,7 @@ def ev(sc, mem):
     if sc == "reprogram":
         E = sum(c["Ed"] + s * c["P"] * c["T"] for c in mem)
     else:
-        E = sum(c["Ed"] for c in mem) + s * statistics.fmean(c["P"] for c in mem) * T
+        E = sum(c["Ed"] for c in mem) + s * max(c["P"] for c in mem) * T   # owner 2026-12-01: largest P of the members (was the mean)
     return s, E, sum(c["Ec"] for c in mem), T, sum(c["Tc"] for c in mem)
 
 
@@ -107,7 +107,7 @@ def ncf(a, s, E, Ec):
 
 def per_kernel(sc, a, mem, s):
     out = []
-    P = statistics.fmean(c["P"] for c in mem)
+    P = max(c["P"] for c in mem)   # owner 2026-12-01: largest P (was the mean)
     for c in mem:
         Eb = c["Ed"] + s * (c["P"] if sc == "reprogram" else P) * c["T"]
         out.append(ncf(a, s, Eb, c["Ec"]))

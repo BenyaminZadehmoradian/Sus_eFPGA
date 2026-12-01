@@ -93,7 +93,7 @@ def co(members):
     write + AXI-Lite) for all of them: s = max_r ( sum_b (u_b - i_b) + max_b i_b )."""
     s = max(sum(c["u"][k] - c["i"][k] for c in members) + max(c["i"][k] for c in members) for k in RES)
     T = sum(c["T"] for c in members)
-    P = statistics.fmean(c["P_st"] for c in members)
+    P = max(c["P_st"] for c in members)   # owner 2026-12-01: largest P (was the mean)
     Ed = sum(c["E_dyn"] for c in members)
     return dict(s=s, T=T, E=Ed + s * P * T, E_static=s * P * T, E_cpu=sum(c["E_cpu"] for c in members),
                 T_cpu=sum(c["T_cpu"] for c in members))
