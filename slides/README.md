@@ -8,7 +8,7 @@ One slide per folder, in presentation order. Each folder has:
 | # | folder | title |
 |---|---|---|
 | 1 | `01_title` | Sustainability Comparison of CPU, CPU + eFPGA |
-| 2 | `02_contents` | Table of contents in two columns: 01 Introduction, 02 Related Works, 03 Methodology, 04 Results |
+| 2 | `02_contents` | Table of contents in two columns: 01 Introduction, 02 Related Works, 03 Methodology, 04 Results (no slide ranges) |
 | 3 | `03_sec_introduction` | Divider: 01 Introduction |
 | 4 | `04_background_carbon` | Background: Carbon Footprint (embodied + operational) |
 | 5 | `05_background_ncf` | Background: the NCF metric (fixed work / fixed time) |
