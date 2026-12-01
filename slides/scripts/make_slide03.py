@@ -174,6 +174,5 @@ for i, (m, lab) in enumerate((('A', 'SoC A (CPU on)'), ('B', 'SoC B (CPU off)'))
         v = NCF[(m, a)]; ok = v < 1
         rect(CX + j * (CW + 0.08), yy, CW, 0.27, LG if ok else LR, "%.3f" % v, 9, True, GREEN if ok else RED_T,
              shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-text(CX, 4.68, 3.1, 0.14, "green: NCF < 1 (SoC better than the CPU alone)   ·   red: NCF ≥ 1", 6.5, False)
 p.save(f)
 print('slide 4: CPU %.4f  SoC A %.4f B %.4f  NCF A %.4f B %.4f' % (Ece, E['A'], E['B'], NCF[('A', 0.5)], NCF[('B', 0.5)]))
