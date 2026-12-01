@@ -75,11 +75,8 @@ png = os.path.join(MS.SL, FOLDER, 'example_aes.png'); fig.savefig(png); plt.clos
 
 # ---- slide
 f, p, s = MS.fresh(FOLDER, '3', 'SoC A and SoC B')
-MS.text(s, 0.8, 0.9, 8.8, 0.55, [('Two ways to count the SoC energy: SoC A and SoC B', 14, True),
-                                  ('while the FPGA works, what does the CPU do? A: it stays on and waits (idle).  '
-                                   'B: it is switched off (power-gated).', 8, False),
-                                  ('worst case for the FPGA (all 199 designs): inputs read from DRAM, output written to DRAM, '
-                                   'no L2 hit; 4.096 nJ per 64-B line (Sniper fork DRAM model)', 7, False)])
+MS.text(s, 0.8, 0.95, 8.8, 0.6, [('A: CPU stays on and waits', 13, True),
+                                   ('B: CPU is switched off (power-gated).', 13, True)])
 data = [['what is counted', 'CPU\nalone', 'SoC\nA', 'SoC\nB'],
         ['CPU runs the kernel (all McPAT parts incl. L2, DRAM; dyn + static)', '✓', '–', '–'],
         ['accelerator dynamic (routed design, one SAIF)', '–', '✓', '✓'],
@@ -88,7 +85,7 @@ data = [['what is counted', 'CPU\nalone', 'SoC\nA', 'SoC\nB'],
         ['CPU reads the result once', '✓', '✓', '✓'],
         ['DRAM static while the FPGA runs', 'in row 1', '✓', '✓'],
         ['CPU static (core + caches, %.2f W) while the FPGA runs' % Pc, 'in row 1', '✓', '✗']]
-t = MS.table(s, 0.8, 1.95, 4.75, 2.45, data, 'What each side counts')
+t = MS.table(s, 0.8, 1.95, 4.75, 2.45, data, '')
 for ri in range(len(data)):
     t.rows[ri].height = I(0.4 if ri == 0 else 0.29)
 for ci, w in enumerate((3.25, 0.55, 0.475, 0.475)):
@@ -109,10 +106,6 @@ for ri in range(1, len(data)):
     if ri == len(data) - 1:
         for ci in range(4):
             t.cell(ri, ci).fill.solid(); t.cell(ri, ci).fill.fore_color.rgb = RGBColor(0xFD, 0xEB, 0xD0)
-MS.text(s, 5.75, 4.45, 3.6, 0.75, [
-    ('E(SoC B) = E(SoC) + P_DRAM,static × T_FPGA', 8.5, True),
-    ('E(SoC A) = E(SoC B) + P_CPU,static (core + caches) × T_FPGA', 8.5, True),
-    ('A = upper bound, B = lower bound; a real system is in between. Only the last row of the table differs.', 7.5, False)])
 MS.picture(s, png, 5.75, 1.45, 3.8)
 p.save(f)
 print('slide 3: aes %s E_soc %.4f +DRAM %.4f +CPU %.4f -> A %.4f B %.4f CPU %.4f NCF A %.4f B %.4f'
