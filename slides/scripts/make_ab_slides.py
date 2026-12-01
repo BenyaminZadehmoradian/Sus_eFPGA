@@ -131,9 +131,7 @@ def slide06():
     axs[0].legend(fontsize=7.5, loc='upper left', ncol=4, framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, 'ncf_one_benchmark.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '7', 'One Benchmark Scenario')
-    text(s, 0.8, 0.9, 8.8, 0.55, [("One benchmark on the SoC: is it more sustainable than the CPU alone?", 14, True),
-                                  ("NCF = α (1 + s · A_die / A_cpu) + (1 − α) E_SoC / E_CPU   ·   best design per benchmark (lowest NCF at α = 0.5, same in A and B)", 7.5, False),
-                                  (ACCT, 7.5, False)])
+    text(s, 0.8, 0.9, 8.8, 0.55, [("One benchmark on the SoC: is it more sustainable than the CPU alone?", 14, True)])
     picture(s, png, 0.75, 1.62, 8.85)
     p.save(f)
     for m in AB.MODES:
@@ -164,10 +162,17 @@ def slide07():
     ax.grid(alpha=0.3); ax.legend(fontsize=7, loc='upper right', framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, 'alpha_smax.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '8', 'One Benchmark: Largest eFPGA')
+    am = {d['name']: A_cpu / (A_cpu + d['s'] * A_die) for d in bb.values()}
+    lo, hi = min(am, key=am.get), max(am, key=am.get)
     text(s, 0.8, 0.9, 8.8, 0.5, [("How big may the eFPGA be?  (embodied part only)", 14, True),
-                                 ("NCF < 1 needs α (1 + s A_die / A_cpu) < 1  →  s < (1 − α)/α × A_cpu / A_die   ·   "
-                                  "same for A and B (no energy term)   ·   best design per benchmark", 7.5, False)])
-    picture(s, png, 1.7, 1.45, 7.55)
+                                 ("NCF < 1 needs α (1 + s A_die / A_cpu) < 1  →  s < (1 − α)/α × A_cpu / A_die", 7.5, False)])
+    msg = ("With one design on the eFPGA, α can go up to about %.2f (%s) – %.2f (%s): "
+           "the smaller the design, the higher α may be." % (am[lo], lo, am[hi], hi))
+    tb = s.shapes.add_textbox(I(0.8), I(1.3), I(8.8), I(0.25)).text_frame; tb.word_wrap = True
+    tb.auto_size = None
+    r = tb.paragraphs[0].add_run(); r.text = msg
+    r.font.size = Pt(10); r.font.bold = True; r.font.name = 'Arial'; r.font.color.rgb = BLUE
+    picture(s, png, 1.8, 1.68, 7.3)
     p.save(f)
 
 
