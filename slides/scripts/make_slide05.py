@@ -9,7 +9,7 @@ from lxml import etree
 
 import os
 SUS = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-f = SUS + '/slides/05_benchmarks/slide.pptx'; p = Presentation(f); s = p.slides[0]
+f = SUS + '/slides/06_benchmarks/slide.pptx'; p = Presentation(f); s = p.slides[0]
 DARK = RGBColor(31, 41, 55); WHITE = RGBColor(255, 255, 255); GREY = RGBColor(0x6B, 0x72, 0x80)
 GREEN = RGBColor(0x1E, 0x8E, 0x3E); LGREEN = RGBColor(0xE3, 0xF4, 0xE8)
 RED = RGBColor(0xB4, 0x30, 0x30); LRED = RGBColor(0xFB, 0xE6, 0xE6)
@@ -35,7 +35,7 @@ for x in list(s.shapes):
         x._element.getparent().remove(x._element)
 for x in s.shapes:
     if x.name.endswith(';335;p17'):
-        x.text_frame.paragraphs[0].runs[0].text = '5'
+        x.text_frame.paragraphs[0].runs[0].text = '6'
     if x.name.endswith(';337;p17'):
         x.text_frame.paragraphs[0].runs[0].text = 'Benchmarks'
 
@@ -92,11 +92,6 @@ table(0.8, 1.42, "✓  Faster than the CPU  (%d)" % len(fast), GREEN, LGREEN,
 table(5.35, 1.42, "✗  Not faster  (%d)" % len(slow), RED, LRED,
       ["benchmark", "", "CPU (µs)", "SoC ≥ (µs)", "slower by"],
       [(b, "", "%.1f" % c, "%.1f" % t, "%.1f×" % (t / c)) for b, c, t in slow])
-box(5.35, 1.42 + 0.6 + 0.255 * 8 + 0.08, 4.2, 0.5, None,
-    [("Even the fastest design of the search is slower than the CPU,", 7, False, GREY),
-     ("so no pragma can make these kernels faster (code unchanged).", 7, False, GREY)])
-box(0.8, 1.42 + 0.6 + 0.255 * 9 + 0.08, 4.2, 0.36, None,
-    [("design = the one with the lowest NCF (α = 0.5, same in A and B); times end to end (kernel + CPU reading the result)", 7, False, GREY)])
 p.save(f)
 for x in fast: print(x)
 for x in slow: print(x)

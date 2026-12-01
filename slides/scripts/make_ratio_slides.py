@@ -1,4 +1,4 @@
-"""Slides 12 and 15: run ratio of the k = 2 pair with the smallest FPGA (policy min_fabric, sets_full_A/B.csv), modes A
+"""Slides 14 and 18: run ratio of the k = 2 pair with the smallest FPGA (policy min_fabric, sets_full_A/B.csv), modes A
 and B side by side. Left: embodied part only (same for A and B). Per mode: the smallest n_aes / n_other that keeps the
 pair sustainable, against alpha, and the NCF against that ratio at one alpha inside the window where the ratio matters.
 
@@ -112,7 +112,7 @@ def build(scen, folder, num, side, title):
 
 
 if __name__ == '__main__':
-    build('coresident', '13_coresident_ratio', '13', 'Co-Resident: Run Ratio',
+    build('coresident', '14_coresident_ratio', '14', 'Co-Resident: Run Ratio',
           'Co-resident pair: how many runs of one benchmark per run of the other?')
-    build('reprogram', '17_reprogram_ratio', '17', 'Reprogramming: Run Ratio',
+    build('reprogram', '18_reprogram_ratio', '18', 'Reprogramming: Run Ratio',
           'Reprogrammed pair: how many runs of one benchmark per run of the other?')

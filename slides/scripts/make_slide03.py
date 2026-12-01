@@ -18,7 +18,7 @@ import ab_data as AB  # noqa: E402
 
 SUS = AB.SUS
 B_, V_ = 'aes', 'V3301'
-f = SUS + '/slides/03_comparing_scenario/slide.pptx'
+f = SUS + '/slides/04_comparing_scenario/slide.pptx'
 p = Presentation(f); s = p.slides[0]
 BLUE = RGBColor(0x4A, 0x86, 0xE8); GREY = RGBColor(0x5F, 0x67, 0x73); LGREY = RGBColor(0xB8, 0xC0, 0xCC)
 DARK = RGBColor(31, 41, 55); WHITE = RGBColor(255, 255, 255); GREEN = RGBColor(0x1E, 0x8E, 0x3E)
@@ -77,7 +77,7 @@ for x in list(s.shapes):
         x._element.getparent().remove(x._element)
 for x in s.shapes:
     if x.name.endswith(';335;p17'):
-        x.text_frame.paragraphs[0].runs[0].text = '3'
+        x.text_frame.paragraphs[0].runs[0].text = '4'
     if x.name.endswith(';337;p17'):
         x.text_frame.paragraphs[0].runs[0].text = 'Comparing Scenario'
 
@@ -173,4 +173,4 @@ for i, m in enumerate(AB.MODES):
          % (m, E[m], Ece, 0.5 * E[m] / Ece, NCF[(m, 0.5)]), 8, True, GREEN if NCF[(m, 0.5)] < 1 else DARK)
     text(4.9, yy + 0.17, 4.6, 0.14, "α = 0.2: %.4f   ·   α = 0.8: %.4f" % (NCF[(m, 0.2)], NCF[(m, 0.8)]), 6.5)
 p.save(f)
-print('slide 3: CPU %.4f  SoC A %.4f B %.4f  NCF A %.4f B %.4f' % (Ece, E['A'], E['B'], NCF[('A', 0.5)], NCF[('B', 0.5)]))
+print('slide 4: CPU %.4f  SoC A %.4f B %.4f  NCF A %.4f B %.4f' % (Ece, E['A'], E['B'], NCF[('A', 0.5)], NCF[('B', 0.5)]))
