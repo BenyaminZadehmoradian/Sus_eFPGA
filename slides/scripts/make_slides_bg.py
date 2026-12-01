@@ -130,11 +130,9 @@ for r in runs(shp(s, 66), 0):                          # title on one line
 runs(shp(s, 64), 0)[0].text = 'Project Overview'
 pic = shp(s, 73); x_, y_ = pic.left, pic.top; pic._element.getparent().remove(pic._element)   # same NCF formula as slide 3
 s.shapes.add_picture(os.path.join(SL, '03_background_ncf', 'ncf_fw.png'), x_, y_ + I(0.02), width=I(3.1))
-for num, head, name in ((75, 76, 'One Benchmark Scenario'), (82, 83, 'Reprogramming Scenario'), (89, 90, 'Co-Resident Scenario')):
-    move(s, num, 2.8); move(s, head, 2.78)
-    h = shp(s, head); h.height = I(0.5)
-    tf = h.text_frame; tf._txBody.append(copy.deepcopy(tf.paragraphs[0]._p))
-    set_para(h, 1, [('= ' + name, 10, True, BLUE)])
+for head, name in ((76, 'Single Benchmark'), (83, 'Reprogramming'), (90, 'Co-Resident')):   # our scenario names (owner 2026-12-01)
+    runs(shp(s, head), 0)[0].text = name
+runs(shp(s, 74), 1)[1].text = '  → operational carbon ?'
 p.save(f)
 
 # ------------------------------------------------------------------ 6: latency model, the case used for every design
