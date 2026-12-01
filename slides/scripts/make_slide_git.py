@@ -23,7 +23,7 @@ TREE = [('Sus_eFPGA/', None, DARK),
         ('  6_paper/', 'the paper: text, its figures and tables (made from the folders above)', BLUE),
         ('  7_slides/', 'this deck and the scripts that make it', BLUE)]
 
-f, p, s = MS.fresh('33_git_repository', '32', 'GIT Repository')
+f, p, s = MS.fresh('37_git_repository', '32', 'GIT Repository')
 t = MS.text(s, 0.8, 0.85, 8.8, 0.45, [('All results, code and data:  ', 12, True), (URL.replace('https://', ''), 12, True)])
 rect(s, 0.8, 1.3, 8.8, 2.55, PANEL, [[(a.ljust(22), 9, True, col, 'm')] + ([(b, 8, False, DARK)] if b else []) for a, b, col in TREE],
      shape=MSO_SHAPE.ROUNDED_RECTANGLE, anchor=MSO_ANCHOR.MIDDLE)
