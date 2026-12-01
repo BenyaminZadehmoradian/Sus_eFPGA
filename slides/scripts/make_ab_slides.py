@@ -325,7 +325,7 @@ def slide_sets(scen, folder, num, side, title, sub, rows=None, xlabel='k = numbe
         y = max(y1, y2)
         w = min(5.8, (5.2 - y - 0.02) * 2.5)          # chart aspect 10 : 4, bottom at the logo line
         picture(s, png, 1.75, y + 0.02, w)
-        ty = y + 0.6
+        ty = y + 0.2
     else:
         text(s, 0.8, 0.9, 8.8, 0.62, [(title, 14, True)] + [(l, 7.2, False) for l in sub])
         picture(s, png, 0.7, 1.62, 6.85)

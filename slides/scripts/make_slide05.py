@@ -69,29 +69,41 @@ def box(x, y, w, h, fill, lines, align=PP_ALIGN.LEFT, shape=MSO_SHAPE.RECTANGLE)
 box(0.8, 0.92, 8.8, 0.3, None, [("MachSuite benchmarks we tried: is the SoC faster than the CPU alone?", 14, True, DARK)])
 
 
-def table(x, y, title, col, bg, head, rows):
-    w = [1.25, 0.65, 0.85, 0.85, 0.6]
+# designs tried per benchmark = rows of the DSE table (HLS + C/RTL cosimulation of each pragma set): soc/fpga_designs/dse/<b>_dse.csv;
+# kernels without a faster design: eFPGA-CPU benchmarks/<b>/results/fpga/dse/dse_all_int32.csv (rows counted 2026-12-01)
+NDSE = {}
+for b in ('aes', 'gemm', 'gemm_blocked', 'knn', 'nw', 'spmv_ellpack', 'stencil2d', 'stencil3d', 'viterbi'):
+    NDSE[NAME.get(b, b)] = sum(1 for _ in csv.DictReader(open(SUS + '/soc/fpga_designs/dse/%s_dse.csv' % b)))
+NDSE.update({'md_grid': 201, 'sort_radix': 201, 'spmv_crs': 201, 'fft_strided': 251, 'bfs_bulk': 201, 'bfs_queue': 201,
+             'sort_merge': 201, 'kmp': 201})
+
+
+def table(x, y, title, col, bg, head, rows, w):
     box(x, y, sum(w), 0.3, col, [(title, 10, True, WHITE)], shape=MSO_SHAPE.ROUNDED_RECTANGLE)
     y += 0.34
     xx = x
     for wi, h in zip(w, head):
-        box(xx, y, wi, 0.24, None, [(h, 7, True, GREY)], align=PP_ALIGN.CENTER if xx > x else PP_ALIGN.LEFT); xx += wi
-    y += 0.26
+        box(xx, y, wi, 0.3, None, [(l, 7, True, GREY) for l in h.split('\n')], align=PP_ALIGN.CENTER if xx > x else PP_ALIGN.LEFT); xx += wi
+    y += 0.32
+    n = len(w) - 1
     for i, row in enumerate(rows):
         xx = x
         for j, (wi, c) in enumerate(zip(w, row)):
             box(xx, y, wi, 0.255, bg if i % 2 == 0 else None,
-                [(c, 8, j in (0, 4), (col if j == 4 else DARK))], align=PP_ALIGN.LEFT if j == 0 else PP_ALIGN.CENTER)
+                [(c, 8, j in (0, n), (col if j == n else DARK))], align=PP_ALIGN.LEFT if j == 0 else PP_ALIGN.CENTER)
             xx += wi
         y += 0.255
 
 
 table(0.8, 1.42, "✓  Faster than the CPU  (%d)" % len(fast), GREEN, LGREEN,
-      ["benchmark", "design", "CPU (µs)", "SoC (µs)", "speedup"],
-      [(b, v, "%.1f" % c, "%.1f" % t, "%.2f×" % (c / t)) for b, v, c, t in fast])
-table(5.35, 1.42, "✗  Not faster  (%d)" % len(slow), RED, LRED,
-      ["benchmark", "", "CPU (µs)", "SoC ≥ (µs)", "slower by"],
-      [(b, "", "%.1f" % c, "%.1f" % t, "%.1f×" % (t / c)) for b, c, t in slow])
+      ["benchmark", "designs\ntried", "best\ndesign", "CPU (µs)", "SoC (µs)", "speedup"],
+      [(b, str(NDSE[b]), v, "%.1f" % c, "%.1f" % t, "%.2f×" % (c / t)) for b, v, c, t in fast],
+      [1.15, 0.55, 0.6, 0.65, 0.65, 0.6])
+table(5.3, 1.42, "✗  Not faster  (%d)" % len(slow), RED, LRED,
+      ["benchmark", "designs\ntried", "CPU (µs)", "SoC ≥ (µs)", "slower by"],
+      [(b, str(NDSE[b]), "%.1f" % c, "%.1f" % t, "%.1f×" % (t / c)) for b, c, t in slow],
+      [1.15, 0.7, 0.75, 0.75, 0.9])
+print('designs tried', NDSE, sum(NDSE.values()))
 p.save(f)
 for x in fast: print(x)
 for x in slow: print(x)
