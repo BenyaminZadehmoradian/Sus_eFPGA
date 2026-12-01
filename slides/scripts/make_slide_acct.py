@@ -51,28 +51,24 @@ for m, extra in (('SoC A', Ecs), ('SoC B', 0.0)):
 for m, tot in (('CPU alone', Ec), ('SoC A', EA), ('SoC B', EB)):
     assert abs(sum(P[m]) - tot) < 2e-3, (m, sum(P[m]), tot)
 
-# ---- figure: aes V3301, energy of one run (end to end), every part on its own (colours of slide 4)
+# ---- figure: aes V3301, energy of one run (end to end): one row per part, log scale (owner 2026-12-01 option 1)
+import numpy as np  # noqa: E402
 fig, ax = plt.subplots(figsize=(6.2, 4.8))
-COL = ('#1C4E9C', '#8FB5F2', '#4B5563', '#A9B2BE', '#C55A11', '#F4B183')
-NAMES = ('eFPGA dyn', 'eFPGA static', 'CPU dyn', 'CPU static (core + caches)', 'DRAM dyn', 'DRAM static')
-for i, name in enumerate(('CPU alone', 'SoC A', 'SoC B')):
-    x = 0
-    for j, (w, col) in enumerate(zip(P[name], COL)):
-        ax.barh(i, w, left=x, color=col, height=0.55, edgecolor='white', linewidth=0.6)
-        if w > 0.55:
-            ax.text(x + w / 2, i, '%.2f' % w, ha='center', va='center', fontsize=8.5, weight='bold',
-                    color='white' if j in (0, 2, 4) else '#222')
-        x += w
-    d, st = sum(P[name][0::2]), sum(P[name][1::2])
-    lab = '%.3f µJ' % x + ('' if name == 'CPU alone' else '  NCF %.3f' % (NA if name == 'SoC A' else NB))
-    ax.text(x + 0.1, i - 0.08, lab, va='center', fontsize=10, weight='bold')
-    ax.text(x + 0.1, i + 0.2, 'dyn %.3f  ·  static %.3f' % (d, st), va='center', fontsize=8.5, color='#444')
-ax.set_yticks(range(3)); ax.set_yticklabels(['CPU alone', 'SoC A', 'SoC B'], fontsize=11); ax.invert_yaxis()
-ax.set_xlim(0, Ec * 1.5); ax.set_xlabel('energy of one run, end to end (µJ)')
-from matplotlib.patches import Patch  # noqa: E402
-ax.legend(handles=[Patch(color=cc, label=nn) for cc, nn in zip(COL, NAMES)],
-          fontsize=9, loc='upper center', bbox_to_anchor=(0.45, -0.2), ncol=3, frameon=False)
-ax.spines[['top', 'right']].set_visible(False); ax.grid(axis='x', alpha=.3)
+NAMES = ('eFPGA dyn', 'eFPGA static', 'CPU dyn', 'CPU static\n(core + caches)', 'DRAM dyn', 'DRAM static')
+SYS = (('CPU alone', '#8A8F98', 'CPU alone: total %.3f µJ' % Ec),
+       ('SoC A', '#2E7D32', 'SoC A: total %.3f µJ, NCF %.3f' % (EA, NA)),
+       ('SoC B', '#7CB342', 'SoC B: total %.3f µJ, NCF %.3f' % (EB, NB)))
+y = np.arange(6); h = 0.26
+for j, (m, cc, lab) in enumerate(SYS):
+    v = np.array(P[m])
+    ax.barh(y + (j - 1) * h, np.where(v > 0, v, np.nan), h, color=cc, label=lab)
+    for yy, vv in zip(y + (j - 1) * h, v):
+        if vv > 0:
+            ax.text(vv * 1.1, yy, '%.3f' % vv, va='center', fontsize=8)
+ax.set_xscale('log'); ax.set_xlim(1e-3, 30); ax.set_yticks(y); ax.set_yticklabels(NAMES, fontsize=9.5); ax.invert_yaxis()
+ax.set_xlabel('energy of one run, end to end (µJ, log scale)')
+ax.legend(fontsize=8.5, loc='upper center', bbox_to_anchor=(0.4, -0.14), frameon=False)
+ax.grid(axis='x', alpha=.3, which='both'); ax.spines[['top', 'right']].set_visible(False)
 ax.set_title('example: aes %s, α = 0.5' % V, fontsize=11, weight='bold')
 fig.tight_layout()
 png = os.path.join(MS.SL, FOLDER, 'example_aes.png'); fig.savefig(png); plt.close(fig)
