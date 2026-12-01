@@ -46,7 +46,7 @@ the embodied part only, the same for A and B. Slide 14 lists the design with the
 Slides 24 and 29 use the k = 2 pair with the smallest FPGA of each scenario (same pair in A and B). Slides 2-4, 6-9 and 30 come
 from the owner's earlier deck (`scripts/background_src.pptx`) with every number updated to this repository.
 
-Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 2-4, 7-9, 30), `make_slide_latency.py` (slide 6), `make_slide_area.py` (slide 10), `make_slide_acct.py` (slide 11),
+Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 2-4, 8, 9, 30), `make_slide_latency.py` (slide 6), `make_slide_top.py` (slide 7), `make_slide_area.py` (slide 10), `make_slide_acct.py` (slide 11),
 `make_slide03.py` (slide 12), `make_slide05.py` (slide 14), `make_slide09.py` (slide 17), `make_ab_slides.py` (slides 15, 16,
 18-23, 25-28; data helper `ab_data.py`, template frame `frame.pptx`), `make_ratio_slides.py` (slides 24, 29), then
 `renumber.py` (slide number = folder number) and `merge_slides.py . all_slides.pptx`.

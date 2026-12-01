@@ -1,4 +1,4 @@
-"""Slides 2, 3, 4, 7, 8, 9 and 29 from the owner's earlier deck (background_src.pptx, owner 2026-12-01), with every
+"""Slides 2, 3, 4, 8, 9 and 30 from the owner's earlier deck (background_src.pptx, owner 2026-12-01), with every
 number and name updated to the current state of this repository:
   latency model : only the case used for every design, R-U + W-full-U-dw (cpu_alone/config/cortex-a510-FSC.cfg lines)
   top module    : 16 outstanding, 32-bit addresses, m_axi buffers in LUT RAM (soc/accelerator_wrapper/README.md,
@@ -21,7 +21,7 @@ SRC = os.path.join(HERE, 'background_src.pptx')
 DARK, GREY, BLUE = RGBColor(0x1F, 0x29, 0x37), RGBColor(0x5B, 0x64, 0x72), RGBColor(0x4A, 0x86, 0xE8)
 
 PLAN = [(0, '02_background_carbon'), (1, '03_background_ncf'), (2, '04_project'),
-        (4, '07_top_module'), (6, '08_top_code'), (5, '09_benchmark_gemm'), (7, '30_git_repository')]
+        (6, '08_top_code'), (5, '09_benchmark_gemm'), (7, '30_git_repository')]
 
 
 def single(idx, folder):
@@ -158,27 +158,7 @@ p.save(f)
 
 # slide 6 (latency model): make_slide_latency.py (owner 2026-12-01, own layout)
 
-# ------------------------------------------------------------------ 7: top module, general form (owner 2026-12-01)
-p, s, f = single(4, '07_top_module')
-set_para(shp(s, 151), 0, [('<benchmark>_top  ·  ', 12.5, True, DARK),
-                          ('read all  →  compute  →  write all  (same wrapper for every benchmark)', 12.5, True, BLUE)])
-set_para(shp(s, 152), 0, [('s_axilite control:  ', 8.5, True, BLUE),
-                          ('one 32-bit address per array  ·  ap_start → ap_done', 8.5, False, DARK)])
-for sid in (153, 165):
-    runs(shp(s, sid), 2)[0].text = 'burst 2 · outst. 16'
-set_lines(shp(s, 155), [[('read_in1', 9, True, DARK)], [('…', 9, True, DARK)], [('read_inN', 9, True, DARK)],
-                        [('PIPELINE II=1', 7, False, GREY)]])
-set_lines(shp(s, 157), [[('in1[ ]', 9, True, DARK)], [('…', 9, True, DARK)], [('inN[ ]', 9, True, DARK)],
-                        [('on-chip RAM', 7, False, GREY)]])
-set_lines(shp(s, 159), [[('kernel()', 10, True, RGBColor(255, 255, 255))], [('MachSuite', 7, False, RGBColor(255, 255, 255))],
-                        [('unchanged', 7, False, RGBColor(255, 255, 255))]])
-set_lines(shp(s, 161), [[('out[ ]', 9, True, DARK)], [('on-chip RAM', 7, False, GREY)]])
-set_lines(shp(s, 163), [[('write_out', 9, True, DARK)], [('PIPELINE II=1', 7, False, GREY)]])
-nb = s.shapes.add_textbox(I(0.8), I(4.25), I(8.7), I(0.3)); nb.text_frame.word_wrap = True
-set_lines(nb, [[('Every array moves as full 64-byte lines (two 256-bit beats), read once and written once; '
-                 'in-place kernels get a separate output array. Example: gemm has in1 = m1, in2 = m2, out = prod (slides 8, 9).',
-                 8, False, GREY)]])
-p.save(f)
+# slide 7 (top module): make_slide_top.py (owner 2026-12-01, own layout)
 
 # ------------------------------------------------------------------ 8: top code + build options
 p, s, f = single(6, '08_top_code')

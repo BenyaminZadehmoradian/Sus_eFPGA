@@ -14,7 +14,7 @@ from pptx.enum.text import MSO_ANCHOR
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ab_data as AB  # noqa: E402
 import make_ab_slides as MS  # noqa: E402
-import make_slide_latency as ML  # noqa: E402  (rect helper)
+import slide_shapes as ML  # noqa: E402  (rect helper)
 
 FOLDER = '10_fpga_area'
 W_MM, H_MM = 5.99, 9.68
