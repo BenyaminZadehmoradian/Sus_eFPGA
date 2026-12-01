@@ -25,7 +25,7 @@ A_CPU = float(r['A_cpu_mm2'])
 DARK, GREY, BLUE, RED = ML.DARK, ML.GREY, ML.BLUE, RGBColor(0xC6, 0x28, 0x28)
 
 f, p, s = MS.fresh(FOLDER, '10', 'FPGA Area')
-MS.text(s, 0.8, 0.88, 8.8, 0.4, [('Where the FPGA area A_FPGA comes from', 14, True)])
+MS.text(s, 0.8, 0.88, 8.8, 0.4, [('Where the FPGA area comes from', 14, True)])
 MS.picture(s, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ug475_fig4_26.png'), 0.8, 1.35, 3.95)
 MS.text(s, 0.8, 4.57, 4.4, 0.2, [('AMD UG475 v1.20 (March 13, 2024), page 280, Figure 4-26', 7.5, False)])
 ML.rect(s, 5.45, 1.45, 4.1, 1.15, ML.PANEL, [
@@ -38,8 +38,6 @@ ML.rect(s, 5.45, 2.75, 4.1, 0.75, ML.LB, [
     shape=ML.MSO_SHAPE.ROUNDED_RECTANGLE, anchor=MSO_ANCHOR.MIDDLE, line=BLUE)
 ML.rect(s, 5.45, 3.65, 4.1, 1.35, None, [
     [('• the whole die: logic, block RAM, DSP, I/O, transceivers, clocking, configuration', 8.5, False, DARK)],
-    [('• the keep-out area around it (11.99 × 13.68 mm) is not counted', 8.5, False, DARK)],
-    [('• a design uses the share s of it: ', 8.5, False, DARK), ('A_eFPGA = s · A_FPGA', 8.5, True, DARK)],
-    [('• CPU: A_cpu = %.2f mm² (McPAT processor area)' % A_CPU, 8.5, False, DARK)]])
+    ])
 p.save(f)
 print('slide 10: A_FPGA %.2f mm2, A_cpu %.4f mm2' % (A, A_CPU))
