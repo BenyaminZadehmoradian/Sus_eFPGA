@@ -104,6 +104,35 @@ def two_panels(h=3.7):
     fig, axs = plt.subplots(1, 2, figsize=(12, h), sharey=True)
     return fig, axs
 
+FA = r's\,\dfrac{A_{FPGA}}{A_{cpu}}'
+ARROW = r'\quad\Longrightarrow\quad '
+
+
+def derivation(s, folder, rows, y=1.5, xr=1.95, scale=0.6, gap=0.07):
+    """Rendered derivation (slides 8, 9, 10): rows = [(prefix, expression)], the prefixes right-aligned on one arrow
+    column at xr, every piece at the same scale (same type size). Returns the bottom of the last row."""
+    from PIL import Image
+    d_ = os.path.join(SL, folder)
+    for old_ in os.listdir(d_):
+        if old_.startswith('formula'):
+            os.remove(os.path.join(d_, old_))
+    for i, (pre, ex) in enumerate(rows):
+        pcs = []
+        for k, tex in enumerate((pre, ex)):
+            ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, tex, fontsize=14, va='center')
+            fpi = os.path.join(d_, 'formula_%d_%s.png' % (i + 1, 'ab'[k]))
+            ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
+            w_, h_ = Image.open(fpi).size
+            pcs.append((fpi, w_ / 300 * scale, h_ / 300 * scale))
+        (fp1, w1, h1), (fp2, w2, h2) = pcs
+        hr = max(h1, h2)
+        s.shapes.add_picture(fp1, I(xr - w1), I(y + (hr - h1) / 2), height=I(h1))
+        s.shapes.add_picture(fp2, I(xr + gap), I(y + (hr - h2) / 2), height=I(h2))
+        assert xr + gap + w2 < 9.6, ('formula row too wide', folder, i, xr + gap + w2)
+        y += hr + 0.08
+    return y
+
+
 
 # ------------------------------------------------------------------ slide 6: NCF of each benchmark's best design
 def slide06():
@@ -163,13 +192,10 @@ def slide07():
     fig.tight_layout(); png = os.path.join(SL, folder, 'alpha_smax.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '8', 'One Benchmark: Largest eFPGA')
     text(s, 0.8, 0.88, 8.8, 0.4, [("How big may the eFPGA be, and how high may α go?  (embodied part only)", 14, True)])
-    ff = plt.figure(figsize=(8, 1.2))
-    ff.text(0.0, 0.5, r'$\mathrm{NCF} < 1 \quad\Longrightarrow\quad \alpha\left(1 + s\,\dfrac{A_{FPGA}}{A_{cpu}}\right) < 1 \quad\Longrightarrow\quad '
-                      r's \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{FPGA}}$', fontsize=15, va='center')
-    fpng = os.path.join(SL, folder, 'formula.png')
-    ff.savefig(fpng, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
-    picture(s, fpng, 0.9, 1.3, 4.7)
-    picture(s, png, 1.8, 1.75, 7.2)
+    y = derivation(s, folder, [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
+                                r'$\alpha\left(1 + ' + FA + r'\right) < 1' + ARROW +
+                                r's \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{FPGA}}$')], y=1.35)
+    picture(s, png, 1.8, y + 0.02, 7.2)
     p.save(f)
 
 
@@ -207,36 +233,13 @@ def slide09():
     fig.tight_layout(rect=(0, 0, 1, 0.94)); png = os.path.join(SL, folder, 'fc_new.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '10', 'Intermittent Scenario')
     text(s, 0.8, 0.88, 8.8, 0.4, [("The FPGA runs only part of the work: how large must that part be?", 14, True)])
-    FA = r's\,\dfrac{A_{FPGA}}{A_{cpu}}'
     E1 = r'\alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,\dfrac{f\,E_{SoC} + (1-f)\,E_{CPU}}{E_{CPU}} \;<\; 1'
     E2 = r'\alpha\,' + FA + r' + (1-\alpha)\left[f\,\dfrac{E_{SoC}}{E_{CPU}} + (1-f) - 1\right] \;<\; 0'
     E3 = r'\alpha\,' + FA + r' \;<\; (1-\alpha)\,f\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)'
     E4 = r'f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r'}{(1-\alpha)\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)}'
-    AR = r'\quad\Longrightarrow\quad '
-    ROWS = [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$', '$' + E1 + AR + E2 + '$'),
-            (r'$\Longrightarrow$', '$' + E3 + AR + E4 + '$')]
-    from PIL import Image
-
-    def eq_png(tex, name):
-        ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, tex, fontsize=14, va='center')
-        fpi = os.path.join(SL, folder, name)
-        ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
-        w_, h_ = Image.open(fpi).size
-        return fpi, w_ / 300 * 0.6, h_ / 300 * 0.6     # same scale for every piece (same type size)
-
-    for old_ in os.listdir(os.path.join(SL, folder)):
-        if old_.startswith('formula_'):
-            os.remove(os.path.join(SL, folder, old_))
     text(s, 0.9, 1.27, 8.0, 0.2, [("f = share of the runs done on the FPGA", 9, False)])
-    XR, GAP, y = 1.95, 0.07, 1.5          # right edge of the arrow column, gap, top of the first row
-    for i, (pre, ex) in enumerate(ROWS):
-        fp1, w1, h1 = eq_png(pre, 'formula_%d_a.png' % (i + 1))
-        fp2, w2, h2 = eq_png(ex, 'formula_%d_b.png' % (i + 1))
-        hr = max(h1, h2)
-        s.shapes.add_picture(fp1, I(XR - w1), I(y + (hr - h1) / 2), height=I(h1))
-        s.shapes.add_picture(fp2, I(XR + GAP), I(y + (hr - h2) / 2), height=I(h2))
-        y += hr + 0.08
-        print('slide 10 row width', round(XR + GAP + w2, 2))
+    y = derivation(s, folder, [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$', '$' + E1 + ARROW + E2 + '$'),
+                               (r'$\Longrightarrow$', '$' + E3 + ARROW + E4 + '$')])
     picture(s, png, 1.6, y + 0.05, 7.6)
     print('slide 10 formula bottom', round(y, 2))
     p.save(f)

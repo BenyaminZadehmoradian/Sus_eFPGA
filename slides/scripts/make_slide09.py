@@ -41,23 +41,16 @@ ax.legend(hs, ls, fontsize=8.5, loc='center left', bbox_to_anchor=(1.02, 0.5), f
           title='s · A_FPGA / A_cpu', title_fontsize=9, labelspacing=0.7, alignment='left')
 fig.tight_layout(); png = os.path.join(MS.SL, FOLDER, 'pc.png'); fig.savefig(png, dpi=200); plt.close(fig)
 
-ROWS = [r'$\mathrm{NCF} < 1 \quad\Longrightarrow\quad \alpha\left(1 + s\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1$',
-        r'$\Longrightarrow\quad (1-\alpha)\,\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1 - \alpha - \alpha\,s\,\dfrac{A_{FPGA}}{A_{cpu}}'
-        r'\quad\Longrightarrow\quad \dfrac{E_{SoC}}{E_{CPU}} \;<\; 1-\dfrac{\alpha}{1-\alpha}\cdot s\,\dfrac{A_{FPGA}}{A_{cpu}}$']
-fps = []
-for i, l in enumerate(ROWS):
-    ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, l, fontsize=14, va='center')
-    fpi = os.path.join(MS.SL, FOLDER, 'formula_%d.png' % (i + 1))
-    ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff); fps.append(fpi)
-for old_ in ('formula.png',):
-    if os.path.exists(os.path.join(MS.SL, FOLDER, old_)):
-        os.remove(os.path.join(MS.SL, FOLDER, old_))
-
 f, p, s = MS.fresh(FOLDER, '9', 'Critical Energy Ratio')
 MS.text(s, 0.8, 0.88, 8.8, 0.4, [("How low must the energy ratio E_SoC / E_CPU be?", 14, True)])
-for fpi, y in zip(fps, (1.28, 1.72)):   # same height = same type size
-    s.shapes.add_picture(fpi, MS.I(0.9), MS.I(y), height=MS.I(0.4))
-MS.picture(s, png, 1.9, 2.2, 6.9)
+FA, AR = MS.FA, MS.ARROW
+y = MS.derivation(s, FOLDER, [
+    (r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
+     r'$\alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1' + AR +
+     r'(1-\alpha)\,\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1 - \alpha - \alpha\,' + FA + '$'),
+    (r'$\Longrightarrow$',
+     r'$\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1-\dfrac{\alpha}{1-\alpha}\cdot ' + FA + '$')], y=1.35)
+MS.picture(s, png, 1.9, y + 0.02, 6.9)
 p.save(f)
 old = os.path.join(MS.SL, FOLDER, 'pc_left.png')
 if os.path.exists(old):
