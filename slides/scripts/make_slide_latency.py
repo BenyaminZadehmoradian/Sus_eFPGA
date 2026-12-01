@@ -62,7 +62,7 @@ CASES = [('R-U', 'read, line in no cache', 'TD + DRAM read'), ('W-full-U-dw', 'w
 
 # C: one calculation table, from config line to FPGA cycles
 folder, f, p, s = start()
-ws = [3.0, 0.8, 2.9, 1.2]; hdr = ['config line (cortex-a510-FSC.cfg)', 'line', 'meaning', 'ns']
+ws = [3.3, 0.9, 3.2, 1.4]; hdr = ['config line (cortex-a510-FSC.cfg)', 'line', 'meaning', 'ns']   # 8.8 in = width of the box below
 rows = [('frequency = 2.00', '105', 'CPU clock 2 GHz, 1 cycle = 0.5 ns', '0.5'),
         ('directory_cache_access_time = 10', '258', 'TD: directory lookup, 10 cycles', '5'),
         ('dram latency = 45', '241', 'DRAM access', '45'),
