@@ -157,21 +157,17 @@ def slide07():
                 label='%s %s: s = %.1f %% (%s), up to α = %.2f' % (d['name'], d['variant'], s, d['s_res'], am))
     ax.set_xlim(0.05, 0.95); ax.set_ylim(0, 60)
     ax.set_xlabel('α (weight of the embodied part)', fontsize=10); ax.set_ylabel('s_max (% of the FPGA chip)', fontsize=10)
-    ax.text(0.12, 52, 'not sustainable', color='#a33', fontsize=11, weight='bold')
+    ax.text(0.33, 52, 'not sustainable', color='#a33', fontsize=11, weight='bold')
     ax.text(0.12, 3, 'sustainable', color='#1e7b34', fontsize=11, weight='bold')
     ax.grid(alpha=0.3); ax.legend(fontsize=7, loc='upper right', framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, 'alpha_smax.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '8', 'One Benchmark: Largest eFPGA')
     am = {d['name']: A_cpu / (A_cpu + d['s'] * A_die) for d in bb.values()}
     lo, hi = min(am, key=am.get), max(am, key=am.get)
-    text(s, 0.8, 0.9, 8.8, 0.5, [("How big may the eFPGA be?  (embodied part only)", 14, True),
-                                 ("NCF < 1 needs α (1 + s A_die / A_cpu) < 1  →  s < (1 − α)/α × A_cpu / A_die", 7.5, False)])
-    msg = ("With one design on the eFPGA, α can go up to about %.2f (%s) – %.2f (%s): "
-           "the smaller the design, the higher α may be." % (am[lo], lo, am[hi], hi))
-    tb = s.shapes.add_textbox(I(0.8), I(1.3), I(8.8), I(0.25)).text_frame; tb.word_wrap = True
-    tb.auto_size = None
-    r = tb.paragraphs[0].add_run(); r.text = msg
-    r.font.size = Pt(10); r.font.bold = True; r.font.name = 'Arial'; r.font.color.rgb = BLUE
+    text(s, 0.8, 0.88, 8.8, 0.7, [("How big may the eFPGA be, and how high may α go?  (embodied part only)", 14, True),
+                                  ("With one design on the eFPGA, α can go up to about %.2f (%s) – %.2f (%s): "
+                                   "the smaller the design, the higher α may be." % (am[lo], lo, am[hi], hi), 10, True),
+                                  ("NCF < 1 needs α (1 + s A_die / A_cpu) < 1  →  s < (1 − α)/α × A_cpu / A_die", 7.5, False)])
     picture(s, png, 1.8, 1.68, 7.3)
     p.save(f)
 
