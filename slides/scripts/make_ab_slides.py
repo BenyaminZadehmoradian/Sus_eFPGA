@@ -208,21 +208,36 @@ def slide09():
     f, p, s = fresh(folder, '10', 'Intermittent Scenario')
     text(s, 0.8, 0.88, 8.8, 0.4, [("The FPGA runs only part of the work: how large must that part be?", 14, True)])
     FA = r's\,\dfrac{A_{FPGA}}{A_{cpu}}'
-    ROWS = [r'$\mathrm{NCF} < 1 \quad\Longrightarrow\quad \alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,'
-            r'\dfrac{f\,E_{SoC} + (1-f)\,E_{CPU}}{E_{CPU}} \;<\; 1$',
-            r'$\Longrightarrow\quad \alpha\,' + FA + r' + (1-\alpha)\left[f\,\dfrac{E_{SoC}}{E_{CPU}} + (1-f) - 1\right] \;<\; 0'
-            r'\quad\Longrightarrow\quad \alpha\,' + FA + r' \;<\; (1-\alpha)\,f\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)$',
-            r'$\Longrightarrow\quad f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r'}{(1-\alpha)\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)}$']
+    ROWS = [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
+             r'$\alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,\dfrac{f\,E_{SoC} + (1-f)\,E_{CPU}}{E_{CPU}} \;<\; 1$'),
+            (r'$\Longrightarrow$',
+             r'$\alpha\,' + FA + r' + (1-\alpha)\left[f\,\dfrac{E_{SoC}}{E_{CPU}} + (1-f) - 1\right] \;<\; 0$'),
+            (r'$\Longrightarrow$',
+             r'$\alpha\,' + FA + r' \;<\; (1-\alpha)\,f\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)$'),
+            (r'$\Longrightarrow$',
+             r'$f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r'}{(1-\alpha)\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)}$')]
     from PIL import Image
-    text(s, 0.9, 1.27, 8.0, 0.2, [("f = share of the runs done on the FPGA", 9, False)])
-    y = 1.5
-    for i, l in enumerate(ROWS):
-        ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, l, fontsize=14, va='center')
-        fpi = os.path.join(SL, folder, 'formula_%d.png' % (i + 1))
+
+    def eq_png(tex, name):
+        ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, tex, fontsize=14, va='center')
+        fpi = os.path.join(SL, folder, name)
         ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
-        h = Image.open(fpi).size[1] / 300 * 0.62          # same scale for every row (same type size)
-        s.shapes.add_picture(fpi, I(0.9), I(y), height=I(h)); y += h + 0.03
-    picture(s, png, 1.9, y + 0.02, 7.1)
+        w_, h_ = Image.open(fpi).size
+        return fpi, w_ / 300 * 0.52, h_ / 300 * 0.52     # same scale for every piece (same type size)
+
+    for old_ in os.listdir(os.path.join(SL, folder)):
+        if old_.startswith('formula_'):
+            os.remove(os.path.join(SL, folder, old_))
+    text(s, 0.9, 1.27, 8.0, 0.2, [("f = share of the runs done on the FPGA", 9, False)])
+    XR, GAP, y = 1.95, 0.07, 1.5          # right edge of the arrow column, gap, top of the first row
+    for i, (pre, ex) in enumerate(ROWS):
+        fp1, w1, h1 = eq_png(pre, 'formula_%d_a.png' % (i + 1))
+        fp2, w2, h2 = eq_png(ex, 'formula_%d_b.png' % (i + 1))
+        hr = max(h1, h2)
+        s.shapes.add_picture(fp1, I(XR - w1), I(y + (hr - h1) / 2), height=I(h1))
+        s.shapes.add_picture(fp2, I(XR + GAP), I(y + (hr - h2) / 2), height=I(h2))
+        y += hr + 0.05
+    picture(s, png, 1.95, y + 0.02, 6.7)
     print('slide 10 formula bottom', round(y, 2))
     p.save(f)
 
