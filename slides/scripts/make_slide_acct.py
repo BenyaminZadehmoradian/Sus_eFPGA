@@ -29,26 +29,45 @@ emb = float(r['s']) * float(r['A_die_mm2']) / float(r['A_cpu_mm2'])
 NA, NB = 0.5 * (1 + emb) + 0.5 * EA / Ec, 0.5 * (1 + emb) + 0.5 * EB / Ec
 assert abs(NA - float(r['NCF_fw_A'])) < 2e-4 and abs(NB - float(r['NCF_fw_B'])) < 2e-4, (NA, NB)
 
-# ---- figure: aes V3301, energy of one run (end to end)
+# ---- dynamic / static split (same sources as slide 4, make_slide03.py)
+imp = next(x for x in csv.DictReader(open(AB.SD + '/implementation_results.csv')) if x['benchmark'] == B and x['variant'] == V)
+
+
+def cpu(path, case):
+    q = next(x for x in csv.DictReader(open(AB.SUS + path)) if x['benchmark'] == B and x['opt'] == 'O3' and x['case'] == case)
+    dd, ds = float(q['dyn_dram_uJ']), float(q['static_dram_uJ'])
+    return dict(cd=float(q['dynamic_total_uJ']) - dd, cs=float(q['static_total_uJ']) - ds, dd=dd, ds=ds)
+
+
+k = cpu('/cpu_alone/cpu_dram_case_all_columns.csv', 'cold')
+c = cpu('/cpu_alone/cpu_dram_case_all_columns.csv', 'consume_cached')
+rd = cpu('/soc/cpu_reads_result/cpu_reads_result_all_columns.csv', 'consume_dram')
+leak = E0 - float(imp['E_soc_e2e_total_uJ'])              # eFPGA leakage while the CPU reads the result
+# parts: dynamic, static DRAM, static CPU (core + caches), static eFPGA
+P = {'CPU alone': (k['cd'] + c['cd'] + k['dd'] + c['dd'], k['ds'] + c['ds'], k['cs'] + c['cs'], 0.0)}
+dyn_soc = float(imp['E_accel_dyn_uJ']) + float(imp['E_L2_DRAM_dyn_uJ']) + rd['cd'] + rd['dd']
+for m, extra in (('SoC A', Ecs), ('SoC B', 0.0)):
+    P[m] = (dyn_soc, Ed + rd['ds'], rd['cs'] + extra, float(imp['E_efpga_static_uJ']) + leak)
+for m, tot in (('CPU alone', Ec), ('SoC A', EA), ('SoC B', EB)):
+    assert abs(sum(P[m]) - tot) < 2e-3, (m, sum(P[m]), tot)
+
+# ---- figure: aes V3301, energy of one run (end to end), dynamic | static
 fig, ax = plt.subplots(figsize=(6.2, 4.8))
-C = {'soc': '#2E7D32', 'dram': '#1C4E9C', 'cpu': '#E08A1E', 'cpualone': '#8A8F98'}
-rows = [('CPU alone', [(Ec, C['cpualone'], None)]),
-        ('SoC A', [(E0, C['soc'], None), (Ed, C['dram'], None), (Ecs, C['cpu'], None)]),
-        ('SoC B', [(E0, C['soc'], None), (Ed, C['dram'], None)])]
-for i, (name, parts) in enumerate(rows):
+COL = ('#1C4E9C', '#9BB8E8', '#F2B36B', '#A5D6A7')
+NAMES = ('dynamic (all parts)', 'static: DRAM', 'static: CPU core + caches', 'static: eFPGA share')
+for i, name in enumerate(('CPU alone', 'SoC A', 'SoC B')):
     x = 0
-    for w, c, _ in parts:
-        ax.barh(i, w, left=x, color=c, height=0.55, edgecolor='white'); x += w
-    lab = '%.3f µJ' % x + ('' if name == 'CPU alone' else '   NCF %.3f' % (NA if name == 'SoC A' else NB))
-    ax.text(x + 0.1, i, lab, va='center', fontsize=10, weight='bold')
-ax.set_yticks(range(3)); ax.set_yticklabels([n for n, _ in rows], fontsize=11); ax.invert_yaxis()
-ax.set_xlim(0, Ec * 1.45); ax.set_xlabel('energy of one run, end to end (µJ)')
+    for w, col in zip(P[name], COL):
+        ax.barh(i, w, left=x, color=col, height=0.55, edgecolor='white'); x += w
+    d, st = P[name][0], sum(P[name][1:])
+    lab = '%.3f µJ' % x + ('' if name == 'CPU alone' else '  NCF %.3f' % (NA if name == 'SoC A' else NB))
+    ax.text(x + 0.1, i - 0.08, lab, va='center', fontsize=10, weight='bold')
+    ax.text(x + 0.1, i + 0.2, 'dyn %.3f  ·  static %.3f' % (d, st), va='center', fontsize=8.5, color='#444')
+ax.set_yticks(range(3)); ax.set_yticklabels(['CPU alone', 'SoC A', 'SoC B'], fontsize=11); ax.invert_yaxis()
+ax.set_xlim(0, Ec * 1.5); ax.set_xlabel('energy of one run, end to end (µJ)')
 from matplotlib.patches import Patch  # noqa: E402
-ax.legend(handles=[Patch(color=C['soc'], label='SoC work: accelerator + eFPGA static share\n+ DRAM reads/writes + CPU reads result (%.3f)' % E0),
-                   Patch(color=C['dram'], label='DRAM static × %.3f µs (%.3f)' % (T, Ed)),
-                   Patch(color=C['cpu'], label='CPU static (core + caches) %.2f W × %.3f µs (%.3f)' % (Pc, T, Ecs)),
-                   Patch(color=C['cpualone'], label='CPU alone: whole CPU system, dyn + static (%.3f)' % Ec)],
-          fontsize=9, loc='upper center', bbox_to_anchor=(0.42, -0.2), frameon=False)
+ax.legend(handles=[Patch(color=cc, label=nn) for cc, nn in zip(COL, NAMES)],
+          fontsize=9, loc='upper center', bbox_to_anchor=(0.45, -0.2), ncol=2, frameon=False)
 ax.spines[['top', 'right']].set_visible(False); ax.grid(axis='x', alpha=.3)
 ax.set_title('example: aes %s, α = 0.5' % V, fontsize=11, weight='bold')
 fig.tight_layout()
@@ -98,3 +117,5 @@ MS.picture(s, png, 5.75, 1.45, 3.8)
 p.save(f)
 print('slide 3: aes %s E_soc %.4f +DRAM %.4f +CPU %.4f -> A %.4f B %.4f CPU %.4f NCF A %.4f B %.4f'
       % (V, E0, Ed, Ecs, EA, EB, Ec, NA, NB))
+for m in P:
+    print('  %-9s dyn %.4f  static DRAM %.4f CPU %.4f eFPGA %.4f' % ((m,) + P[m]))
