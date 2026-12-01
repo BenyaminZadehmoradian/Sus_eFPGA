@@ -34,7 +34,7 @@ for i, x in enumerate(ANs):
     ax.plot(a, y, color=cmap(i / (len(ANs) - 1)), lw=2, label='%g' % x)
 ax.set_xlim(0.05, 0.95); ax.set_ylim(0, 1.05)
 ax.set_xlabel('α (weight of the embodied part)', fontsize=10)
-ax.set_ylabel(r'$\dfrac{E_{SoC}}{E_{CPU}}$', fontsize=14, rotation=0, labelpad=22, va='center')
+ax.set_ylabel(r'$\dfrac{E_{SoC}}{E_{CPU}}$', fontsize=14)
 ax.grid(alpha=0.3); hs, ls = ax.get_legend_handles_labels()
 hs, ls = hs[1:] + hs[:1], ls[1:] + [ls[0].replace('our designs: ', 'our designs:\n')]   # curves first, our band last
 ax.legend(hs, ls, fontsize=8.5, loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False,
