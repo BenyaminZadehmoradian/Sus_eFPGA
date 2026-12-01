@@ -1,5 +1,12 @@
 # Sustainability of one design on the FPGA, and the implementation results of every design
 
+> **2026-12-01: 37 more designs (199 in all, 173 faster than the CPU).** The designs of the set-front study (chosen to lower
+> the NCF of co-resident sets) were implemented with the same flow as the other 162 (worst case R-U__W-full-U-dw, CPU
+> control path, default Vivado settings, all 37 OK). Rows of the earlier 162 designs are unchanged. The best single design of
+> every benchmark is the same; co-resident sets get better (alpha 0.2: 206 sustainable sets instead of 183); reprogrammed sets
+> are unchanged. The resource-check columns of implementation_results.csv now come from the current runs of every design
+> (earlier some rows had hls_BRAM18 = 0 because the older run had no csynth report).
+>
 > **2026-11-30, two changes.** (1) Every design was implemented again with the worst case R-U__W-full-U-dw (the FPGA
 > writes the result straight to DRAM, no older copy of it in the CPU cache) and with the CPU's control path: the SoC
 > time now runs from the CPU's first register write to the moment the CPU knows the result is ready (aes V3301: 2.393 us,

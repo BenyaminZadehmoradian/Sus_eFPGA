@@ -25,7 +25,7 @@ One slide per folder, in presentation order. Each folder has:
 | 16 | `16_reprogram_smax` | Reprogramming: Largest eFPGA (smallest s_set per k vs the limit) |
 | 17 | `17_reprogram_ratio` | Reprogramming: Run Ratio (aes V3301 + gemm_blocked V3201, A and B) |
 
-Data (2026-11-30, rebuilt): the current tables of this repository (worst case R-U__W-full-U-dw, CPU control path
+Data (2026-12-01, rebuilt, 199 designs): the current tables of this repository (worst case R-U__W-full-U-dw, CPU control path
 counted). Slides 3, 6, 9, 10, 11, 13, 14, 15 and 17 show the two ways to count the SoC energy side by side
 (`../soc/sustainability/accounting_modes.md`): DRAM dynamic and static counted on both sides; **A** adds the CPU's static
 power (without DRAM) while the FPGA runs, **B** does not (CPU power-gated). Slides 7, 12 and 16 use the embodied part only,
