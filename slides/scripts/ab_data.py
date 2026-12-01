@@ -71,5 +71,14 @@ def fc(d, a, m):
     return f if f <= 1 else None
 
 
+def fc_ideal(d, a, m):
+    """smallest share of the runs on the FPGA, idle eFPGA without leakage (E_idle = 0, slide 10)"""
+    den = (1 - a) * (1 - d['E'][m] / d['E_cpu'])
+    if den <= 0:
+        return None
+    f = a * d['emb'] / den
+    return f if f <= 1 else None
+
+
 def sets(m):
     return rows(SD + '/multi_workload/data/sets_full_%s.csv' % m)

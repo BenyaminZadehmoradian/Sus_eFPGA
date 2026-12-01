@@ -181,7 +181,7 @@ def slide09():
         FC = {}
         for b in B:
             for a in (0.2, 0.5):
-                v = [(AB.fc(d, a, m), d['variant']) for d in cands[b]]
+                v = [(AB.fc_ideal(d, a, m), d['variant']) for d in cands[b]]
                 ok = [x for x in v if x[0] is not None]
                 FC[(b, a)] = min(ok) if ok else None
         order = sorted(B, key=lambda b: FC[(b, 0.2)][0] if FC[(b, 0.2)] else 9)
@@ -209,13 +209,10 @@ def slide09():
     text(s, 0.8, 0.88, 8.8, 0.4, [("The FPGA runs only part of the work: how large must that part be?", 14, True)])
     FA = r's\,\dfrac{A_{FPGA}}{A_{cpu}}'
     ROWS = [r'$\mathrm{NCF} < 1 \quad\Longrightarrow\quad \alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,'
-            r'\dfrac{f\,E_{SoC} + (1-f)\,(E_{CPU} + E_{idle})}{E_{CPU}} \;<\; 1$',
-            r'$\Longrightarrow\quad \alpha\,' + FA + r' + (1-\alpha)\left[f\,\dfrac{E_{SoC}}{E_{CPU}} + (1-f)\left(1 + '
-            r'\dfrac{E_{idle}}{E_{CPU}}\right) - 1\right] \;<\; 0$',
-            r'$\Longrightarrow\quad \alpha\,' + FA + r' + (1-\alpha)\,\dfrac{E_{idle}}{E_{CPU}} \;<\; (1-\alpha)\,f\left(1 + '
-            r'\dfrac{E_{idle} - E_{SoC}}{E_{CPU}}\right)$',
-            r'$\Longrightarrow\quad f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r' + (1-\alpha)\,\dfrac{E_{idle}}{E_{CPU}}}'
-            r'{(1-\alpha)\left(1 + \dfrac{E_{idle} - E_{SoC}}{E_{CPU}}\right)}$']
+            r'\dfrac{f\,E_{SoC} + (1-f)\,E_{CPU}}{E_{CPU}} \;<\; 1$',
+            r'$\Longrightarrow\quad \alpha\,' + FA + r' + (1-\alpha)\left[f\,\dfrac{E_{SoC}}{E_{CPU}} + (1-f) - 1\right] \;<\; 0'
+            r'\quad\Longrightarrow\quad \alpha\,' + FA + r' \;<\; (1-\alpha)\,f\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)$',
+            r'$\Longrightarrow\quad f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r'}{(1-\alpha)\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)}$']
     from PIL import Image
     y = 1.27
     for i, l in enumerate(ROWS):
@@ -224,9 +221,8 @@ def slide09():
         ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
         h = Image.open(fpi).size[1] / 300 * 0.62          # same scale for every row (same type size)
         s.shapes.add_picture(fpi, I(0.9), I(y), height=I(h)); y += h + 0.03
-    text(s, 5.9, y - 0.42, 3.7, 0.36, [("f = share of the runs done on the FPGA", 7.5, False),
-                                  ("E_idle = leakage of the idle eFPGA while the CPU runs", 7.5, False)])
-    picture(s, png, 1.9, y + 0.02, 6.6)
+    text(s, 5.9, y - 0.32, 3.7, 0.2, [("f = share of the runs done on the FPGA", 8, False)])
+    picture(s, png, 1.7, y + 0.02, 7.6)
     print('slide 10 formula bottom', round(y, 2))
     p.save(f)
 
