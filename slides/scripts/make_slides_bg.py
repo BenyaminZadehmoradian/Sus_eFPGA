@@ -83,45 +83,65 @@ p, s, f = single(0, '02_background_carbon')
 p.save(f)
 
 
-def power_time(path, extra):
-    """Power over time of designs X (fast) and Y (slow) doing the same task (owner 2026-12-01: drawn by us).
-    extra=False: fixed work (X idles after the task); True: fixed time (X fills the window with extra work)."""
-    YEL, ORA, GR = '#F6C343', '#E8743B', '#6B7280'
-    fig, axs = plt.subplots(2, 1, figsize=(3.6, 2.2), sharex=True)
-    T = 10.0
-    for ax, name, px, tx in ((axs[0], 'design X (fast)', 2.0, 4.0), (axs[1], 'design Y (slow)', 1.0, 8.0)):
-        ax.add_patch(Rectangle((0, 0), tx, px, color=YEL, ec='#8a6d00', lw=0.8))
-        ax.text(tx / 2, px / 2, 'task', ha='center', va='center', fontsize=7.5)
-        if extra and tx < T:
-            ax.add_patch(Rectangle((tx, 0), T - tx, px, color=ORA, ec='#8a3d10', lw=0.8))
-            ax.text((tx + T) / 2, px / 2, 'extra work', ha='center', va='center', fontsize=7.5, color='white')
-        elif tx < T:
-            ax.plot([tx, T], [0.08, 0.08], color=GR, lw=2)
-            ax.text((tx + T) / 2, 0.35, 'idle', ha='center', va='bottom', fontsize=7.5, color=GR)
-        ax.set_xlim(0, T + 0.3); ax.set_ylim(0, 2.5); ax.set_yticks([]); ax.set_xticks([])
-        ax.spines[['top', 'right']].set_visible(False)
-        ax.set_ylabel('power', fontsize=7.5); ax.set_title(name, fontsize=8, loc='left', pad=2)
-    axs[1].axvline(T, color=GR, ls=':', lw=1); axs[0].axvline(T, color=GR, ls=':', lw=1)
-    axs[1].set_xlabel('time', fontsize=7.5)
-    fig.tight_layout(h_pad=0.6); fig.savefig(path, dpi=250); plt.close(fig)
+def power_time(path, fixed_time):
+    """Power over time of designs X and Y, drawn as the owner's figure (a) fixed-work / (b) fixed-time
+    (owner 2026-12-01: the same figure, drawn instead of a screenshot)."""
+    from matplotlib.patches import FancyArrowPatch
+    YEL, ORA, K = '#FFC000', '#ED7D31', 'black'
+    fig = plt.figure(figsize=(2.6, 2.4)); ax = fig.add_axes((0, 0, 1, 1)); ax.set_xlim(-0.5, 3.4); ax.set_ylim(-0.4, 3.45)
+    ax.axis('off')
+
+    def arrow(x0, y0, x1, y1, both=False):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle='<|-|>' if both else '-|>', mutation_scale=7, lw=1.0,
+                                     color=K, shrinkA=0, shrinkB=0))
+
+    def panel(y0, name, end, h, time_label):
+        arrow(0, y0, 0, y0 + 1.35); arrow(0, y0, 3.0, y0)                           # power and time axes
+        ax.text(-0.28, y0 + 0.65, 'Power', rotation=90, ha='center', va='center', fontsize=9)
+        ax.text(0.45, y0 + (0.95 if name == 'X' else 1.2), '-- design %s --' % name, fontsize=9, style='italic', ha='left', va='center')
+        if time_label:
+            ax.text(2.95, y0 - 0.22, 'Time', fontsize=9, ha='center', va='center')
+        return y0
+
+    yx, yy = 1.95, 0.05
+    # design X
+    panel(yx, 'X', None, None, fixed_time)
+    ax.add_patch(Rectangle((0, yx), 2.05, 0.55, fc=YEL, ec=K, lw=1.0))
+    arrow(2.05, yx + 0.27, 3.0, yx + 0.27, both=True); ax.text(2.53, yx + 0.42, 'idle', fontsize=9, ha='center')
+    # design Y
+    panel(yy, 'Y', None, None, True)
+    if fixed_time:
+        ax.add_patch(Rectangle((0, yy), 1.03, 1.0, fc=YEL, ec=K, lw=1.0))
+        ax.add_patch(Rectangle((1.03, yy), 1.02, 1.0, fc=ORA, ec=K, lw=1.0))
+        ax.text(1.54, yy + 0.5, 'extra\nwork', fontsize=9, ha='center', va='center', linespacing=1.3)
+        arrow(2.05, yy + 0.5, 3.0, yy + 0.5, both=True); ax.text(2.53, yy + 0.65, 'idle', fontsize=9, ha='center')
+        ax.plot([2.05, 2.05], [yx, yy + 1.0], color=K, ls=(0, (2, 2)), lw=0.6)             # same end time
+    else:
+        ax.add_patch(Rectangle((0, yy), 1.03, 1.0, fc=YEL, ec=K, lw=1.0))
+        arrow(1.03, yy + 0.5, 2.85, yy + 0.5, both=True); ax.text(1.94, yy + 0.65, 'idle', fontsize=9, ha='center')
+        ax.plot([2.05, 1.03], [yx, yy + 1.0], color='#BBBBBB', ls=(0, (2, 2)), lw=0.6)    # Y finishes earlier
+    fig.savefig(path, dpi=300, transparent=True); plt.close(fig)
 
 
 def formula(path, tex):
-    fg = plt.figure(figsize=(6, 0.8)); fg.text(0, 0.5, tex, fontsize=15, va='center')
-    fg.savefig(path, dpi=250, transparent=True, bbox_inches='tight', pad_inches=0.03); plt.close(fg)
+    with plt.rc_context({'mathtext.fontset': 'stix', 'font.family': 'STIXGeneral'}):
+        fg = plt.figure(figsize=(6, 0.8)); fg.text(0, 0.5, tex, fontsize=15, va='center')
+        fg.savefig(path, dpi=250, transparent=True, bbox_inches='tight', pad_inches=0.03); plt.close(fg)
 
 
 p, s, f = single(1, '03_background_ncf')
 d = os.path.join(SL, '03_background_ncf')
-delete(s, 49, 50, 53, 54)                              # pictures of the earlier deck
-for x0, key, extra, op in ((1.05, 'fw', False, 'E'), (5.45, 'ft', True, 'P')):
-    power_time(os.path.join(d, 'power_%s.png' % key), extra)
-    s.shapes.add_picture(os.path.join(d, 'power_%s.png' % key), I(x0 + 0.45), I(1.62), width=I(2.8))
-    formula(os.path.join(d, 'ncf_%s.png' % key),
-            r'$\mathrm{NCF}_{%s}(X,Y) = \alpha\,\dfrac{A_X}{A_Y} + (1-\alpha)\,\dfrac{%s_X}{%s_Y}$' % (key, op, op))
-    s.shapes.add_picture(os.path.join(d, 'ncf_%s.png' % key), I(x0 + 0.3), I(3.42), width=I(3.0))
-set_lines(shp(s, 55), [[('A', 11, True, DARK), ('  chip area → embodied carbon', 11, False, DARK)],
-                       [('α', 11, True, DARK), ('  weight of embodied vs. operational carbon (0…1)', 11, False, DARK)]])
+pics = {i: (shp(s, i).left, shp(s, i).top, shp(s, i).width, shp(s, i).height) for i in (49, 50, 53, 54)}
+delete(s, 49, 50, 53, 54)                              # screenshots of the earlier deck, drawn again below
+for key, op, pd, pf, ft, end in (('fw', 'E', 49, 50, False, ','), ('ft', 'P', 53, 54, True, '.')):
+    fp = os.path.join(d, 'power_%s.png' % key); power_time(fp, ft)
+    x, y, w, h = pics[pd]
+    s.shapes.add_picture(fp, x + w / 2 - I(0.84), y - I(0.08), height=I(1.55))
+    fq = os.path.join(d, 'ncf_%s.png' % key)
+    formula(fq, r'$NCF_{%s,\alpha_{E2O}}(X,Y) = \alpha_{E2O}\,\dfrac{A_X}{A_Y} + (1-\alpha_{E2O})\,\dfrac{%s_X}{%s_Y}%s$'
+            % (key, op, op, end))
+    x, y, w, h = pics[pf]
+    s.shapes.add_picture(fq, x, y, width=w)
 p.save(f)
 
 p, s, f = single(2, '04_project')
