@@ -206,11 +206,28 @@ def slide09():
     fig.legend(handles=hs, fontsize=8, loc='upper center', ncol=3, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.94)); png = os.path.join(SL, folder, 'fc_new.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '10', 'Intermittent Scenario')
-    text(s, 0.8, 0.9, 8.8, 0.62, [("The FPGA runs only part of the work: how large must that part be?", 14, True),
-                                  ("f_c = (α A_n + (1 − α) L_n) / ((1 − α)(1 + L_n − E_n)),   A_n = s A_FPGA / A_cpu,   E_n = E_SoC / E_CPU,   "
-                                   "L_n = leakage of the idle eFPGA while the CPU runs / E_CPU", 7.5, False),
-                                  (ACCT + "  ·  lowest f_c of each benchmark", 7.5, False)])
-    picture(s, png, 0.75, 1.62, 8.85)
+    text(s, 0.8, 0.88, 8.8, 0.4, [("The FPGA runs only part of the work: how large must that part be?", 14, True)])
+    FA = r's\,\dfrac{A_{FPGA}}{A_{cpu}}'
+    ROWS = [r'$\mathrm{NCF} < 1 \quad\Longrightarrow\quad \alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,'
+            r'\dfrac{f\,E_{SoC} + (1-f)\,(E_{CPU} + E_{idle})}{E_{CPU}} \;<\; 1$',
+            r'$\Longrightarrow\quad \alpha\,' + FA + r' + (1-\alpha)\left[f\,\dfrac{E_{SoC}}{E_{CPU}} + (1-f)\left(1 + '
+            r'\dfrac{E_{idle}}{E_{CPU}}\right) - 1\right] \;<\; 0$',
+            r'$\Longrightarrow\quad \alpha\,' + FA + r' + (1-\alpha)\,\dfrac{E_{idle}}{E_{CPU}} \;<\; (1-\alpha)\,f\left(1 + '
+            r'\dfrac{E_{idle} - E_{SoC}}{E_{CPU}}\right)$',
+            r'$\Longrightarrow\quad f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r' + (1-\alpha)\,\dfrac{E_{idle}}{E_{CPU}}}'
+            r'{(1-\alpha)\left(1 + \dfrac{E_{idle} - E_{SoC}}{E_{CPU}}\right)}$']
+    from PIL import Image
+    y = 1.27
+    for i, l in enumerate(ROWS):
+        ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, l, fontsize=14, va='center')
+        fpi = os.path.join(SL, folder, 'formula_%d.png' % (i + 1))
+        ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
+        h = Image.open(fpi).size[1] / 300 * 0.62          # same scale for every row (same type size)
+        s.shapes.add_picture(fpi, I(0.9), I(y), height=I(h)); y += h + 0.03
+    text(s, 5.9, y - 0.42, 3.7, 0.36, [("f = share of the runs done on the FPGA", 7.5, False),
+                                  ("E_idle = leakage of the idle eFPGA while the CPU runs", 7.5, False)])
+    picture(s, png, 1.9, y + 0.02, 6.6)
+    print('slide 10 formula bottom', round(y, 2))
     p.save(f)
 
 
