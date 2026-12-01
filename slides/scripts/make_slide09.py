@@ -23,7 +23,7 @@ lo, hi = min(An, key=An.get), max(An, key=An.get)
 
 a = np.linspace(0.05, 0.95, 600)
 pc = lambda x: 1 - a * x / (1 - a)   # noqa: E731
-fig, ax = plt.subplots(figsize=(8.6, 4.3))
+fig, ax = plt.subplots(figsize=(9.6, 4.3))
 pl, ph = pc(An[lo]), pc(An[hi])
 ax.fill_between(a, np.clip(ph, 0, None), np.clip(pl, 0, None), where=pl > 0, color='#c0392b', alpha=0.10, lw=0,
                 label='our designs: %.2f (%s) … %.2f (%s)' % (An[lo], lo, An[hi], hi))
@@ -35,8 +35,10 @@ for i, x in enumerate(ANs):
 ax.set_xlim(0.05, 0.95); ax.set_ylim(0, 1.05)
 ax.set_xlabel('α (weight of the embodied part)', fontsize=10)
 ax.set_ylabel('largest E_SoC / E_CPU with NCF < 1', fontsize=10)
-ax.grid(alpha=0.3); ax.legend(fontsize=7.5, loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=5, frameon=False,
-          title='s · A_FPGA / A_cpu =', title_fontsize=8)
+ax.grid(alpha=0.3); hs, ls = ax.get_legend_handles_labels()
+hs, ls = hs[1:] + hs[:1], ls[1:] + [ls[0].replace('our designs: ', 'our designs:\n')]   # curves first, our band last
+ax.legend(hs, ls, fontsize=8.5, loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False,
+          title='s · A_FPGA / A_cpu', title_fontsize=9, labelspacing=0.7, alignment='left')
 fig.tight_layout(); png = os.path.join(MS.SL, FOLDER, 'pc.png'); fig.savefig(png, dpi=200); plt.close(fig)
 
 ROWS = [r'$\mathrm{NCF} < 1 \quad\Longrightarrow\quad \alpha\left(1 + s\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1$',
@@ -55,7 +57,7 @@ f, p, s = MS.fresh(FOLDER, '9', 'Critical Energy Ratio')
 MS.text(s, 0.8, 0.88, 8.8, 0.4, [("How low must the energy ratio E_SoC / E_CPU be?", 14, True)])
 for fpi, y in zip(fps, (1.28, 1.72)):   # same height = same type size
     s.shapes.add_picture(fpi, MS.I(0.9), MS.I(y), height=MS.I(0.4))
-MS.picture(s, png, 2.1, 2.2, 6.4)
+MS.picture(s, png, 1.9, 2.2, 6.9)
 p.save(f)
 old = os.path.join(MS.SL, FOLDER, 'pc_left.png')
 if os.path.exists(old):
