@@ -133,6 +133,7 @@ s.shapes.add_picture(os.path.join(SL, '03_background_ncf', 'ncf_fw.png'), x_, y_
 for head, name in ((76, 'Single Benchmark'), (83, 'Reprogramming'), (90, 'Co-Resident')):   # our scenario names (owner 2026-12-01)
     runs(shp(s, head), 0)[0].text = name
 runs(shp(s, 74), 1)[1].text = '  → operational carbon ?'
+runs(shp(s, 74), 1)[0].text = 'Energy ?'
 p.save(f)
 
 # ------------------------------------------------------------------ 6: latency model, the case used for every design
