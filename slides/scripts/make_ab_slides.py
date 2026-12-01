@@ -430,9 +430,9 @@ def slides_smax():
     a = np.linspace(0.05, 0.95, 400)
     lim = (1 - a) / a * A_cpu / A_die * 100
     cmap = plt.get_cmap('viridis')
-    for key, folder, num, side, title in (('co', '30_coresident_smax', '15', 'Co-Resident: Largest eFPGA',
+    for key, folder, num, side, title in (('co', '34_coresident_smax', '15', 'Co-Resident: Largest eFPGA',
                                            'Co-resident: how many benchmarks can share the FPGA?'),
-                                          ('rp', '35_reprogram_smax', '20', 'Reprogramming: Largest eFPGA',
+                                          ('rp', '30_reprogram_smax', '20', 'Reprogramming: Largest eFPGA',
                                            'Reprogrammed: how many benchmarks can take turns on the FPGA?')):
         fig, ax = plt.subplots(figsize=(11.5, 4.2))
         ax.fill_between(a, 0, np.minimum(lim, 200), color='#eaf6ec'); ax.fill_between(a, np.minimum(lim, 200), 200, color='#fbedec')
@@ -511,7 +511,7 @@ def slide_set_bars(scen, folder, num, side, title, sub):
 
 if __name__ == '__main__':
     slide06(); slide07(); slide09()
-    slide_sets('coresident', '28_coresident', '13', 'Co-Resident Scenario',
+    slide_sets('coresident', '32_coresident', '13', 'Co-Resident Scenario',
                'Several benchmarks stay on the FPGA together (one runs at a time)',
                [], rows=([
                    (r'$s_{set} \;=$', r'$\max_{\mathrm{LUT,\,FF,\,BRAM,\,DSP}} \left[\;\mathrm{Resources\ of\ All\ Designs} \;+\; \mathrm{One\ Interface}\;\right]$'),
@@ -523,9 +523,9 @@ if __name__ == '__main__':
                    ], [
                    (r'$E_{CPU} \;=$', r'$\sum_{b\,\in\,\mathrm{Set}} E_{CPU,b}$'),
                    (r'$\mathrm{NCF} \;=$', r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,'
-                                        r'\dfrac{E_{SoC}}{E_{CPU}}$')], '27_coresident_formulas', '12'),
+                                        r'\dfrac{E_{SoC}}{E_{CPU}}$')], '31_coresident_formulas', '12'),
                xlabel='number of benchmarks')
-    slide_sets('reprogram', '33_reprogramming', '18', 'Reprogramming Scenario',
+    slide_sets('reprogram', '28_reprogramming', '18', 'Reprogramming Scenario',
                'One benchmark at a time, the FPGA is reprogrammed between them',
                [], rows=([
                    (r'$s_{set} \;=$', r'$\max_{b\,\in\,\mathrm{Set}}\; s_b \quad \mathrm{(the\ FPGA\ Must\ Hold\ the\ Largest\ Design)}$'),
@@ -536,10 +536,10 @@ if __name__ == '__main__':
                    ], [
                    (r'$E_{CPU} \;=$', r'$\sum_{b\,\in\,\mathrm{Set}} E_{CPU,b}$'),
                    (r'$\mathrm{NCF} \;=$', r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,'
-                                        r'\dfrac{E_{SoC}}{E_{CPU}}$')], '32_reprogram_formulas', '17'),
+                                        r'\dfrac{E_{SoC}}{E_{CPU}}$')], '27_reprogram_formulas', '17'),
                xlabel='number of benchmarks')
-    slide_set_bars('coresident', '29_coresident_ncf', '14', 'Co-Resident: NCF per Set Size',
+    slide_set_bars('coresident', '33_coresident_ncf', '14', 'Co-Resident: NCF per Set Size',
                    'Co-resident: the most sustainable set of each size', [])
-    slide_set_bars('reprogram', '34_reprogram_ncf', '19', 'Reprogramming: NCF per Set Size',
+    slide_set_bars('reprogram', '29_reprogram_ncf', '19', 'Reprogramming: NCF per Set Size',
                    'Reprogrammed: the most sustainable set of each size', [])
     slides_smax()
