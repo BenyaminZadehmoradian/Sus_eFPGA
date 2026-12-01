@@ -15,40 +15,41 @@ One slide per folder, in presentation order. Each folder has:
 | 6 | `06_latency_model` | Latency model: config -> coherency path -> FPGA cycles (R-U + W-full-U-dw, 6 + 6 cycles) |
 | 7 | `07_top_module` | Top module: gemm_top read all -> compute -> write all, 16 outstanding, 32-bit addresses |
 | 8 | `08_top_code` | Top code: skeleton of the accelerator top + why each interface number |
-| 9 | `09_benchmark_gemm` | Benchmark: gemm kernel, V0 vs the selected design V3001 |
-| 10 | `10_fpga_area` | FPGA Area: A_FPGA = 5.99 × 9.68 = 57.98 mm² from AMD UG475 Figure 4-26 (screenshot) |
-| 11 | `11_soc_accounting` | SoC A and SoC B (what each side counts, aes V3301 example) |
-| 12 | `12_comparing_scenario` | Comparing Scenario (aes V3301, CPU alone vs SoC, energy A and B) |
-| 13 | `13_dse_rules` | Choosing a Design (our rule) |
-| 14 | `14_benchmarks` | Benchmarks (faster than the CPU or not, designs tried) |
-| 15 | `15_one_benchmark` | One Benchmark Scenario (NCF of the best design, α 0.2 / 0.5 / 0.8) |
-| 16 | `16_one_benchmark_smax` | One Benchmark: Largest eFPGA (α vs s_max, embodied part only) |
-| 17 | `17_critical_power` | Critical Energy Ratio (largest E_SoC / E_CPU vs α, + band of our designs) |
-| 18 | `18_intermittent_formulas` | Intermittent Scenario: formulas (NCF < 1 -> f > f_c) |
-| 19 | `19_intermittent` | Intermittent Scenario (f_c) |
-| 20 | `20_coresident_formulas` | Co-Resident Scenario: formulas |
-| 21 | `21_coresident` | Co-Resident Scenario (own best design vs designs chosen together) |
-| 22 | `22_coresident_ncf` | Co-Resident: NCF per Set Size |
-| 23 | `23_coresident_smax` | Co-Resident: Largest eFPGA (smallest s_set per k, exact search) |
-| 24 | `24_coresident_ratio` | Co-Resident: Run Ratio (aes V3809 + gemm_blocked V2002, A and B) |
-| 25 | `25_reprogram_formulas` | Reprogramming Scenario: formulas |
-| 26 | `26_reprogramming` | Reprogramming Scenario (own best design vs designs chosen together) |
-| 27 | `27_reprogram_ncf` | Reprogramming: NCF per Set Size |
-| 28 | `28_reprogram_smax` | Reprogramming: Largest eFPGA (smallest s_set per k) |
-| 29 | `29_reprogram_ratio` | Reprogramming: Run Ratio (aes V3301 + gemm_blocked V3201, A and B) |
-| 30 | `30_git_repository` | GIT Repository (link + what is in each folder) |
+| 9 | `09_pragmas` | Pragmas: the HLS pragmas of the design space exploration, by group |
+| 10 | `10_output_check` | Output check: 5 checks against the golden output, extra data sets, broken designs |
+| 11 | `11_fpga_area` | FPGA Area: A_FPGA = 5.99 × 9.68 = 57.98 mm² from AMD UG475 Figure 4-26 (screenshot) |
+| 12 | `12_soc_accounting` | SoC A and SoC B (what each side counts, aes V3301 example) |
+| 13 | `13_comparing_scenario` | Comparing Scenario (aes V3301, CPU alone vs SoC, energy A and B) |
+| 14 | `14_dse_rules` | Choosing a Design (our rule) |
+| 15 | `15_benchmarks` | Benchmarks (faster than the CPU or not, designs tried) |
+| 16 | `16_one_benchmark` | One Benchmark Scenario (NCF of the best design, α 0.2 / 0.5 / 0.8) |
+| 17 | `17_one_benchmark_smax` | One Benchmark: Largest eFPGA (α vs s_max, embodied part only) |
+| 18 | `18_critical_power` | Critical Energy Ratio (largest E_SoC / E_CPU vs α, + band of our designs) |
+| 19 | `19_intermittent_formulas` | Intermittent Scenario: formulas (NCF < 1 -> f > f_c) |
+| 20 | `20_intermittent` | Intermittent Scenario (f_c) |
+| 21 | `21_coresident_formulas` | Co-Resident Scenario: formulas |
+| 22 | `22_coresident` | Co-Resident Scenario (own best design vs designs chosen together) |
+| 23 | `23_coresident_ncf` | Co-Resident: NCF per Set Size |
+| 24 | `24_coresident_smax` | Co-Resident: Largest eFPGA (smallest s_set per k, exact search) |
+| 25 | `25_coresident_ratio` | Co-Resident: Run Ratio (aes V3809 + gemm_blocked V2002, A and B) |
+| 26 | `26_reprogram_formulas` | Reprogramming Scenario: formulas |
+| 27 | `27_reprogramming` | Reprogramming Scenario (own best design vs designs chosen together) |
+| 28 | `28_reprogram_ncf` | Reprogramming: NCF per Set Size |
+| 29 | `29_reprogram_smax` | Reprogramming: Largest eFPGA (smallest s_set per k) |
+| 30 | `30_reprogram_ratio` | Reprogramming: Run Ratio (aes V3301 + gemm_blocked V3201, A and B) |
+| 31 | `31_git_repository` | GIT Repository (link + what is in each folder) |
 
 Data (2026-12-01, rebuilt, 199 designs): the current tables of this repository (worst case R-U__W-full-U-dw, CPU control path
-counted). Slides 12, 15, 19, 21, 22, 24, 26, 27 and 29 show the two ways to count the SoC energy side by side
+counted). Slides 13, 16, 20, 22, 23, 25, 27, 28 and 30 show the two ways to count the SoC energy side by side
 (`../soc/sustainability/accounting_modes.md`): DRAM dynamic and static counted on both sides; **A** adds the CPU's static
-power (without DRAM) while the FPGA runs, **B** does not (CPU power-gated). Slide 11 explains A and B. Slides 16, 23 and 28 use
-the embodied part only, the same for A and B. Slide 14 lists the design with the lowest NCF (same in A and B) of each benchmark.
-Slides 24 and 29 use the k = 2 pair with the smallest FPGA of each scenario (same pair in A and B). Slides 2-4, 6-9 and 30 come
+power (without DRAM) while the FPGA runs, **B** does not (CPU power-gated). Slide 12 explains A and B. Slides 17, 24 and 29 use
+the embodied part only, the same for A and B. Slide 15 lists the design with the lowest NCF (same in A and B) of each benchmark.
+Slides 25 and 30 use the k = 2 pair with the smallest FPGA of each scenario (same pair in A and B). Slides 2-4 and 31 come
 from the owner's earlier deck (`scripts/background_src.pptx`) with every number updated to this repository.
 
-Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 2-4, 9, 30), `make_slide_top_code.py` (slide 8), `make_slide_latency.py` (slide 6), `make_slide_top.py` (slide 7), `make_slide_area.py` (slide 10), `make_slide_acct.py` (slide 11),
-`make_slide03.py` (slide 12), `make_slide05.py` (slide 14), `make_slide09.py` (slide 17), `make_ab_slides.py` (slides 15, 16,
-18-23, 25-28; data helper `ab_data.py`, template frame `frame.pptx`), `make_ratio_slides.py` (slides 24, 29), then
+Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 2-4, 31), `make_slide_pragmas.py` (slide 9), `make_slide_output_check.py` (slide 10), `make_slide_top_code.py` (slide 8), `make_slide_latency.py` (slide 6), `make_slide_top.py` (slide 7), `make_slide_area.py` (slide 11), `make_slide_acct.py` (slide 12),
+`make_slide03.py` (slide 13), `make_slide05.py` (slide 15), `make_slide09.py` (slide 18), `make_ab_slides.py` (slides 16, 17,
+19-24, 26-29; data helper `ab_data.py`, template frame `frame.pptx`), `make_ratio_slides.py` (slides 25, 30), then
 `renumber.py` (slide number = folder number) and `merge_slides.py . all_slides.pptx`.
 The pictures (`slide.png`) are LibreOffice renders at 110 dpi.
 

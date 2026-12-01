@@ -21,7 +21,7 @@ SRC = os.path.join(HERE, 'background_src.pptx')
 DARK, GREY, BLUE = RGBColor(0x1F, 0x29, 0x37), RGBColor(0x5B, 0x64, 0x72), RGBColor(0x4A, 0x86, 0xE8)
 
 PLAN = [(0, '02_background_carbon'), (1, '03_background_ncf'), (2, '04_project'),
-        (5, '09_benchmark_gemm'), (7, '30_git_repository')]
+        (7, '31_git_repository')]
 
 
 def single(idx, folder):
@@ -162,27 +162,10 @@ p.save(f)
 
 # slide 8 (top code): make_slide_top_code.py (owner 2026-12-01, skeleton + why each number)
 
-# ------------------------------------------------------------------ 9: benchmark, gemm V0 vs the selected design
-R = {r['variant']: r for r in csv.DictReader(open(os.path.join(SUS, 'soc/fpga_designs/dse/gemm_dse.csv')))}
-V, T0, T1 = 'V3001', int(R['V0']['T_compute']), int(R['V3001']['T_compute'])
-assert R[V]['pragmas'] == ('set_directive_pipeline gemm/inner ; set_directive_unroll -factor 4 gemm/inner ; '
-                           'set_directive_array_partition -type cyclic -factor 4 -dim 1 gemm_top a ; '
-                           'set_directive_array_partition -type cyclic -factor 5 -dim 1 gemm_top b ; config_op mul -latency 3')
-p, s, f = single(5, '09_benchmark_gemm')
-runs(shp(s, 188), 0)[0].text = V
-set_para(shp(s, 185), 1, [('compute {:,} cycles'.format(T0), 8, True, RGBColor(0x8C, 0x96, 0xA3))])
-set_para(shp(s, 189), 0, [('selected design (lowest NCF of gemm)', 7.5, False, GREY)])
-set_para(shp(s, 189), 1, [('compute {:,} cycles'.format(T1), 8, True, BLUE), ('  (%.2f× faster than V0)' % (T0 / T1), 8, True, DARK)])
-PR = [('pipeline gemm/inner', 'start one inner iteration every cycle'),
-      ('unroll -factor 4 gemm/inner', '4 multiply-adds of inner in parallel'),
-      ('array_partition -type cyclic -factor 4 gemm_top a', 'a in 4 banks: a[64i + k] for 4 consecutive k hits 4 different banks'),
-      ('array_partition -type cyclic -factor 5 gemm_top b', 'b in 5 banks: 5 is coprime with 64, so b[64k + j] for consecutive k hits different banks'),
-      ('config_op mul -latency 3', 'every multiplier takes 3 cycles (shorter path for 100 MHz)')]
-set_lines(shp(s, 190), [x for a, b in PR for x in ([(a, 7, True, DARK)], [('   → ' + b, 7, False, GREY)])])
-p.save(f)
+# slide 9 (pragmas): make_slide_pragmas.py (owner 2026-12-01, general, version B)
 
 # ------------------------------------------------------------------ 29: git repository
-p, s, f = single(7, '30_git_repository')
+p, s, f = single(7, '31_git_repository')
 URL = 'https://github.com/BenyaminZadehmoradian/Sus_eFPGA'
 tb = s.shapes.add_textbox(I(0.9), I(1.0), I(8.5), I(3.8)); tb.text_frame.word_wrap = True
 ROWS = [('benchmarks/', 'the 9 MachSuite kernels (unchanged) and their full-range input data'),
@@ -197,4 +180,4 @@ set_lines(tb, [[('All results, code and data:', 12, True, DARK)], [(URL, 12, Tru
           + [[(a, 9, True, BLUE), ('   ' + b, 9, False, DARK)] for a, b in ROWS])
 tb.text_frame.paragraphs[1].runs[0].hyperlink.address = URL
 p.save(f)
-print('new slides:', [f for _, f in PLAN], 'gemm V0 %d, %s %d cycles' % (T0, V, T1))
+print('new slides:', [f for _, f in PLAN])
