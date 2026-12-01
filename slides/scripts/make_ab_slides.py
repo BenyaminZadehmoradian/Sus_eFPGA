@@ -208,14 +208,13 @@ def slide09():
     f, p, s = fresh(folder, '10', 'Intermittent Scenario')
     text(s, 0.8, 0.88, 8.8, 0.4, [("The FPGA runs only part of the work: how large must that part be?", 14, True)])
     FA = r's\,\dfrac{A_{FPGA}}{A_{cpu}}'
-    ROWS = [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
-             r'$\alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,\dfrac{f\,E_{SoC} + (1-f)\,E_{CPU}}{E_{CPU}} \;<\; 1$'),
-            (r'$\Longrightarrow$',
-             r'$\alpha\,' + FA + r' + (1-\alpha)\left[f\,\dfrac{E_{SoC}}{E_{CPU}} + (1-f) - 1\right] \;<\; 0$'),
-            (r'$\Longrightarrow$',
-             r'$\alpha\,' + FA + r' \;<\; (1-\alpha)\,f\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)$'),
-            (r'$\Longrightarrow$',
-             r'$f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r'}{(1-\alpha)\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)}$')]
+    E1 = r'\alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,\dfrac{f\,E_{SoC} + (1-f)\,E_{CPU}}{E_{CPU}} \;<\; 1'
+    E2 = r'\alpha\,' + FA + r' + (1-\alpha)\left[f\,\dfrac{E_{SoC}}{E_{CPU}} + (1-f) - 1\right] \;<\; 0'
+    E3 = r'\alpha\,' + FA + r' \;<\; (1-\alpha)\,f\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)'
+    E4 = r'f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r'}{(1-\alpha)\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)}'
+    AR = r'\quad\Longrightarrow\quad '
+    ROWS = [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$', '$' + E1 + AR + E2 + '$'),
+            (r'$\Longrightarrow$', '$' + E3 + AR + E4 + '$')]
     from PIL import Image
 
     def eq_png(tex, name):
@@ -223,7 +222,7 @@ def slide09():
         fpi = os.path.join(SL, folder, name)
         ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
         w_, h_ = Image.open(fpi).size
-        return fpi, w_ / 300 * 0.52, h_ / 300 * 0.52     # same scale for every piece (same type size)
+        return fpi, w_ / 300 * 0.6, h_ / 300 * 0.6     # same scale for every piece (same type size)
 
     for old_ in os.listdir(os.path.join(SL, folder)):
         if old_.startswith('formula_'):
@@ -236,8 +235,9 @@ def slide09():
         hr = max(h1, h2)
         s.shapes.add_picture(fp1, I(XR - w1), I(y + (hr - h1) / 2), height=I(h1))
         s.shapes.add_picture(fp2, I(XR + GAP), I(y + (hr - h2) / 2), height=I(h2))
-        y += hr + 0.05
-    picture(s, png, 1.95, y + 0.02, 6.7)
+        y += hr + 0.08
+        print('slide 10 row width', round(XR + GAP + w2, 2))
+    picture(s, png, 1.6, y + 0.05, 7.6)
     print('slide 10 formula bottom', round(y, 2))
     p.save(f)
 
