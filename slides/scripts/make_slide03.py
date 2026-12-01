@@ -149,8 +149,8 @@ yl = 2.99
 for xl, cc, t in ((5.02, DBLUE, "eFPGA dyn"), (5.6, LBLUE, "eFPGA static"), (6.3, DGREY, "CPU dyn"), (6.8, LGREY2, "CPU static"),
                   (7.43, ORD, "DRAM dyn"), (8.13, ORL, "DRAM static")):
     rect(xl, yl + 0.02, 0.1, 0.09, cc); text(xl + 0.12, yl, 0.68, 0.14, t, 5.8)
-text(5.02, 3.14, 3.3, 0.32, "while the FPGA runs (%.3f µs): DRAM static %.2f W × T = %.4f (A and B),\nCPU static without DRAM %.2f W × T = %.4f (A only)"
-     % (Ts, P_dram, E_run_dram, P_cst, E_run_cpu), 5.8)
+text(5.02, 3.14, 3.3, 0.32, "while the FPGA runs (%.3f µs): DRAM static × T = %.4f (A and B),\nCPU static (core + caches) %.2f W × T = %.4f (A only)"
+     % (Ts, E_run_dram, P_cst, E_run_cpu), 5.8)
 text(8.35, 3.12, 1.2, 0.34, "SoC uses %.1f× (A)\n/ %.1f× (B) less" % (Ece / E['A'], Ece / E['B']), 7.2, True, GREEN)
 
 # panel 3: power, area, NCF
@@ -158,7 +158,7 @@ rect(0.78, 3.6, 8.77, 1.32, PANEL, shape=MSO_SHAPE.ROUNDED_RECTANGLE).adjustment
 text(0.9, 3.65, 3.0, 0.18, "Power and area", 9, True)
 pw = [("accelerator, dynamic", "%.1f mW" % (Pd * 1e3)),
       ("eFPGA static  (s = %.2f %% %s of the chip)" % (s_ * 100, n5['s_res']), "%.1f mW" % (s_ * Pst * 1e3)),
-      ("CPU static without DRAM / DRAM static (McPAT)", "%.2f / %.2f W" % (P_cst, P_dram)),
+      ("CPU static, core + caches (McPAT)", "%.2f W" % P_cst),
       ("eFPGA area  (s × die)", "%.2f mm²" % Af),
       ("CPU area  (McPAT processor area)", "%.2f mm²" % Acpu)]
 y = 3.88

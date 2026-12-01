@@ -45,8 +45,8 @@ ax.set_yticks(range(3)); ax.set_yticklabels([n for n, _ in rows], fontsize=11); 
 ax.set_xlim(0, Ec * 1.45); ax.set_xlabel('energy of one run, end to end (µJ)')
 from matplotlib.patches import Patch  # noqa: E402
 ax.legend(handles=[Patch(color=C['soc'], label='SoC work: accelerator + eFPGA static share\n+ DRAM reads/writes + CPU reads result (%.3f)' % E0),
-                   Patch(color=C['dram'], label='DRAM static %.1f W × %.3f µs (%.3f)' % (Pd, T, Ed)),
-                   Patch(color=C['cpu'], label='CPU static (no DRAM) %.4f W × %.3f µs (%.3f)' % (Pc, T, Ecs)),
+                   Patch(color=C['dram'], label='DRAM static × %.3f µs (%.3f)' % (T, Ed)),
+                   Patch(color=C['cpu'], label='CPU static (core + caches) %.2f W × %.3f µs (%.3f)' % (Pc, T, Ecs)),
                    Patch(color=C['cpualone'], label='CPU alone: whole CPU system, dyn + static (%.3f)' % Ec)],
           fontsize=9, loc='upper center', bbox_to_anchor=(0.42, -0.2), frameon=False)
 ax.spines[['top', 'right']].set_visible(False); ax.grid(axis='x', alpha=.3)
@@ -67,8 +67,8 @@ data = [['what is counted', 'CPU\nalone', 'SoC\nA', 'SoC\nB'],
         ['eFPGA static = s × chip static', '–', '✓', '✓'],
         ['DRAM reads / writes of the accelerator (dynamic)', '–', '✓', '✓'],
         ['CPU reads the result once', '✓', '✓', '✓'],
-        ['DRAM static (%.1f W) while the FPGA runs' % Pd, 'in row 1', '✓', '✓'],
-        ['CPU static without DRAM (%.2f W) while the FPGA runs' % Pc, 'in row 1', '✓', '✗']]
+        ['DRAM static while the FPGA runs', 'in row 1', '✓', '✓'],
+        ['CPU static (core + caches, %.2f W) while the FPGA runs' % Pc, 'in row 1', '✓', '✗']]
 t = MS.table(s, 0.8, 1.95, 4.75, 2.45, data, 'What each side counts')
 for ri in range(len(data)):
     t.rows[ri].height = I(0.4 if ri == 0 else 0.29)
@@ -92,7 +92,7 @@ for ri in range(1, len(data)):
             t.cell(ri, ci).fill.solid(); t.cell(ri, ci).fill.fore_color.rgb = RGBColor(0xFD, 0xEB, 0xD0)
 MS.text(s, 5.75, 4.45, 3.6, 0.75, [
     ('E(SoC B) = E(SoC) + P_DRAM,static × T_FPGA', 8.5, True),
-    ('E(SoC A) = E(SoC B) + P_CPU,static (no DRAM) × T_FPGA', 8.5, True),
+    ('E(SoC A) = E(SoC B) + P_CPU,static (core + caches) × T_FPGA', 8.5, True),
     ('A = upper bound, B = lower bound; a real system is in between. Only the last row of the table differs.', 7.5, False)])
 MS.picture(s, png, 5.75, 1.45, 3.8)
 p.save(f)
