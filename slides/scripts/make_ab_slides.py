@@ -1,7 +1,7 @@
 """Rebuild the data slides with the k103 tables and the two accounting modes A and B side by side
-(ab_data.py). Slides 7, 8, 10, 11, 12, 13, 15, 16, 17 (slide 3: make_slide_acct.py, slide 4: make_slide03.py). Run from anywhere:
+(ab_data.py). Slides 7, 8, 10-15, 17-20 (slide 3: make_slide_acct.py, slide 4: make_slide03.py). Run from anywhere:
     python3 slides/scripts/make_ab_slides.py
-Slides 14 and 18 (run ratio): make_ratio_slides.py."""
+Slides 16 and 21 (run ratio): make_ratio_slides.py."""
 import itertools
 import os
 import shutil
@@ -245,7 +245,7 @@ def slide07():
 
 # ------------------------------------------------------------------ slide 9: intermittent f_c
 def slide09():
-    folder = '10_intermittent'
+    folder = '11_intermittent'
     fig, axs = two_panels(3.9)
     for ax, m in zip(axs, AB.MODES):
         FC = {}
@@ -275,17 +275,24 @@ def slide09():
           Patch(facecolor='none', edgecolor='#b43030', hatch='////', label='never (no share is enough)')]
     fig.legend(handles=hs, fontsize=8, loc='upper center', ncol=3, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.94)); png = os.path.join(SL, folder, 'fc_new.png'); fig.savefig(png); plt.close(fig)
-    f, p, s = fresh(folder, '10', 'Intermittent Scenario')
-    text(s, 0.8, 0.88, 8.8, 0.4, [("The FPGA runs only part of the work: how large must that part be?", 14, True)])
+    # owner 2026-12-01: formulas on their own slide (10), the chart on the next one (11)
     E1 = r'\alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,\dfrac{f\,E_{SoC} + (1-f)\,E_{CPU}}{E_{CPU}} \;<\; 1'
     E2 = r'\alpha\,' + FA + r' + (1-\alpha)\left[f\,\dfrac{E_{SoC}}{E_{CPU}} + (1-f) - 1\right] \;<\; 0'
     E3 = r'\alpha\,' + FA + r' \;<\; (1-\alpha)\,f\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)'
     E4 = r'f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r'}{(1-\alpha)\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)}'
-    text(s, 0.9, 1.27, 8.0, 0.2, [("f = share of the runs done on the FPGA", 9, False)])
-    y = derivation(s, folder, [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$', '$' + E1 + ARROW + E2 + '$'),
-                               (r'$\Longrightarrow$', '$' + E3 + ARROW + E4 + '$')])
-    picture(s, png, 1.6, y + 0.05, 7.6)
+    ff = '10_intermittent_formulas'
+    f, p, s = fresh(ff, '10', 'Intermittent Scenario')
+    text(s, 0.8, 0.88, 8.8, 0.4, [("The FPGA runs only part of the work: how large must that part be?", 14, True)])
+    text(s, 0.9, 1.45, 8.0, 0.25, [("f = share of the runs done on the FPGA", 11, False)])
+    y = derivation(s, ff, [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$', '$' + E1 + '$'),
+                           (r'$\Longrightarrow$', '$' + E2 + '$'),
+                           (r'$\Longrightarrow$', '$' + E3 + '$'),
+                           (r'$\Longrightarrow$', '$' + E4 + '$')], y=1.95, xr=2.3, scale=0.75, gap=0.1)
     print('slide 10 formula bottom', round(y, 2))
+    p.save(f)
+    f, p, s = fresh(folder, '11', 'Intermittent Scenario')
+    text(s, 0.8, 0.88, 8.8, 0.4, [("Smallest share f_c of the runs on the FPGA (best design of each benchmark)", 14, True)])
+    picture(s, png, 0.75, 1.5, 8.85)
     p.save(f)
 
 
@@ -316,24 +323,20 @@ def slide_sets(scen, folder, num, side, title, sub, rows=None, xlabel='k = numbe
         ax.axhspan(0, 1, color='#d8f0dc', zorder=0); ax.axhspan(1, top * 1.1, color='#f6d8d6', zorder=0)
     axs[0].set_ylabel('NCF of the set', fontsize=8.5); axs[0].legend(fontsize=6.3, loc='upper left')
     fig.tight_layout(); png = os.path.join(SL, folder, '%s_new.png' % scen); fig.savefig(png); plt.close(fig)
-    f, p, s = fresh(folder, num, side)
-    if rows:     # owner 2026-12-01: rendered formulas (style of slides 8-10), no accounting note
+    if rows:     # owner 2026-12-01: formulas on their own slide before the chart slide
+        ffolder, fnum = rows[2], rows[3]
+        f, p, s = fresh(ffolder, fnum, side)
         text(s, 0.8, 0.88, 8.8, 0.4, [(title, 14, True)])
-        left, right = rows                            # two columns of formulas
-        y1 = derivation(s, folder, left, y=1.3, xr=1.7, scale=0.46, tag='l')
-        y2 = derivation(s, folder, right, y=1.3, xr=6.0, scale=0.46, tag='r', clear=False)
-        y = max(y1, y2)
-        w = min(5.8, (5.2 - y - 0.02) * 2.5)          # chart aspect 10 : 4, bottom at the logo line
-        picture(s, png, 1.75, y + 0.02, w)
-        ty = y + 0.2
-    else:
-        text(s, 0.8, 0.9, 8.8, 0.62, [(title, 14, True)] + [(l, 7.2, False) for l in sub])
-        picture(s, png, 0.7, 1.62, 6.85)
-        ty = 2.3
+        derivation(s, ffolder, rows[0] + rows[1], y=1.45, xr=2.3, scale=0.85, gap=0.1)
+        p.save(f)
+    f, p, s = fresh(folder, num, side)
+    text(s, 0.8, 0.88, 8.8, 0.4, [(title, 14, True)])
+    picture(s, png, 0.7, 1.45, 6.85)
+    ty = 1.9
     data = [['α', 'A\nown', 'A\njoint', 'B\nown', 'B\njoint']]
     for a in AB.ALPHAS:
         data.append(['%.1f' % a] + [str(tab[(m, a, pol)]) for m in AB.MODES for pol in ('own', 'min_ncf')])
-    t = table(s, 7.65, ty, 2.0, 1.4, data, '' if rows else 'Most benchmarks kept with NCF < 1')
+    t = table(s, 7.65, ty, 2.0, 1.4, data, '')
     t.columns[0].width = I(0.4)
     for j in range(1, 5):
         t.columns[j].width = I(0.4)
@@ -414,9 +417,9 @@ def slides_smax():
     a = np.linspace(0.05, 0.95, 400)
     lim = (1 - a) / a * A_cpu / A_die * 100
     cmap = plt.get_cmap('viridis')
-    for key, folder, num, side, title in (('co', '13_coresident_smax', '13', 'Co-Resident: Largest eFPGA',
+    for key, folder, num, side, title in (('co', '15_coresident_smax', '15', 'Co-Resident: Largest eFPGA',
                                            'Co-resident: how many benchmarks can share the FPGA?'),
-                                          ('rp', '17_reprogram_smax', '17', 'Reprogramming: Largest eFPGA',
+                                          ('rp', '20_reprogram_smax', '20', 'Reprogramming: Largest eFPGA',
                                            'Reprogrammed: how many benchmarks can take turns on the FPGA?')):
         fig, ax = plt.subplots(figsize=(8.6, 4.2))
         ax.fill_between(a, 0, np.minimum(lim, 200), color='#d8f0dc'); ax.fill_between(a, np.minimum(lim, 200), 200, color='#f6d8d6')
@@ -490,7 +493,7 @@ def slide_set_bars(scen, folder, num, side, title, sub):
 
 if __name__ == '__main__':
     slide06(); slide07(); slide09()
-    slide_sets('coresident', '11_coresident', '11', 'Co-Resident Scenario',
+    slide_sets('coresident', '13_coresident', '13', 'Co-Resident Scenario',
                'Several benchmarks stay on the FPGA together (one runs at a time)',
                [], rows=([
                    (r'$s_{set} \;=$', r'$\max_{\mathrm{LUT,\,FF,\,BRAM,\,DSP}} \left[\;\mathrm{Resources\ of\ All\ Designs} \;+\; \mathrm{One\ Interface}\;\right]$'),
@@ -502,9 +505,9 @@ if __name__ == '__main__':
                    ], [
                    (r'$E_{CPU} \;=$', r'$\sum_{b\,\in\,\mathrm{Set}} E_{CPU,b}$'),
                    (r'$\mathrm{NCF} \;=$', r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,'
-                                        r'\dfrac{E_{SoC}}{E_{CPU}}$')]),
+                                        r'\dfrac{E_{SoC}}{E_{CPU}}$')], '12_coresident_formulas', '12'),
                xlabel='number of benchmarks')
-    slide_sets('reprogram', '15_reprogramming', '15', 'Reprogramming Scenario',
+    slide_sets('reprogram', '18_reprogramming', '18', 'Reprogramming Scenario',
                'One benchmark at a time, the FPGA is reprogrammed between them',
                [], rows=([
                    (r'$s_{set} \;=$', r'$\max_{b\,\in\,\mathrm{Set}}\; s_b \quad \mathrm{(the\ FPGA\ Must\ Hold\ the\ Largest\ Design)}$'),
@@ -515,10 +518,10 @@ if __name__ == '__main__':
                    ], [
                    (r'$E_{CPU} \;=$', r'$\sum_{b\,\in\,\mathrm{Set}} E_{CPU,b}$'),
                    (r'$\mathrm{NCF} \;=$', r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,'
-                                        r'\dfrac{E_{SoC}}{E_{CPU}}$')]),
+                                        r'\dfrac{E_{SoC}}{E_{CPU}}$')], '17_reprogram_formulas', '17'),
                xlabel='number of benchmarks')
-    slide_set_bars('coresident', '12_coresident_ncf', '12', 'Co-Resident: NCF per Set Size',
+    slide_set_bars('coresident', '14_coresident_ncf', '14', 'Co-Resident: NCF per Set Size',
                    'Co-resident: the most sustainable set of each size', [])
-    slide_set_bars('reprogram', '16_reprogram_ncf', '16', 'Reprogramming: NCF per Set Size',
+    slide_set_bars('reprogram', '19_reprogram_ncf', '19', 'Reprogramming: NCF per Set Size',
                    'Reprogrammed: the most sustainable set of each size', [])
     slides_smax()
