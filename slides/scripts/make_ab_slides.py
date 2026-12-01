@@ -284,10 +284,15 @@ def slide09():
     f, p, s = fresh(ff, '10', 'Intermittent Scenario')
     text(s, 0.8, 0.88, 8.8, 0.4, [("The FPGA runs only part of the work: how large must that part be?", 14, True)])
     text(s, 0.9, 1.45, 8.0, 0.25, [("f = share of the runs done on the FPGA", 11, False)])
-    y = derivation(s, ff, [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$', '$' + E1 + '$'),
-                           (r'$\Longrightarrow$', '$' + E2 + '$'),
-                           (r'$\Longrightarrow$', '$' + E3 + '$'),
-                           (r'$\Longrightarrow$', '$' + E4 + '$')], y=1.95, xr=2.3, scale=0.75, gap=0.1)
+    # owner 2026-12-01: version A (labelled steps), the result on the same line as the rearranged inequality
+    y0 = 2.0
+    y1 = derivation(s, ff, [(r'$\mathrm{NCF} < 1:$', '$' + E1 + '$')], y=y0, xr=2.5, scale=0.72, gap=0.1)
+    y = derivation(s, ff, [(r'$\Longrightarrow$', '$' + E3 + ARROW + E4 + '$')], y=y1 + 0.25, xr=2.5, scale=0.72, gap=0.1,
+                   tag='b', clear=False)
+    for yy, hh, lab in ((y0, y1 - y0, 'Start'), (y1 + 0.25, y - y1 - 0.25, 'Rearrange')):
+        text(s, 0.95, yy + hh / 2 - 0.16, 1.2, 0.25, [(lab, 10, True)])
+        for r in s.shapes[-1].text_frame.paragraphs[0].runs:
+            r.font.color.rgb = RGBColor(0x5B, 0x64, 0x72)
     print('slide 10 formula bottom', round(y, 2))
     p.save(f)
     f, p, s = fresh(folder, '11', 'Intermittent Scenario')
