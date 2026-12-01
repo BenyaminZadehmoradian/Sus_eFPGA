@@ -56,7 +56,7 @@ for m, tot in (('CPU alone', Ec), ('SoC A', EA), ('SoC B', EB)):
 import numpy as np  # noqa: E402
 fig, ax = plt.subplots(figsize=(6.2, 4.8))
 NAMES = ('eFPGA dyn', 'eFPGA static', 'CPU dyn', 'CPU static\n(core + caches)', 'DRAM dyn', 'DRAM static')
-SYS = (('CPU alone', '#8A8F98', 'CPU alone: total %.3f µJ' % Ec),
+SYS = (('CPU alone', '#00897B', 'CPU alone: total %.3f µJ' % Ec),
        ('SoC A', '#2E7D32', 'SoC A: total %.3f µJ' % EA),
        ('SoC B', '#7CB342', 'SoC B: total %.3f µJ' % EB))
 y = np.arange(6); h = 0.26

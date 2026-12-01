@@ -199,7 +199,7 @@ def slide06():
         ax.grid(axis='y', alpha=0.3)
     for ax in axs:
         ax.set_ylim(0, top * 1.18)
-        ax.axhspan(0, 1, color='#d8f0dc', zorder=0); ax.axhspan(1, top * 1.18, color='#f6d8d6', zorder=0)
+        ax.axhspan(0, 1, color='#eaf6ec', zorder=0); ax.axhspan(1, top * 1.18, color='#fbedec', zorder=0)
     axs[0].set_ylabel('NCF (fixed work)', fontsize=9)
     axs[0].legend(fontsize=7.5, loc='upper left', ncol=4, framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, 'ncf_one_benchmark.png'); fig.savefig(png); plt.close(fig)
@@ -220,7 +220,7 @@ def slide07():
     a = np.linspace(0.05, 0.95, 400)
     lim = (1 - a) / a * A_cpu / A_die * 100
     fig, ax = plt.subplots(figsize=(8.6, 4.3))
-    ax.fill_between(a, 0, np.minimum(lim, 100), color='#d8f0dc'); ax.fill_between(a, np.minimum(lim, 100), 100, color='#f6d8d6')
+    ax.fill_between(a, 0, np.minimum(lim, 100), color='#eaf6ec'); ax.fill_between(a, np.minimum(lim, 100), 100, color='#fbedec')
     ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_FPGA')
     cols = plt.get_cmap('tab10').colors
     for i, d in enumerate(sorted(bb.values(), key=lambda d: d['s'])):
@@ -326,7 +326,7 @@ def slide_sets(scen, folder, num, side, title, sub, rows=None, xlabel='k = numbe
         ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold'); ax.grid(alpha=0.3)
     for ax in axs:
         ax.set_ylim(0, top * 1.1); ax.set_xlim(0.6, len(B) + 0.4)
-        ax.axhspan(0, 1, color='#d8f0dc', zorder=0); ax.axhspan(1, top * 1.1, color='#f6d8d6', zorder=0)
+        ax.axhspan(0, 1, color='#eaf6ec', zorder=0); ax.axhspan(1, top * 1.1, color='#fbedec', zorder=0)
     axs[0].set_ylabel('NCF of the set', fontsize=8.5); axs[0].legend(fontsize=6.3, loc='upper left')
     fig.tight_layout(); png = os.path.join(SL, folder, '%s_new.png' % scen); fig.savefig(png); plt.close(fig)
     if rows:     # owner 2026-12-01: formulas on their own slide before the chart slide
@@ -435,7 +435,7 @@ def slides_smax():
                                           ('rp', '30_reprogram_smax', '20', 'Reprogramming: Largest eFPGA',
                                            'Reprogrammed: how many benchmarks can take turns on the FPGA?')):
         fig, ax = plt.subplots(figsize=(8.6, 4.2))
-        ax.fill_between(a, 0, np.minimum(lim, 200), color='#d8f0dc'); ax.fill_between(a, np.minimum(lim, 200), 200, color='#f6d8d6')
+        ax.fill_between(a, 0, np.minimum(lim, 200), color='#eaf6ec'); ax.fill_between(a, np.minimum(lim, 200), 200, color='#fbedec')
         ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_FPGA')
         top = max(res[k][key] for k in res) * 100 * 1.12
         for k in res:
@@ -498,7 +498,7 @@ def slide_set_bars(scen, folder, num, side, title, sub):
         ax.set_xticklabels(['k=%d\n%s' % (k, '\n'.join(l) if k <= 4 else '') for k, l in zip(K, lab[m])], fontsize=6.3)
     for ax in axs:
         ax.set_ylim(0, top * 1.15)
-        ax.axhspan(0, 1, color='#d8f0dc', zorder=0); ax.axhspan(1, top * 1.15, color='#f6d8d6', zorder=0)
+        ax.axhspan(0, 1, color='#eaf6ec', zorder=0); ax.axhspan(1, top * 1.15, color='#fbedec', zorder=0)
     axs[0].set_ylabel('NCF of the set', fontsize=9)
     axs[0].legend(fontsize=7.5, loc='upper left', ncol=4, framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, '%s_ncf_bars.png' % scen); fig.savefig(png); plt.close(fig)

@@ -51,7 +51,7 @@ from the owner's earlier deck (`scripts/background_src.pptx`) with every number 
 Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 2-4), `make_slide_git.py` (slide 32), `make_slide_pragmas.py` (slide 9), `make_slide_bench_changes.py` (slide 10), `make_slide_output_check.py` (slide 11), `make_slide_top_code.py` (slide 8), `make_slide_latency.py` (slide 6), `make_slide_top.py` (slide 7), `make_slide_area.py` (slide 12), `make_slide_acct.py` (slide 13),
 `make_slide03.py` (slide 14), `make_slide05.py` (slide 16), `make_slide09.py` (slide 19), `make_ab_slides.py` (slides 17, 18,
 20-25, 27-30; data helper `ab_data.py`, template frame `frame.pptx`), `make_ratio_slides.py` (slides 26, 31), then
-`renumber.py` (slide number = folder number) and `merge_slides.py . all_slides.pptx`.
+`theme_teal.py` (colour theme: CPU side teal, one green, one red, darker grey text; owner 2026-12-01), `renumber.py` (slide number = folder number) and `merge_slides.py . all_slides.pptx`.
 The pictures (`slide.png`) are LibreOffice renders at 110 dpi.
 
 All slides in one deck: `all_slides.pptx` (+ `all_slides.pdf`), merged from the folders in order (one slide per folder).

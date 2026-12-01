@@ -43,7 +43,7 @@ def build(scen, folder, num, side, title):
     gs = fig.add_gridspec(2, 3, width_ratios=[1.05, 1, 1])
     f1 = fig.add_subplot(gs[:, 0])
     al = np.linspace(0.1, 0.9, 401); lim = np.minimum(100, 100 * (1 - al) / al / K)
-    f1.fill_between(al, 0, lim, color='#d9efd9', lw=0); f1.fill_between(al, lim, 100, color='#f4d6d2', lw=0)
+    f1.fill_between(al, 0, lim, color='#eaf6ec', lw=0); f1.fill_between(al, lim, 100, color='#fbedec', lw=0)
     f1.plot(al, lim, 'k', lw=2, label='limit (embodied only)')
     f1.axhline(s * 100, color='C0', ls='--', lw=1.6, label='pair: s_set %.2f %%, α ≤ %.3f' % (s * 100, 1 / (1 + ks)))
     f1.plot(1 / (1 + ks), s * 100, 'o', color='C0', ms=7, zorder=6)
@@ -70,7 +70,7 @@ def build(scen, folder, num, side, title):
         w = amax - amin; lo, hi = amin - 0.4 * w, amax + 0.4 * w
         a = np.linspace(amin + 1e-9, amax - 1e-9, 600)
         p.plot(a, ratio(a), color='C0', lw=2)
-        p.fill_between(a, ratio(a), 1e5, color='green', alpha=.08); p.fill_between(a, 1e-2, ratio(a), color='red', alpha=.08)
+        p.fill_between(a, ratio(a), 1e5, color='green', alpha=.05); p.fill_between(a, 1e-2, ratio(a), color='red', alpha=.05)
         p.axvspan(lo, amin, color='green', alpha=.15, label='any mix sustainable (α < %.3f)' % amin)
         p.axvspan(amax, hi, color='red', alpha=.15, label='never sustainable (α > %.3f)' % amax)
         p.plot(a0, r0, 'D', color='k', ms=6, zorder=8); p.axvline(a0, color='gray', ls=':', lw=1)
@@ -83,8 +83,8 @@ def build(scen, folder, num, side, title):
         xm = max(3 * mb, 10); x = np.linspace(0, xm, 600)
         q.plot(x, NC(x), color='C0', lw=2); q.axhline(1, color='red', ls='--', label='NCF = 1')
         y0, y1 = NC(xm), NC(0); pad = (y1 - y0) * 0.08
-        q.axhspan(y0 - pad, 1, color='green', alpha=.12, label='NCF < 1: sustainable')
-        q.axhspan(1, y1 + pad, color='red', alpha=.12, label='NCF > 1: not sustainable')
+        q.axhspan(y0 - pad, 1, color='green', alpha=.07, label='NCF < 1: sustainable')
+        q.axhspan(1, y1 + pad, color='red', alpha=.07, label='NCF > 1: not sustainable')
         for mm in (mb - 1, mb):
             v = NC(mm); q.plot(mm, v, 'ko')
             q.annotate('%d %s: %.6f' % (mm, n1, v), (mm, v), (mm + 0.15 * xm, v + (0.25 if mm < mb else -0.3) * (y1 - y0)),
