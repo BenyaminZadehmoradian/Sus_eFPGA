@@ -74,12 +74,68 @@ def move(s, sid, top):
 
 
 # ------------------------------------------------------------------ 2, 3, 4: background and project (no numbers)
-for idx, folder in PLAN[:3]:
-    p, s, f = single(idx, folder)
-    if folder == '04_project':          # title on one line
-        for r in runs(shp(s, 66), 0):
-            r.font.size = Pt(22)
-    p.save(f)
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+
+p, s, f = single(0, '02_background_carbon')
+p.save(f)
+
+
+def power_time(path, extra):
+    """Power over time of designs X (fast) and Y (slow) doing the same task (owner 2026-12-01: drawn by us).
+    extra=False: fixed work (X idles after the task); True: fixed time (X fills the window with extra work)."""
+    YEL, ORA, GR = '#F6C343', '#E8743B', '#6B7280'
+    fig, axs = plt.subplots(2, 1, figsize=(3.6, 2.2), sharex=True)
+    T = 10.0
+    for ax, name, px, tx in ((axs[0], 'design X (fast)', 2.0, 4.0), (axs[1], 'design Y (slow)', 1.0, 8.0)):
+        ax.add_patch(Rectangle((0, 0), tx, px, color=YEL, ec='#8a6d00', lw=0.8))
+        ax.text(tx / 2, px / 2, 'task', ha='center', va='center', fontsize=7.5)
+        if extra and tx < T:
+            ax.add_patch(Rectangle((tx, 0), T - tx, px, color=ORA, ec='#8a3d10', lw=0.8))
+            ax.text((tx + T) / 2, px / 2, 'extra work', ha='center', va='center', fontsize=7.5, color='white')
+        elif tx < T:
+            ax.plot([tx, T], [0.08, 0.08], color=GR, lw=2)
+            ax.text((tx + T) / 2, 0.35, 'idle', ha='center', va='bottom', fontsize=7.5, color=GR)
+        ax.set_xlim(0, T + 0.3); ax.set_ylim(0, 2.5); ax.set_yticks([]); ax.set_xticks([])
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.set_ylabel('power', fontsize=7.5); ax.set_title(name, fontsize=8, loc='left', pad=2)
+    axs[1].axvline(T, color=GR, ls=':', lw=1); axs[0].axvline(T, color=GR, ls=':', lw=1)
+    axs[1].set_xlabel('time', fontsize=7.5)
+    fig.tight_layout(h_pad=0.6); fig.savefig(path, dpi=250); plt.close(fig)
+
+
+def formula(path, tex):
+    fg = plt.figure(figsize=(6, 0.8)); fg.text(0, 0.5, tex, fontsize=15, va='center')
+    fg.savefig(path, dpi=250, transparent=True, bbox_inches='tight', pad_inches=0.03); plt.close(fg)
+
+
+p, s, f = single(1, '03_background_ncf')
+d = os.path.join(SL, '03_background_ncf')
+delete(s, 49, 50, 53, 54)                              # pictures of the earlier deck
+for x0, key, extra, op in ((1.05, 'fw', False, 'E'), (5.45, 'ft', True, 'P')):
+    power_time(os.path.join(d, 'power_%s.png' % key), extra)
+    s.shapes.add_picture(os.path.join(d, 'power_%s.png' % key), I(x0 + 0.45), I(1.62), width=I(2.8))
+    formula(os.path.join(d, 'ncf_%s.png' % key),
+            r'$\mathrm{NCF}_{%s}(X,Y) = \alpha\,\dfrac{A_X}{A_Y} + (1-\alpha)\,\dfrac{%s_X}{%s_Y}$' % (key, op, op))
+    s.shapes.add_picture(os.path.join(d, 'ncf_%s.png' % key), I(x0 + 0.3), I(3.42), width=I(3.0))
+set_lines(shp(s, 55), [[('A', 11, True, DARK), ('  chip area → embodied carbon', 11, False, DARK)],
+                       [('α', 11, True, DARK), ('  weight of embodied vs. operational carbon (0…1)', 11, False, DARK)]])
+p.save(f)
+
+p, s, f = single(2, '04_project')
+for r in runs(shp(s, 66), 0):                          # title on one line
+    r.font.size = Pt(22)
+runs(shp(s, 64), 0)[0].text = 'Project Overview'
+pic = shp(s, 73); x_, y_ = pic.left, pic.top; pic._element.getparent().remove(pic._element)   # same NCF formula as slide 3
+s.shapes.add_picture(os.path.join(SL, '03_background_ncf', 'ncf_fw.png'), x_, y_ + I(0.02), width=I(3.1))
+for num, head, name in ((75, 76, 'One Benchmark Scenario'), (82, 83, 'Reprogramming Scenario'), (89, 90, 'Co-Resident Scenario')):
+    move(s, num, 2.8); move(s, head, 2.78)
+    h = shp(s, head); h.height = I(0.5)
+    tf = h.text_frame; tf._txBody.append(copy.deepcopy(tf.paragraphs[0]._p))
+    set_para(h, 1, [('= ' + name, 10, True, BLUE)])
+p.save(f)
 
 # ------------------------------------------------------------------ 6: latency model, the case used for every design
 p, s, f = single(3, '06_latency_model')
@@ -103,12 +159,26 @@ set_lines(shp(s, 141), [[('cosim stall file (user_stall):', 7.5, True, GREY)],
 move(s, 141, 3.35)
 p.save(f)
 
-# ------------------------------------------------------------------ 7: top module, fixed interface
+# ------------------------------------------------------------------ 7: top module, general form (owner 2026-12-01)
 p, s, f = single(4, '07_top_module')
-runs(shp(s, 151), 0)[1].text = 'read all  →  compute  →  write all  (sequential wrapper)'
-runs(shp(s, 152), 0)[1].text = 'm1, m2, prod (32-bit addresses)  ·  ap_start → ap_done'
+set_para(shp(s, 151), 0, [('<benchmark>_top  ·  ', 12.5, True, DARK),
+                          ('read all  →  compute  →  write all  (same wrapper for every benchmark)', 12.5, True, BLUE)])
+set_para(shp(s, 152), 0, [('s_axilite control:  ', 8.5, True, BLUE),
+                          ('one 32-bit address per array  ·  ap_start → ap_done', 8.5, False, DARK)])
 for sid in (153, 165):
     runs(shp(s, sid), 2)[0].text = 'burst 2 · outst. 16'
+set_lines(shp(s, 155), [[('read_in1', 9, True, DARK)], [('…', 9, True, DARK)], [('read_inN', 9, True, DARK)],
+                        [('PIPELINE II=1', 7, False, GREY)]])
+set_lines(shp(s, 157), [[('in1[ ]', 9, True, DARK)], [('…', 9, True, DARK)], [('inN[ ]', 9, True, DARK)],
+                        [('on-chip RAM', 7, False, GREY)]])
+set_lines(shp(s, 159), [[('kernel()', 10, True, RGBColor(255, 255, 255))], [('MachSuite', 7, False, RGBColor(255, 255, 255))],
+                        [('unchanged', 7, False, RGBColor(255, 255, 255))]])
+set_lines(shp(s, 161), [[('out[ ]', 9, True, DARK)], [('on-chip RAM', 7, False, GREY)]])
+set_lines(shp(s, 163), [[('write_out', 9, True, DARK)], [('PIPELINE II=1', 7, False, GREY)]])
+nb = s.shapes.add_textbox(I(0.8), I(4.25), I(8.7), I(0.3)); nb.text_frame.word_wrap = True
+set_lines(nb, [[('Every array moves as full 64-byte lines (two 256-bit beats), read once and written once; '
+                 'in-place kernels get a separate output array. Example: gemm has in1 = m1, in2 = m2, out = prod (slides 8, 9).',
+                 8, False, GREY)]])
 p.save(f)
 
 # ------------------------------------------------------------------ 8: top code + build options
