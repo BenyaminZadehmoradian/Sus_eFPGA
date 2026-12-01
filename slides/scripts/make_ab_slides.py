@@ -200,7 +200,7 @@ def slide09():
         ax.set_xticklabels(['%s\n%s' % (short(AB.NAME.get(b, b)), FC[(b, 0.2)][1] if FC[(b, 0.2)] else '') for b in order], fontsize=6.4)
         ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold'); ax.set_ylim(0, 105); ax.grid(axis='y', alpha=0.3)
         print('slide 10', m, [(AB.NAME.get(b, b), FC[(b, a)] and (round(FC[(b, a)][0], 3), FC[(b, a)][1])) for a in (0.2, 0.5) for b in order])
-    axs[0].set_ylabel('f_c: smallest share of the runs\non the FPGA (%)', fontsize=8.5)
+    axs[0].set_ylabel(r'$f_c$', fontsize=12)
     hs = [Patch(color='#9cc3f5', label='α = 0.2'), Patch(color='#1c4e9c', label='α = 0.5'),
           Patch(facecolor='none', edgecolor='#b43030', hatch='////', label='never (no share is enough)')]
     fig.legend(handles=hs, fontsize=8, loc='upper center', ncol=3, frameon=False)
@@ -214,15 +214,15 @@ def slide09():
             r'\quad\Longrightarrow\quad \alpha\,' + FA + r' \;<\; (1-\alpha)\,f\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)$',
             r'$\Longrightarrow\quad f \;>\; f_c \;=\; \dfrac{\alpha\,' + FA + r'}{(1-\alpha)\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)}$']
     from PIL import Image
-    y = 1.27
+    text(s, 0.9, 1.27, 8.0, 0.2, [("f = share of the runs done on the FPGA", 9, False)])
+    y = 1.5
     for i, l in enumerate(ROWS):
         ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, l, fontsize=14, va='center')
         fpi = os.path.join(SL, folder, 'formula_%d.png' % (i + 1))
         ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
         h = Image.open(fpi).size[1] / 300 * 0.62          # same scale for every row (same type size)
         s.shapes.add_picture(fpi, I(0.9), I(y), height=I(h)); y += h + 0.03
-    text(s, 5.9, y - 0.32, 3.7, 0.2, [("f = share of the runs done on the FPGA", 8, False)])
-    picture(s, png, 1.7, y + 0.02, 7.6)
+    picture(s, png, 1.9, y + 0.02, 7.1)
     print('slide 10 formula bottom', round(y, 2))
     p.save(f)
 
