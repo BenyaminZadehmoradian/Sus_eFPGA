@@ -41,7 +41,7 @@ for _, items in GROUPS:
 assert used == {x for _, items in GROUPS for k, _ in items for x in k.split(', ')}, used
 GC = [BLUE, C(0x2E, 0x7D, 0x32), ORA, C(0x6B, 0x72, 0x80)]
 
-f, p, s = MS.fresh('09_pragmas', '9', 'Pragmas')
+f, p, s = MS.fresh('10_pragmas', '9', 'Pragmas')
 MS.text(s, 0.8, 0.85, 8.8, 0.3, [('HLS pragmas we used in the design space exploration', 12, True)])
 for n, (g, items) in enumerate(GROUPS):
     x, y = 0.8 + (n % 2) * 4.45, 1.25 + (n // 2) * 1.62

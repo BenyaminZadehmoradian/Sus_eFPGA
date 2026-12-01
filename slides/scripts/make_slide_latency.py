@@ -8,7 +8,7 @@ from slide_shapes import *  # noqa: F401,F403
 
 
 def start():
-    folder = '06_latency_model'
+    folder = '07_latency_model'
     for x in os.listdir(os.path.join(MS.SL, folder)):        # pictures of the earlier version
         if x.endswith('.png') and x != 'slide.png':
             os.remove(os.path.join(MS.SL, folder, x))

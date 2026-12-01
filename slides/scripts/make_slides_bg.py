@@ -20,7 +20,7 @@ SL = os.path.join(SUS, 'slides')
 SRC = os.path.join(HERE, 'background_src.pptx')
 DARK, GREY, BLUE = RGBColor(0x1F, 0x29, 0x37), RGBColor(0x5B, 0x64, 0x72), RGBColor(0x4A, 0x86, 0xE8)
 
-PLAN = [(0, '02_background_carbon'), (1, '03_background_ncf'), (2, '04_project')]
+PLAN = [(0, '03_background_carbon'), (1, '04_background_ncf'), (2, '05_project')]
 
 
 def single(idx, folder):
@@ -78,7 +78,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-p, s, f = single(0, '02_background_carbon')
+p, s, f = single(0, '03_background_carbon')
 p.save(f)
 
 
@@ -128,8 +128,8 @@ def formula(path, tex):
         fg.savefig(path, dpi=250, transparent=True, bbox_inches='tight', pad_inches=0.03); plt.close(fg)
 
 
-p, s, f = single(1, '03_background_ncf')
-d = os.path.join(SL, '03_background_ncf')
+p, s, f = single(1, '04_background_ncf')
+d = os.path.join(SL, '04_background_ncf')
 pics = {i: (shp(s, i).left, shp(s, i).top, shp(s, i).width, shp(s, i).height) for i in (49, 50, 53, 54)}
 delete(s, 49, 50, 53, 54)                              # screenshots of the earlier deck, drawn again below
 for key, op, pd, pf, ft, end in (('fw', 'E', 49, 50, False, ','), ('ft', 'P', 53, 54, True, '.')):
@@ -143,12 +143,12 @@ for key, op, pd, pf, ft, end in (('fw', 'E', 49, 50, False, ','), ('ft', 'P', 53
     s.shapes.add_picture(fq, x, y, width=w)
 p.save(f)
 
-p, s, f = single(2, '04_project')
+p, s, f = single(2, '05_project')
 for r in runs(shp(s, 66), 0):                          # title on one line
     r.font.size = Pt(22)
 runs(shp(s, 64), 0)[0].text = 'Project Overview'
 pic = shp(s, 73); x_, y_ = pic.left, pic.top; pic._element.getparent().remove(pic._element)   # same NCF formula as slide 3
-s.shapes.add_picture(os.path.join(SL, '03_background_ncf', 'ncf_fw.png'), x_, y_ + I(0.02), width=I(3.1))
+s.shapes.add_picture(os.path.join(SL, '04_background_ncf', 'ncf_fw.png'), x_, y_ + I(0.02), width=I(3.1))
 for head, name in ((76, 'Single Benchmark'), (83, 'Reprogramming'), (90, 'Co-Resident')):   # our scenario names (owner 2026-12-01)
     runs(shp(s, head), 0)[0].text = name
 runs(shp(s, 74), 1)[1].text = '  → operational carbon ?'
