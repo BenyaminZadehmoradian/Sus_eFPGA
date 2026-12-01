@@ -149,8 +149,6 @@ yl = 2.99
 for xl, cc, t in ((5.02, DBLUE, "eFPGA dyn"), (5.6, LBLUE, "eFPGA static"), (6.3, DGREY, "CPU dyn"), (6.8, LGREY2, "CPU static"),
                   (7.43, ORD, "DRAM dyn"), (8.13, ORL, "DRAM static")):
     rect(xl, yl + 0.02, 0.1, 0.09, cc); text(xl + 0.12, yl, 0.68, 0.14, t, 5.8)
-text(5.02, 3.14, 3.3, 0.32, "while the FPGA runs (%.3f µs): DRAM static × T = %.4f (A and B),\nCPU static (core + caches) %.2f W × T = %.4f (A only)"
-     % (Ts, E_run_dram, P_cst, E_run_cpu), 5.8)
 text(8.35, 3.12, 1.2, 0.34, "SoC uses %.1f× (A)\n/ %.1f× (B) less" % (Ece / E['A'], Ece / E['B']), 7.2, True, GREEN)
 
 # panel 3: power, area, NCF
@@ -164,13 +162,10 @@ pw = [("accelerator, dynamic", "%.1f mW" % (Pd * 1e3)),
 y = 3.88
 for t, v in pw:
     text(0.95, y, 2.9, 0.16, t, 7); text(3.55, y, 1.0, 0.16, v, 7, True, DARK, PP_ALIGN.RIGHT); y += 0.17
-text(4.85, 3.65, 3.0, 0.18, "NCF  (fixed work, α = 0.5)", 9, True)
-text(4.9, 3.87, 4.6, 0.16, "NCF = α (1 + A_fpga / A_cpu) + (1 − α) E_soc / E_cpu;   embodied 0.5 × (1 + %.2f / %.2f) = %.4f"
-     % (Af, Acpu, emb), 6.8)
+text(4.85, 3.65, 3.0, 0.18, "NCF", 9, True)
 for i, m in enumerate(AB.MODES):
-    yy = 4.08 + i * 0.36
-    text(4.9, yy, 4.6, 0.16, "%s:  operational 0.5 × %.4f / %.4f = %.4f   →   NCF = %.4f"
-         % (m, E[m], Ece, 0.5 * E[m] / Ece, NCF[(m, 0.5)]), 8, True, GREEN if NCF[(m, 0.5)] < 1 else DARK)
-    text(4.9, yy + 0.17, 4.6, 0.14, "α = 0.2: %.4f   ·   α = 0.8: %.4f" % (NCF[(m, 0.2)], NCF[(m, 0.8)]), 6.5)
+    yy = 3.95 + i * 0.4
+    text(4.9, yy, 4.6, 0.2, "%s:   α = 0.2: %.4f   ·   α = 0.5: %.4f   ·   α = 0.8: %.4f"
+         % (m, NCF[(m, 0.2)], NCF[(m, 0.5)], NCF[(m, 0.8)]), 9, True, DARK)
 p.save(f)
 print('slide 4: CPU %.4f  SoC A %.4f B %.4f  NCF A %.4f B %.4f' % (Ece, E['A'], E['B'], NCF[('A', 0.5)], NCF[('B', 0.5)]))
