@@ -151,28 +151,19 @@ for xl, cc, t in ((5.02, DBLUE, "eFPGA dyn"), (5.6, LBLUE, "eFPGA static"), (6.3
     rect(xl, yl + 0.02, 0.1, 0.09, cc); text(xl + 0.12, yl, 0.68, 0.14, t, 5.8)
 text(5.02, 3.15, 4.4, 0.2, "SoC uses %.1f× (A) / %.1f× (B) less energy" % (Ece / E['A'], Ece / E['B']), 8, True, GREEN)
 
-# panel 3: power, area, NCF
+# panel 3: NCF
 rect(0.78, 3.6, 8.77, 1.32, PANEL, shape=MSO_SHAPE.ROUNDED_RECTANGLE).adjustments[0] = 0.06
-text(0.9, 3.65, 3.0, 0.18, "Power and area", 9, True)
-pw = [("accelerator, dynamic", "%.1f mW" % (Pd * 1e3)),
-      ("eFPGA static  (s = %.2f %% %s of the chip)" % (s_ * 100, n5['s_res']), "%.1f mW" % (s_ * Pst * 1e3)),
-      ("CPU static, core + caches (McPAT)", "%.2f W" % P_cst),
-      ("eFPGA area  (s × die)", "%.2f mm²" % Af),
-      ("CPU area  (McPAT processor area)", "%.2f mm²" % Acpu)]
-y = 3.88
-for t, v in pw:
-    text(0.95, y, 2.9, 0.16, t, 7); text(3.55, y, 1.0, 0.16, v, 7, True, DARK, PP_ALIGN.RIGHT); y += 0.17
-text(4.85, 3.65, 3.0, 0.18, "NCF", 9, True)
+text(0.9, 3.65, 3.0, 0.18, "NCF", 9, True)
 RED_T, LG, LR = RGBColor(0xC6, 0x28, 0x28), RGBColor(0xDC, 0xF1, 0xDF), RGBColor(0xF9, 0xDA, 0xD7)
-CX, CW, RX = 6.45, 0.95, 4.9
+CX, CW, RX = 3.0, 1.9, 1.0
 for j, a in enumerate(AB.ALPHAS):
-    text(CX + j * (CW + 0.08), 3.84, CW, 0.16, "α = %.1f" % a, 7.5, True, DARK, PP_ALIGN.CENTER)
+    text(CX + j * (CW + 0.08), 3.84, CW, 0.16, "α = %.1f" % a, 8.5, True, DARK, PP_ALIGN.CENTER)
 for i, (m, lab) in enumerate((('A', 'SoC A (CPU on)'), ('B', 'SoC B (CPU off)'))):
-    yy = 4.02 + i * 0.33
-    text(RX, yy + 0.06, 1.5, 0.18, lab, 8, True)
+    yy = 4.02 + i * 0.36
+    text(RX, yy + 0.06, 1.9, 0.18, lab, 9, True)
     for j, a in enumerate(AB.ALPHAS):
         v = NCF[(m, a)]; ok = v < 1
-        rect(CX + j * (CW + 0.08), yy, CW, 0.27, LG if ok else LR, "%.3f" % v, 9, True, GREEN if ok else RED_T,
+        rect(CX + j * (CW + 0.08), yy, CW, 0.3, LG if ok else LR, "%.3f" % v, 10, True, GREEN if ok else RED_T,
              shape=MSO_SHAPE.ROUNDED_RECTANGLE)
 p.save(f)
 print('slide 4: CPU %.4f  SoC A %.4f B %.4f  NCF A %.4f B %.4f' % (Ece, E['A'], E['B'], NCF[('A', 0.5)], NCF[('B', 0.5)]))
