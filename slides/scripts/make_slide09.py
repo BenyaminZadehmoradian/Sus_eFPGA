@@ -47,10 +47,9 @@ FA, AR = MS.FA, MS.ARROW
 y = MS.derivation(s, FOLDER, [
     (r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
      r'$\alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1' + AR +
-     r'(1-\alpha)\,\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1 - \alpha - \alpha\,' + FA + '$'),
-    (r'$\Longrightarrow$',
-     r'$\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1-\dfrac{\alpha}{1-\alpha}\cdot ' + FA + '$')], y=1.35)
-MS.picture(s, png, 1.9, y + 0.02, 6.9)
+     r'(1-\alpha)\,\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1 - \alpha - \alpha\,' + FA + AR +
+     r'\dfrac{E_{SoC}}{E_{CPU}} \;<\; 1-\dfrac{\alpha}{1-\alpha}\cdot ' + FA + '$')], y=1.35)
+MS.picture(s, png, 1.75, y + 0.02, 7.4)
 p.save(f)
 old = os.path.join(MS.SL, FOLDER, 'pc_left.png')
 if os.path.exists(old):
