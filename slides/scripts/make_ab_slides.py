@@ -104,6 +104,45 @@ def two_panels(h=3.7):
     fig, axs = plt.subplots(1, 2, figsize=(12, h), sharey=True)
     return fig, axs
 
+def braced_png(pieces, path, fontsize=14, label_size=10):
+    """mathtext has no underbrace: draw the pieces one after the other and a curly brace with a label under the
+    pieces that have one. pieces = [(tex, label or None)]. Returns where the main line sits (fraction of the image
+    height from its top) so the row prefix can be centred on it."""
+    from matplotlib.path import Path
+    from matplotlib.patches import PathPatch
+    DPI = 300
+    fig = plt.figure(figsize=(16, 2.0), dpi=DPI)
+    r = fig.canvas.get_renderer()
+    W, H = fig.bbox.width, fig.bbox.height
+    x, y0, gap = 0.0, 0.70 * H, 0.012 * W
+    tops, bots, placed = [], [], []
+    for tex, lab in pieces:
+        tt = fig.text(0, y0 / H, tex, fontsize=fontsize, va='center')
+        bb = tt.get_window_extent(r)
+        lt = None
+        if lab:
+            lt = fig.text(0, 0, lab, fontsize=label_size, ha='center', va='top', color='#1f2937')
+        slot = max(bb.width, lt.get_window_extent(r).width if lt else 0.0)
+        tt.set_x((x + (slot - bb.width) / 2) / W); bb = tt.get_window_extent(r)
+        tops.append(bb.y1); bots.append(bb.y0); placed.append((bb, lt))
+        x += slot + gap
+    yb = min(bb.y0 for bb, lt in placed if lt is not None) - 8       # one baseline for every brace
+    h = 0.04 * H
+    for bb, lt in placed:
+        if lt is None:
+            continue
+        x0, x1, xm = bb.x0 + 4, bb.x1 - 4, (bb.x0 + bb.x1) / 2
+        v = [(x0, yb), (x0, yb - h), (xm - 8, yb - h), (xm, yb - 2 * h), (xm + 8, yb - h), (x1, yb - h), (x1, yb)]
+        cd = [Path.MOVETO, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CURVE3]
+        fig.add_artist(PathPatch(Path([(a / W, b / H) for a, b in v], cd), transform=fig.transFigure, fill=False,
+                                 lw=1.1, color='#1f2937'))
+        lt.set_position((xm / W, (yb - 2 * h - 6) / H))
+        bots.append(lt.get_window_extent(r).y0)
+    top, bot = max(tops), min(bots)
+    fig.savefig(path, dpi=DPI, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(fig)
+    return (top - y0 + 0.02 * DPI) / (top - bot + 0.04 * DPI)
+
+
 FA = r's\,\dfrac{A_{FPGA}}{A_{cpu}}'
 ARROW = r'\quad\Longrightarrow\quad '
 
@@ -119,14 +158,19 @@ def derivation(s, folder, rows, y=1.5, xr=1.95, scale=0.6, gap=0.07):
     for i, (pre, ex) in enumerate(rows):
         pcs = []
         for k, tex in enumerate((pre, ex)):
-            ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, tex, fontsize=14, va='center')
             fpi = os.path.join(d_, 'formula_%d_%s.png' % (i + 1, 'ab'[k]))
-            ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
+            if isinstance(tex, list):
+                main_at = braced_png(tex, fpi)
+            else:
+                ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, tex, fontsize=14, va='center')
+                ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
             w_, h_ = Image.open(fpi).size
             pcs.append((fpi, w_ / 300 * scale, h_ / 300 * scale))
         (fp1, w1, h1), (fp2, w2, h2) = pcs
         hr = max(h1, h2)
-        s.shapes.add_picture(fp1, I(xr - w1), I(y + (hr - h1) / 2), height=I(h1))
+        # align the prefix with the main line of a braced expression (its top part), not with its labels
+        ty = y + (hr - h1) / 2 if not isinstance(ex, list) else y + (hr - h2) / 2 + main_at * h2 - h1 / 2
+        s.shapes.add_picture(fp1, I(xr - w1), I(ty), height=I(h1))
         s.shapes.add_picture(fp2, I(xr + gap), I(y + (hr - h2) / 2), height=I(h2))
         assert xr + gap + w2 < 9.6, ('formula row too wide', folder, i, xr + gap + w2)
         y += hr + 0.08
@@ -414,7 +458,9 @@ if __name__ == '__main__':
                'Several benchmarks stay on the FPGA together (one runs at a time)',
                [], rows=[
                    (r'$s_{set} \;=$', r'$\max_{\mathrm{LUT,\,FF,\,BRAM,\,DSP}} \left[\;\mathrm{Resources\ of\ All\ Designs} \;+\; \mathrm{One\ Interface}\;\right]$'),
-                   (r'$E_{SoC} \;=$', r'$\sum_b E_{work,b} \;+\; s_{set}\, P_{static} \sum_b T_b$'),
+                   (r'$E_{SoC} \;=$', [(r'$\sum_b E_{run,b}$', 'Energy of All Runs (no eFPGA Static)'), (r'$+$', None),
+                                       (r'$s_{set}\,P_{FPGA,static}$', 'eFPGA Static Power'), (r'$\cdot$', None),
+                                       (r'$\sum_b T_b$', 'Total Time')]),
                    (r'$\mathrm{NCF} \;=$', r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,'
                                         r'\dfrac{E_{SoC}}{\sum_b E_{CPU,b}}$')],
                xlabel='number of benchmarks')
