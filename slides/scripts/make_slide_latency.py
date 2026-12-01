@@ -54,6 +54,6 @@ rect(s, 0.8, y + 0.15, 8.8, 0.8, PANEL, [
     [(' ', 5, False, DARK)],
     [('W-full-U-dw', 10, True, BLUE), ('   (write done only after the DRAM write)   TD + DRAM write  = 51.28 ns  →  ', 9, False, DARK), ('6 FPGA cycles', 10, True, BLUE)]],
     shape=MSO_SHAPE.ROUNDED_RECTANGLE, anchor=MSO_ANCHOR.MIDDLE)
-rect(s, 0.8, y + 0.98, 8.8, 0.3, None, [[('cosim stall file: ', 8, True, GREY), ('"gmem_rd rd": "{ delay == 6; }"   "gmem_wr wr": "{ delay == 6; }"', 8, False, DARK, 'm')]])
+rect(s, 0.8, y + 0.98, 8.8, 0.3, None, [[('cosim stall file: ', 8, True, GREY), ('"read_port rd": "{ delay == 6; }"   "write_port wr": "{ delay == 6; }"', 8, False, DARK, 'm')]])
 p.save(f)
 print('slide 6: R-U and W-full-U-dw = 51.28 ns = 6 FPGA cycles')

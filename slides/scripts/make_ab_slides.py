@@ -191,17 +191,17 @@ def slide06():
             v = [d['ncf'][(m, a)] for d in bb]; top = max(top, max(v))
             ax.bar(x + (k - 1) * w, v, w, color=cols[a], label='α = %.1f' % a)
             for xi, vi in zip(x + (k - 1) * w, v):
-                ax.text(xi, vi + 0.03, '%.2f' % vi, ha='center', va='bottom', fontsize=5.8, rotation=90)
+                ax.text(xi, vi + 0.03, '%.2f' % vi, ha='center', va='bottom', fontsize=4.6)
         ax.axhline(1, color='#b43030', lw=1.6, ls='--', label='NCF = 1')
         ax.set_xticks(x)
-        ax.set_xticklabels(['%s\n%s\ns %.1f %%' % (short(d['name']), d['variant'], d['s'] * 100) for d in bb], fontsize=6.6)
-        ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold')
+        ax.set_xticklabels(['%s\n%s\ns %.1f %%' % (short(d['name']), d['variant'], d['s'] * 100) for d in bb], fontsize=8.6)
+        ax.set_title(MODE_SHORT[m], fontsize=13, weight='bold')
         ax.grid(axis='y', alpha=0.3)
     for ax in axs:
         ax.set_ylim(0, top * 1.18)
         ax.axhspan(0, 1, color='#eaf6ec', zorder=0); ax.axhspan(1, top * 1.18, color='#fbedec', zorder=0)
-    axs[0].set_ylabel('NCF (fixed work)', fontsize=9)
-    axs[0].legend(fontsize=7.5, loc='upper left', ncol=4, framealpha=0.95)
+    axs[0].set_ylabel('NCF (fixed work)', fontsize=11.7)
+    axs[0].legend(fontsize=9.8, loc='upper left', ncol=4, framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, 'ncf_one_benchmark.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '7', 'One Benchmark Scenario')
     text(s, 0.8, 0.9, 8.8, 0.55, [("One benchmark on the SoC: is it more sustainable than the CPU alone?", 14, True)])
@@ -219,7 +219,7 @@ def slide07():
     assert {b: d['variant'] for b, d in bb.items()} == {b: d['variant'] for b, d in AB.best(D, 'B').items()}
     a = np.linspace(0.05, 0.95, 400)
     lim = (1 - a) / a * A_cpu / A_die * 100
-    fig, ax = plt.subplots(figsize=(8.6, 4.3))
+    fig, ax = plt.subplots(figsize=(11.5, 4.3))
     ax.fill_between(a, 0, np.minimum(lim, 100), color='#eaf6ec'); ax.fill_between(a, np.minimum(lim, 100), 100, color='#fbedec')
     ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_FPGA')
     cols = plt.get_cmap('tab10').colors
@@ -229,17 +229,17 @@ def slide07():
         ax.plot([am], [s], 'o', color=cols[i], ms=7, zorder=5,
                 label='%s %s: s = %.1f %% (%s), up to α = %.2f' % (d['name'], d['variant'], s, d['s_res'], am))
     ax.set_xlim(0.05, 0.95); ax.set_ylim(0, 60)
-    ax.set_xlabel('α (weight of the embodied part)', fontsize=10); ax.set_ylabel('s_max (% of the FPGA chip)', fontsize=10)
-    ax.text(0.33, 52, 'not sustainable', color='#a33', fontsize=11, weight='bold')
-    ax.text(0.12, 3, 'sustainable', color='#1e7b34', fontsize=11, weight='bold')
-    ax.grid(alpha=0.3); ax.legend(fontsize=7, loc='upper right', framealpha=0.95)
+    ax.set_xlabel('α (weight of the embodied part)', fontsize=13); ax.set_ylabel('s_max (% of the FPGA chip)', fontsize=13)
+    ax.text(0.33, 52, 'not sustainable', color='#a33', fontsize=14.3, weight='bold')
+    ax.text(0.12, 3, 'sustainable', color='#1e7b34', fontsize=14.3, weight='bold')
+    ax.grid(alpha=0.3); ax.legend(fontsize=9.1, loc='upper left', bbox_to_anchor=(1.01, 1.0), framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, 'alpha_smax.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '8', 'One Benchmark: Largest eFPGA')
     text(s, 0.8, 0.88, 8.8, 0.4, [("How big may the eFPGA be, and how high may α go?  (embodied part only)", 14, True)])
     y = derivation(s, folder, [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
                                 r'$\alpha\left(1 + ' + FA + r'\right) < 1' + ARROW +
                                 r's \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{FPGA}}$')], y=1.35)
-    picture(s, png, 1.8, y + 0.02, 7.2)
+    picture(s, png, 0.8, y + 0.02, 8.8)
     p.save(f)
 
 
@@ -261,19 +261,19 @@ def slide09():
                 v = FC[(b, a)]; xx = xi + (k - 0.5) * w
                 if v is None:
                     ax.bar(xx, 100, w, color='none', edgecolor='#b43030', hatch='////', lw=0.8)
-                    ax.text(xx, 50, 'never', rotation=90, ha='center', va='center', fontsize=6.5, color='#b43030',
+                    ax.text(xx, 50, 'never', rotation=90, ha='center', va='center', fontsize=8.5, color='#b43030',
                             weight='bold', bbox=dict(fc='white', ec='none', pad=1))
                 else:
                     ax.bar(xx, v[0] * 100, w, color=c)
-                    ax.text(xx, v[0] * 100 + 1.5, '%.0f' % (v[0] * 100), ha='center', fontsize=6.2)
+                    ax.text(xx, v[0] * 100 + 1.5, '%.0f' % (v[0] * 100), ha='center', fontsize=8.1)
         ax.set_xticks(x)
-        ax.set_xticklabels(['%s\n%s' % (short(AB.NAME.get(b, b)), FC[(b, 0.2)][1] if FC[(b, 0.2)] else '') for b in order], fontsize=6.4)
-        ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold'); ax.set_ylim(0, 105); ax.grid(axis='y', alpha=0.3)
+        ax.set_xticklabels(['%s\n%s' % (short(AB.NAME.get(b, b)), FC[(b, 0.2)][1] if FC[(b, 0.2)] else '') for b in order], fontsize=8.3)
+        ax.set_title(MODE_SHORT[m], fontsize=13, weight='bold'); ax.set_ylim(0, 105); ax.grid(axis='y', alpha=0.3)
         print('slide 10', m, [(AB.NAME.get(b, b), FC[(b, a)] and (round(FC[(b, a)][0], 3), FC[(b, a)][1])) for a in (0.2, 0.5) for b in order])
-    axs[0].set_ylabel(r'$f_c$', fontsize=12)
+    axs[0].set_ylabel(r'$f_c$', fontsize=15.6)
     hs = [Patch(color='#9cc3f5', label='α = 0.2'), Patch(color='#1c4e9c', label='α = 0.5'),
           Patch(facecolor='none', edgecolor='#b43030', hatch='////', label='never (no share is enough)')]
-    fig.legend(handles=hs, fontsize=8, loc='upper center', ncol=3, frameon=False)
+    fig.legend(handles=hs, fontsize=10.4, loc='upper center', ncol=3, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.94)); png = os.path.join(SL, folder, 'fc_new.png'); fig.savefig(png); plt.close(fig)
     # owner 2026-12-01: formulas on their own slide (10), the chart on the next one (11)
     E1 = r'\alpha\left(1 + ' + FA + r'\right) + (1-\alpha)\,\dfrac{f\,E_{SoC} + (1-f)\,E_{CPU}}{E_{CPU}} \;<\; 1'
@@ -315,19 +315,19 @@ def slide_sets(scen, folder, num, side, title, sub, rows=None, xlabel='k = numbe
             ax.plot(list(K), yo, 's--', color=c, lw=1.3, ms=4, label='α = %.1f: each benchmark its own best design' % a)
             ax.plot(list(K), yj, 'o-', color=c, lw=2.1, ms=4.5, label='α = %.1f: designs chosen together' % a)
             for kk, yy in zip(K, yj):
-                ax.annotate('%.2f' % yy, (kk, yy), xytext=(0, -10), textcoords='offset points', ha='center', fontsize=5.8,
+                ax.annotate('%.2f' % yy, (kk, yy), xytext=(0, -10), textcoords='offset points', ha='center', fontsize=8,
                             color='#1f2937', weight='bold')
         for a in AB.ALPHAS:
             for pol in ('own', 'min_ncf'):
                 tab[(m, a, pol)] = max((int(r['k']) for r in R if r['policy'] == pol and float(r['alpha']) == a
                                         and float(r['NCF_fw']) < 1), default=0)
         ax.axhline(1, color='#b43030', ls='--', lw=1.4, label='NCF = 1')
-        ax.set_xticks(list(K)); ax.set_xlabel(xlabel, fontsize=8.5)
-        ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold'); ax.grid(alpha=0.3)
+        ax.set_xticks(list(K)); ax.set_xlabel(xlabel, fontsize=11.1)
+        ax.set_title(MODE_SHORT[m], fontsize=13, weight='bold'); ax.grid(alpha=0.3)
     for ax in axs:
         ax.set_ylim(0, top * 1.1); ax.set_xlim(0.6, len(B) + 0.4)
         ax.axhspan(0, 1, color='#eaf6ec', zorder=0); ax.axhspan(1, top * 1.1, color='#fbedec', zorder=0)
-    axs[0].set_ylabel('NCF of the set', fontsize=8.5); axs[0].legend(fontsize=6.3, loc='upper left')
+    axs[0].set_ylabel('NCF of the set', fontsize=11.1); axs[0].legend(fontsize=8.2, loc='upper left')
     fig.tight_layout(); png = os.path.join(SL, folder, '%s_new.png' % scen); fig.savefig(png); plt.close(fig)
     if rows:     # owner 2026-12-01: formulas on their own slide before the chart slide
         ffolder, fnum = rows[2], rows[3]
@@ -434,7 +434,7 @@ def slides_smax():
                                            'Co-resident: how many benchmarks can share the FPGA?'),
                                           ('rp', '35_reprogram_smax', '20', 'Reprogramming: Largest eFPGA',
                                            'Reprogrammed: how many benchmarks can take turns on the FPGA?')):
-        fig, ax = plt.subplots(figsize=(8.6, 4.2))
+        fig, ax = plt.subplots(figsize=(11.5, 4.2))
         ax.fill_between(a, 0, np.minimum(lim, 200), color='#eaf6ec'); ax.fill_between(a, np.minimum(lim, 200), 200, color='#fbedec')
         ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_FPGA')
         top = max(res[k][key] for k in res) * 100 * 1.12
@@ -446,10 +446,10 @@ def slides_smax():
         if top > 100:
             ax.axhline(100, color='#555', lw=1.2, ls=':')
         ax.set_xlim(0.05, 0.95); ax.set_ylim(0, max(top, 30))
-        ax.set_xlabel('α (weight of the embodied part)', fontsize=9.5); ax.set_ylabel('smallest s_set (% of the FPGA chip)', fontsize=9.5)
-        ax.text(0.72, max(top, 30) * 0.4, 'not sustainable', color='#a33', fontsize=10, weight='bold')
-        ax.text(0.07, max(top, 30) * 0.03, 'sustainable', color='#1e7b34', fontsize=10, weight='bold')
-        ax.grid(alpha=0.3); ax.legend(fontsize=6.6, loc='upper right', framealpha=0.95)
+        ax.set_xlabel('α (weight of the embodied part)', fontsize=12.3); ax.set_ylabel('smallest s_set (% of the FPGA chip)', fontsize=12.3)
+        ax.text(0.72, max(top, 30) * 0.4, 'not sustainable', color='#a33', fontsize=13, weight='bold')
+        ax.text(0.07, max(top, 30) * 0.03, 'sustainable', color='#1e7b34', fontsize=13, weight='bold')
+        ax.grid(alpha=0.3); ax.legend(fontsize=8.6, loc='upper left', bbox_to_anchor=(1.01, 1.0), framealpha=0.95)
         fig.tight_layout(); png = os.path.join(SL, folder, 'smax_%s.png' % key); fig.savefig(png); plt.close(fig)
         f, p, s = fresh(folder, num, side)
         text(s, 0.8, 0.88, 8.8, 0.4, [(title, 14, True)])
@@ -463,7 +463,7 @@ def slides_smax():
             y = derivation(s, folder, [(r'$s_{set} \;=$', sdef), (r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
                                         r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) < 1' + ARROW +
                                         r's_{set} \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{FPGA}}$')], y=1.35)
-        w = min(7.6, (5.25 - y - 0.02) * 8.6 / 4.2)   # chart aspect 8.6 : 4.2, bottom at the logo line
+        w = min(8.8, (5.15 - y - 0.02) * 11.5 / 4.2)   # chart aspect 11.5 : 4.2 (legend beside the plot), bottom at the logo line
         picture(s, png, 5.2 - w / 2, y + 0.02, w)
         p.save(f)
 
@@ -489,18 +489,18 @@ def slide_set_bars(scen, folder, num, side, title, sub):
             v = [float(r['NCF_fw']) for r in best]; top = max(top, max(v))
             ax.bar(x + (j - 1) * w, v, w, color=cols[a], label='α = %.1f' % a)
             for xi, vi in zip(x + (j - 1) * w, v):
-                ax.text(xi, vi + 0.05, '%.2f' % vi, ha='center', va='bottom', fontsize=5.4, rotation=90)
+                ax.text(xi, vi + 0.05, '%.2f' % vi, ha='center', va='bottom', fontsize=4.6)
             if a == 0.5:
                 lab[m] = [[ABBR.get(b, b) for b in r['subset'].split()] for r in best]
         ax.axhline(1, color='#b43030', lw=1.6, ls='--', label='NCF = 1')
-        ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold'); ax.grid(axis='y', alpha=0.3)
+        ax.set_title(MODE_SHORT[m], fontsize=13, weight='bold'); ax.grid(axis='y', alpha=0.3)
         ax.set_xticks(x)
-        ax.set_xticklabels(['k=%d\n%s' % (k, '\n'.join(l) if k <= 4 else '') for k, l in zip(K, lab[m])], fontsize=6.3)
+        ax.set_xticklabels(['k=%d\n%s' % (k, '\n'.join(l) if k <= 4 else '') for k, l in zip(K, lab[m])], fontsize=8.2)
     for ax in axs:
         ax.set_ylim(0, top * 1.15)
         ax.axhspan(0, 1, color='#eaf6ec', zorder=0); ax.axhspan(1, top * 1.15, color='#fbedec', zorder=0)
-    axs[0].set_ylabel('NCF of the set', fontsize=9)
-    axs[0].legend(fontsize=7.5, loc='upper left', ncol=4, framealpha=0.95)
+    axs[0].set_ylabel('NCF of the set', fontsize=11.7)
+    axs[0].legend(fontsize=9.8, loc='upper left', ncol=4, framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, '%s_ncf_bars.png' % scen); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, num, side)
     text(s, 0.8, 0.9, 8.8, 0.62, [(title, 14, True)] + [(l, 7.2, False) for l in sub])

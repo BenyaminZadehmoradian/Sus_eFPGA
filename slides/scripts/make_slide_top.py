@@ -19,7 +19,7 @@ for b in sorted(os.listdir(W_)):                       # every wrapper: copy loo
         assert '#pragma HLS PIPELINE II=1' in code and 'max_read_burst_length=2' in code and 'num_read_outstanding=NUM_OUTSTANDING' in code, b
 C2 = dict(align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
 f, p, s = MS.fresh('11_top_module', '7', 'Top module')
-rect(s, 0.8, 0.88, 8.8, 0.35, None, [[('<benchmark>_top  ·  ', 12.5, True, DARK), ('read all  →  compute  →  write all', 12.5, True, BLUE)]])
+rect(s, 0.8, 0.88, 8.8, 0.35, None, [[('accel_top  ·  ', 12.5, True, DARK), ('read all  →  compute  →  write all', 12.5, True, BLUE)]])
 x0, W = 2.45, 7.05
 rows = [('CPU', [(0.0, 0.07, GR, ['start'])]), ('FPGA read port', [(0.07, 0.27, BLUE, ['read every input array once', 'PIPELINE II=1', 'burst 2 · outstanding 16'])]),
         ('FPGA compute', [(0.34, 0.40, ORA, ['kernel()  on on-chip RAM'])]), ('FPGA write port', [(0.74, 0.19, BLUE, ['write the output', 'PIPELINE II=1', 'burst 2 · outstanding 16'])])]

@@ -76,8 +76,8 @@ png = os.path.join(MS.SL, FOLDER, 'example_aes.png'); fig.savefig(png); plt.clos
 
 # ---- slide
 f, p, s = MS.fresh(FOLDER, '3', 'SoC A and SoC B')
-MS.text(s, 0.8, 0.95, 8.8, 0.6, [('A: CPU stays on and waits', 13, True),
-                                   ('B: CPU is switched off (power-gated).', 13, True)])
+MS.text(s, 0.8, 0.88, 8.8, 0.6, [('Two ways to count the SoC: what does the CPU do while the FPGA runs?', 14, True),
+                                   ('A: the CPU stays on and waits      B: the CPU is switched off (power-gated)', 11, False)])
 # table: one row per part (same rows as the chart), what is counted + its energy (µJ)
 ac, ef, ld = float(imp['E_accel_dyn_uJ']), float(imp['E_efpga_static_uJ']) + leak, float(imp['E_L2_DRAM_dyn_uJ'])
 rows = [
