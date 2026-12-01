@@ -333,7 +333,14 @@ def slide_sets(scen, folder, num, side, title, sub, rows=None, xlabel='k = numbe
         ffolder, fnum = rows[2], rows[3]
         f, p, s = fresh(ffolder, fnum, side)
         text(s, 0.8, 0.88, 8.8, 0.4, [(title, 14, True)])
-        derivation(s, ffolder, rows[0] + rows[1], y=1.45, xr=2.3, scale=0.85, gap=0.1)
+        # owner 2026-12-01: version A, a short label in front of every line
+        yy = 1.4
+        for i, (r, lab) in enumerate(zip(rows[0] + rows[1], ('FPGA share', 'One run', 'SoC energy', 'CPU energy', 'Result'))):
+            y2 = derivation(s, ffolder, [r], y=yy, xr=3.15, scale=0.72, gap=0.1, tag='r%d' % i, clear=(i == 0))
+            text(s, 0.95, yy + min(y2 - yy, 0.42) / 2 - 0.14, 1.6, 0.25, [(lab, 10, True)])
+            for run in s.shapes[-1].text_frame.paragraphs[0].runs:
+                run.font.color.rgb = RGBColor(0x5B, 0x64, 0x72)
+            yy = y2 + 0.1
         p.save(f)
     f, p, s = fresh(folder, num, side)
     text(s, 0.8, 0.88, 8.8, 0.4, [(title, 14, True)])
