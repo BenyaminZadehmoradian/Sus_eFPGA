@@ -333,7 +333,7 @@ def slide_sets(scen, folder, num, side, title, sub, rows=None, xlabel='k = numbe
     data = [['α', 'A\nown', 'A\njoint', 'B\nown', 'B\njoint']]
     for a in AB.ALPHAS:
         data.append(['%.1f' % a] + [str(tab[(m, a, pol)]) for m in AB.MODES for pol in ('own', 'min_ncf')])
-    t = table(s, 7.65, ty, 2.0, 1.4, data, 'Most benchmarks kept with NCF < 1')
+    t = table(s, 7.65, ty, 2.0, 1.4, data, '' if rows else 'Most benchmarks kept with NCF < 1')
     t.columns[0].width = I(0.4)
     for j in range(1, 5):
         t.columns[j].width = I(0.4)
@@ -408,9 +408,9 @@ def slides_smax():
         ax.grid(alpha=0.3); ax.legend(fontsize=6.6, loc='upper right', framealpha=0.95)
         fig.tight_layout(); png = os.path.join(SL, folder, 'smax_%s.png' % key); fig.savefig(png); plt.close(fig)
         f, p, s = fresh(folder, num, side)
-        text(s, 0.8, 0.9, 8.8, 0.5, [(title, 14, True),
+        text(s, 0.8, 0.9, 8.8, 0.5, [(title, 14, True)] + ([] if key == 'co' else [
                                      ("smallest FPGA share of any set of k benchmarks (designs faster than the CPU)   ·   "
-                                      "embodied part only: same for A and B", 7.5, False)])
+                                      "embodied part only: same for A and B", 7.5, False)]))
         picture(s, png, 1.7, 1.6, 7.6)
         p.save(f)
 
@@ -477,9 +477,7 @@ if __name__ == '__main__':
                ["s_set = max s_b   (the FPGA must hold the largest design)   ·   reprogramming cost = 0   ·   "
                 "E_SoC = Σ (E_work,b + s_set · P_static · T_b)", ACCT + "   ·   all 511 sets searched"])
     slide_set_bars('coresident', '12_coresident_ncf', '12', 'Co-Resident: NCF per Set Size',
-                   'Co-resident: the most sustainable set of each size',
-                   ["as slide 7, one group per number of benchmarks k: lowest NCF of all sets of k (designs chosen together), "
-                    "under k ≤ 4: the set with the lowest NCF at α = 0.5", ACCT])
+                   'Co-resident: the most sustainable set of each size', [])
     slide_set_bars('reprogram', '16_reprogram_ncf', '16', 'Reprogramming: NCF per Set Size',
                    'Reprogrammed: the most sustainable set of each size',
                    ["as slide 7, one group per number of benchmarks k: lowest NCF of all sets of k (designs chosen together), "
