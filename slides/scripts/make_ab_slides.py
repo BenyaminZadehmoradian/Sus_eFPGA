@@ -375,11 +375,39 @@ def min_co(X, PC):
     return best
 
 
+def exact_co(k, PC):
+    """Exact smallest co-resident s_set over all sets of k benchmarks and all design choices (branch and bound;
+    the bound adds the k - c smallest (u - i) per resource of the benchmarks still free and the smallest interface)."""
+    V = {b: [tuple(d['u'][r] - d['i'][r] for r in AB.RES) + tuple(d['i'][r] for r in AB.RES) for d in PC[b]] for b in B}
+    mu = {b: [min(v[j] for v in V[b]) for j in range(4)] for b in B}
+    mi = {b: [min(v[4 + j] for v in V[b]) for j in range(4)] for b in B}
+    best = [min(min_co(X, PC)[0] for X in itertools.combinations(B, k)) + 1e-9]   # start bound: local search
+
+    def lb(i, c, S, I):
+        need, rest = k - c, B[i:]
+        if need == 0:
+            return max(S[j] + I[j] for j in range(4))
+        if len(rest) < need:
+            return 9e9
+        return max(S[j] + sum(sorted(mu[b][j] for b in rest)[:need]) + max(I[j], min(mi[b][j] for b in rest)) for j in range(4))
+
+    def dfs(i, c, S, I):
+        if lb(i, c, S, I) >= best[0]:
+            return
+        if c == k:
+            best[0] = max(S[j] + I[j] for j in range(4)); return
+        for v in V[B[i]]:
+            dfs(i + 1, c + 1, [S[j] + v[j] for j in range(4)], [max(I[j], v[4 + j]) for j in range(4)])
+        dfs(i + 1, c, S, I)
+    dfs(0, 0, [0.0] * 4, [0.0] * 4)
+    return best[0]
+
+
 def slides_smax():
     PC = {b: pareto(cands[b]) for b in B}
     res = {}
     for k in range(1, len(B) + 1):
-        co = min((min_co(X, PC) + (X,) for X in itertools.combinations(B, k)), key=lambda z: z[0])
+        co = (exact_co(k, PC),)
         rp = min(((max(min(d['s'] for d in cands[b]) for b in X), X) for X in itertools.combinations(B, k)), key=lambda z: z[0])
         res[k] = dict(co=co[0], rp=rp[0])
         print('s_set k=%d co %.2f %% rp %.2f %%' % (k, co[0] * 100, rp[0] * 100))
@@ -409,7 +437,9 @@ def slides_smax():
         fig.tight_layout(); png = os.path.join(SL, folder, 'smax_%s.png' % key); fig.savefig(png); plt.close(fig)
         f, p, s = fresh(folder, num, side)
         text(s, 0.8, 0.88, 8.8, 0.4, [(title, 14, True)])
-        y = derivation(s, folder, [(r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
+        sdef = (r'$\max_{\mathrm{LUT,\,FF,\,BRAM,\,DSP}} \left[\;\mathrm{Resources\ of\ All\ Designs} \;+\; \mathrm{One\ Interface}\;\right]$'
+                if key == 'co' else r'$\max_{b\,\in\,\mathrm{Set}}\; s_b \quad \mathrm{(the\ FPGA\ Must\ Hold\ the\ Largest\ Design)}$')
+        y = derivation(s, folder, [(r'$s_{set} \;=$', sdef), (r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
                                     r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) < 1' + ARROW +
                                     r's_{set} \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{FPGA}}$')], y=1.35)
         w = min(7.6, (5.25 - y - 0.02) * 8.6 / 4.2)   # chart aspect 8.6 : 4.2, bottom at the logo line
