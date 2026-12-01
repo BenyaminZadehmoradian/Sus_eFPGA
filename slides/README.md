@@ -38,17 +38,17 @@ One slide per folder, in presentation order. Each folder has:
 | 29 | `29_reprogram_ncf` | Reprogramming: NCF per Set Size |
 | 30 | `30_reprogram_smax` | Reprogramming: Largest eFPGA (smallest s_set per k) |
 | 31 | `31_reprogram_ratio` | Reprogramming: Run Ratio (aes V3301 + gemm_blocked V3201, A and B) |
-| 32 | `32_git_repository` | GIT Repository (link + what is in each folder) |
+| 32 | `32_git_repository` | GIT Repository (link + proposed folder structure, incl. 6_paper) |
 
 Data (2026-12-01, rebuilt, 199 designs): the current tables of this repository (worst case R-U__W-full-U-dw, CPU control path
 counted). Slides 14, 17, 21, 23, 24, 26, 28, 29 and 31 show the two ways to count the SoC energy side by side
 (`../soc/sustainability/accounting_modes.md`): DRAM dynamic and static counted on both sides; **A** adds the CPU's static
 power (without DRAM) while the FPGA runs, **B** does not (CPU power-gated). Slide 13 explains A and B. Slides 18, 25 and 30 use
 the embodied part only, the same for A and B. Slide 16 lists the design with the lowest NCF (same in A and B) of each benchmark.
-Slides 26 and 31 use the k = 2 pair with the smallest FPGA of each scenario (same pair in A and B). Slides 2-4 and 32 come
+Slides 26 and 31 use the k = 2 pair with the smallest FPGA of each scenario (same pair in A and B). Slides 2-4 come
 from the owner's earlier deck (`scripts/background_src.pptx`) with every number updated to this repository.
 
-Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 2-4, 32), `make_slide_pragmas.py` (slide 9), `make_slide_bench_changes.py` (slide 10), `make_slide_output_check.py` (slide 11), `make_slide_top_code.py` (slide 8), `make_slide_latency.py` (slide 6), `make_slide_top.py` (slide 7), `make_slide_area.py` (slide 12), `make_slide_acct.py` (slide 13),
+Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 2-4), `make_slide_git.py` (slide 32), `make_slide_pragmas.py` (slide 9), `make_slide_bench_changes.py` (slide 10), `make_slide_output_check.py` (slide 11), `make_slide_top_code.py` (slide 8), `make_slide_latency.py` (slide 6), `make_slide_top.py` (slide 7), `make_slide_area.py` (slide 12), `make_slide_acct.py` (slide 13),
 `make_slide03.py` (slide 14), `make_slide05.py` (slide 16), `make_slide09.py` (slide 19), `make_ab_slides.py` (slides 17, 18,
 20-25, 27-30; data helper `ab_data.py`, template frame `frame.pptx`), `make_ratio_slides.py` (slides 26, 31), then
 `renumber.py` (slide number = folder number) and `merge_slides.py . all_slides.pptx`.
