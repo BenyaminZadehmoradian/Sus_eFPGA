@@ -1,4 +1,4 @@
-"""Slide 10: how we know the output of every design is right (owner 2026-12-01).
+"""Slide 11: how we know the output of every design is right (owner 2026-12-01).
 Numbers: DSE tables soc/fpga_designs/dse/*_dse.csv (chk_F_function = C simulation + C/RTL cosim against the golden output,
 out_axi_check = output rebuilt from the AXI write channel); soc/sustainability/implementation_results.csv (status_acp =
 SoC simulation with the output read back from memory, netlist_output_vs_RTL = routed netlist run). Extra data sets and the
@@ -30,7 +30,7 @@ STEPS = [('1  C simulation', 'wrapper + unchanged kernel', 'output = golden'),
 WHERE = ['every design of the DSE (%s); a design that fails is dropped' % format(len(dse), ','),
          'every implemented design (%d)' % n_imp, 'every design with power (%d)' % len(pw)]
 
-f, p, s = MS.fresh('10_output_check', '10', 'Output check')
+f, p, s = MS.fresh('11_output_check', '11', 'Output check')
 MS.text(s, 0.8, 0.85, 8.8, 0.3, [('How we know the output is right: golden = output of the unchanged MachSuite kernel on the same data', 11, True)])
 x = 0.8
 for i, (a, b, c) in enumerate(STEPS):
@@ -50,4 +50,4 @@ for a, L in EXTRA:
          shape=MSO_SHAPE.ROUNDED_RECTANGLE, anchor=MSO_ANCHOR.MIDDLE)
     x += 2.97
 p.save(f)
-print('slide 10: DSE %d designs (F FAIL %d), implemented %d, with power %d' % (len(dse), F['FAIL'], n_imp, len(pw)))
+print('slide 11: DSE %d designs (F FAIL %d), implemented %d, with power %d' % (len(dse), F['FAIL'], n_imp, len(pw)))

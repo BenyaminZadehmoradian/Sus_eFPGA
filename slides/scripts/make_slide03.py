@@ -18,7 +18,7 @@ import ab_data as AB  # noqa: E402
 
 SUS = AB.SUS
 B_, V_ = 'aes', 'V3301'
-f = SUS + '/slides/13_comparing_scenario/slide.pptx'
+f = SUS + '/slides/14_comparing_scenario/slide.pptx'
 p = Presentation(f); s = p.slides[0]
 BLUE = RGBColor(0x4A, 0x86, 0xE8); GREY = RGBColor(0x5F, 0x67, 0x73); LGREY = RGBColor(0xB8, 0xC0, 0xCC)
 DARK = RGBColor(31, 41, 55); WHITE = RGBColor(255, 255, 255); GREEN = RGBColor(0x1E, 0x8E, 0x3E)
