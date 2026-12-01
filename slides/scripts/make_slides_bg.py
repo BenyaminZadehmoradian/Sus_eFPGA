@@ -21,7 +21,7 @@ SRC = os.path.join(HERE, 'background_src.pptx')
 DARK, GREY, BLUE = RGBColor(0x1F, 0x29, 0x37), RGBColor(0x5B, 0x64, 0x72), RGBColor(0x4A, 0x86, 0xE8)
 
 PLAN = [(0, '02_background_carbon'), (1, '03_background_ncf'), (2, '04_project'),
-        (4, '07_top_module'), (6, '08_top_code'), (5, '09_benchmark_gemm'), (7, '29_git_repository')]
+        (4, '07_top_module'), (6, '08_top_code'), (5, '09_benchmark_gemm'), (7, '30_git_repository')]
 
 
 def single(idx, folder):
@@ -212,7 +212,7 @@ set_lines(shp(s, 190), [x for a, b in PR for x in ([(a, 7, True, DARK)], [('   â
 p.save(f)
 
 # ------------------------------------------------------------------ 29: git repository
-p, s, f = single(7, '29_git_repository')
+p, s, f = single(7, '30_git_repository')
 URL = 'https://github.com/BenyaminZadehmoradian/Sus_eFPGA'
 tb = s.shapes.add_textbox(I(0.9), I(1.0), I(8.5), I(3.8)); tb.text_frame.word_wrap = True
 ROWS = [('benchmarks/', 'the 9 MachSuite kernels (unchanged) and their full-range input data'),

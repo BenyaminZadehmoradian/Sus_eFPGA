@@ -9,7 +9,7 @@ from lxml import etree
 
 import os
 SUS = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-f = SUS + '/slides/13_benchmarks/slide.pptx'; p = Presentation(f); s = p.slides[0]
+f = SUS + '/slides/14_benchmarks/slide.pptx'; p = Presentation(f); s = p.slides[0]
 DARK = RGBColor(31, 41, 55); WHITE = RGBColor(255, 255, 255); GREY = RGBColor(0x6B, 0x72, 0x80)
 GREEN = RGBColor(0x1E, 0x8E, 0x3E); LGREEN = RGBColor(0xE3, 0xF4, 0xE8)
 RED = RGBColor(0xB4, 0x30, 0x30); LRED = RGBColor(0xFB, 0xE6, 0xE6)

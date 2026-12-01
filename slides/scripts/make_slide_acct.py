@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ab_data as AB  # noqa: E402
 import make_ab_slides as MS  # noqa: E402
 
-FOLDER, B, V = '10_soc_accounting', 'aes', 'V3301'
+FOLDER, B, V = '11_soc_accounting', 'aes', 'V3301'
 os.makedirs(os.path.join(MS.SL, FOLDER), exist_ok=True)
 r = next(x for x in csv.DictReader(open(AB.SD + '/single_design_ncf.csv'))
          if x['benchmark'] == B and x['variant'] == V and abs(float(x['alpha']) - 0.5) < 1e-9)
