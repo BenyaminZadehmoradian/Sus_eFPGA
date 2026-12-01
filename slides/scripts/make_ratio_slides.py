@@ -95,7 +95,7 @@ def build(scen, folder, num, side, title):
         print(scen, m, '%s %s + %s %s' % (n1, ds[i1]['variant'], n2, ds[i2]['variant']),
               'e1 %.4f ec1 %.4f e2 %.4f ec2 %.4f' % (e1, c1, e2, c2), 'window [%.4f, %.4f] a0 %.3f boundary %.2f' % (amin, amax, a0, r0))
     fig.suptitle('%s pair %s (s_set %.2f %%): how many runs of one benchmark per run of the other?   '
-                 'NCF = α(1 + s_set A_die/A_cpu) + (1 − α)(n₁e₁ + n₂e₂)/(n₁ec₁ + n₂ec₂)'
+                 'NCF = α(1 + s_set A_FPGA/A_cpu) + (1 − α)(n₁e₁ + n₂e₂)/(n₁ec₁ + n₂ec₂)'
                  % ('Co-resident' if scen == 'coresident' else 'Reprogrammed', ' + '.join('%s %s' % (d['name'], d['variant']) for d in ds), s * 100),
                  fontsize=12)
     fig.tight_layout(rect=(0, 0, 1, 0.96))

@@ -148,7 +148,7 @@ def slide07():
     lim = (1 - a) / a * A_cpu / A_die * 100
     fig, ax = plt.subplots(figsize=(8.6, 4.3))
     ax.fill_between(a, 0, np.minimum(lim, 100), color='#d8f0dc'); ax.fill_between(a, np.minimum(lim, 100), 100, color='#f6d8d6')
-    ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_die')
+    ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_FPGA')
     cols = plt.get_cmap('tab10').colors
     for i, d in enumerate(sorted(bb.values(), key=lambda d: d['s'])):
         s = d['s'] * 100; am = A_cpu / (A_cpu + d['s'] * A_die)
@@ -164,8 +164,8 @@ def slide07():
     f, p, s = fresh(folder, '8', 'One Benchmark: Largest eFPGA')
     text(s, 0.8, 0.88, 8.8, 0.4, [("How big may the eFPGA be, and how high may α go?  (embodied part only)", 14, True)])
     ff = plt.figure(figsize=(8, 1.2))
-    ff.text(0.0, 0.5, r'$\mathrm{NCF} < 1 \quad\Longrightarrow\quad \alpha\left(1 + s\,\dfrac{A_{die}}{A_{cpu}}\right) < 1 \quad\Longrightarrow\quad '
-                      r's \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{die}}$', fontsize=15, va='center')
+    ff.text(0.0, 0.5, r'$\mathrm{NCF} < 1 \quad\Longrightarrow\quad \alpha\left(1 + s\,\dfrac{A_{FPGA}}{A_{cpu}}\right) < 1 \quad\Longrightarrow\quad '
+                      r's \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{FPGA}}$', fontsize=15, va='center')
     fpng = os.path.join(SL, folder, 'formula.png')
     ff.savefig(fpng, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
     picture(s, fpng, 0.9, 1.3, 4.7)
@@ -207,7 +207,7 @@ def slide09():
     fig.tight_layout(rect=(0, 0, 1, 0.94)); png = os.path.join(SL, folder, 'fc_new.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '10', 'Intermittent Scenario')
     text(s, 0.8, 0.9, 8.8, 0.62, [("The FPGA runs only part of the work: how large must that part be?", 14, True),
-                                  ("f_c = (α A_n + (1 − α) L_n) / ((1 − α)(1 + L_n − E_n)),   A_n = s A_die / A_cpu,   E_n = E_SoC / E_CPU,   "
+                                  ("f_c = (α A_n + (1 − α) L_n) / ((1 − α)(1 + L_n − E_n)),   A_n = s A_FPGA / A_cpu,   E_n = E_SoC / E_CPU,   "
                                    "L_n = leakage of the idle eFPGA while the CPU runs / E_CPU", 7.5, False),
                                   (ACCT + "  ·  lowest f_c of each benchmark", 7.5, False)])
     picture(s, png, 0.75, 1.62, 8.85)
@@ -306,7 +306,7 @@ def slides_smax():
                                            'Reprogrammed: how many benchmarks can take turns on the FPGA?')):
         fig, ax = plt.subplots(figsize=(8.6, 4.2))
         ax.fill_between(a, 0, np.minimum(lim, 200), color='#d8f0dc'); ax.fill_between(a, np.minimum(lim, 200), 200, color='#f6d8d6')
-        ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_die')
+        ax.plot(a, lim, color='black', lw=2.2, label='limit: s_max = (1 − α)/α × A_cpu / A_FPGA')
         top = max(res[k][key] for k in res) * 100 * 1.12
         for k in res:
             s = res[k][key] * 100; am = A_cpu / (A_cpu + s / 100 * A_die); c = cmap((k - 1) / 8)
