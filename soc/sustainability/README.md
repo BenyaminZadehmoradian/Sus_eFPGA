@@ -7,6 +7,13 @@
 > are unchanged. The resource-check columns of implementation_results.csv now come from the current runs of every design
 > (earlier some rows had hls_BRAM18 = 0 because the older run had no csynth report).
 >
+> **2026-12-01: interface.** HLS writes the same m_axi + AXI-Lite interface for every design; in the routed design Vivado
+> removes the parts the kernel drives with constants, so the routed interface is 1372-1602 LUT / 2252-2672 FF
+> (multi_workload/data/interface_measured.csv, now measured for all 199 designs; before, 133 designs used the median). Every
+> table counts the interface as Vivado built it. Locking it so that it is the same for every design (keep_hierarchy +
+> dont_touch, study k98 of the eFPGA-CPU repository) raises the NCF of the best designs by 0 to 0.75 % (aes about 3 %) and
+> changes no benchmark's best design.
+>
 > **2026-11-30, two changes.** (1) Every design was implemented again with the worst case R-U__W-full-U-dw (the FPGA
 > writes the result straight to DRAM, no older copy of it in the CPU cache) and with the CPU's control path: the SoC
 > time now runs from the CPU's first register write to the moment the CPU knows the result is ready (aes V3301: 2.393 us,
