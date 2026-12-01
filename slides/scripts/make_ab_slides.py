@@ -162,10 +162,14 @@ def slide07():
     ax.grid(alpha=0.3); ax.legend(fontsize=7, loc='upper right', framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, 'alpha_smax.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '8', 'One Benchmark: Largest eFPGA')
-    text(s, 0.8, 0.88, 8.8, 0.7, [("How big may the eFPGA be, and how high may α go?  (embodied part only)", 14, True),
-                                  ("NCF < 1   ⇒   α · (1 + s · A_die / A_cpu) < 1   ⇒   s  <  (1 − α) / α  ·  A_cpu / A_die",
-                                   11, True)])
-    picture(s, png, 1.8, 1.68, 7.3)
+    text(s, 0.8, 0.88, 8.8, 0.4, [("How big may the eFPGA be, and how high may α go?  (embodied part only)", 14, True)])
+    ff = plt.figure(figsize=(6, 1.2))
+    ff.text(0.0, 0.5, r'$\alpha\left(1 + s\,\dfrac{A_{die}}{A_{cpu}}\right) < 1 \quad\Longrightarrow\quad '
+                      r's \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{die}}$', fontsize=15, va='center')
+    fpng = os.path.join(SL, folder, 'formula.png')
+    ff.savefig(fpng, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
+    picture(s, fpng, 0.9, 1.3, 3.6)
+    picture(s, png, 1.8, 1.75, 7.2)
     p.save(f)
 
 
