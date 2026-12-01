@@ -77,35 +77,74 @@ png = os.path.join(MS.SL, FOLDER, 'example_aes.png'); fig.savefig(png); plt.clos
 f, p, s = MS.fresh(FOLDER, '3', 'SoC A and SoC B')
 MS.text(s, 0.8, 0.95, 8.8, 0.6, [('A: CPU stays on and waits', 13, True),
                                    ('B: CPU is switched off (power-gated).', 13, True)])
-data = [['what is counted', 'CPU\nalone', 'SoC\nA', 'SoC\nB'],
-        ['CPU runs the kernel (all McPAT parts incl. L2, DRAM; dyn + static)', '✓', '–', '–'],
-        ['accelerator dynamic (routed design, one SAIF)', '–', '✓', '✓'],
-        ['eFPGA static = s × chip static', '–', '✓', '✓'],
-        ['DRAM reads / writes of the accelerator (dynamic)', '–', '✓', '✓'],
-        ['CPU reads the result once', '✓', '✓', '✓'],
-        ['DRAM static while the FPGA runs', 'in row 1', '✓', '✓'],
-        ['CPU static (core + caches, %.2f W) while the FPGA runs' % Pc, 'in row 1', '✓', '✗']]
-t = MS.table(s, 0.8, 1.95, 4.75, 2.45, data, '')
-for ri in range(len(data)):
-    t.rows[ri].height = I(0.4 if ri == 0 else 0.29)
-for ci, w in enumerate((3.25, 0.55, 0.475, 0.475)):
-    t.columns[ci].width = I(w)
-GREEN, RED = RGBColor(0x2E, 0x7D, 0x32), RGBColor(0xC6, 0x28, 0x28)
-for ri in range(1, len(data)):
-    c0 = t.cell(ri, 0).text_frame.paragraphs[0]
-    c0.alignment = 1  # left
-    for run in c0.runs:
-        run.font.size = Pt(8); run.font.bold = False
-    for ci in range(1, 4):
-        for run in t.cell(ri, ci).text_frame.paragraphs[0].runs:
-            run.font.size = Pt(7 if run.text == 'in row 1' else 12); run.font.bold = run.text in '✓✗'
-            if run.text == '✓':
-                run.font.color.rgb = GREEN
-            elif run.text == '✗':
-                run.font.color.rgb = RED
-    if ri == len(data) - 1:
-        for ci in range(4):
-            t.cell(ri, ci).fill.solid(); t.cell(ri, ci).fill.fore_color.rgb = RGBColor(0xFD, 0xEB, 0xD0)
+# table: one row per part (same rows as the chart), what is counted + its energy (µJ)
+ac, ef, ld = float(imp['E_accel_dyn_uJ']), float(imp['E_efpga_static_uJ']) + leak, float(imp['E_L2_DRAM_dyn_uJ'])
+rows = [
+    ('eFPGA dyn', ('–', None), ('accelerator', ac), ('accelerator', ac)),
+    ('eFPGA static', ('–', None), ('s × chip static', ef), ('s × chip static', ef)),
+    ('CPU dyn', ('kernel + read result', k['cd'] + c['cd']), ('read result', rd['cd']), ('read result', rd['cd'])),
+    ('CPU static\n(core + caches)', ('kernel + read result', k['cs'] + c['cs']),
+     ('while FPGA runs (%.3f)\n+ read result (%.3f)' % (Ecs, rd['cs']), Ecs + rd['cs']),
+     ('off while FPGA runs (0)\n+ read result (%.3f)' % rd['cs'], rd['cs'])),
+    ('DRAM dyn', ('kernel + read result', k['dd'] + c['dd']),
+     ('FPGA reads / writes (%.3f)\n+ read result (%.3f)' % (ld, rd['dd']), ld + rd['dd']),
+     ('FPGA reads / writes (%.3f)\n+ read result (%.3f)' % (ld, rd['dd']), ld + rd['dd'])),
+    ('DRAM static', ('kernel + read result', k['ds'] + c['ds']),
+     ('while FPGA runs (%.3f)\n+ read result (%.3f)' % (Ed, rd['ds']), Ed + rd['ds']),
+     ('while FPGA runs (%.3f)\n+ read result (%.3f)' % (Ed, rd['ds']), Ed + rd['ds'])),
+    ('total', ('', Ec), ('', EA), ('', EB))]
+for i, m in enumerate(('CPU alone', 'SoC A', 'SoC B')):   # same numbers as the chart
+    assert all(abs((r[1 + i][1] or 0.0) - P[m][j]) < 1e-9 for j, r in enumerate(rows[:6])), m
+GREEN, RED, BLUE = RGBColor(0x2E, 0x7D, 0x32), RGBColor(0xC6, 0x28, 0x28), RGBColor(0x1C, 0x4E, 0x9C)
+X0, Y0, WS = 0.8, 1.75, (0.95, 1.2, 1.3, 1.3)
+tb = s.shapes.add_table(len(rows) + 1, 4, I(X0), I(Y0), I(sum(WS)), I(2.5)).table
+for ci, w in enumerate(WS):
+    tb.columns[ci].width = I(w)
+
+
+def put(cell, lines, fill=None):
+    tf = cell.text_frame; tf.word_wrap = True
+    for m_ in ('margin_left', 'margin_right'):
+        setattr(cell, m_, I(0.03))
+    cell.text_frame.word_wrap = True
+    cell.margin_top = cell.margin_bottom = I(0.01)
+    cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+    for li, (txt, sz, bold, col) in enumerate(lines):
+        para = tf.paragraphs[0] if li == 0 else tf.add_paragraph(); para.alignment = 2
+        if li == 0:
+            for r_ in list(para.runs):
+                r_._r.getparent().remove(r_._r)
+        r_ = para.add_run(); r_.text = txt
+        r_.font.size = Pt(sz); r_.font.bold = bold; r_.font.name = 'Arial'; r_.font.color.rgb = col
+    if fill is not None:
+        cell.fill.solid(); cell.fill.fore_color.rgb = fill
+
+
+from pptx.enum.text import MSO_ANCHOR  # noqa: E402
+WHITE, DARK = RGBColor(255, 255, 255), RGBColor(31, 41, 55)
+for ci, h_ in enumerate(('part', 'CPU alone', 'SoC A\n(CPU on, waits)', 'SoC B\n(CPU off)')):
+    put(tb.cell(0, ci), [(x_, 8, True, WHITE) for x_ in h_.split('\n')], BLUE)
+tb.rows[0].height = I(0.36)
+for ri, r in enumerate(rows, 1):
+    hl = r[0].startswith('CPU static')
+    bg = RGBColor(0xFD, 0xEB, 0xD0) if hl else (RGBColor(0xF5, 0xF7, 0xFB) if ri % 2 else RGBColor(255, 255, 255))
+    if r[0] == 'total':
+        bg = RGBColor(0xE3, 0xEA, 0xF5)
+    put(tb.cell(ri, 0), [(x_, 8, True, DARK) for x_ in r[0].split('\n')], bg)
+    for ci in (1, 2, 3):
+        txt, v = r[ci]
+        lines = []
+        for part in txt.split('\n'):
+            if part:
+                lines.append((part, 6.5, False, RED if part.startswith('off') else DARK))
+        if v is not None:
+            lines.append(('%.3f µJ' % v, 8.5 if r[0] == 'total' else 8, True, RED if (hl and ci == 3) else DARK))
+        elif txt == '–':
+            lines = [('–', 8, False, DARK)]
+        put(tb.cell(ri, ci), lines, bg)
+    tb.rows[ri].height = I(0.26 if r[0] in ('eFPGA dyn', 'eFPGA static', 'total') else 0.38)
+MS.text(s, 5.75, 4.45, 3.6, 0.5, [('only the CPU static row differs between A and B: in A the CPU keeps leaking while the FPGA '
+                                          'runs, in B it is off. "read result" = the CPU reads the output once at the end.', 6.5, False)])
 MS.picture(s, png, 5.75, 1.45, 3.8)
 p.save(f)
 print('slide 3: aes %s E_soc %.4f +DRAM %.4f +CPU %.4f -> A %.4f B %.4f CPU %.4f NCF A %.4f B %.4f'
