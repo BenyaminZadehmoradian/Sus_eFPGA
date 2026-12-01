@@ -162,12 +162,9 @@ def slide07():
     ax.grid(alpha=0.3); ax.legend(fontsize=7, loc='upper right', framealpha=0.95)
     fig.tight_layout(); png = os.path.join(SL, folder, 'alpha_smax.png'); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, '8', 'One Benchmark: Largest eFPGA')
-    am = {d['name']: A_cpu / (A_cpu + d['s'] * A_die) for d in bb.values()}
-    lo, hi = min(am, key=am.get), max(am, key=am.get)
     text(s, 0.8, 0.88, 8.8, 0.7, [("How big may the eFPGA be, and how high may α go?  (embodied part only)", 14, True),
-                                  ("With one design on the eFPGA, α can go up to about %.2f (%s) – %.2f (%s): "
-                                   "the smaller the design, the higher α may be." % (am[lo], lo, am[hi], hi), 10, True),
-                                  ("NCF < 1 needs α (1 + s A_die / A_cpu) < 1  →  s < (1 − α)/α × A_cpu / A_die", 7.5, False)])
+                                  ("NCF < 1   ⇒   α · (1 + s · A_die / A_cpu) < 1   ⇒   s  <  (1 − α) / α  ·  A_cpu / A_die",
+                                   11, True)])
     picture(s, png, 1.8, 1.68, 7.3)
     p.save(f)
 
