@@ -147,7 +147,7 @@ FA = r's\,\dfrac{A_{FPGA}}{A_{cpu}}'
 ARROW = r'\quad\Longrightarrow\quad '
 
 
-def derivation(s, folder, rows, y=1.5, xr=1.95, scale=0.6, gap=0.07, tag='', clear=True):
+def derivation(s, folder, rows, y=1.5, xr=1.95, scale=0.6, gap=0.07, tag='', clear=True, label_size=10):
     """Rendered derivation (slides 8, 9, 10): rows = [(prefix, expression)], the prefixes right-aligned on one arrow
     column at xr, every piece at the same scale (same type size). Returns the bottom of the last row."""
     from PIL import Image
@@ -160,7 +160,7 @@ def derivation(s, folder, rows, y=1.5, xr=1.95, scale=0.6, gap=0.07, tag='', cle
         for k, tex in enumerate((pre, ex)):
             fpi = os.path.join(d_, 'formula_%s%d_%s.png' % (tag, i + 1, 'ab'[k]))
             if isinstance(tex, list):
-                main_at = braced_png(tex, fpi)
+                main_at = braced_png(tex, fpi, label_size=label_size)
             else:
                 ff = plt.figure(figsize=(12, 1.0)); ff.text(0, .5, tex, fontsize=14, va='center')
                 ff.savefig(fpi, dpi=300, transparent=True, bbox_inches='tight', pad_inches=0.02); plt.close(ff)
@@ -287,9 +287,10 @@ def slide09():
     # owner 2026-12-01: version A (labelled steps), the result on the same line as the rearranged inequality
     y0 = 2.0
     y1 = derivation(s, ff, [(r'$\mathrm{NCF} < 1:$', '$' + E1 + '$')], y=y0, xr=2.5, scale=0.72, gap=0.1)
-    y = derivation(s, ff, [(r'$\Longrightarrow$', '$' + E3 + ARROW + E4 + '$')], y=y1 + 0.25, xr=2.5, scale=0.72, gap=0.1,
-                   tag='b', clear=False)
-    for yy, hh, lab in ((y0, y1 - y0, 'Start'), (y1 + 0.25, y - y1 - 0.25, 'Rearrange')):
+    FCF = r'\dfrac{\alpha\,' + FA + r'}{(1-\alpha)\left(1 - \dfrac{E_{SoC}}{E_{CPU}}\right)}'
+    y = derivation(s, ff, [(r'$\Longrightarrow$', [('$' + E3 + ARROW + r'f \;>$', None), ('$' + FCF + '$', '$f_c$')])],
+                   y=y1 + 0.25, xr=2.5, scale=0.72, gap=0.1, tag='b', clear=False, label_size=16)
+    for yy, hh, lab in ((y0, y1 - y0, 'Start'), (y1 + 0.25, y - y1 - 0.55, 'Rearrange')):
         text(s, 0.95, yy + hh / 2 - 0.16, 1.2, 0.25, [(lab, 10, True)])
         for r in s.shapes[-1].text_frame.paragraphs[0].runs:
             r.font.color.rgb = RGBColor(0x5B, 0x64, 0x72)
