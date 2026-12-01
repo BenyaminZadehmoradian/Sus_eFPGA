@@ -57,8 +57,8 @@ import numpy as np  # noqa: E402
 fig, ax = plt.subplots(figsize=(6.2, 4.8))
 NAMES = ('eFPGA dyn', 'eFPGA static', 'CPU dyn', 'CPU static\n(core + caches)', 'DRAM dyn', 'DRAM static')
 SYS = (('CPU alone', '#8A8F98', 'CPU alone: total %.3f µJ' % Ec),
-       ('SoC A', '#2E7D32', 'SoC A: total %.3f µJ, NCF %.3f' % (EA, NA)),
-       ('SoC B', '#7CB342', 'SoC B: total %.3f µJ, NCF %.3f' % (EB, NB)))
+       ('SoC A', '#2E7D32', 'SoC A: total %.3f µJ' % EA),
+       ('SoC B', '#7CB342', 'SoC B: total %.3f µJ' % EB))
 y = np.arange(6); h = 0.26
 for j, (m, cc, lab) in enumerate(SYS):
     v = np.array(P[m])
@@ -70,7 +70,7 @@ ax.set_xscale('log'); ax.set_xlim(1e-3, 30); ax.set_yticks(y); ax.set_yticklabel
 ax.set_xlabel('energy of one run, end to end (µJ, log scale)')
 ax.legend(fontsize=8.5, loc='upper center', bbox_to_anchor=(0.4, -0.14), frameon=False)
 ax.grid(axis='x', alpha=.3, which='both'); ax.spines[['top', 'right']].set_visible(False)
-ax.set_title('example: aes %s, α = 0.5' % V, fontsize=11, weight='bold')
+ax.set_title('example: aes %s' % V, fontsize=11, weight='bold')
 fig.tight_layout()
 png = os.path.join(MS.SL, FOLDER, 'example_aes.png'); fig.savefig(png); plt.close(fig)
 
@@ -142,8 +142,6 @@ for ri, r in enumerate(rows, 1):
             lines = [('–', 8, False, DARK)]
         put(tb.cell(ri, ci), lines, bg)
     tb.rows[ri].height = I(0.3 if r[0] in ('eFPGA dyn', 'eFPGA static') else 0.38)
-MS.text(s, 5.75, 4.45, 3.6, 0.5, [('only the CPU static row differs between A and B: in A the CPU keeps leaking while the FPGA '
-                                          'runs, in B it is off. "read result" = the CPU reads the output once at the end.', 6.5, False)])
 MS.picture(s, png, 5.75, 1.45, 3.8)
 p.save(f)
 print('slide 3: aes %s E_soc %.4f +DRAM %.4f +CPU %.4f -> A %.4f B %.4f CPU %.4f NCF A %.4f B %.4f'
