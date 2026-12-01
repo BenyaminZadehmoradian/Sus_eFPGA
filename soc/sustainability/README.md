@@ -121,6 +121,11 @@ A_fpga = s · A_die
   dynamic energy of the accelerator (`E_accel_dyn_uJ`, from Vivado `report_power` with the switching activity
   of a simulation of the routed netlist) + leakage of the whole XC7K70T chip × s × time (`E_efpga_static_uJ`,
   from `P_fpga_static_W`) + dynamic energy of the L2 / DRAM accesses of the transfers (`E_L2_DRAM_dyn_uJ`).
+  In the case used for every number here (worst case R-U__W-full-U-dw) all these accesses go to DRAM: inputs are read
+  from DRAM and the output is written to DRAM, no L2 access, so `E_L2_DRAM_dyn_uJ` = (64-B lines read + lines written) x
+  4.096 nJ (DRAM model of the CPU-side Sniper run). Checked 2026-12-01 for all 199 designs: run case R-U__W-full-U-dw with
+  CPU case cold, cosim latencies read 6 / write 6 cycles at 100 MHz, the stage-2 and power runs of the same case, the memory
+  energy recomputed from the transaction counts of the simulation, and every published time and energy equal to the run.
   Every column name is explained in `csv_columns.md`. The clock converter and the ACE5-Lite adapter are processor-side logic: only their
   cycles count (inside the time); their power and energy are not counted anywhere.
   The method is `../method/estimation_method_dram_case.md`.

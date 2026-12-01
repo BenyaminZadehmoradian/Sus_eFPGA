@@ -147,7 +147,7 @@ for y, lab, segs, cols, tot in ((1.83, "CPU alone", CPU, COLS_CPU, Ece),
     text(x + 0.05, y + 0.06, 0.5, 0.18, "%.3f" % tot, 7.5, True)
 yl = 2.99
 for xl, cc, t in ((5.02, DBLUE, "eFPGA dyn"), (5.6, LBLUE, "eFPGA static"), (6.3, DGREY, "CPU dyn"), (6.8, LGREY2, "CPU static"),
-                  (7.43, ORD, "L2/DRAM dyn"), (8.13, ORL, "DRAM static")):
+                  (7.43, ORD, "DRAM dyn"), (8.13, ORL, "DRAM static")):
     rect(xl, yl + 0.02, 0.1, 0.09, cc); text(xl + 0.12, yl, 0.68, 0.14, t, 5.8)
 text(5.02, 3.14, 3.3, 0.32, "while the FPGA runs (%.3f µs): DRAM static %.2f W × T = %.4f (A and B),\nCPU static without DRAM %.2f W × T = %.4f (A only)"
      % (Ts, P_dram, E_run_dram, P_cst, E_run_cpu), 5.8)

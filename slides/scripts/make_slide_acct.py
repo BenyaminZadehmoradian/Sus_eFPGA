@@ -44,7 +44,7 @@ for i, (name, parts) in enumerate(rows):
 ax.set_yticks(range(3)); ax.set_yticklabels([n for n, _ in rows], fontsize=11); ax.invert_yaxis()
 ax.set_xlim(0, Ec * 1.45); ax.set_xlabel('energy of one run, end to end (µJ)')
 from matplotlib.patches import Patch  # noqa: E402
-ax.legend(handles=[Patch(color=C['soc'], label='SoC work: accelerator + eFPGA static share\n+ L2/DRAM traffic + CPU reads result (%.3f)' % E0),
+ax.legend(handles=[Patch(color=C['soc'], label='SoC work: accelerator + eFPGA static share\n+ DRAM reads/writes + CPU reads result (%.3f)' % E0),
                    Patch(color=C['dram'], label='DRAM static %.1f W × %.3f µs (%.3f)' % (Pd, T, Ed)),
                    Patch(color=C['cpu'], label='CPU static (no DRAM) %.4f W × %.3f µs (%.3f)' % (Pc, T, Ecs)),
                    Patch(color=C['cpualone'], label='CPU alone: whole CPU system, dyn + static (%.3f)' % Ec)],
@@ -58,16 +58,18 @@ png = os.path.join(MS.SL, FOLDER, 'example_aes.png'); fig.savefig(png); plt.clos
 f, p, s = MS.fresh(FOLDER, '3', 'SoC A and SoC B')
 MS.text(s, 0.8, 0.9, 8.8, 0.55, [('Two ways to count the SoC energy: SoC A and SoC B', 14, True),
                                   ('while the FPGA works, what does the CPU do? A: it stays on and waits (idle).  '
-                                   'B: it is switched off (power-gated).', 8, False)])
+                                   'B: it is switched off (power-gated).', 8, False),
+                                  ('worst case for the FPGA (all 199 designs): inputs read from DRAM, output written to DRAM, '
+                                   'no L2 hit; 4.096 nJ per 64-B line (Sniper fork DRAM model)', 7, False)])
 data = [['what is counted', 'CPU\nalone', 'SoC\nA', 'SoC\nB'],
         ['CPU runs the kernel (all McPAT parts incl. L2, DRAM; dyn + static)', '✓', '–', '–'],
         ['accelerator dynamic (routed design, one SAIF)', '–', '✓', '✓'],
         ['eFPGA static = s × chip static', '–', '✓', '✓'],
-        ['L2 / DRAM traffic of the accelerator (dynamic)', '–', '✓', '✓'],
+        ['DRAM reads / writes of the accelerator (dynamic)', '–', '✓', '✓'],
         ['CPU reads the result once', '✓', '✓', '✓'],
         ['DRAM static (%.1f W) while the FPGA runs' % Pd, 'in row 1', '✓', '✓'],
         ['CPU static without DRAM (%.2f W) while the FPGA runs' % Pc, 'in row 1', '✓', '✗']]
-t = MS.table(s, 0.8, 1.85, 4.75, 2.45, data, 'What each side counts')
+t = MS.table(s, 0.8, 1.95, 4.75, 2.45, data, 'What each side counts')
 for ri in range(len(data)):
     t.rows[ri].height = I(0.4 if ri == 0 else 0.29)
 for ci, w in enumerate((3.25, 0.55, 0.475, 0.475)):
