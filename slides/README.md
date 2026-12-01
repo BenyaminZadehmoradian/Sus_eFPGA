@@ -15,7 +15,7 @@ One slide per folder, in presentation order. Each folder has:
 | 6 | `06_benchmarks` | Benchmarks (faster than the CPU or not) |
 | 7 | `07_one_benchmark` | One Benchmark Scenario (NCF of the best design, α 0.2 / 0.5 / 0.8) |
 | 8 | `08_one_benchmark_smax` | One Benchmark: Largest eFPGA (α vs s_max, embodied part only) |
-| 9 | `09_critical_power` | Critical Consumption (P_c vs α for A_n 0.01 to 2, as Figure 2 of the ICCAD paper) |
+| 9 | `09_critical_power` | Critical Consumption (P_c vs α for A_n 0.01 to 2, as Figure 2 of the ICCAD paper, + band of our designs' A_n) |
 | 10 | `10_intermittent` | Intermittent Scenario (f_c) |
 | 11 | `11_coresident` | Co-Resident Scenario (own best design vs designs chosen together) |
 | 12 | `12_coresident_ncf` | Co-Resident: NCF per Set Size (as slide 7, one bar group per k, A and B) |
@@ -33,7 +33,7 @@ power (without DRAM) while the FPGA runs, **B** does not (CPU power-gated). Slid
 the same for A and B. Slide 6 lists the design with the lowest NCF (same in A and B) of each benchmark.
 Slides 14 and 18 use the k = 2 pair with the smallest FPGA of each scenario (same pair in A and B).
 
-Scripts (`scripts/`, run from the repository root): `make_slide_acct.py` (slide 3), `make_slide03.py` (slide 4), `make_slide05.py` (slide 6), `make_ab_slides.py`
+Scripts (`scripts/`, run from the repository root): `make_slide_acct.py` (slide 3), `make_slide03.py` (slide 4), `make_slide05.py` (slide 6), `make_slide09.py` (slide 9), `make_ab_slides.py`
 (slides 7, 8, 10, 11, 12, 13, 15, 16, 17; data helper `ab_data.py`, template frame `frame.pptx`), `make_ratio_slides.py` (slides 14, 18), `merge_slides.py . all_slides.pptx`.
 The pictures (`slide.png`) are LibreOffice renders at 110 dpi.
 
