@@ -30,7 +30,7 @@ STEPS = [('1  C simulation', 'wrapper + unchanged kernel', 'output = golden'),
 WHERE = ['every design of the DSE (%s); a design that fails is dropped' % format(len(dse), ','),
          'every implemented design (%d)' % n_imp, 'every design with power (%d)' % len(pw)]
 
-f, p, s = MS.fresh('15_output_check', '11', 'Output check')
+f, p, s = MS.fresh('16_output_check', '11', 'Output check')
 MS.text(s, 0.8, 0.85, 8.8, 0.3, [('How we know the output is right: golden = output of the unchanged MachSuite kernel on the same data', 11, True)])
 x = 0.8
 for i, (a, b, c) in enumerate(STEPS):

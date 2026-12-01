@@ -17,17 +17,17 @@ One slide per folder, in presentation order (the slide number is the position; a
 | 8 | `08_sec_methodology` | Divider: 03 Methodology |
 | 9 | `09_soc_model` | SoC model (sources 1-5, computed in green, not computed in red) |
 | 10 | `10_latency_model` | Latency model: config -> coherency path -> FPGA cycles (R-U + W-full-U-dw, 6 + 6 cycles) |
-| 11 | `11_top_module` | Top module: gemm_top read all -> compute -> write all, 16 outstanding, 32-bit addresses |
-| 12 | `12_top_code` | Top code: skeleton of the accelerator top + why each interface number |
-| 13 | `13_pragmas` | Pragmas: the HLS pragmas of the design space exploration, by group |
-| 14 | `14_benchmark_changes` | Benchmarks: what we changed in MachSuite (none / number type only / knn) |
-| 15 | `15_output_check` | Output check: 5 checks against the golden output, extra data sets, broken designs |
-| 16 | `16_fpga_area` | FPGA Area: A_FPGA = 5.99 × 9.68 = 57.98 mm² from AMD UG475 Figure 4-26 (screenshot) |
-| 17 | `17_soc_accounting` | SoC A and SoC B (what each side counts, aes V3301 example) |
-| 18 | `18_comparing_scenario` | Comparing Scenario (aes V3301, CPU alone vs SoC, energy A and B) |
-| 19 | `19_dse_rules` | Choosing a Design (our rule) |
-| 20 | `20_benchmarks` | Benchmarks (faster than the CPU or not, designs tried) |
-| 21 | `21_sec_results` | Divider: 04 Results |
+| 11 | `11_benchmark_changes` | Benchmarks: what we changed in MachSuite (none / number type only / knn) |
+| 12 | `12_top_module` | Top module: gemm_top read all -> compute -> write all, 16 outstanding, 32-bit addresses |
+| 13 | `13_top_code` | Top code: skeleton of the accelerator top + why each interface number |
+| 14 | `14_pragmas` | Pragmas: the HLS pragmas of the design space exploration, by group |
+| 15 | `15_dse_rules` | Choosing a Design (our rule) |
+| 16 | `16_output_check` | Output check: 5 checks against the golden output, extra data sets, broken designs |
+| 17 | `17_fpga_area` | FPGA Area: A_FPGA = 5.99 × 9.68 = 57.98 mm² from AMD UG475 Figure 4-26 (screenshot) |
+| 18 | `18_soc_accounting` | SoC A and SoC B (what each side counts, aes V3301 example) |
+| 19 | `19_comparing_scenario` | Comparing Scenario (aes V3301, CPU alone vs SoC, energy A and B) |
+| 20 | `20_sec_results` | Divider: 04 Results |
+| 21 | `21_benchmarks` | Benchmarks (faster than the CPU or not, designs tried) |
 | 22 | `22_one_benchmark` | One Benchmark Scenario (NCF of the best design, α 0.2 / 0.5 / 0.8) |
 | 23 | `22m_one_benchmark_msg` | Message: at α 0.2 most benchmarks are sustainable on the SoC, at 0.5 only aes (+ gemm_blocked in B), at 0.8 none |
 | 24 | `23_one_benchmark_smax` | One Benchmark: Largest eFPGA (α vs s_max, embodied part only) |
@@ -41,14 +41,15 @@ One slide per folder, in presentation order (the slide number is the position; a
 | 32 | `28m_coresident_msg` | Message: one shared eFPGA keeps up to 4 (A) / 5 (B) benchmarks sustainable at α 0.2 |
 | 33 | `29_coresident_ncf` | Co-Resident: NCF per Set Size |
 | 34 | `30_coresident_smax` | Co-Resident: Largest eFPGA (smallest s_set per k, exact search) |
-| 35 | `31_coresident_ratio` | Co-Resident: Run Ratio (aes V3809 + gemm_blocked V2002, A and B) |
-| 36 | `32_reprogram_formulas` | Reprogramming Scenario: formulas |
-| 37 | `33_reprogramming` | Reprogramming Scenario (own best design vs designs chosen together) |
-| 38 | `33m_reprogramming_msg` | Message: taking turns, all 9 at α 0.2, 1 (A) / 3 (B) at α 0.5 |
-| 39 | `34_reprogram_ncf` | Reprogramming: NCF per Set Size |
-| 40 | `35_reprogram_smax` | Reprogramming: Largest eFPGA (smallest s_set per k) |
-| 41 | `36_reprogram_ratio` | Reprogramming: Run Ratio (aes V3301 + gemm_blocked V3201, A and B) |
-| 42 | `37_git_repository` | GIT Repository (link + proposed folder structure, incl. 6_paper) |
+| 35 | `32_reprogram_formulas` | Reprogramming Scenario: formulas |
+| 36 | `33_reprogramming` | Reprogramming Scenario (own best design vs designs chosen together) |
+| 37 | `33m_reprogramming_msg` | Message: taking turns, all 9 at α 0.2, 1 (A) / 3 (B) at α 0.5 |
+| 38 | `34_reprogram_ncf` | Reprogramming: NCF per Set Size |
+| 39 | `35_reprogram_smax` | Reprogramming: Largest eFPGA (smallest s_set per k) |
+| 40 | `37_git_repository` | GIT Repository (link + proposed folder structure, incl. 6_paper) |
+| 41 | `38_backup` | Divider: Backup (no part; the run-ratio slides follow) |
+| 42 | `39_coresident_ratio` | Co-Resident: Run Ratio (aes V3809 + gemm_blocked V2002, A and B) |
+| 43 | `40_reprogram_ratio` | Reprogramming: Run Ratio (aes V3301 + gemm_blocked V3201, A and B) |
 
 Data (2026-12-01, rebuilt, 199 designs): the current tables of this repository (worst case R-U__W-full-U-dw, CPU control path
 counted). Slides 18, 22, 28, 31, 33, 35, 37, 39 and 41 show the two ways to count the SoC energy side by side
@@ -61,7 +62,7 @@ from the owner's earlier deck (`scripts/background_src.pptx`) with every number 
 Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 4-6), `make_slide_git.py` (slide 42), `make_slide_contents.py` (slide 2), `make_slide_pragmas.py` (slide 13), `make_slide_bench_changes.py` (slide 14), `make_slide_output_check.py` (slide 15), `make_slide_top_code.py` (slide 12), `make_slide_latency.py` (slide 10), `make_slide_top.py` (slide 11), `make_slide_area.py` (slide 16), `make_slide_acct.py` (slide 17),
 `make_slide03.py` (slide 18), `make_slide05.py` (slide 20), `make_slide09.py` (slide 26), `make_ab_slides.py` (slides 22, 24,
 27-34, 36-40; data helper `ab_data.py`, template frame `frame.pptx`), `make_ratio_slides.py` (slides 35, 41), then
-`make_slide_sections.py` (dividers 3, 7, 8, 21; parts in `sections.py`), `section_nav.py` (footer with the current part, after the make scripts), `project_order.py` (Co-Resident before Reprogramming on the project slide), `font_floor.py` (text under 9 pt larger, run once), `make_message_slides.py` (message slides NNm_*_msg after five result slides), `theme_teal.py` (colour theme: CPU side teal, one green, one red, darker grey text; owner 2026-12-01), `renumber.py` (slide number = position in folder order) and `merge_slides.py . all_slides.pptx`.
+`make_slide_sections.py` (dividers 3, 7, 8, 20 and the Backup divider 38 after the GIT slide; parts in `sections.py`), `section_nav.py` (footer with the current part, after the make scripts), `project_order.py` (Co-Resident before Reprogramming on the project slide), `font_floor.py` (text under 9 pt larger, run once), `make_message_slides.py` (message slides NNm_*_msg after five result slides), `theme_teal.py` (colour theme: CPU side teal, one green, one red, darker grey text; owner 2026-12-01), `renumber.py` (slide number = position in folder order) and `merge_slides.py . all_slides.pptx`.
 The pictures (`slide.png`) are LibreOffice renders at 110 dpi.
 
 All slides in one deck: `all_slides.pptx` (+ `all_slides.pdf`), merged from the folders in order (one slide per folder).

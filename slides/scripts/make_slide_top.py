@@ -18,7 +18,7 @@ for b in sorted(os.listdir(W_)):                       # every wrapper: copy loo
         code = ''.join(open(os.path.join(src, x)).read() for x in os.listdir(src) if x.endswith('_top.cpp'))
         assert '#pragma HLS PIPELINE II=1' in code and 'max_read_burst_length=2' in code and 'num_read_outstanding=NUM_OUTSTANDING' in code, b
 C2 = dict(align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-f, p, s = MS.fresh('11_top_module', '7', 'Top module')
+f, p, s = MS.fresh('12_top_module', '7', 'Top module')
 rect(s, 0.8, 0.88, 8.8, 0.35, None, [[('accel_top  ·  ', 12.5, True, DARK), ('read all  →  compute  →  write all', 12.5, True, BLUE)]])
 x0, W = 2.45, 7.05
 rows = [('CPU', [(0.0, 0.07, GR, ['start'])]), ('FPGA read port', [(0.07, 0.27, BLUE, ['read every input array once', 'PIPELINE II=1', 'burst 2 · outstanding 16'])]),

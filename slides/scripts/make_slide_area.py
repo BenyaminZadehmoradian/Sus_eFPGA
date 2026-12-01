@@ -16,7 +16,7 @@ import ab_data as AB  # noqa: E402
 import make_ab_slides as MS  # noqa: E402
 import slide_shapes as ML  # noqa: E402  (rect helper)
 
-FOLDER = '16_fpga_area'
+FOLDER = '17_fpga_area'
 W_MM, H_MM = 5.99, 9.68
 A = round(W_MM * H_MM, 2)
 r = next(csv.DictReader(open(AB.SD + '/single_design_ncf.csv')))

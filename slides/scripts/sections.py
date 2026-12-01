@@ -7,7 +7,7 @@ SECTIONS = [('01', 'Introduction', RGBColor(0x2E, 0x7D, 0x32), 'sec_introduction
             ('02', 'Related Works', RGBColor(0x4A, 0x86, 0xE8), 'sec_related_works'),
             ('03', 'Methodology', RGBColor(0xE8, 0x74, 0x3B), 'sec_methodology'),
             ('04', 'Results', RGBColor(0xC6, 0x28, 0x28), 'sec_results')]
-NO_PART = ('title', 'contents', 'git_repository')
+NO_PART = ('title', 'contents', 'git_repository', 'backup')
 
 
 def folders(sl):

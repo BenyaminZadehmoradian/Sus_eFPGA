@@ -14,11 +14,11 @@ GROUPS = [('No change', GRN, 'aes, nw, stencil2d, stencil3d', 'already integer i
           ('Number type only', BLUE, 'gemm, gemm_blocked, spmv_ellpack, viterbi', 'double → int32: one line (#define TYPE) in the header'),
           ('Number type + 4 small changes', ORA, 'knn', 'double → int32, lj1 1.5 → 1, lj2 2.0 → 2, 1.0/x → 1/x, skip distance 0')]
 SAME = [('Kernel code and sizes', 'MachSuite, unchanged except the changes above'),
-        ('Wrapper around the kernel', 'the same for every benchmark (slides 7, 8): read all, kernel, write all; output in its own buffer'),
+        ('Wrapper around the kernel', 'the same for every benchmark (slides 12, 13): read all, kernel, write all; output in its own buffer'),
         ('Input data', 'our own, over the whole value range that fits in int32 without overflow; problem constants kept'),
         ('Same on both sides', 'the CPU runs the same kernel on the same data')]
 
-f, p, s = MS.fresh('14_benchmark_changes', '10', 'Benchmarks')
+f, p, s = MS.fresh('11_benchmark_changes', '10', 'Benchmarks')
 MS.text(s, 0.8, 0.85, 8.8, 0.3, [('What we changed in the MachSuite benchmarks', 12, True)])
 x = 0.8
 for a, col, who, what in GROUPS:
