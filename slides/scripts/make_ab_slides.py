@@ -455,9 +455,14 @@ def slides_smax():
         text(s, 0.8, 0.88, 8.8, 0.4, [(title, 14, True)])
         sdef = (r'$\max_{\mathrm{LUT,\,FF,\,BRAM,\,DSP}} \left[\;\mathrm{Resources\ of\ All\ Designs} \;+\; \mathrm{One\ Interface}\;\right]$'
                 if key == 'co' else r'$\max_{b\,\in\,\mathrm{Set}}\; s_b \quad \mathrm{(the\ FPGA\ Must\ Hold\ the\ Largest\ Design)}$')
-        y = derivation(s, folder, [(r'$s_{set} \;=$', sdef), (r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
-                                    r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) < 1' + ARROW +
-                                    r's_{set} \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{FPGA}}$')], y=1.35)
+        LIM = (r'\mathrm{NCF} < 1 \;\Longrightarrow\; \alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) < 1'
+               r'\;\Longrightarrow\; s_{set} \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{FPGA}}')
+        if True:   # owner 2026-12-01: definition and limit on one line (slides 23 and 28)
+            y = derivation(s, folder, [(r'$s_{set} \;=$', sdef[:-1] + r'\qquad ' + LIM + '$')], y=1.4, xr=1.25, scale=0.57, gap=0.06)
+        else:
+            y = derivation(s, folder, [(r'$s_{set} \;=$', sdef), (r'$\mathrm{NCF} < 1 \quad\Longrightarrow$',
+                                        r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) < 1' + ARROW +
+                                        r's_{set} \;<\; \dfrac{1-\alpha}{\alpha}\cdot\dfrac{A_{cpu}}{A_{FPGA}}$')], y=1.35)
         w = min(7.6, (5.25 - y - 0.02) * 8.6 / 4.2)   # chart aspect 8.6 : 4.2, bottom at the logo line
         picture(s, png, 5.2 - w / 2, y + 0.02, w)
         p.save(f)
