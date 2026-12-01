@@ -28,17 +28,11 @@ f, p, s = MS.fresh(FOLDER, '10', 'FPGA Area')
 MS.text(s, 0.8, 0.88, 8.8, 0.4, [('Where the FPGA area comes from', 14, True)])
 MS.picture(s, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ug475_fig4_26.png'), 0.8, 1.35, 3.95)
 MS.text(s, 0.8, 4.57, 4.4, 0.2, [('AMD UG475 v1.20 (March 13, 2024), page 280, Figure 4-26', 7.5, False)])
-ML.rect(s, 5.45, 1.45, 4.1, 1.15, ML.PANEL, [
-    [('Our FPGA: ', 10, True, DARK), ('xc7k70tfbg676-1', 10, True, BLUE)],
-    [('= XC7K70T die in the FBG676 package', 9, False, DARK)],
-    [('UG475 draws the die of this package and gives its size:', 9, False, DARK)],
-    [('"DIE" 5.99 × 9.68 mm', 9, True, RED)]],
+ML.rect(s, 5.45, 2.0, 4.1, 0.5, ML.PANEL, [
+    [('Our FPGA: ', 11, True, DARK), ('xc7k70tfbg676-1', 11, True, BLUE)]],
     shape=ML.MSO_SHAPE.ROUNDED_RECTANGLE, anchor=MSO_ANCHOR.MIDDLE)
-ML.rect(s, 5.45, 2.75, 4.1, 0.75, ML.LB, [
+ML.rect(s, 5.45, 2.65, 4.1, 0.75, ML.LB, [
     [('A_FPGA = 5.99 × 9.68 = ', 13, True, DARK), ('%.2f mm²' % A, 13, True, BLUE)]],
     shape=ML.MSO_SHAPE.ROUNDED_RECTANGLE, anchor=MSO_ANCHOR.MIDDLE, line=BLUE)
-ML.rect(s, 5.45, 3.65, 4.1, 1.35, None, [
-    [('• the whole die: logic, block RAM, DSP, I/O, transceivers, clocking, configuration', 8.5, False, DARK)],
-    ])
 p.save(f)
 print('slide 10: A_FPGA %.2f mm2, A_cpu %.4f mm2' % (A, A_CPU))
