@@ -462,13 +462,13 @@ if __name__ == '__main__':
                'Several benchmarks stay on the FPGA together (one runs at a time)',
                [], rows=([
                    (r'$s_{set} \;=$', r'$\max_{\mathrm{LUT,\,FF,\,BRAM,\,DSP}} \left[\;\mathrm{Resources\ of\ All\ Designs} \;+\; \mathrm{One\ Interface}\;\right]$'),
-                   (r'$E_{run,b} \;=$', [(r'$E_b$', 'Energy of b, End to End'), (r'$-$', None),
+                   (r'$E_{run,b} \;=$', [(r'$E_b$', 'Energy of Benchmark b, End to End'), (r'$-$', None),
                                          (r'$s_b\,P_{FPGA,static,b}\,T_b$', 'Own eFPGA Static (removed)')]),
-                   (r'$E_{SoC} \;=$', [(r'$\sum_b E_{run,b}$', 'Energy of All Runs'), (r'$+$', None),
-                                       (r'$s_{set}\,\max_b P_{FPGA,static,b}$', 'Shared eFPGA Static Power'), (r'$\cdot$', None),
-                                       (r'$\sum_b T_b$', 'Total Time')]),
+                   (r'$E_{SoC} \;=$', [(r'$\sum_{b\,\in\,\mathrm{Set}} E_{run,b}$', 'Energy of All Runs'), (r'$+$', None),
+                                       (r'$s_{set}\,\max_{b\,\in\,\mathrm{Set}} P_{FPGA,static,b}$', 'Shared eFPGA Static Power'), (r'$\cdot$', None),
+                                       (r'$\sum_{b\,\in\,\mathrm{Set}} T_b$', 'Total Time')]),
                    ], [
-                   (r'$E_{CPU} \;=$', r'$\sum_b E_{CPU,b}$'),
+                   (r'$E_{CPU} \;=$', r'$\sum_{b\,\in\,\mathrm{Set}} E_{CPU,b}$'),
                    (r'$\mathrm{NCF} \;=$', r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,'
                                         r'\dfrac{E_{SoC}}{E_{CPU}}$')]),
                xlabel='number of benchmarks')
