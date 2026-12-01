@@ -3,6 +3,7 @@ Numbers only from soc/sustainability/single_design_ncf.csv (columns P_dram_stati
 E_soc_e2e_total_uJ, E_soc_e2e_A_uJ / _B_uJ, E_cpu_e2e_total_uJ, NCF_fw_A / _B). Run from anywhere:
     python3 slides/scripts/make_slide_acct.py"""
 import csv
+import re
 import os
 import sys
 
@@ -92,7 +93,7 @@ rows = [
     ('DRAM static', ('kernel + read result', k['ds'] + c['ds']),
      ('while FPGA runs (%.3f)\n+ read result (%.3f)' % (Ed, rd['ds']), Ed + rd['ds']),
      ('while FPGA runs (%.3f)\n+ read result (%.3f)' % (Ed, rd['ds']), Ed + rd['ds'])),
-    ('total', ('', Ec), ('', EA), ('', EB))]
+]
 for i, m in enumerate(('CPU alone', 'SoC A', 'SoC B')):   # same numbers as the chart
     assert all(abs((r[1 + i][1] or 0.0) - P[m][j]) < 1e-9 for j, r in enumerate(rows[:6])), m
 GREEN, RED, BLUE = RGBColor(0x2E, 0x7D, 0x32), RGBColor(0xC6, 0x28, 0x28), RGBColor(0x1C, 0x4E, 0x9C)
@@ -136,13 +137,11 @@ for ri, r in enumerate(rows, 1):
         lines = []
         for part in txt.split('\n'):
             if part:
-                lines.append((part, 6.5, False, RED if part.startswith('off') else DARK))
-        if v is not None:
-            lines.append(('%.3f µJ' % v, 8.5 if r[0] == 'total' else 8, True, RED if (hl and ci == 3) else DARK))
-        elif txt == '–':
+                lines.append((re.sub(r' \(\d+(\.\d+)?\)', '', part), 7.5, part.startswith('off'), RED if part.startswith('off') else DARK))
+        if txt == '–':
             lines = [('–', 8, False, DARK)]
         put(tb.cell(ri, ci), lines, bg)
-    tb.rows[ri].height = I(0.26 if r[0] in ('eFPGA dyn', 'eFPGA static', 'total') else 0.38)
+    tb.rows[ri].height = I(0.3 if r[0] in ('eFPGA dyn', 'eFPGA static') else 0.38)
 MS.text(s, 5.75, 4.45, 3.6, 0.5, [('only the CPU static row differs between A and B: in A the CPU keeps leaking while the FPGA '
                                           'runs, in B it is off. "read result" = the CPU reads the output once at the end.', 6.5, False)])
 MS.picture(s, png, 5.75, 1.45, 3.8)
