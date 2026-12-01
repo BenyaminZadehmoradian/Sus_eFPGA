@@ -147,18 +147,18 @@ FA = r's\,\dfrac{A_{FPGA}}{A_{cpu}}'
 ARROW = r'\quad\Longrightarrow\quad '
 
 
-def derivation(s, folder, rows, y=1.5, xr=1.95, scale=0.6, gap=0.07):
+def derivation(s, folder, rows, y=1.5, xr=1.95, scale=0.6, gap=0.07, tag='', clear=True):
     """Rendered derivation (slides 8, 9, 10): rows = [(prefix, expression)], the prefixes right-aligned on one arrow
     column at xr, every piece at the same scale (same type size). Returns the bottom of the last row."""
     from PIL import Image
     d_ = os.path.join(SL, folder)
-    for old_ in os.listdir(d_):
+    for old_ in os.listdir(d_) if clear else []:
         if old_.startswith('formula'):
             os.remove(os.path.join(d_, old_))
     for i, (pre, ex) in enumerate(rows):
         pcs = []
         for k, tex in enumerate((pre, ex)):
-            fpi = os.path.join(d_, 'formula_%d_%s.png' % (i + 1, 'ab'[k]))
+            fpi = os.path.join(d_, 'formula_%s%d_%s.png' % (tag, i + 1, 'ab'[k]))
             if isinstance(tex, list):
                 main_at = braced_png(tex, fpi)
             else:
@@ -319,9 +319,13 @@ def slide_sets(scen, folder, num, side, title, sub, rows=None, xlabel='k = numbe
     f, p, s = fresh(folder, num, side)
     if rows:     # owner 2026-12-01: rendered formulas (style of slides 8-10), no accounting note
         text(s, 0.8, 0.88, 8.8, 0.4, [(title, 14, True)])
-        y = derivation(s, folder, rows, y=1.32, xr=1.75, scale=0.5)
-        picture(s, png, 1.35, y + 0.02, 6.15)
-        ty = y + 0.75
+        left, right = rows                            # two columns of formulas
+        y1 = derivation(s, folder, left, y=1.3, xr=1.7, scale=0.46, tag='l')
+        y2 = derivation(s, folder, right, y=1.3, xr=6.0, scale=0.46, tag='r', clear=False)
+        y = max(y1, y2)
+        w = min(5.8, (5.2 - y - 0.02) * 2.5)          # chart aspect 10 : 4, bottom at the logo line
+        picture(s, png, 1.75, y + 0.02, w)
+        ty = y + 0.6
     else:
         text(s, 0.8, 0.9, 8.8, 0.62, [(title, 14, True)] + [(l, 7.2, False) for l in sub])
         picture(s, png, 0.7, 1.62, 6.85)
@@ -456,13 +460,17 @@ if __name__ == '__main__':
     slide06(); slide07(); slide09()
     slide_sets('coresident', '11_coresident', '11', 'Co-Resident Scenario',
                'Several benchmarks stay on the FPGA together (one runs at a time)',
-               [], rows=[
+               [], rows=([
                    (r'$s_{set} \;=$', r'$\max_{\mathrm{LUT,\,FF,\,BRAM,\,DSP}} \left[\;\mathrm{Resources\ of\ All\ Designs} \;+\; \mathrm{One\ Interface}\;\right]$'),
-                   (r'$E_{SoC} \;=$', [(r'$\sum_b E_{run,b}$', 'Energy of All Runs (no eFPGA Static)'), (r'$+$', None),
-                                       (r'$s_{set}\,P_{FPGA,static}$', 'eFPGA Static Power'), (r'$\cdot$', None),
+                   (r'$E_{run,b} \;=$', [(r'$E_b$', 'Energy of b, End to End'), (r'$-$', None),
+                                         (r'$s_b\,P_{FPGA,static,b}\,T_b$', 'Own eFPGA Static (removed)')]),
+                   (r'$E_{SoC} \;=$', [(r'$\sum_b E_{run,b}$', 'Energy of All Runs'), (r'$+$', None),
+                                       (r'$s_{set}\,\max_b P_{FPGA,static,b}$', 'Shared eFPGA Static Power'), (r'$\cdot$', None),
                                        (r'$\sum_b T_b$', 'Total Time')]),
+                   ], [
+                   (r'$E_{CPU} \;=$', r'$\sum_b E_{CPU,b}$'),
                    (r'$\mathrm{NCF} \;=$', r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,'
-                                        r'\dfrac{E_{SoC}}{\sum_b E_{CPU,b}}$')],
+                                        r'\dfrac{E_{SoC}}{E_{CPU}}$')]),
                xlabel='number of benchmarks')
     slide_sets('reprogram', '15_reprogramming', '15', 'Reprogramming Scenario',
                'One benchmark at a time, the FPGA is reprogrammed between them',
