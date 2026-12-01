@@ -1,4 +1,4 @@
-"""Slides 2, 3, 4, 6, 7, 8, 9 and 29 from the owner's earlier deck (background_src.pptx, owner 2026-12-01), with every
+"""Slides 2, 3, 4, 7, 8, 9 and 29 from the owner's earlier deck (background_src.pptx, owner 2026-12-01), with every
 number and name updated to the current state of this repository:
   latency model : only the case used for every design, R-U + W-full-U-dw (cpu_alone/config/cortex-a510-FSC.cfg lines)
   top module    : 16 outstanding, 32-bit addresses, m_axi buffers in LUT RAM (soc/accelerator_wrapper/README.md,
@@ -20,7 +20,7 @@ SL = os.path.join(SUS, 'slides')
 SRC = os.path.join(HERE, 'background_src.pptx')
 DARK, GREY, BLUE = RGBColor(0x1F, 0x29, 0x37), RGBColor(0x5B, 0x64, 0x72), RGBColor(0x4A, 0x86, 0xE8)
 
-PLAN = [(0, '02_background_carbon'), (1, '03_background_ncf'), (2, '04_project'), (3, '06_latency_model'),
+PLAN = [(0, '02_background_carbon'), (1, '03_background_ncf'), (2, '04_project'),
         (4, '07_top_module'), (6, '08_top_code'), (5, '09_benchmark_gemm'), (7, '29_git_repository')]
 
 
@@ -156,27 +156,7 @@ runs(shp(s, 74), 1)[1].text = '  → operational carbon ?'
 runs(shp(s, 74), 1)[0].text = 'Energy ?'
 p.save(f)
 
-# ------------------------------------------------------------------ 6: latency model, the case used for every design
-p, s, f = single(3, '06_latency_model')
-runs(shp(s, 108), 0)[1].text = '   CPU config file → ns'
-runs(shp(s, 117), 0)[1].text = '   coherency path (Sniper)'
-delete(s, 118, 120)                                   # R-EM, W-full-EM-dw: not used any more
-set_lines(shp(s, 119), [[('R-U', 9, True, BLUE), ('   read, line in no cache', 7.5, False, GREY)],
-                        [('TD + DRAM read', 7.5, False, DARK)], [('= 5 + 46.28 = 51.28 ns', 8.5, True, DARK)]])
-set_lines(shp(s, 121), [[('W-full-U-dw', 9, True, BLUE), ('   write, line in no cache', 7.5, False, GREY)],
-                        [('TD + DRAM write (B after the write)', 7.5, False, DARK)], [('= 5 + 46.28 = 51.28 ns', 8.5, True, DARK)]])
-move(s, 119, 1.9); move(s, 121, 2.75)
-nb = s.shapes.add_textbox(I(4.17), I(3.6), I(2.55), I(1.2)); nb.text_frame.word_wrap = True
-set_lines(nb, [[('Used for every design (worst case):', 7.5, True, DARK)],
-               [('inputs and output only in DRAM, nothing in any CPU cache', 7.5, False, GREY)]])
-delete(s, 129, 130, 131, 135, 136, 137)              # table rows R-EM, W-full-EM-dw
-for sid, top in ((132, 2.63), (133, 2.63), (134, 2.63), (138, 2.93), (139, 2.93), (140, 2.93)):
-    move(s, sid, top)
-set_lines(shp(s, 141), [[('cosim stall file (user_stall):', 7.5, True, GREY)],
-                        [('"gmem_rd rd": "{ delay == 6; }"', 7, True, DARK)],
-                        [('"gmem_wr wr": "{ delay == 6; }"', 7, True, DARK)]])
-move(s, 141, 3.35)
-p.save(f)
+# slide 6 (latency model): make_slide_latency.py (owner 2026-12-01, own layout)
 
 # ------------------------------------------------------------------ 7: top module, general form (owner 2026-12-01)
 p, s, f = single(4, '07_top_module')
