@@ -31,7 +31,8 @@ MS.text(s, 0.8, 4.57, 4.4, 0.2, [('AMD UG475 v1.20 (March 13, 2024), page 280, F
 ML.rect(s, 5.45, 1.45, 4.1, 1.15, ML.PANEL, [
     [('Our FPGA: ', 10, True, DARK), ('xc7k70tfbg676-1', 10, True, BLUE)],
     [('= XC7K70T die in the FBG676 package', 9, False, DARK)],
-    [('UG475 draws the die of this package and gives its size: ', 9, False, DARK), ('"DIE" 5.99 × 9.68 mm', 9, True, RED)]],
+    [('UG475 draws the die of this package and gives its size:', 9, False, DARK)],
+    [('"DIE" 5.99 × 9.68 mm', 9, True, RED)]],
     shape=ML.MSO_SHAPE.ROUNDED_RECTANGLE, anchor=MSO_ANCHOR.MIDDLE)
 ML.rect(s, 5.45, 2.75, 4.1, 0.75, ML.LB, [
     [('A_FPGA = 5.99 × 9.68 = ', 13, True, DARK), ('%.2f mm²' % A, 13, True, BLUE)]],
