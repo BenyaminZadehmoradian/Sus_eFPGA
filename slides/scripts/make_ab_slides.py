@@ -246,7 +246,7 @@ def slide09():
 
 
 # ------------------------------------------------------------------ slides 10 / 13: NCF of sets vs k
-def slide_sets(scen, folder, num, side, title, sub):
+def slide_sets(scen, folder, num, side, title, sub, rows=None, xlabel='k = number of benchmarks (lowest NCF of all sets with k)'):
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.0), sharey=True)
     top = 0; tab = {}
     for ax, m in zip(axs, AB.MODES):
@@ -265,7 +265,7 @@ def slide_sets(scen, folder, num, side, title, sub):
                 tab[(m, a, pol)] = max((int(r['k']) for r in R if r['policy'] == pol and float(r['alpha']) == a
                                         and float(r['NCF_fw']) < 1), default=0)
         ax.axhline(1, color='#b43030', ls='--', lw=1.4, label='NCF = 1')
-        ax.set_xticks(list(K)); ax.set_xlabel('k = number of benchmarks (lowest NCF of all sets with k)', fontsize=8)
+        ax.set_xticks(list(K)); ax.set_xlabel(xlabel, fontsize=8.5)
         ax.set_title(MODE_SHORT[m], fontsize=10, weight='bold'); ax.grid(alpha=0.3)
     for ax in axs:
         ax.set_ylim(0, top * 1.1); ax.set_xlim(0.6, len(B) + 0.4)
@@ -273,16 +273,23 @@ def slide_sets(scen, folder, num, side, title, sub):
     axs[0].set_ylabel('NCF of the set', fontsize=8.5); axs[0].legend(fontsize=6.3, loc='upper left')
     fig.tight_layout(); png = os.path.join(SL, folder, '%s_new.png' % scen); fig.savefig(png); plt.close(fig)
     f, p, s = fresh(folder, num, side)
-    text(s, 0.8, 0.9, 8.8, 0.62, [(title, 14, True)] + [(l, 7.2, False) for l in sub])
-    picture(s, png, 0.7, 1.62, 6.85)
+    if rows:     # owner 2026-12-01: rendered formulas (style of slides 8-10), no accounting note
+        text(s, 0.8, 0.88, 8.8, 0.4, [(title, 14, True)])
+        y = derivation(s, folder, rows, y=1.32, xr=1.75, scale=0.5)
+        picture(s, png, 1.35, y + 0.02, 6.15)
+        ty = y + 0.75
+    else:
+        text(s, 0.8, 0.9, 8.8, 0.62, [(title, 14, True)] + [(l, 7.2, False) for l in sub])
+        picture(s, png, 0.7, 1.62, 6.85)
+        ty = 2.3
     data = [['α', 'A\nown', 'A\njoint', 'B\nown', 'B\njoint']]
     for a in AB.ALPHAS:
         data.append(['%.1f' % a] + [str(tab[(m, a, pol)]) for m in AB.MODES for pol in ('own', 'min_ncf')])
-    t = table(s, 7.65, 2.3, 2.0, 1.4, data, 'Most benchmarks kept with NCF < 1')
+    t = table(s, 7.65, ty, 2.0, 1.4, data, 'Most benchmarks kept with NCF < 1')
     t.columns[0].width = I(0.4)
     for j in range(1, 5):
         t.columns[j].width = I(0.4)
-    text(s, 7.65, 3.8, 2.0, 0.5, [("own = each benchmark its own best design;  joint = designs chosen together for the whole set", 6.5, False)])
+    text(s, 7.65, ty + 1.5, 2.0, 0.5, [("own = each benchmark its own best design;  joint = designs chosen together for the whole set", 6.5, False)])
     p.save(f)
     print('slide', num, tab)
 
@@ -405,8 +412,13 @@ if __name__ == '__main__':
     slide06(); slide07(); slide09()
     slide_sets('coresident', '11_coresident', '11', 'Co-Resident Scenario',
                'Several benchmarks stay on the FPGA together (one runs at a time)',
-               ["s_set = max over LUT, FF, BRAM, DSP of [ Σ (u_b − i_b) + max i_b ]   (i_b = interface, built once)   ·   "
-                "E_SoC = Σ E_work,b + s_set · P_static · Σ T_b", ACCT + "   ·   all 511 sets searched"])
+               [], rows=[
+                   (r'$s_{set} \;=$', r'$\max_{r\,\in\,\{LUT,\,FF,\,BRAM,\,DSP\}} \left[\;\sum_b \left(u_{b,r} - i_{b,r}\right) + '
+                                     r'\max_b\, i_{b,r}\right] \qquad (i = \mathrm{interface,\ built\ once})$'),
+                   (r'$E_{SoC} \;=$', r'$\sum_b E_{work,b} \;+\; s_{set}\, P_{static} \sum_b T_b$'),
+                   (r'$\mathrm{NCF} \;=$', r'$\alpha\left(1 + s_{set}\,\dfrac{A_{FPGA}}{A_{cpu}}\right) + (1-\alpha)\,'
+                                        r'\dfrac{E_{SoC}}{\sum_b E_{CPU,b}}$')],
+               xlabel='number of benchmarks')
     slide_sets('reprogram', '15_reprogramming', '15', 'Reprogramming Scenario',
                'One benchmark at a time, the FPGA is reprogrammed between them',
                ["s_set = max s_b   (the FPGA must hold the largest design)   ·   reprogramming cost = 0   ·   "
