@@ -149,7 +149,7 @@ yl = 2.99
 for xl, cc, t in ((5.02, DBLUE, "eFPGA dyn"), (5.6, LBLUE, "eFPGA static"), (6.3, DGREY, "CPU dyn"), (6.8, LGREY2, "CPU static"),
                   (7.43, ORD, "DRAM dyn"), (8.13, ORL, "DRAM static")):
     rect(xl, yl + 0.02, 0.1, 0.09, cc); text(xl + 0.12, yl, 0.68, 0.14, t, 5.8)
-text(8.35, 3.12, 1.2, 0.34, "SoC uses %.1f× (A)\n/ %.1f× (B) less" % (Ece / E['A'], Ece / E['B']), 7.2, True, GREEN)
+text(5.02, 3.15, 4.4, 0.2, "SoC uses %.1f× (A) / %.1f× (B) less energy" % (Ece / E['A'], Ece / E['B']), 8, True, GREEN)
 
 # panel 3: power, area, NCF
 rect(0.78, 3.6, 8.77, 1.32, PANEL, shape=MSO_SHAPE.ROUNDED_RECTANGLE).adjustments[0] = 0.06
@@ -163,9 +163,17 @@ y = 3.88
 for t, v in pw:
     text(0.95, y, 2.9, 0.16, t, 7); text(3.55, y, 1.0, 0.16, v, 7, True, DARK, PP_ALIGN.RIGHT); y += 0.17
 text(4.85, 3.65, 3.0, 0.18, "NCF", 9, True)
-for i, m in enumerate(AB.MODES):
-    yy = 3.95 + i * 0.4
-    text(4.9, yy, 4.6, 0.2, "%s:   α = 0.2: %.4f   ·   α = 0.5: %.4f   ·   α = 0.8: %.4f"
-         % (m, NCF[(m, 0.2)], NCF[(m, 0.5)], NCF[(m, 0.8)]), 9, True, DARK)
+RED_T, LG, LR = RGBColor(0xC6, 0x28, 0x28), RGBColor(0xDC, 0xF1, 0xDF), RGBColor(0xF9, 0xDA, 0xD7)
+CX, CW, RX = 6.45, 0.95, 4.9
+for j, a in enumerate(AB.ALPHAS):
+    text(CX + j * (CW + 0.08), 3.84, CW, 0.16, "α = %.1f" % a, 7.5, True, DARK, PP_ALIGN.CENTER)
+for i, (m, lab) in enumerate((('A', 'SoC A (CPU on)'), ('B', 'SoC B (CPU off)'))):
+    yy = 4.02 + i * 0.33
+    text(RX, yy + 0.06, 1.5, 0.18, lab, 8, True)
+    for j, a in enumerate(AB.ALPHAS):
+        v = NCF[(m, a)]; ok = v < 1
+        rect(CX + j * (CW + 0.08), yy, CW, 0.27, LG if ok else LR, "%.3f" % v, 9, True, GREEN if ok else RED_T,
+             shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+text(CX, 4.68, 3.1, 0.14, "green: NCF < 1 (SoC better than the CPU alone)   ·   red: NCF ≥ 1", 6.5, False)
 p.save(f)
 print('slide 4: CPU %.4f  SoC A %.4f B %.4f  NCF A %.4f B %.4f' % (Ece, E['A'], E['B'], NCF[('A', 0.5)], NCF[('B', 0.5)]))
