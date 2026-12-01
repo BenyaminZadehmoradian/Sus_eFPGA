@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ab_data as AB  # noqa: E402
 import make_ab_slides as MS  # noqa: E402
 
-FOLDER = '09_critical_power'
+FOLDER = '16_critical_power'
 bb = AB.best(MS.D, 'A')
 assert {b: d['variant'] for b, d in bb.items()} == {b: d['variant'] for b, d in AB.best(MS.D, 'B').items()}
 An = {d['name']: d['emb'] for d in bb.values()}
