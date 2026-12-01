@@ -21,7 +21,7 @@ SRC = os.path.join(HERE, 'background_src.pptx')
 DARK, GREY, BLUE = RGBColor(0x1F, 0x29, 0x37), RGBColor(0x5B, 0x64, 0x72), RGBColor(0x4A, 0x86, 0xE8)
 
 PLAN = [(0, '02_background_carbon'), (1, '03_background_ncf'), (2, '04_project'),
-        (6, '08_top_code'), (5, '09_benchmark_gemm'), (7, '30_git_repository')]
+        (5, '09_benchmark_gemm'), (7, '30_git_repository')]
 
 
 def single(idx, folder):
@@ -160,17 +160,7 @@ p.save(f)
 
 # slide 7 (top module): make_slide_top.py (owner 2026-12-01, own layout)
 
-# ------------------------------------------------------------------ 8: top code + build options
-p, s, f = single(6, '08_top_code')
-nb = s.shapes.add_textbox(I(0.92), I(3.85), I(4.0), I(0.75)); nb.text_frame.word_wrap = True
-set_lines(nb, [[('built with', 7, True, GREY)],
-               [('-DNUM_OUTSTANDING=16', 7, True, DARK), ('   (16 reads and 16 writes in flight)', 7, False, GREY)],
-               [('config_interface -m_axi_addr64=false', 7, True, DARK), ('   (32-bit addresses)', 7, False, GREY)],
-               [('config_interface -m_axi_buffer_impl lutram', 7, True, DARK), ('   (port buffers in LUT RAM)', 7, False, GREY)],
-               [('config_interface -m_axi_conservative_mode=false', 7, True, DARK)]])
-for r in [r for para in nb.text_frame.paragraphs for r in para.runs]:
-    r.font.name = 'Courier New' if r.font.bold and r.text.strip()[:1] in '-c' else 'Arial'
-p.save(f)
+# slide 8 (top code): make_slide_top_code.py (owner 2026-12-01, skeleton + why each number)
 
 # ------------------------------------------------------------------ 9: benchmark, gemm V0 vs the selected design
 R = {r['variant']: r for r in csv.DictReader(open(os.path.join(SUS, 'soc/fpga_designs/dse/gemm_dse.csv')))}

@@ -14,7 +14,7 @@ One slide per folder, in presentation order. Each folder has:
 | 5 | `05_soc_model` | SoC model (sources 1-5, computed in green, not computed in red) |
 | 6 | `06_latency_model` | Latency model: config -> coherency path -> FPGA cycles (R-U + W-full-U-dw, 6 + 6 cycles) |
 | 7 | `07_top_module` | Top module: gemm_top read all -> compute -> write all, 16 outstanding, 32-bit addresses |
-| 8 | `08_top_code` | Top code: gemm_top.cpp + build options |
+| 8 | `08_top_code` | Top code: skeleton of the accelerator top + why each interface number |
 | 9 | `09_benchmark_gemm` | Benchmark: gemm kernel, V0 vs the selected design V3001 |
 | 10 | `10_fpga_area` | FPGA Area: A_FPGA = 5.99 × 9.68 = 57.98 mm² from AMD UG475 Figure 4-26 (screenshot) |
 | 11 | `11_soc_accounting` | SoC A and SoC B (what each side counts, aes V3301 example) |
@@ -46,7 +46,7 @@ the embodied part only, the same for A and B. Slide 14 lists the design with the
 Slides 24 and 29 use the k = 2 pair with the smallest FPGA of each scenario (same pair in A and B). Slides 2-4, 6-9 and 30 come
 from the owner's earlier deck (`scripts/background_src.pptx`) with every number updated to this repository.
 
-Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 2-4, 8, 9, 30), `make_slide_latency.py` (slide 6), `make_slide_top.py` (slide 7), `make_slide_area.py` (slide 10), `make_slide_acct.py` (slide 11),
+Scripts (`scripts/`, run from the repository root): `make_slides_bg.py` (slides 2-4, 9, 30), `make_slide_top_code.py` (slide 8), `make_slide_latency.py` (slide 6), `make_slide_top.py` (slide 7), `make_slide_area.py` (slide 10), `make_slide_acct.py` (slide 11),
 `make_slide03.py` (slide 12), `make_slide05.py` (slide 14), `make_slide09.py` (slide 17), `make_ab_slides.py` (slides 15, 16,
 18-23, 25-28; data helper `ab_data.py`, template frame `frame.pptx`), `make_ratio_slides.py` (slides 24, 29), then
 `renumber.py` (slide number = folder number) and `merge_slides.py . all_slides.pptx`.
