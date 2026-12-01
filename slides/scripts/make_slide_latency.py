@@ -42,6 +42,9 @@ def rect(s, x, y, w, h, fill=None, lines=(), align=PP_ALIGN.LEFT, shape=MSO_SHAP
 def arrow(s, x, y, w=0.22, h=0.22, down=False):
     a = s.shapes.add_shape(MSO_SHAPE.DOWN_ARROW if down else MSO_SHAPE.RIGHT_ARROW, I(x), I(y), I(w), I(h))
     a.fill.solid(); a.fill.fore_color.rgb = BLUE; a.line.fill.background(); a.shadow.inherit = False
+    st = a._element.find('{http://schemas.openxmlformats.org/presentationml/2006/main}style')   # no theme shadow
+    if st is not None:
+        a._element.remove(st)
 
 
 def start():
