@@ -145,7 +145,7 @@ def bbox(shapes):
     return x0, y0, x1, y1
 
 
-def enlarge(s, shapes, kmax=2.4, cx=CX, cy=CY):
+def enlarge(s, shapes, kmax=2.4, cx=CX, cy=CY, veil_alpha=88000):
     """The 'large in the middle' state: shapes scaled about their box onto (cx, cy), text and lines scaled too, drawn
     last above a white veil ('!!veil') over the rest of the slide."""
     x0, y0, x1, y1 = bbox(shapes)
@@ -153,7 +153,7 @@ def enlarge(s, shapes, kmax=2.4, cx=CX, cy=CY):
     nx, ny = cx * E - (x1 - x0) * k / 2, cy * E - (y1 - y0) * k / 2
     veil = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.5), 0, Inches(9.5), Inches(5.15))
     veil.fill.solid(); veil.fill.fore_color.rgb = WHITE; veil.line.fill.background(); nostyle(veil)
-    alpha = etree.SubElement(veil._element.find('.//' + qn('a:srgbClr')), qn('a:alpha')); alpha.set('val', '88000')
+    alpha = etree.SubElement(veil._element.find('.//' + qn('a:srgbClr')), qn('a:alpha')); alpha.set('val', str(veil_alpha))
     veil._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!veil')
     tree = s.shapes._spTree
     for sh in shapes:
@@ -264,8 +264,48 @@ def seq(slides, key, tag):
 
 
 # ===================================================================================================== 1-5: unchanged
-for i in (1, 2, 3, 4, 5):
+for i in (1, 2, 3):
     add(OWN[i - 1], 'o%d' % i)
+
+
+# owner 2026-12-02 18:41: slides 4 and 5 built step by step for the talk (each part first large in the middle, then
+# in its place, as the rule slide); the last step of each is the owner's slide as it was
+def build_step(src, parts, keep, big=(), narrow=None):
+    """Copy of src with only the parts in keep (+ frame); the parts in big drawn large in the middle
+    (narrow = width in inches a single wide text line is wrapped to first, so it can grow)."""
+    s = dup(src)
+    names = {n for k in parts for n in parts[k]}
+    for sh in list(s.shapes):
+        if sh.name in names and not any(sh.name in parts[k] for k in keep):
+            drop(sh)
+    if narrow:
+        for sh in s.shapes:
+            if any(sh.name in parts[k] for k in big):
+                sh.height = int(sh.height * 2.2); sh.width = Inches(narrow)
+                sh.text_frame.word_wrap = True
+    if big:
+        enlarge(s, [sh for sh in s.shapes if any(sh.name in parts[k] for k in big)], kmax=1.9, veil_alpha=95000)
+    return s
+
+
+G = lambda *n: ['Google Shape;%d;p3' % i for i in n]
+CP = {'def': G(26), 'emb': G(27, 29, 30, 31, 32), 'op': G(28, 33, 34, 35, 36), 'tot': G(37)}
+carbon = [build_step(OWN[3], CP, ['def'], big=['def'], narrow=4.6),
+          build_step(OWN[3], CP, ['def', 'emb'], big=['emb']),
+          build_step(OWN[3], CP, ['def', 'emb', 'op'], big=['op']),
+          build_step(OWN[3], CP, ['def', 'emb', 'op', 'tot'])]
+seq(carbon, 'o4', 'cfp')
+
+H = lambda *n: ['Google Shape;%d;p4' % i for i in n]
+NP = {'fw': H(47, 48) + ['Picture 56', 'Picture 57'], 'ft': H(51, 52) + ['Picture 58', 'Picture 59'], 'leg': H(55, 56)}
+ncf = [build_step(OWN[4], NP, ['fw'], big=['fw']),
+       build_step(OWN[4], NP, ['fw', 'ft'], big=['ft']),
+       build_step(OWN[4], NP, ['fw', 'ft', 'leg'])]
+for sl in ncf[2:]:                                    # who X and Y are in this project (slide 6)
+    by_name(sl, 'Google Shape;56;p4')
+    box(sl, '!!xy', 5.5, 4.68, 3.95, 0.3, inset=0,
+        paras=[[('X', 10, True, DARK), (' = CPU + eFPGA      ', 10, False, GREY), ('Y', 10, True, DARK), (' = CPU alone', 10, False, GREY)]])
+seq(ncf, 'o5', 'ncf')
 
 # ===================================================================================================== 6: project (item 3)
 FIN = OWN[12]                                         # the owner's finished project slide
