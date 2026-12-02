@@ -946,6 +946,138 @@ seq([OWN[36], OWN[37]], 'one', 'one')
 # 24/25 s_max
 m = msg(40)[0]; rewrite(m, [[('Only a ', ''), ('small', G5), (' eFPGA pays off.', '')]]); centre(m)
 seq([OWN[38], OWN[39]], 'smax', 'smax')
+# ----------------------------------------------------------------------------------------- formula slides (owner 2026-12-02 21:26 .. 23:20)
+# Reprogramming (29/38) and Co-Resident (33/38) formulas as build steps: each row first large in the middle with its
+# name above and one plain sentence under it (key words in the formula colours), SoC and CPU energy side by side, the
+# slide title stays readable, then the whole slide with the rows a little larger. Rows = LaTeX pictures made by
+# formula_rows.py (master/formulas/). The stacked 'NCF per set size' chart follows the formula slide.
+FD = os.path.join(SL, 'master', 'formulas')
+F_OR, F_BL, F_TE = RGBColor(0xD9, 0x66, 0x1F), RGBColor(0x4A, 0x86, 0xE8), RGBColor(0x1E, 0x8C, 0x7E)
+F_TITLE = 'Rectangle 2005562350'
+F_LAB = ['Rectangle %d' % n for n in (2005562353, 2005562356, 2005562359, 2005562362, 2005562365)]
+F_PICS = [('Picture 2005562351', 'Picture 2005562352'), ('Picture 2005562354', 'Picture 2005562355'),
+          ('Picture 2005562357', 'Picture 2005562358'), ('Picture 2005562360', 'Picture 2005562361'),
+          ('Picture 2005562363', 'Picture 2005562364')]
+F_SCF = 1.25 / 600                                  # inches per pixel of the 600-dpi rows on the whole-slide step
+_g = lambda t: (t, 16, False, GREY)                 # noqa: E731
+_k = lambda t, c: (t, 16, True, c)                  # noqa: E731
+F_S_RUN = [_g('The end-to-end energy of b already holds the static power of its '), _k('own', F_OR),
+           _g(' eFPGA share. We take it out here and add it back below, at the size of the '), _k('set', F_OR), _g('.')]
+F_S_NCF = [_g('An area part ('), _k('embodied', F_OR), _g(') plus an energy part ('), _k('operational', F_TE),
+           _g('). '), _k('NCF < 1', DARK), _g(': the SoC is more sustainable than the CPU alone.')]
+F_SENT = {
+    'reprogram': [[_g('The benchmarks take turns on one eFPGA, so it is sized for the '), _k('largest design', F_OR),
+                   _g('; a smaller design leaves part of it unused.')], F_S_RUN,
+                  [_k('SoC', F_BL), _g(': every run pays the static power of the whole eFPGA, sized for the set.  '),
+                   _k('CPU', F_TE), _g(': the same benchmarks run on the CPU alone.')], F_S_NCF],
+    'coresident': [[_g('All designs stay on one eFPGA '), _k('together', F_OR),
+                    _g(', with one shared interface; the fullest of the four resources sets its size.')], F_S_RUN,
+                   [_k('SoC', F_BL), _g(': the shared eFPGA leaks the whole time, at the highest static power of the set.  '),
+                    _k('CPU', F_TE), _g(': the same benchmarks run on the CPU alone.')], F_S_NCF]}
+F_NOTES = {
+    'reprogram': ['FPGA share. The benchmarks take turns: the FPGA is reprogrammed for each one. So the chip must be big '
+                  'enough for the largest design of the set: s_set is the max of the shares s_b.',
+                  'One run. E_b is the published end-to-end energy of benchmark b on the SoC; it already holds the static '
+                  'power of its own share s_b. We take that out, because below every run pays the static power of the whole '
+                  'set share s_set.',
+                  'SoC and CPU energy. The SoC side adds all runs plus the eFPGA static of each run at the size s_set '
+                  '(framed). The CPU alone runs the same benchmarks. These two energies are compared in the NCF.',
+                  'Result. An embodied part with the chip area and an operational part with the energy ratio. Colours: '
+                  's_set from the first row, E_SoC and E_CPU from the energy rows. NCF below 1: the SoC is more sustainable.',
+                  'The whole slide.'],
+    'coresident': ['FPGA share. All designs stay on the FPGA together, one runs at a time. The chip must hold all of them '
+                   'plus one interface: per resource we add the designs, and the fullest resource gives s_set.',
+                   'One run. As before: E_b already holds the static power of its own share s_b; we take it out here.',
+                   'SoC and CPU energy. The shared eFPGA leaks during the total time of all runs, at the largest static '
+                   'power of the members. The CPU alone runs the same benchmarks.',
+                   'Result. Same NCF as before: embodied part with the area, operational part with the energy ratio.',
+                   'The whole slide.']}
+
+
+def f_shape(s, name):
+    return [sh for sh in s.shapes if sh.name == name][0]
+
+
+def f_veil(s):
+    v = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.5), 0, Inches(9.5), Inches(5.15))
+    v.fill.solid(); v.fill.fore_color.rgb = WHITE; v.line.fill.background(); nostyle(v)
+    etree.SubElement(v._element.find('.//' + qn('a:srgbClr')), qn('a:alpha')).set('val', '98000')
+    v._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!veil')
+    t = f_shape(s, F_TITLE)._element; tree = s.shapes._spTree
+    tree.remove(t); tree.append(t)                    # the slide title stays readable on every step
+
+
+def f_rows(s, scen):
+    """The deck's prefix + expression pictures -> one LaTeX row each, stacked from y = 1.45 in, 0.15 in apart; each
+    row name (16 pt) centred on its row's main line. The row keeps the expression picture's name (Morph pairs it)."""
+    import json
+    from PIL import Image as _I
+    rows = []; y = 1.45
+    for i, (pa, pb) in enumerate(F_PICS):
+        lab = f_shape(s, F_LAB[i])
+        png = os.path.join(FD, 'row%s%d.png' % (scen, i + 1)); meta = json.load(open(png[:-4] + '.json'))
+        w, h = _I.open(png).size; W_, H_ = w * F_SCF, h * F_SCF
+        pic = s.shapes.add_picture(png, Inches(2.5), Inches(y), Inches(W_), Inches(H_))
+        pic._element.xpath('./*[1]/p:cNvPr')[0].set('name', pb)
+        for para in lab.text_frame.paragraphs:
+            for r in para.runs:
+                r.font.size = Pt(16)
+        lab.top = int(Inches(y + meta['axis'] * H_) - lab.height / 2)
+        drop(f_shape(s, pa), f_shape(s, pb))
+        rows.append((lab, pic)); y += H_ + 0.15
+    return rows
+
+
+def f_big(s, rows, idx, sentence):
+    """Rows idx large: one in the middle, or two side by side; each name centred above, the sentence under them."""
+    labs = [rows[i][0] for i in idx]; pics = [rows[i][1] for i in idx]
+    tree = s.shapes._spTree
+    for sh in labs + pics:
+        tree.remove(sh._element)
+    f_veil(s)
+    for sh in labs + pics:
+        tree.append(sh._element)
+    ws = [p.width / E for p in pics]; hs = [p.height / E for p in pics]
+    LH, LG, SG, SH, HG = 0.45, 0.2, 0.3, 0.62, 0.55
+    top, bot = 1.4, 5.05
+    k = min(2.8, (8.6 - HG * (len(idx) - 1)) / sum(ws), (bot - top - LH - LG - SG - SH) / max(hs))
+    y = top + (bot - top - (LH + LG + k * max(hs) + SG + SH)) / 2
+    x = CX - (k * sum(ws) + HG * (len(idx) - 1)) / 2
+    for lab, pic, w, h in zip(labs, pics, ws, hs):
+        lab.left, lab.top, lab.width, lab.height = Inches(x + k * w / 2 - 2.0), Inches(y), Inches(4.0), Inches(LH)
+        for para in lab.text_frame.paragraphs:
+            para.alignment = PP_ALIGN.CENTER
+            for r in para.runs:
+                r.font.size = Pt(24)
+        pic.width, pic.height = Inches(w * k), Inches(h * k)
+        pic.left, pic.top = Inches(x), Inches(y + LH + LG + (max(hs) - h) * k / 2)
+        x += w * k + HG
+    box(s, '!!sentence', CX - 4.3, y + LH + LG + k * max(hs) + SG, 8.6, SH, inset=0, paras=[sentence])
+
+
+def formula_steps(src, scen):
+    steps = []
+    for idx, si in (([0], 0), ([1], 1), ([2, 3], 2), ([4], 3), (None, None)):
+        s = dup(src)
+        rows = f_rows(s, scen)
+        if idx is not None:
+            for i in range(max(idx) + 1, 5):
+                drop(*rows[i])
+            f_big(s, rows, idx, F_SENT[scen][si])
+        steps.append(s)
+    for s, note in zip(steps, F_NOTES[scen]):
+        s.notes_slide.notes_text_frame.text = note
+    return steps
+
+
+def stacked_chart(s, scen):
+    """'NCF per set size' with each bar split into embodied (patterned) and operational (formula_rows.py)."""
+    old = [sh for sh in s.shapes if sh.shape_type == 13 and sh.width > Inches(5)][0]
+    s.shapes.add_picture(os.path.join(FD, 'ncf_stacked_%s.png' % scen), old.left, old.top, width=old.width)
+    drop(old)
+    return s
+
+
 add(OWN[40], 'o41'); add(OWN[41], 'o42')
 # 28/29 intermittent: f_c is the smallest share, so 'at least'
 m = msg(44)[0]
@@ -954,7 +1086,8 @@ rewrite(m, [[('At α = 0.2: at least ', ''), ('19–69 % (A)', G5), (' / ', ''),
             [('of the runs on the eFPGA.', '')]])
 centre(m)
 seq([OWN[42], OWN[43]], 'fc', 'fc')
-add(OWN[44], 'o45')
+seq(formula_steps(OWN[44], 'reprogram'), 'o45', 'rpf')
+add(stacked_chart(OWN[49], 'reprogram'), 'o50')   # owner 23:19: the chart right after the formulas
 
 
 def two_box_set(first, a, b, tbl, key, line2):
@@ -985,12 +1118,14 @@ two_box_set(OWN[45], OWN[46], OWN[47], OWN[48], 'rep',
             [[('At α = 0.2: ', ''), ('all 9', G5), (' benchmarks stay sustainable;', '')],
              [('At α = 0.5: only ', ''), ('1', G5), (' (A) / ', ''), ('3', G5), (' (B);', '')],
              [('At α = 0.8: ', ''), ('none', 'r'), ('.', '')]])
-add(OWN[49], 'o50'); add(OWN[50], 'o51'); add(OWN[51], 'o52')
+add(OWN[50], 'o51')
+seq(formula_steps(OWN[51], 'coresident'), 'o52', 'crf')
+add(stacked_chart(OWN[56], 'coresident'), 'o57')
 two_box_set(OWN[52], OWN[53], OWN[54], OWN[55], 'cor',
             [[('At α = 0.2: up to ', ''), ('4', G5), (' (A) / ', ''), ('5', G5), (' (B) benchmarks stay sustainable;', '')],
              [('At α = 0.5: only ', ''), ('1', G5), (';', '')],
              [('At α = 0.8: ', ''), ('none', 'r'), ('.', '')]])
-add(OWN[56], 'o57'); add(OWN[57], 'o58'); add(OWN[58], 'git')
+add(OWN[57], 'o58'); add(OWN[58], 'git')
 
 # owner 2026-12-02 18:28: references and a thank-you slide at the end (before the backup)
 REFS = [

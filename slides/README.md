@@ -20,6 +20,13 @@ Morph plays in PowerPoint; the PDF shows every build step as a page.
   only between card and card; white continues 10 px left of the card edge where it meets it (no card sliver in Slides).
 - the owner's old slide 17 is removed (18:16); the card build is slide 17.
 
+**Formula slides of the Reprogramming and Co-Resident scenarios (owner 2026-12-02 21:26 .. 23:20):** five build steps each
+(every formula row large with its name above and one sentence under it, SoC and CPU energy side by side, the whole slide
+with larger rows); the rows are LaTeX pictures in `master/formulas/` made by `python3 scripts/formula_rows.py` (needs
+pdflatex; s_set orange, E_SoC blue, E_CPU teal, max and s_set framed). Right after each formula slide comes its
+'NCF per set size' chart with each bar split into embodied (patterned, lower) and operational (upper), checked against
+the published NCF. Run `formula_rows.py` again after the Sus tables change, then `rework_1202.py`.
+
 The folders below are the generated pieces of the deck before 2026-12-02 (charts, tables, formulas); a change to the
 deck now goes into the master and `rework_1202.py`, or into a later master the owner edits.
 
