@@ -565,11 +565,19 @@ def slots():
     return out
 
 
-def rule_slide(n_shown, big=None, feedback=False):
+def rule_slide(n_shown, big=None, feedback=False, cards=None, head_title='Our rule: how one design per benchmark is chosen',
+               final=None, title_ref=None, side=None):
+    """Five numbered cards (3 + 2), one built per step. cards = [(n, head, text, colour)] or
+    [(n, head, [paragraph runs...], colour)]; final(s) draws what the last slide adds."""
     s = dup(RB); drop(*content(s))
-    title(s, 'Our rule: how one design per benchmark is chosen', OWN[30])
+    title(s, head_title, title_ref or OWN[30])
+    if side:
+        r = side_label(s).text_frame.paragraphs[0].runs
+        r[0].text = side
+        for x in r[1:]:
+            x.text = ''
     G = {}
-    for n, head, text, col in CARDS:
+    for n, head, text, col in (cards or CARDS):
         if n > n_shown:
             continue
         png = digit_png(n, col)
@@ -586,7 +594,7 @@ def rule_slide(n_shown, big=None, feedback=False):
         cut._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!c%dx' % n)
         hd = box(s, '!!c%dh' % n, tx0, y + 0.10, x + CW - 0.08 - tx0, 0.36, inset=0, paras=[[(head, 16, True, WHITE)]])
         tx = box(s, '!!c%dt' % n, tx0, y + 0.48, x + CW - 0.08 - tx0, CH - 0.54, anchor=MSO_ANCHOR.TOP, inset=0,
-                 paras=[[(text, 9, False, WHITE)]])
+                 paras=[[(text, 9, False, WHITE)]] if isinstance(text, str) else text)
         pic = s.shapes.add_picture(png, Inches(dx + DIGIT_NUDGE + DIGIT_PIC_DX), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
         pic._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!c%dd' % n)
         G[n] = [card, cut, hd, tx, pic]; CARDX[n] = x
@@ -596,6 +604,8 @@ def rule_slide(n_shown, big=None, feedback=False):
         x4, x5 = [CARDX[k] + CW / 2 for k in (4, 5)]
         arrow(s, '!!fb1', x5, 4.12, x5, 4.43, RED, 2)
         arrow(s, '!!fb2', x4, 4.43, x4, 4.12, RED, 2)
+    if final:
+        final(s)
     if big:
         enlarge(s, G[big], kmax=2.2)
     return s
@@ -610,6 +620,49 @@ seq(rules, 'rule', 'rul')
 
 # ===================================================================================================== 16: output check
 add(OWN[29], 'o30')
+
+# owner 2026-12-02 17:56: the output check built like the rule slide (cards one by one), AFTER the old slide 17,
+# which stays for comparison (same number 17)
+def _ck(desc, who):
+    return [[(desc, 9, False, WHITE)], [(who, 9, True, WHITE)]]
+
+
+CHECK = [(1, 'C simulation', _ck('wrapper + unchanged kernel: output = golden', 'all DSE designs (2,810)'), CARDS[0][3]),
+         (2, 'C/RTL cosim', _ck('the RTL made by HLS, same test bench: output = golden', 'all DSE designs'), CARDS[1][3]),
+         (3, 'AXI output', _ck('rebuilt from the words the RTL writes = golden', 'all DSE designs'), CARDS[2][3]),
+         (4, 'SoC simulation', _ck('RTL + interface + memory model: memory after the run = golden',
+                                   'all implemented (279)'), CARDS[3][3]),
+         (5, 'Routed netlist', _ck('= golden, every write at the same clock as the RTL', 'all with power (199)'),
+          CARDS[4][3])]
+CK_TITLE = 'How we know the output is right: golden = output of the unchanged MachSuite kernel on the same data'
+CK_LIGHT = RGBColor(0xE8, 0xF0, 0xFB)
+
+
+def check_final(s):
+    items = [('Other input data', 'the published designs again on extra data sets: 217 cosims and 92 whole flows, all PASS'),
+             ('Does the check catch errors?', 'we broke designs on purpose (an input forced to 0): the check FAILS'),
+             ('knn', 'its normal output is all 0, so an extra check set with non-zero output: 13 knn designs, all PASS')]
+    g = 0.1; x0 = 1.6; w = (9.72 - x0 - 2 * g) / 3        # right of the university logo
+    for i, (h, t) in enumerate(items):
+        box(s, '!!ck%d' % i, x0 + i * (w + g), 4.3, w, 0.66, CK_LIGHT, radius=0.12, align=PP_ALIGN.LEFT, inset=0.08,
+            paras=[[(h, 10, True, EDGE)], [(t, 9, False, EDGE)]])
+
+
+def check_drop(s):
+    box(s, '!!ckd', 0.72, 2.85, slots()[4][0] - 0.12 - 0.72, 1.25, inset=0, paras=[[('a design that fails a check is dropped', 11, True, EDGE)]])
+
+
+def check_all(s):
+    check_drop(s); check_final(s)
+
+
+CK = dict(cards=CHECK, head_title=CK_TITLE, title_ref=OWN[29], side='Output check')
+checks = []
+for n in range(1, 6):
+    checks.append(rule_slide(n, big=n, final=check_drop if n == 5 else None, **CK))
+    checks.append(rule_slide(n, final=check_drop if n == 5 else None, **CK))
+checks.append(rule_slide(5, final=check_all, **CK))
+seq(checks, 'o30', 'ock')
 
 # ===================================================================================================== 17: FPGA area (item 13)
 a1, a2 = OWN[30], OWN[31]

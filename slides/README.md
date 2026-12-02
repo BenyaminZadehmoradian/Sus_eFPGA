@@ -9,6 +9,15 @@ CPU cluster side by side, DRAM outside in orange), the CPU / SoC path on its own
 message texts checked against the data (`ab_data.py`). 73 pages = 36 numbered slides + their build steps + backup.
 Morph plays in PowerPoint; the PDF shows every build step as a page.
 
+**Numbered card slides (design rule, slide 16; output check, the build after slide 17) — fixed rules (owner 2026-12-02):**
+- each digit picture sits exactly **2 px (at 1920 px slide width) right of its cut-out** (`DIGIT_PIC_DX` in
+  `rework_1202.py`). The shift is applied ONCE, there. Any copy made from `all_slides.pptx` (e.g. the Claude Slides copy)
+  already has it and must not add it again; if a copy is made otherwise, digit = cut + 2 px exactly.
+- the cut-out under a digit: white 3 px inside the digit's outline; card colour in a bay that opens toward the card;
+  white over card pieces cut off from the card body.
+- neighbouring cards: **5 px** between a card's right edge and the next digit.
+- slide 17 (output check, the owner's version) stays before its card build, for comparison; both carry number 17.
+
 The folders below are the generated pieces of the deck before 2026-12-02 (charts, tables, formulas); a change to the
 deck now goes into the master and `rework_1202.py`, or into a later master the owner edits.
 
