@@ -556,8 +556,8 @@ def slots():
     for n, _, _, col in CARDS:
         iw, ih = Image.open(digit_png(n, col)).size
         unit[n] = (CH + DPAD) * iw / ih * 0.58 + CW
-    gap = (9.0 - sum(unit[k] for k in (1, 2, 3))) / 2
-    out, x = {}, 0.72
+    gap = 5 / 192.0                                   # owner 2026-12-02 17:50: 5 px (at 1920 px) between neighbours
+    out, x = {}, 0.72 + (9.0 - sum(unit[k] for k in (1, 2, 3)) - 2 * gap) / 2
     for k in (1, 2, 3):
         out[k] = (x, 1.35); x += unit[k] + gap
     w2 = unit[4] + gap + unit[5]; x = 0.72 + (9.0 - w2) / 2
