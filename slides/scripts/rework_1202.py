@@ -494,21 +494,47 @@ def digit_png(n, fill):
     return out
 
 
-def card_cut_png(n, png, dx, dw, dh, x, y):
-    """The white gap is cut INTO the card only: digit cut-out mask ∩ the card's rounded rectangle, white."""
-    from PIL import Image, ImageChops, ImageDraw
+def card_cut_png(n, png, dx, dw, dh, x, y, col=None):
+    """Picture between the card and the digit (owner 2026-12-02 17:41, his edits of slides 30-38 in Claude Slides):
+    - white under the digit, 3 px inside its outline (no light seam where the digit's soft edge meets the card);
+    - white over card pieces cut off from the card body by the digit (5: the lower bowl's inside);
+    - card colour in a bay of the digit that opens toward the card, up to the digit (5: under the top bar)."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    import numpy as np
+    from scipy import ndimage
     m = Image.open(png.replace('digit_', 'cutmask_')).convert('L')
     ppi = m.width / dw
-    top = y - (y - DPAD / 2)
+    top = DPAD / 2
     card = Image.new('L', m.size, 0)
     r = CARD_R * min(CW, CH) * ppi
-    e = 0.02 * ppi                                    # a little past the card's edge: no seam where the two meet
-    ImageDraw.Draw(card).rounded_rectangle([(x - dx) * ppi - e, top * ppi - e, (x - dx + CW) * ppi + e, (top + CH) * ppi + e], radius=r + e, fill=255)
-    a = ImageChops.multiply(m, card)
-    out = os.path.join(DIGIT_DIR, 'cut_%d.png' % n)
-    img = Image.new('RGBA', m.size, (255, 255, 255, 0)); img.putalpha(a)
-    img.save(out)
-    return out
+    x0, y0, y1 = (x - dx) * ppi, top * ppi, (top + CH) * ppi
+    ImageDraw.Draw(card).rounded_rectangle([x0, y0, (x - dx + CW) * ppi, y1], radius=r, fill=255)
+    D = np.array(m) > 127
+    R = np.array(card) > 127
+    H, W = D.shape
+    lab, _ = ndimage.label(R & ~D)
+    body = set(lab[:, -1][lab[:, -1] > 0])                      # card pieces that reach past the digit
+    K = np.isin(lab, list(body))
+    dead = R & ~D & ~K
+    ix0 = int(round(x0))
+    strip = np.zeros_like(D); strip[int(y0):int(y1) + 1, :ix0 + 1] = True
+    L = strip & ~D
+    lab2, n2 = ndimage.label(L)
+    open_ = set(lab2[:, 0]) | set(lab2[int(y0), :]) | set(lab2[min(int(y1), H - 1), :])
+    edge = K[:, ix0 + 1] if ix0 + 1 < W else np.zeros(H, bool)
+    touch = set(lab2[:, ix0][edge]) - {0}
+    bay = np.isin(lab2, [k for k in touch if k not in open_])
+    under = np.array(Image.fromarray((D & R).astype(np.uint8) * 255).filter(ImageFilter.MinFilter(7))) > 127
+    grow = np.ones((7, 7), bool)                                  # 3 px past the card's edge: no seam left
+    dead = ndimage.binary_dilation(dead, grow) & ~K
+    bay = ndimage.binary_dilation(bay, grow) & ~dead
+    out = np.zeros((H, W, 4), np.uint8)
+    out[under | dead] = (255, 255, 255, 255)
+    if col is not None:
+        out[bay] = (col[0], col[1], col[2], 255)
+    path = os.path.join(DIGIT_DIR, 'cut_%d.png' % n)
+    Image.fromarray(out, 'RGBA').save(path)
+    return path
 
 
 CARDX = {}
@@ -554,7 +580,7 @@ def rule_slide(n_shown, big=None, feedback=False):
         tx0 = dx + dw + 0.04                          # text right of the whole digit
         dx -= float(os.environ.get('RULE_DIGIT_SHIFT', '0'))   # check only: the digit further left, the cut follows it
         card = box(s, '!!c%d' % n, x, y, CW, CH, col, radius=CARD_R)
-        cutp = card_cut_png(n, png, dx + DIGIT_NUDGE, dw, dh, x, y)
+        cutp = card_cut_png(n, png, dx + DIGIT_NUDGE, dw, dh, x, y, col)
         cut = s.shapes.add_picture(cutp, Inches(dx + DIGIT_NUDGE), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
         cut._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!c%dx' % n)
         hd = box(s, '!!c%dh' % n, tx0, y + 0.10, x + CW - 0.08 - tx0, 0.36, inset=0, paras=[[(head, 16, True, WHITE)]])
