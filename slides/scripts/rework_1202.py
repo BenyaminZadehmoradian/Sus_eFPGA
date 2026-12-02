@@ -271,13 +271,74 @@ def groups(s):
     return {g: [by_name(s, 'Google Shape;%d;p5' % n) for n in rng] for g, rng in GN.items()}
 
 
+from PIL import ImageFont  # noqa: E402
+
+FONTS = {False: '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
+         True: '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'}    # Arial metrics
+
+
+def text_w(text, pt, bold=False):
+    """Width in inches of one line of Arial text."""
+    return ImageFont.truetype(FONTS[bold], 100).getlength(text) * pt / 100.0 / 72.0
+
+
+def run_pt(sh):
+    return [r.font.size.pt for p in sh.text_frame.paragraphs for r in p.runs if r.font.size][0]
+
+
+def centre_big(s, g):
+    """Large scenario (owner 2026-12-02 item 3: 'a little to the left'): title row, drawing and text each centred."""
+    circle, label, desc = g[0], g[1], g[-1]
+    draw = g[2:-1]
+    x0, _, x1, _ = bbox(draw)
+    dx = int(CX * E - (x0 + x1) / 2)
+    for sh in draw:
+        sh.left = sh.left + dx
+    lw = text_w(label.text_frame.text, run_pt(label), True) + 0.25
+    tot = circle.width / E + 0.15 + lw
+    circle.left = Inches(CX - tot / 2); label.left = Inches(CX - tot / 2 + circle.width / E + 0.15); label.width = Inches(lw)
+    desc.left, desc.width = Inches(CX - 4.0), Inches(8.0)
+    for p in desc.text_frame.paragraphs:
+        p.alignment = PP_ALIGN.CENTER
+
+
+def header_centre(s):
+    """Owner 2026-12-02 item 2: before the scenarios, the CPU vs CPU + eFPGA drawing in the middle, the formula and the
+    two lines on area and energy under it."""
+    draw = [by_name(s, 'Google Shape;%d;p5' % n) for n in range(67, 73)]
+    formula = [sh for sh in s.shapes if sh.name == 'Picture 97'][0]
+    note = by_name(s, 'Google Shape;74;p5')
+    x0, y0, x1, y1 = bbox(draw); k = 1.55
+    nx, ny = CX * E - (x1 - x0) * k / 2, 1.45 * E
+    for sh in draw:
+        sh.left, sh.top = int(nx + (sh.left - x0) * k), int(ny + (sh.top - y0) * k)
+        sh.width, sh.height = int(sh.width * k), int(sh.height * k)
+        for t in sh._element.iter(qn('a:rPr'), qn('a:endParaRPr')):
+            if t.get('sz'):
+                t.set('sz', str(int(int(t.get('sz')) * k / 50) * 50))
+    kf = 1.45
+    formula.width, formula.height = int(formula.width * kf), int(formula.height * kf)
+    formula.left, formula.top = int(CX * E - formula.width / 2), int(ny + (y1 - y0) * k + 0.30 * E)
+    kt = 1.3
+    note.width, note.height = Inches(6.5), int(note.height * kt)
+    note.left, note.top = Inches(CX - 3.25), formula.top + formula.height + int(0.15 * E)
+    for t in note._element.iter(qn('a:rPr'), qn('a:endParaRPr')):
+        if t.get('sz'):
+            t.set('sz', str(int(int(t.get('sz')) * kt / 50) * 50))
+    for p in note.text_frame.paragraphs:
+        p.alignment = PP_ALIGN.CENTER
+
+
 states = []
-for shown, big in ((0, None), (1, 1), (1, None), (2, 2), (2, None), (3, 3), (3, None)):
+for shown, big in (('hdr', None), (0, None), (1, 1), (1, None), (2, 2), (2, None), (3, 3), (3, None)):
     s = dup(FIN); g = groups(s)
-    for k in range(shown + 1, 4):
+    for k in range((1 if shown == 'hdr' else shown + 1), 4):
         drop(*g[k])
+    if shown == 'hdr':
+        header_centre(s)
     if big:
         enlarge(s, g[big])
+        centre_big(s, g[big])
     states.append(s)
 seq(states, 'project', 'prj')
 
@@ -388,12 +449,21 @@ CARDS = [(1, 'Keep', 'only designs with a correct output that are faster than th
          (3, 'Remove', 'every design that is both bigger and slower than another one', TEAL),
          (4, 'Pick', 'the 3 designs with the smallest corrected share of the chip (s)', ORANGE),
          (5, 'Build', 'all 3 in Vivado; keep the one with the lowest measured NCF', GREEN)]
-CW, CH = 2.72, 1.30
-POS = {1: (0.80, 1.40), 2: (3.92, 1.40), 3: (7.04, 1.40), 4: (2.36, 2.95), 5: (5.48, 2.95)}
+CW, CH = 2.25, 1.25                                   # card; the digit (owner's drawing) stands left of it
+DW = 0.80                                             # digit box, overlaps the card by 0.25
+UNIT = {1: (0.75, 1.35), 2: (3.85, 1.35), 3: (6.95, 1.35), 4: (2.30, 2.85), 5: (5.40, 2.85)}
 
 
-def tint(c, f=0.42):
-    return RGBColor(*[int(v + (255 - v) * f) for v in c])
+def shade(c, f=0.25):
+    return RGBColor(*[int(v * (1 - f)) for v in c])
+
+
+def outline(sh, colour, pt=1.25):
+    """Outline of the text of a shape (owner 2026-12-02 item 1: the digits with an edge in another colour)."""
+    for r in sh._element.iter(qn('a:rPr')):
+        ln = etree.Element(qn('a:ln')); ln.set('w', str(int(pt * 12700)))
+        sf = etree.SubElement(ln, qn('a:solidFill')); etree.SubElement(sf, qn('a:srgbClr')).set('val', '%s' % colour)
+        r.insert(0, ln)
 
 
 def rule_slide(n_shown, big=None, feedback=False):
@@ -403,31 +473,23 @@ def rule_slide(n_shown, big=None, feedback=False):
     for n, head, text, col in CARDS:
         if n > n_shown:
             continue
-        x, y = POS[n]
-        G[n] = [box(s, '!!c%d' % n, x, y, CW, CH, col, radius=0.12),
-                box(s, '!!c%dd' % n, x + 0.02, y - 0.02, 0.80, CH, paras=[[(str(n), 60, True, tint(col))]], inset=0),
-                box(s, '!!c%dh' % n, x + 0.80, y + 0.12, CW - 0.90, 0.34, align=PP_ALIGN.LEFT, inset=0,
-                    paras=[[(head, 15, True, WHITE)]]),
-                box(s, '!!c%dt' % n, x + 0.80, y + 0.46, CW - 0.90, CH - 0.56, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
-                    inset=0, paras=[[(text, 9.5, False, WHITE)]])]
-    links = {2: ((POS[1][0] + CW + 0.04, 2.05), (POS[2][0] - 0.04, 2.05)),
-             3: ((POS[2][0] + CW + 0.04, 2.05), (POS[3][0] - 0.04, 2.05)),
-             5: ((POS[4][0] + CW + 0.04, 3.60), (POS[5][0] - 0.04, 3.60))}
-    for n in range(2, n_shown + 1):
-        if n == 4:
-            x3 = POS[3][0] + CW / 2; x4 = POS[4][0] + CW / 2
-            arrow(s, '!!l4', 0, 0, 0, 0, GREY, 2, points=[(x3, 2.72), (x3, 2.83), (x4, 2.83), (x4, 2.93)])
-        else:
-            (a, b), (c_, d) = links[n]
-            arrow(s, '!!l%d' % n, a, b, c_, d, GREY, 2)
+        ux, y = UNIT[n]; x = ux + DW - 0.25
+        card = box(s, '!!c%d' % n, x, y, CW, CH, col, radius=0.12)
+        hd = box(s, '!!c%dh' % n, x + 0.30, y + 0.12, CW - 0.40, 0.34, align=PP_ALIGN.LEFT, inset=0,
+                 paras=[[(head, 15, True, WHITE)]])
+        tx = box(s, '!!c%dt' % n, x + 0.30, y + 0.46, CW - 0.40, CH - 0.52, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
+                 inset=0, paras=[[(text, 9.5, False, WHITE)]])
+        dg = box(s, '!!c%dd' % n, ux, y - 0.12, DW, CH + 0.24, paras=[[(str(n), 72, True, shade(col))]], inset=0)
+        outline(dg, '1F2937', 1.5)
+        G[n] = [card, hd, tx, dg]
     if feedback:
-        box(s, '!!fb', 2.36, 4.55, 5.84, 0.42, RGBColor(0xFD, 0xEC, 0xEC), RED, radius=0.3, lw=1.25,
+        box(s, '!!fb', 2.30 + DW - 0.25, 4.45, 5.65, 0.42, RGBColor(0xFD, 0xEC, 0xEC), RED, radius=0.3, lw=1.25,
             paras=[[('Vivado misses 100 MHz  →  take the next design of the list', 12, True, RED)]])
-        x5 = POS[5][0] + CW / 2; x4 = POS[4][0] + CW / 2
-        arrow(s, '!!fb1', x5, 4.27, x5, 4.53, RED, 2)
-        arrow(s, '!!fb2', x4, 4.53, x4, 4.27, RED, 2)
+        x5 = UNIT[5][0] + DW - 0.25 + CW / 2; x4 = UNIT[4][0] + DW - 0.25 + CW / 2
+        arrow(s, '!!fb1', x5, 4.12, x5, 4.43, RED, 2)
+        arrow(s, '!!fb2', x4, 4.43, x4, 4.12, RED, 2)
     if big:
-        enlarge(s, G[big], kmax=2.3)
+        enlarge(s, G[big], kmax=2.2)
     return s
 
 
@@ -454,6 +516,53 @@ seq([a1, a2], 'area', 'area')
 # ===================================================================================================== 18-21
 for i in (33, 34, 35, 36):
     add(OWN[i - 1], 'o%d' % i)
+
+
+# ----- owner 2026-12-02 item 4: the text of slides 20 (comparing scenario) and 22 (benchmarks) ran into each other
+def rect_n(s, n):
+    return by_name(s, 'Rectangle %d' % (2005560000 + n))
+
+
+def legend_row(s, items, x, y, pt):
+    """items = [(square no, text no)]: squares and labels one after the other, label widths from the text."""
+    for sq, tx in items:
+        q, t = rect_n(s, sq), rect_n(s, tx)
+        q.left, q.top = Inches(x), Inches(y + 0.035)
+        text = t.text_frame.text.replace('\n', ' ')
+        for p in list(t.text_frame.paragraphs)[1:]:
+            p._p.getparent().remove(p._p)
+        r0 = t.text_frame.paragraphs[0].runs
+        r0[0].text = text
+        for r in r0[1:]:
+            r._r.getparent().remove(r._r)
+        r0[0].font.size = Pt(pt)
+        w = text_w(text, pt) + 0.08
+        t.left, t.top, t.width, t.height = Inches(x + 0.16), Inches(y), Inches(w), Inches(0.18)
+        t.text_frame.word_wrap = False; t.text_frame.margin_left = t.text_frame.margin_right = Inches(0.02)
+        x += 0.16 + w + 0.14
+
+
+cs = OWN[33]
+legend_row(cs, [(2361, 2362)], 0.95, 2.56, 8.5)
+legend_row(cs, [(2363, 2364), (2365, 2366)], 0.95, 2.76, 8.5)
+legend_row(cs, [(2392, 2393), (2394, 2395), (2396, 2397)], 5.02, 2.78, 8)
+legend_row(cs, [(2398, 2399), (2400, 2401), (2402, 2403)], 5.02, 2.96, 8)
+rect_n(cs, 2404).top = Inches(3.14)
+
+bm = OWN[35]
+COLS = {0.80: (0.80, 1.12), 1.95: (1.92, 0.62), 2.50: (2.54, 0.62), 3.10: (3.16, 0.62), 3.75: (3.78, 0.62), 4.40: (4.40, 0.65),
+        5.30: (5.30, 1.10), 6.45: (6.40, 0.72), 7.15: (7.12, 0.78), 7.90: (7.90, 0.78), 8.65: (8.68, 0.87)}
+for sh in list(bm.shapes):
+    if not sh.name.startswith('Rectangle 20055'):
+        continue
+    x = round(sh.left / E, 2)
+    if x in COLS and 1.7 < sh.top / E < 4.4:
+        nx, nw = COLS[x]; sh.left, sh.width = Inches(nx), Inches(nw)
+        tf = sh.text_frame; tf.margin_left = tf.margin_right = Inches(0.03)
+        if 1.7 < sh.top / E < 1.9:                     # header row: two short lines at 8.5 pt
+            for r in sh._element.iter(qn('a:rPr')):
+                r.set('sz', '850')
+by_name(bm, 'Rounded Rectangle 2005562351').width = Inches(4.25)
 
 # ===================================================================================================== message boxes (items 7-11)
 D = AB.table()
