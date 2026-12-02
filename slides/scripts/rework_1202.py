@@ -482,7 +482,7 @@ def bench_changes_slide():
         x = 0.8 + i * (w + g)
         box(s, '!!bh%d' % i, x, 1.25, w, 0.36, col, radius=0.12, align=PP_ALIGN.LEFT, inset=0.1,
             paras=[[(head, 11, True, WHITE)]])
-        box(s, '!!bw%d' % i, x, 1.66, w, 0.3, align=PP_ALIGN.LEFT, inset=0.02, paras=[[(who, 10, True, col)]])
+        box(s, '!!bw%d' % i, x, 1.66, w, 0.3, align=PP_ALIGN.LEFT, inset=0.02, paras=[[(who, 9, True, col)]])
         code_box(s, '!!bc%d' % i, x, 2.0, w, 2.2, lines, pt=10)
     box(s, '!!bn', 0.8, 4.35, 8.8, 0.55, align=PP_ALIGN.LEFT, inset=0.02,
         paras=[[('Everything else in the kernels is MachSuite as published; ', 10, False, DARK),
