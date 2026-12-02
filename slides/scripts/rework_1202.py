@@ -453,6 +453,7 @@ CARD_R = 0.16                                         # owner 2026-12-02 16:51: 
 CW, CH = 2.35, 1.25                                   # card (sharp corners, as the owner's drawing)
 SLOT = {1: (0.72, 1.35), 2: (3.80, 1.35), 3: (6.88, 1.35), 4: (2.26, 2.85), 5: (5.34, 2.85)}   # left of the digit
 DIGIT_NUDGE = float(os.environ.get('RULE_DIGIT_NUDGE', '0'))   # owner 2026-12-02 17:22: digit a little right, over its cut's white edge
+DIGIT_PIC_DX = 2 / 192.0                                  # owner 2026-12-02 17:47: digit 2 px (at 1920 px) right of its cut
 DPAD = 0.30                                           # the digit picture (with its cut-out) is this much taller than the card
 EDGE = RGBColor(0x1F, 0x29, 0x37)                    # outline of the digits: the dark text colour of the deck
 DIGIT_DIR = os.path.join(SL, 'master', 'digits')
@@ -586,7 +587,7 @@ def rule_slide(n_shown, big=None, feedback=False):
         hd = box(s, '!!c%dh' % n, tx0, y + 0.10, x + CW - 0.08 - tx0, 0.36, inset=0, paras=[[(head, 16, True, WHITE)]])
         tx = box(s, '!!c%dt' % n, tx0, y + 0.48, x + CW - 0.08 - tx0, CH - 0.54, anchor=MSO_ANCHOR.TOP, inset=0,
                  paras=[[(text, 9, False, WHITE)]])
-        pic = s.shapes.add_picture(png, Inches(dx + DIGIT_NUDGE), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
+        pic = s.shapes.add_picture(png, Inches(dx + DIGIT_NUDGE + DIGIT_PIC_DX), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
         pic._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!c%dd' % n)
         G[n] = [card, cut, hd, tx, pic]; CARDX[n] = x
     if feedback:
