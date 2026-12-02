@@ -231,10 +231,15 @@ def arrow(s, name, x0, y0, x1, y1, colour=GREY, w=2.0, points=None):
     return c
 
 
+_TITLE_EL = {}
+
+
 def title(s, text, ref):
-    """Slide title in the style of the deck (copy of the title shape of slide ref)."""
-    src = [sh for sh in ref.shapes if sh.name == 'Rectangle 2005562350'][0]
-    el = copy.deepcopy(src._element); s.shapes._spTree.append(el)
+    """Slide title in the style of the deck (copy of the title shape of slide ref, as it was first seen)."""
+    if id(ref) not in _TITLE_EL:
+        src = [sh for sh in ref.shapes if sh.name == 'Rectangle 2005562350'][0]
+        _TITLE_EL[id(ref)] = copy.deepcopy(src._element)
+    el = copy.deepcopy(_TITLE_EL[id(ref)]); s.shapes._spTree.append(el)
     sh = s.shapes[-1]; sh.text_frame.paragraphs[0].runs[0].text = text
     for r in sh.text_frame.paragraphs[0].runs[1:]:
         r._r.getparent().remove(r._r)
@@ -439,8 +444,59 @@ box(s, 'legend', 0.80, 4.55, 8.9, 0.3, align=PP_ALIGN.LEFT,
 add(s, 'path')
 
 # ===================================================================================================== 10-14: unchanged (latency, benchmarks, top module, top code, pragmas)
+MONO_RED, MONO_GREEN = RGBColor(0xC6, 0x28, 0x28), RGBColor(0x2E, 0x7D, 0x32)
+
+
+def code_box(s, name, x, y, w, h, lines, pt=9):
+    """lines = [(sign, text)], sign '-' (MachSuite, red), '+' (ours, green), ' ' (note, grey)."""
+    col = {'-': MONO_RED, '+': MONO_GREEN, ' ': GREY}
+    sh = box(s, name, x, y, w, h, RGBColor(0xF6, 0xF8, 0xFA), RGBColor(0xD0, 0xD7, 0xDE), anchor=MSO_ANCHOR.TOP,
+             align=PP_ALIGN.LEFT, inset=0.08, radius=0.05, lw=0.75,
+             paras=[[(('%s %s' % (g, t)) if g != ' ' else t, pt, False, col[g])] for g, t in lines])
+    for pa in sh.text_frame.paragraphs:
+        for r in pa.runs:
+            r.font.name = 'Courier New'
+    return sh
+
+
+def bench_changes_slide():
+    """owner 2026-12-02 18:28: one slide with the exact changes we made to the MachSuite benchmarks (code lines,
+    from eFPGA-CPU benchmarks/<b>/variants/int32 against benchmarks/<b>/machsuite)."""
+    s = dup(OWN[26]); drop(*content(s))
+    title(s, 'Benchmark changes: the only lines we changed in MachSuite', OWN[30])
+    r = side_label(s).text_frame.paragraphs[0].runs
+    r[0].text = 'Benchmarks'
+    for x in r[1:]:
+        x.text = ''
+    cols = [('No change', GREEN, 'aes, nw, stencil2d, stencil3d',
+             [(' ', 'already integer in MachSuite'), (' ', '(uint8, char, int32)'), (' ', ''), (' ', 'kernel used as it is')]),
+            ('Number type only', BLUE, 'gemm, gemm_blocked, spmv_ellpack, viterbi',
+             [(' ', '// <bench>.h'), ('-', '#define TYPE double'), ('+', '#define TYPE int32_t')]),
+            ('Number type + 4 lines', ORANGE, 'knn (md.h, md.c)',
+             [(' ', '// md.h'), ('-', '#define TYPE double'), ('+', '#define TYPE int32_t'),
+              ('-', '#define lj1 1.5'), ('+', '#define lj1 1'), ('-', '#define lj2 2.0'), ('+', '#define lj2 2'),
+              (' ', '// md.c'), ('-', 'r2inv = 1.0/r2;'), ('+', 'if (r2 == 0) continue;'),
+              ('+', 'r2inv = 1/r2;')])]
+    w, g = 2.85, 0.12
+    for i, (head, col, who, lines) in enumerate(cols):
+        x = 0.8 + i * (w + g)
+        box(s, '!!bh%d' % i, x, 1.25, w, 0.36, col, radius=0.12, align=PP_ALIGN.LEFT, inset=0.1,
+            paras=[[(head, 11, True, WHITE)]])
+        box(s, '!!bw%d' % i, x, 1.66, w, 0.3, align=PP_ALIGN.LEFT, inset=0.02, paras=[[(who, 10, True, col)]])
+        code_box(s, '!!bc%d' % i, x, 2.0, w, 2.2, lines, pt=10)
+    box(s, '!!bn', 0.8, 4.35, 8.8, 0.55, align=PP_ALIGN.LEFT, inset=0.02,
+        paras=[[('Everything else in the kernels is MachSuite as published; ', 10, False, DARK),
+                ('- ', 10, True, MONO_RED), ('MachSuite line   ', 10, False, DARK), ('+ ', 10, True, MONO_GREEN),
+                ('our line', 10, False, DARK)],
+               [('knn: r2 = dx*dx + dy*dy + dz*dz; integer positions can coincide (1.0/0 = inf), so distance 0 is skipped; 1/ is integer division.',
+                 9, False, GREY)]])
+    return s
+
+
 for i in (21, 22, 24, 25, 26):
     add(OWN[i - 1], 'o%d' % i)
+    if i == 22:
+        add(bench_changes_slide(), 'bchg')
 
 # ===================================================================================================== 15: design rule (item 12)
 RB = OWN[26]
@@ -828,6 +884,44 @@ two_box_set(OWN[52], OWN[53], OWN[54], OWN[55], 'cor',
              [('At α = 0.5: only ', ''), ('1', G5), (';', '')],
              [('At α = 0.8: ', ''), ('none', 'r'), ('.', '')]])
 add(OWN[56], 'o57'); add(OWN[57], 'o58'); add(OWN[58], 'git')
+
+# owner 2026-12-02 18:28: references and a thank-you slide at the end (before the backup)
+REFS = [
+    'L. Eeckhout, "FOCAL: A first-order carbon model to assess processor sustainability," in Proc. ASPLOS, Vol. 2, 2024, pp. 401–415, doi: 10.1145/3620665.3640415.',
+    'B. Reagen, R. Adolf, Y. S. Shao, G.-Y. Wei, and D. Brooks, "MachSuite: Benchmarks for accelerator design and customized architectures," in Proc. IISWC, 2014, pp. 110–119.',
+    'T. E. Carlson, W. Heirman, and L. Eeckhout, "Sniper: Exploring the level of abstraction for scalable and accurate parallel multi-core simulation," in Proc. SC, 2011, Art. no. 52.',
+    'S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen, and N. P. Jouppi, "McPAT: An integrated power, area, and timing modeling framework for multicore and manycore architectures," in Proc. MICRO, 2009, pp. 469–480.',
+    'Advanced Micro Devices, Inc., Vitis High-Level Synthesis User Guide, UG1399 (v2025.2), 2025.',
+    'Advanced Micro Devices, Inc., Vivado Design Suite User Guide: Logic Simulation, UG900, and Power Analysis and Optimization, UG907 (v2022.2), 2022.',
+    'Advanced Micro Devices, Inc., 7 Series FPGAs Packaging and Pinout Product Specification, UG475 (v1.20), Mar. 2024.',
+    'Arm Ltd., Arm DynamIQ Shared Unit-110 Technical Reference Manual, r4p0, Doc. ID 101381_0400_11_en, Jun. 2022.',
+]
+
+
+def refs_slide():
+    s = dup(OWN[58]); drop(*content(s))                # frame of the GIT slide (footer part: Results)
+    title(s, 'References', OWN[30])
+    r = side_label(s).text_frame.paragraphs[0].runs
+    r[0].text = 'References'
+    for x in r[1:]:
+        x.text = ''
+    box(s, '!!refs', 0.8, 1.25, 8.8, 3.75, anchor=MSO_ANCHOR.TOP, align=PP_ALIGN.LEFT, inset=0.02,
+        paras=[[('[%d]  ' % (i + 1), 10, True, BLUE), (t, 10, False, DARK)] for i, t in enumerate(REFS)])
+    for pa in s.shapes[-1].text_frame.paragraphs:
+        pa.space_after = Pt(5)
+    return s
+
+
+def thanks_slide():
+    s = dup(OWN[59])                                   # the divider layout of the Backup slide
+    for sh in s.shapes:
+        if sh.has_text_frame and sh.text_frame.text.strip() == 'Backup':
+            sh.text_frame.paragraphs[0].runs[0].text = 'Thank you' if sh.left > 0 else 'Thank you'
+    box(s, '!!q', 0.8, 3.45, 8.8, 0.5, paras=[[('Questions?', 20, False, GREY)]])
+    return s
+
+
+add(refs_slide(), 'refs'); add(thanks_slide(), 'thanks')
 add(OWN[59], 'backup'); add(OWN[60], 'b1'); add(OWN[61], 'b2')
 
 # ===================================================================================================== order, drop the rest
@@ -845,7 +939,7 @@ MAIN = []
 for s, k in ORDER:
     if k == 'backup':
         break
-    if k not in MAIN:
+    if k not in MAIN and k != 'thanks':
         MAIN.append(k)
 TOT = len(MAIN)
 NUM_W, NUM_H = 0.80, 0.43                           # 13 pt Open Sans: '00/00' ~ 0.48 in wide, digits ~ 0.13 in high
@@ -854,7 +948,9 @@ NUM_W, NUM_H = 0.80, 0.43                           # 13 pt Open Sans: '00/00' ~
 def number_text(k):
     if k in MAIN:
         return '%02d/%02d' % (MAIN.index(k) + 1, TOT)
-    if k.startswith('b') and k != 'backup':
+    if k == 'thanks':
+        return None
+    if k.startswith('b') and k != 'backup' and k != 'bchg':
         return 'B%s' % k[1:]
     return None
 
