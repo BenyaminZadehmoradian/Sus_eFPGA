@@ -452,7 +452,7 @@ CARDS = [(1, 'Keep', 'only designs with a correct output that are faster than th
 CARD_R = 0.16                                         # owner 2026-12-02 16:51: rounder corners (share of the short side)
 CW, CH = 2.35, 1.25                                   # card (sharp corners, as the owner's drawing)
 SLOT = {1: (0.72, 1.35), 2: (3.80, 1.35), 3: (6.88, 1.35), 4: (2.26, 2.85), 5: (5.34, 2.85)}   # left of the digit
-DIGIT_NUDGE = float(os.environ.get('RULE_DIGIT_NUDGE', '0.15'))   # owner 2026-12-02 17:22: digit a little right, over its cut's white edge
+DIGIT_NUDGE = float(os.environ.get('RULE_DIGIT_NUDGE', '0'))   # owner 2026-12-02 17:22: digit a little right, over its cut's white edge
 DPAD = 0.30                                           # the digit picture (with its cut-out) is this much taller than the card
 EDGE = RGBColor(0x1F, 0x29, 0x37)                    # outline of the digits: the dark text colour of the deck
 DIGIT_DIR = os.path.join(SL, 'master', 'digits')
@@ -475,21 +475,19 @@ def digit_png(n, fill):
     if out in _DIGITS:
         return out
     _DIGITS.add(out)
-    size, stroke, margin = 700, 34, 14
+    size, stroke, margin = 700, 34, 0     # owner 17:25: no white halo; the cut follows the outline itself
     font = ImageFont.truetype(FONTS[True], size)
     dig = Image.new('RGBA', (size * 2, size * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(dig)
     d.text((size // 2, size // 4), str(n), font=font, fill=tuple(fill) + (255,), stroke_width=stroke,
            stroke_fill=tuple(EDGE) + (255,))
     a = dig.split()[-1].point(lambda v: 255 if v > 0 else 0)
-    q = 6                                                                               # morphology at 1/6 size
-    sm = a.resize((a.width // q, a.height // q))
-    sm = sm.filter(ImageFilter.MaxFilter(2 * (margin // q) + 1))                        # thin white gap
-    # owner 2026-12-02 16:57 (his example deck): the card is cut in the digit's own outline; open bays of the
-    # digit stay card, only closed holes (inside 4, 6, 8, 9, 0) are filled
+    # owner 2026-12-02 17:25: the cut is the digit's own silhouette at full size (no dilation = no white halo);
+    # owner 16:57: open bays stay card, only closed holes (inside 4, 6, 8, 9, 0) are filled
     from PIL import ImageDraw as _D
-    ff = sm.copy(); _D.floodfill(ff, (0, 0), 128)
-    sm = sm.point(lambda v: v) ; sm.paste(255, mask=ff.point(lambda v: 255 if v == 0 else 0))
-    cut = sm.resize(a.size, Image.BILINEAR).point(lambda v: 255 if v > 127 else 0)
+    ff = a.copy(); _D.floodfill(ff, (0, 0), 128)
+    cut = a.copy(); cut.paste(255, mask=ff.point(lambda v: 255 if v == 0 else 0))
+    if margin:
+        cut = cut.filter(ImageFilter.MaxFilter(2 * margin + 1))
     box_ = cut.getbbox()                              # the picture and its cut-out mask share one frame
     dig.crop(box_).save(out)                          # owner 2026-12-02 16:51: no white edge on the digit itself
     cut.crop(box_).save(out.replace('digit_', 'cutmask_'))
@@ -556,8 +554,8 @@ def rule_slide(n_shown, big=None, feedback=False):
         tx0 = dx + dw + 0.04                          # text right of the whole digit
         dx -= float(os.environ.get('RULE_DIGIT_SHIFT', '0'))   # check only: the digit further left, the cut follows it
         card = box(s, '!!c%d' % n, x, y, CW, CH, col, radius=CARD_R)
-        cutp = card_cut_png(n, png, dx, dw, dh, x, y)
-        cut = s.shapes.add_picture(cutp, Inches(dx), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
+        cutp = card_cut_png(n, png, dx + DIGIT_NUDGE, dw, dh, x, y)
+        cut = s.shapes.add_picture(cutp, Inches(dx + DIGIT_NUDGE), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
         cut._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!c%dx' % n)
         hd = box(s, '!!c%dh' % n, tx0, y + 0.10, x + CW - 0.08 - tx0, 0.36, inset=0, paras=[[(head, 16, True, WHITE)]])
         tx = box(s, '!!c%dt' % n, tx0, y + 0.48, x + CW - 0.08 - tx0, CH - 0.54, anchor=MSO_ANCHOR.TOP, inset=0,
