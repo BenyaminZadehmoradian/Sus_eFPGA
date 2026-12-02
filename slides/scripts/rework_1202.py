@@ -444,26 +444,99 @@ for i in (21, 22, 24, 25, 26):
 
 # ===================================================================================================== 15: design rule (item 12)
 RB = OWN[26]
-CARDS = [(1, 'Keep', 'only designs with a correct output that are faster than the CPU', BLUE),
-         (2, 'Correct', 'build a few designs in Vivado; scale every HLS resource number by routed / HLS', VIOLET),
-         (3, 'Remove', 'every design that is both bigger and slower than another one', TEAL),
-         (4, 'Pick', 'the 3 designs with the smallest corrected share of the chip (s)', ORANGE),
-         (5, 'Build', 'all 3 in Vivado; keep the one with the lowest measured NCF', GREEN)]
-CW, CH = 2.25, 1.25                                   # card; the digit (owner's drawing) stands left of it
-DW = 0.80                                             # digit box, overlaps the card by 0.25
-UNIT = {1: (0.75, 1.35), 2: (3.85, 1.35), 3: (6.95, 1.35), 4: (2.30, 2.85), 5: (5.40, 2.85)}
+CARDS = [(1, 'Keep', 'only designs with a correct output that are faster than the CPU', RGBColor(0x2F, 0x6F, 0xDB)),
+         (2, 'Correct', 'build a few designs in Vivado; scale every HLS resource number by routed / HLS', RGBColor(0x76, 0x4B, 0xC4)),
+         (3, 'Remove', 'every design that is both bigger and slower than another one', RGBColor(0x0B, 0x8A, 0x7E)),
+         (4, 'Pick', 'the 3 designs with the smallest corrected share of the chip (s)', RGBColor(0xE2, 0x6D, 0x2A)),
+         (5, 'Build', 'all 3 in Vivado; keep the one with the lowest measured NCF', RGBColor(0x2E, 0x8B, 0x47))]
+CARD_R = 0.16                                         # owner 2026-12-02 16:51: rounder corners (share of the short side)
+CW, CH = 2.35, 1.25                                   # card (sharp corners, as the owner's drawing)
+SLOT = {1: (0.72, 1.35), 2: (3.80, 1.35), 3: (6.88, 1.35), 4: (2.26, 2.85), 5: (5.34, 2.85)}   # left of the digit
+DPAD = 0.30                                           # the digit picture (with its cut-out) is this much taller than the card
+EDGE = RGBColor(0x1F, 0x29, 0x37)                    # outline of the digits: the dark text colour of the deck
+DIGIT_DIR = os.path.join(SL, 'master', 'digits')
 
 
-def shade(c, f=0.25):
+def shade(c, f=0.30):
     return RGBColor(*[int(v * (1 - f)) for v in c])
 
 
-def outline(sh, colour, pt=1.25):
-    """Outline of the text of a shape (owner 2026-12-02 item 1: the digits with an edge in another colour)."""
-    for r in sh._element.iter(qn('a:rPr')):
-        ln = etree.Element(qn('a:ln')); ln.set('w', str(int(pt * 12700)))
-        sf = etree.SubElement(ln, qn('a:solidFill')); etree.SubElement(sf, qn('a:srgbClr')).set('val', '%s' % colour)
-        r.insert(0, ln)
+_DIGITS = set()
+
+
+def digit_png(n, fill):
+    """Owner 2026-12-02: a heavy digit with a wide outline of another colour, standing on the left edge of its card;
+    the card is cut away under the digit (white cut-out around it), so the card's left edge is not seen through the
+    digit. Drawn as a picture: a text outline is not drawn by every viewer."""
+    from PIL import Image, ImageDraw, ImageFilter
+    os.makedirs(DIGIT_DIR, exist_ok=True)
+    out = os.path.join(DIGIT_DIR, 'digit_%d.png' % n)
+    if out in _DIGITS:
+        return out
+    _DIGITS.add(out)
+    size, stroke, margin = 700, 34, 14
+    font = ImageFont.truetype(FONTS[True], size)
+    dig = Image.new('RGBA', (size * 2, size * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(dig)
+    d.text((size // 2, size // 4), str(n), font=font, fill=tuple(fill) + (255,), stroke_width=stroke,
+           stroke_fill=tuple(EDGE) + (255,))
+    a = dig.split()[-1].point(lambda v: 255 if v > 0 else 0)
+    q = 6                                                                               # morphology at 1/6 size
+    sm = a.resize((a.width // q, a.height // q))
+    sm = sm.filter(ImageFilter.MaxFilter(2 * (margin // q) + 1))                        # thin white gap
+    # owner 2026-12-02 16:57 (his example deck): the card is cut in the digit's own outline; open bays of the
+    # digit stay card, only closed holes (inside 4, 6, 8, 9, 0) are filled
+    from PIL import ImageDraw as _D
+    ff = sm.copy(); _D.floodfill(ff, (0, 0), 128)
+    sm = sm.point(lambda v: v) ; sm.paste(255, mask=ff.point(lambda v: 255 if v == 0 else 0))
+    cut = sm.resize(a.size, Image.BILINEAR).point(lambda v: 255 if v > 127 else 0)
+    box_ = cut.getbbox()                              # the picture and its cut-out mask share one frame
+    dig.crop(box_).save(out)                          # owner 2026-12-02 16:51: no white edge on the digit itself
+    cut.crop(box_).save(out.replace('digit_', 'cutmask_'))
+    return out
+
+
+def card_cut_png(n, png, dx, dw, dh, x, y):
+    """The white gap is cut INTO the card only: digit cut-out mask ∩ the card's rounded rectangle, white."""
+    from PIL import Image, ImageChops, ImageDraw
+    m = Image.open(png.replace('digit_', 'cutmask_')).convert('L')
+    ppi = m.width / dw
+    top = y - (y - DPAD / 2)
+    card = Image.new('L', m.size, 0)
+    r = CARD_R * min(CW, CH) * ppi
+    e = 0.02 * ppi                                    # a little past the card's edge: no seam where the two meet
+    ImageDraw.Draw(card).rounded_rectangle([(x - dx) * ppi - e, top * ppi - e, (x - dx + CW) * ppi + e, (top + CH) * ppi + e], radius=r + e, fill=255)
+    a = ImageChops.multiply(m, card)
+    out = os.path.join(DIGIT_DIR, 'cut_%d.png' % n)
+    img = Image.new('RGBA', m.size, (255, 255, 255, 0)); img.putalpha(a)
+    img.save(out)
+    return out
+
+
+CARDX = {}
+
+
+def mid_right(png):
+    """Right edge of the digit at half its height, as a share of the picture width (the card starts there)."""
+    from PIL import Image
+    im = Image.open(png); a = im.split()[-1]; w, h = im.size
+    row = [a.getpixel((x, h // 2)) for x in range(w)]
+    return max(x for x in range(w) if row[x] > 128) / float(w)
+
+
+def slots():
+    """Left of each digit: units (digit + card) with equal gaps, row 1 across 0.72-9.72 in, row 2 centred."""
+    from PIL import Image
+    unit = {}
+    for n, _, _, col in CARDS:
+        iw, ih = Image.open(digit_png(n, col)).size
+        unit[n] = (CH + DPAD) * iw / ih * 0.58 + CW
+    gap = (9.0 - sum(unit[k] for k in (1, 2, 3))) / 2
+    out, x = {}, 0.72
+    for k in (1, 2, 3):
+        out[k] = (x, 1.35); x += unit[k] + gap
+    w2 = unit[4] + gap + unit[5]; x = 0.72 + (9.0 - w2) / 2
+    out[4] = (x, 2.85); out[5] = (x + unit[4] + gap, 2.85)
+    return out
 
 
 def rule_slide(n_shown, big=None, feedback=False):
@@ -473,19 +546,28 @@ def rule_slide(n_shown, big=None, feedback=False):
     for n, head, text, col in CARDS:
         if n > n_shown:
             continue
-        ux, y = UNIT[n]; x = ux + DW - 0.25
-        card = box(s, '!!c%d' % n, x, y, CW, CH, col, radius=0.12)
-        hd = box(s, '!!c%dh' % n, x + 0.30, y + 0.12, CW - 0.40, 0.34, align=PP_ALIGN.LEFT, inset=0,
-                 paras=[[(head, 15, True, WHITE)]])
-        tx = box(s, '!!c%dt' % n, x + 0.30, y + 0.46, CW - 0.40, CH - 0.52, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
-                 inset=0, paras=[[(text, 9.5, False, WHITE)]])
-        dg = box(s, '!!c%dd' % n, ux, y - 0.12, DW, CH + 0.24, paras=[[(str(n), 72, True, shade(col))]], inset=0)
-        outline(dg, '1F2937', 1.5)
-        G[n] = [card, hd, tx, dg]
+        png = digit_png(n, col)
+        from PIL import Image
+        iw, ih = Image.open(png).size
+        dh = CH + DPAD; dw = dh * iw / ih
+        dx, y = slots()[n]
+        x = dx + dw * 0.58                            # the card starts right of the digit's open bays (owner's example)
+        tx0 = dx + dw + 0.04                          # text right of the whole digit
+        dx -= float(os.environ.get('RULE_DIGIT_SHIFT', '0'))   # check only: the digit further left, the cut follows it
+        card = box(s, '!!c%d' % n, x, y, CW, CH, col, radius=CARD_R)
+        cutp = card_cut_png(n, png, dx, dw, dh, x, y)
+        cut = s.shapes.add_picture(cutp, Inches(dx), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
+        cut._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!c%dx' % n)
+        hd = box(s, '!!c%dh' % n, tx0, y + 0.10, x + CW - 0.08 - tx0, 0.36, inset=0, paras=[[(head, 16, True, WHITE)]])
+        tx = box(s, '!!c%dt' % n, tx0, y + 0.48, x + CW - 0.08 - tx0, CH - 0.54, anchor=MSO_ANCHOR.TOP, inset=0,
+                 paras=[[(text, 9, False, WHITE)]])
+        pic = s.shapes.add_picture(png, Inches(dx), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
+        pic._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!c%dd' % n)
+        G[n] = [card, cut, hd, tx, pic]; CARDX[n] = x
     if feedback:
-        box(s, '!!fb', 2.30 + DW - 0.25, 4.45, 5.65, 0.42, RGBColor(0xFD, 0xEC, 0xEC), RED, radius=0.3, lw=1.25,
+        box(s, '!!fb', 2.75, 4.45, 5.55, 0.42, RGBColor(0xFD, 0xEC, 0xEC), RED, radius=0.3, lw=1.25,
             paras=[[('Vivado misses 100 MHz  →  take the next design of the list', 12, True, RED)]])
-        x5 = UNIT[5][0] + DW - 0.25 + CW / 2; x4 = UNIT[4][0] + DW - 0.25 + CW / 2
+        x4, x5 = [CARDX[k] + CW / 2 for k in (4, 5)]
         arrow(s, '!!fb1', x5, 4.12, x5, 4.43, RED, 2)
         arrow(s, '!!fb2', x4, 4.43, x4, 4.12, RED, 2)
     if big:
