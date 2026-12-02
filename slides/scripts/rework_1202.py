@@ -451,6 +451,9 @@ CARDS = [(1, 'Keep', 'only designs with a correct output that are faster than th
          (5, 'Build', 'all 3 in Vivado; keep the one with the lowest measured NCF', RGBColor(0x2E, 0x8B, 0x47))]
 CARD_R = 0.16                                         # owner 2026-12-02 16:51: rounder corners (share of the short side)
 CW, CH = 2.35, 1.25                                   # card (sharp corners, as the owner's drawing)
+ROWY = (1.35, 2.85)                                   # top of card row 1 and row 2
+HEAD_PT = 16
+CUT_TAG = ''                                          # cut picture file suffix (other card sizes)
 SLOT = {1: (0.72, 1.35), 2: (3.80, 1.35), 3: (6.88, 1.35), 4: (2.26, 2.85), 5: (5.34, 2.85)}   # left of the digit
 DIGIT_NUDGE = float(os.environ.get('RULE_DIGIT_NUDGE', '0'))   # owner 2026-12-02 17:22: digit a little right, over its cut's white edge
 DIGIT_PIC_DX = 2 / 192.0                                  # owner 2026-12-02 17:47: digit 2 px (at 1920 px) right of its cut
@@ -533,7 +536,7 @@ def card_cut_png(n, png, dx, dw, dh, x, y, col=None):
     out[under | dead] = (255, 255, 255, 255)
     if col is not None:
         out[bay] = (col[0], col[1], col[2], 255)
-    path = os.path.join(DIGIT_DIR, 'cut_%d.png' % n)
+    path = os.path.join(DIGIT_DIR, 'cut_%d%s.png' % (n, CUT_TAG))
     Image.fromarray(out, 'RGBA').save(path)
     return path
 
@@ -559,9 +562,9 @@ def slots():
     gap = 5 / 192.0                                   # owner 2026-12-02 17:50: 5 px (at 1920 px) between neighbours
     out, x = {}, 0.72 + (9.0 - sum(unit[k] for k in (1, 2, 3)) - 2 * gap) / 2
     for k in (1, 2, 3):
-        out[k] = (x, 1.35); x += unit[k] + gap
+        out[k] = (x, ROWY[0]); x += unit[k] + gap
     w2 = unit[4] + gap + unit[5]; x = 0.72 + (9.0 - w2) / 2
-    out[4] = (x, 2.85); out[5] = (x + unit[4] + gap, 2.85)
+    out[4] = (x, ROWY[1]); out[5] = (x + unit[4] + gap, ROWY[1])
     return out
 
 
@@ -592,8 +595,9 @@ def rule_slide(n_shown, big=None, feedback=False, cards=None, head_title='Our ru
         cutp = card_cut_png(n, png, dx + DIGIT_NUDGE, dw, dh, x, y, col)
         cut = s.shapes.add_picture(cutp, Inches(dx + DIGIT_NUDGE), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
         cut._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!c%dx' % n)
-        hd = box(s, '!!c%dh' % n, tx0, y + 0.10, x + CW - 0.08 - tx0, 0.36, inset=0, paras=[[(head, 16, True, WHITE)]])
-        tx = box(s, '!!c%dt' % n, tx0, y + 0.48, x + CW - 0.08 - tx0, CH - 0.54, anchor=MSO_ANCHOR.TOP, inset=0,
+        k = CH / 1.25
+        hd = box(s, '!!c%dh' % n, tx0, y + 0.10 * k, x + CW - 0.08 - tx0, 0.36 * k, inset=0, paras=[[(head, HEAD_PT, True, WHITE)]])
+        tx = box(s, '!!c%dt' % n, tx0, y + 0.48 * k, x + CW - 0.08 - tx0, CH - 0.54 * k, anchor=MSO_ANCHOR.TOP, inset=0,
                  paras=[[(text, 9, False, WHITE)]] if isinstance(text, str) else text)
         pic = s.shapes.add_picture(png, Inches(dx + DIGIT_NUDGE + DIGIT_PIC_DX), Inches(y - DPAD / 2), Inches(dw), Inches(dh))
         pic._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!c%dd' % n)
@@ -623,45 +627,36 @@ add(OWN[29], 'o30')
 
 # owner 2026-12-02 17:56: the output check built like the rule slide (cards one by one), AFTER the old slide 17,
 # which stays for comparison (same number 17)
-def _ck(desc, who):
-    return [[(desc, 9, False, WHITE)], [(who, 9, True, WHITE)]]
+def _ck(desc):
+    return [[(desc, 9, False, WHITE)]]
 
 
-CHECK = [(1, 'C simulation', _ck('wrapper + unchanged kernel: output = golden', 'all DSE designs (2,810)'), CARDS[0][3]),
-         (2, 'C/RTL cosim', _ck('the RTL made by HLS, same test bench: output = golden', 'all DSE designs'), CARDS[1][3]),
-         (3, 'AXI output', _ck('rebuilt from the words the RTL writes = golden', 'all DSE designs'), CARDS[2][3]),
-         (4, 'SoC simulation', _ck('RTL + interface + memory model: memory after the run = golden',
-                                   'all implemented (279)'), CARDS[3][3]),
-         (5, 'Routed netlist', _ck('= golden, every write at the same clock as the RTL', 'all with power (199)'),
-          CARDS[4][3])]
+# owner 2026-12-02 18:11 (his edit of the last build page): short card texts only, no bottom boxes, the 'dropped'
+# sentence in a red box of the same size as the cards, all cards a little smaller, three rows
+CHECK = [(1, 'C simulation', _ck('wrapper + unchanged kernel'), CARDS[0][3]),
+         (2, 'C/RTL cosim', _ck('the RTL made by HLS, same test bench'), CARDS[1][3]),
+         (3, 'AXI output', _ck('rebuilt from the words the RTL writes'), CARDS[2][3]),
+         (4, 'SoC simulation', _ck('RTL + interface + memory model'), CARDS[3][3]),
+         (5, 'Routed netlist', _ck('every write at the same clock as the RTL'), CARDS[4][3])]
 CK_TITLE = 'How we know the output is right: golden = output of the unchanged MachSuite kernel on the same data'
-CK_LIGHT = RGBColor(0xE8, 0xF0, 0xFB)
 
 
 def check_final(s):
-    items = [('Other input data', 'the published designs again on extra data sets: 217 cosims and 92 whole flows, all PASS'),
-             ('Does the check catch errors?', 'we broke designs on purpose (an input forced to 0): the check FAILS'),
-             ('knn', 'its normal output is all 0, so an extra check set with non-zero output: 13 knn designs, all PASS')]
-    g = 0.1; x0 = 1.6; w = (9.72 - x0 - 2 * g) / 3        # right of the university logo
-    for i, (h, t) in enumerate(items):
-        box(s, '!!ck%d' % i, x0 + i * (w + g), 4.3, w, 0.66, CK_LIGHT, radius=0.12, align=PP_ALIGN.LEFT, inset=0.08,
-            paras=[[(h, 10, True, EDGE)], [(t, 9, False, EDGE)]])
+    w2 = slots()[5][0] + (slots()[5][0] - slots()[4][0]) - slots()[4][0]   # width of row 2 (two units + gap)
+    cx = slots()[4][0] + (CARDX[5] + CW - slots()[4][0]) / 2               # centre of row 2
+    box(s, '!!ckd', cx - CW / 2, ROWY[1] + CH + (ROWY[1] - ROWY[0] - CH), CW, CH, RGBColor(0xFD, 0xEC, 0xEC), RED,
+        radius=CARD_R, lw=1.5, paras=[[('a design that fails a check is dropped', 13, True, RED)]])
 
 
-def check_drop(s):
-    box(s, '!!ckd', 0.72, 2.85, slots()[4][0] - 0.12 - 0.72, 1.25, inset=0, paras=[[('a design that fails a check is dropped', 11, True, EDGE)]])
-
-
-def check_all(s):
-    check_drop(s); check_final(s)
-
-
+_saved = (CW, CH, ROWY, HEAD_PT, CUT_TAG)
+CW, CH, ROWY, HEAD_PT, CUT_TAG = 1.95, 1.0, (1.28, 2.53), 13, '_ck'
 CK = dict(cards=CHECK, head_title=CK_TITLE, title_ref=OWN[29], side='Output check')
 checks = []
 for n in range(1, 6):
-    checks.append(rule_slide(n, big=n, final=check_drop if n == 5 else None, **CK))
-    checks.append(rule_slide(n, final=check_drop if n == 5 else None, **CK))
-checks.append(rule_slide(5, final=check_all, **CK))
+    checks.append(rule_slide(n, big=n, **CK))
+    checks.append(rule_slide(n, **CK))
+checks.append(rule_slide(5, final=check_final, **CK))
+CW, CH, ROWY, HEAD_PT, CUT_TAG = _saved
 seq(checks, 'o30', 'ock')
 
 # ===================================================================================================== 17: FPGA area (item 13)
