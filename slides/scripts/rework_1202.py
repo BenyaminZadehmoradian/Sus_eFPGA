@@ -290,8 +290,78 @@ def build_step(src, parts, keep, big=(), narrow=None):
 
 G = lambda *n: ['Google Shape;%d;p3' % i for i in n]
 CP = {'def': G(26), 'emb': G(27, 29, 30, 31, 32), 'op': G(28, 33, 34, 35, 36), 'tot': G(37)}
-carbon = [build_step(OWN[3], CP, ['def'], big=['def'], narrow=4.6),
+
+
+def round_poly(pts, r):
+    """custGeom path (EMU) through pts [(x, y, rounded?)], each flagged corner rounded with radius r."""
+    n = len(pts); cmds = []
+    for i, (x, y, rd) in enumerate(pts):
+        if not rd:
+            cmds.append(('L', [(x, y)])); continue
+        px, py, _ = pts[i - 1]; nx, ny, _ = pts[(i + 1) % n]
+        def toward(ax, ay, bx, by):
+            d = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
+            return ax + (bx - ax) * r / d, ay + (by - ay) * r / d
+        cmds.append(('L', [toward(x, y, px, py)])); cmds.append(('Q', [(x, y), toward(x, y, nx, ny)]))
+    return cmds
+
+
+def set_custgeom(sh, pts, r):
+    """Replace a shape's preset outline by its own polygon with rounded corners (owner 2026-12-02 19:13)."""
+    w, h = sh.width, sh.height
+    sp = sh._element.find(qn('p:spPr'))
+    old = sp.find(qn('a:prstGeom'))
+    cg = etree.Element(qn('a:custGeom'))
+    for tag in ('a:avLst', 'a:gdLst', 'a:ahLst', 'a:cxnLst'):
+        etree.SubElement(cg, qn(tag))
+    rect = etree.SubElement(cg, qn('a:rect')); rect.set('l', '0'); rect.set('t', '0'); rect.set('r', 'r'); rect.set('b', 'b')
+    pl = etree.SubElement(cg, qn('a:pathLst')); path = etree.SubElement(pl, qn('a:path')); path.set('w', str(w)); path.set('h', str(h))
+    cmds = round_poly([(int(x * w), int(y * h), rd) for x, y, rd in pts], r)
+    for k, (c, ps) in enumerate(cmds):
+        el = etree.SubElement(path, qn('a:moveTo' if k == 0 else ('a:lnTo' if c == 'L' else 'a:quadBezTo')))
+        for (x, y) in (ps if k else ps[-1:]):
+            p = etree.SubElement(el, qn('a:pt')); p.set('x', str(int(x))); p.set('y', str(int(y)))
+    etree.SubElement(path, qn('a:close'))
+    sp.replace(old, cg)
+
+
+# BUILD arrow: left corners rounded; USE: right side straight, outer corners rounded (owner 2026-12-02 19:13)
+for sh in OWN[3].shapes:
+    if sh.name in ('Google Shape;27;p3', 'Google Shape;28;p3'):
+        d = 0.5 * sh.height / sh.width               # the preset's point / notch depth (adj 50000 of the height)
+        if sh.name.endswith('27;p3'):
+            set_custgeom(sh, [(0, 0, True), (1 - d, 0, False), (1, 0.5, False), (1 - d, 1, False), (0, 1, True)], Inches(0.09))
+        else:
+            set_custgeom(sh, [(d, 0.5, False), (0, 0, True), (1, 0, True), (1, 1, True), (0, 1, True)], Inches(0.09))
+
+
+def def_big(s):
+    """Step 1 of slide 4: 'Sustainability' large in the middle, the definition under it on two lines."""
+    sh = by_name(s, 'Google Shape;26;p3')
+    enlarge(s, [sh], kmax=1.0, veil_alpha=95000)
+    sh.left, sh.top, sh.width, sh.height = Inches(0.9), Inches(1.55), Inches(8.6), Inches(2.0)
+    tf = sh.text_frame; tf.word_wrap = True
+    p0 = tf.paragraphs[0]
+    runs = p0._p.findall(qn('a:r'))
+    r0, r1 = runs[0], runs[1]
+    r0.find(qn('a:t')).text = 'Sustainability'; r0.find(qn('a:rPr')).set('sz', '4800')
+    p0._p.remove(r1)
+    p0.alignment = PP_ALIGN.CENTER
+    for line in ('designing processors and systems', 'to minimize their environmental impact.'):
+        p = copy.deepcopy(p0._p)
+        for r in p.findall(qn('a:r')):
+            p.remove(r)
+        rr = copy.deepcopy(r1); rr.find(qn('a:rPr')).set('sz', '2600'); rr.find(qn('a:t')).text = line
+        p.insert(1, rr)
+        if line.startswith('designing'):
+            sb = p.find(qn('a:pPr')).find(qn('a:spcBef')); sb.find(qn('a:spcPts')).set('val', '1200')
+        tf._txBody.append(p)
+    return s
+
+
+carbon = [def_big(build_step(OWN[3], CP, ['def'])),
           build_step(OWN[3], CP, ['def', 'emb'], big=['emb']),
+          build_step(OWN[3], CP, ['def', 'emb']),             # BUILD back in its place (owner 19:13)
           build_step(OWN[3], CP, ['def', 'emb', 'op'], big=['op']),
           build_step(OWN[3], CP, ['def', 'emb', 'op', 'tot'])]
 seq(carbon, 'o4', 'cfp')
@@ -299,12 +369,9 @@ seq(carbon, 'o4', 'cfp')
 H = lambda *n: ['Google Shape;%d;p4' % i for i in n]
 NP = {'fw': H(47, 48) + ['Picture 56', 'Picture 57'], 'ft': H(51, 52) + ['Picture 58', 'Picture 59'], 'leg': H(55, 56)}
 ncf = [build_step(OWN[4], NP, ['fw'], big=['fw']),
+       build_step(OWN[4], NP, ['fw']),                        # fixed-work back in its place (owner 19:13)
        build_step(OWN[4], NP, ['fw', 'ft'], big=['ft']),
        build_step(OWN[4], NP, ['fw', 'ft', 'leg'])]
-for sl in ncf[2:]:                                    # who X and Y are in this project (slide 6)
-    by_name(sl, 'Google Shape;56;p4')
-    box(sl, '!!xy', 5.5, 4.68, 3.95, 0.3, inset=0,
-        paras=[[('X', 10, True, DARK), (' = CPU + eFPGA      ', 10, False, GREY), ('Y', 10, True, DARK), (' = CPU alone', 10, False, GREY)]])
 seq(ncf, 'o5', 'ncf')
 
 # ===================================================================================================== 6: project (item 3)
