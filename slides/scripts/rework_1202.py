@@ -1,0 +1,609 @@
+"""Owner's hand-edited deck of 2026-12-02 (slides/master/owner_2026-12-02.pptx) -> slides/all_slides.pptx.
+
+The owner edited the merged deck by hand (62 slides, draft builds, new SoC model, CPU/SoC path drawing, rule drawing) and
+asked for (2026-12-02 15:43, items 1-13):
+  1  slide number as on the title slide, 'NN/TT' (TT = number of main slides), text centred in the blue box with equal
+     padding on all four sides
+  2  the part footer centred on the slide, as on slide 4
+  3  project slide: each scenario first large in the middle, then small in its place, then the next one
+  4  SoC model: each part large in the middle, then in its place, step by step
+  5  new SoC model: the parts side by side, DRAM in another colour (outside the CPU cluster)
+  6  CPU and SoC path on its own slide, sources [n] instead of 'tool', 'CPU' and 'SoC' written above the two rows
+  7-11 message boxes: owner's wording, checked against the data, grammar fixed, box in the middle; slides 32 and 37:
+     larger charts, two boxes, then the table next to the charts on the following slide
+  12 design rule: the owner's two-row drawing, each step first large in the middle then in the flow, colours improved
+  13 FPGA area: first the figure alone in the middle, then the area on the next slide
+Builds use the PowerPoint Morph transition (shapes named '!!...' so Morph pairs them across slides).
+Run from anywhere: python3 slides/scripts/rework_1202.py [owner deck] [output]"""
+import copy
+import os
+import re
+import sys
+
+from lxml import etree
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.oxml.ns import qn
+from pptx.util import Emu, Inches, Pt
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ab_data as AB  # noqa: E402
+
+SL = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(SL, 'master', 'owner_2026-12-02.pptx')
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(SL, 'all_slides.pptx')
+E = 914400
+A = 'http://schemas.openxmlformats.org/drawingml/2006/main'
+P = 'http://schemas.openxmlformats.org/presentationml/2006/main'
+R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+DARK = RGBColor(0x1F, 0x29, 0x37); WHITE = RGBColor(0xFF, 0xFF, 0xFF); GREY = RGBColor(0x47, 0x55, 0x69)
+BLUE = RGBColor(0x4A, 0x86, 0xE8); TEAL = RGBColor(0x00, 0x89, 0x7B); ORANGE = RGBColor(0xE8, 0x74, 0x3B)
+RED = RGBColor(0xC6, 0x28, 0x28); GREEN = RGBColor(0x2E, 0x7D, 0x32); VIOLET = RGBColor(0x7E, 0x57, 0xC2)
+LBLUE = RGBColor(0xA9, 0xC4, 0xF5)
+CX, CY, MAXW, MAXH = 5.25, 2.92, 8.5, 4.1          # centre and largest size of a 'large' build state (inches)
+
+prs = Presentation(SRC)
+OWN = list(prs.slides)                               # the owner's slides, 1-based in the comments below
+assert len(OWN) == 62, len(OWN)
+
+
+# ----------------------------------------------------------------------------------------------------- slide helpers
+def dup(src):
+    """Copy of slide src appended at the end of the deck (shapes, pictures, background)."""
+    new = prs.slides.add_slide(src.slide_layout)
+    tree = new.shapes._spTree
+    for el in list(tree):
+        if not (el.tag.endswith('}nvGrpSpPr') or el.tag.endswith('}grpSpPr')):
+            tree.remove(el)
+    rid = {}
+    for k, rel in src.part.rels.items():
+        if rel.reltype.endswith('/slideLayout') or rel.reltype.endswith('/notesSlide'):
+            continue
+        rid[k] = (new.part.relate_to(rel.target_ref, rel.reltype, is_external=True) if rel.is_external
+                  else new.part.relate_to(rel.target_part, rel.reltype))
+    for el in src.shapes._spTree:
+        if not (el.tag.endswith('}nvGrpSpPr') or el.tag.endswith('}grpSpPr')):
+            tree.append(copy.deepcopy(el))
+    for el in tree.iter():
+        for att in list(el.attrib):
+            if att.startswith('{%s}' % R) and el.attrib[att] in rid:
+                el.attrib[att] = rid[el.attrib[att]]
+    bg = src._element.find('.//' + qn('p:bg'))
+    if bg is not None:
+        new._element.find(qn('p:cSld')).insert(0, copy.deepcopy(bg))
+    return new
+
+
+def by_name(s, name):
+    hit = [sh for sh in s.shapes if sh.name == name]
+    assert len(hit) == 1, (name, len(hit))
+    return hit[0]
+
+
+def by_text(s, start):
+    hit = [sh for sh in s.shapes if sh.has_text_frame and sh.text_frame.text.strip().startswith(start)]
+    assert len(hit) == 1, (start, len(hit))
+    return hit[0]
+
+
+def drop(*shapes):
+    for sh in shapes:
+        sh._element.getparent().remove(sh._element)
+
+
+def content(s):
+    """Shapes of a slide that are not the frame (side bar, side label, number, footer, logos of the layout)."""
+    keep = []
+    for sh in s.shapes:
+        x, y = sh.left / E, sh.top / E
+        if sh.name == 'section_nav' or x < 0.05 or x > 9.3 or (sh.has_text_frame and sh.text_frame.text.strip().isdigit()):
+            continue
+        keep.append(sh)
+    return keep
+
+
+def side_label(s):
+    for sh in s.shapes:
+        if sh.left < 0 and sh.has_text_frame and sh.text_frame.text.strip():
+            return sh
+
+
+def rename_all(s, tag):
+    """Morph pairs '!!' names: every shape gets '!!<tag>:<old name>#<occurrence>'."""
+    seen = {}
+    for sh in s.shapes:
+        base = sh.name.split('!!')[-1]
+        seen[base] = seen.get(base, 0) + 1
+        sh._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!%s:%s#%d' % (tag, base, seen[base]))
+
+
+def morph(s):
+    """Morph transition into slide s (fallback: fade)."""
+    old = s._element.find(qn('mc:AlternateContent')) if False else None
+    for el in list(s._element):
+        if el.tag in (qn('p:transition'),) or (el.tag.endswith('}AlternateContent') and el.find('.//' + qn('p:transition')) is not None):
+            s._element.remove(el)
+    xml = ('<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">'
+           '<mc:Choice xmlns:p159="http://schemas.microsoft.com/office/powerpoint/2015/09/main" Requires="p159">'
+           '<p:transition xmlns:p="%s" spd="slow"><p159:morph option="byObject"/></p:transition></mc:Choice>'
+           '<mc:Fallback><p:transition xmlns:p="%s" spd="slow"><p:fade/></p:transition></mc:Fallback>'
+           '</mc:AlternateContent>') % (P, P)
+    el = etree.fromstring(xml)
+    timing = s._element.find(qn('p:timing'))
+    if timing is not None:
+        timing.addprevious(el)
+    else:
+        ext = s._element.find(qn('p:extLst'))
+        (ext.addprevious(el) if ext is not None else s._element.append(el))
+
+
+def bbox(shapes):
+    x0 = min(sh.left for sh in shapes); y0 = min(sh.top for sh in shapes)
+    x1 = max(sh.left + sh.width for sh in shapes); y1 = max(sh.top + sh.height for sh in shapes)
+    return x0, y0, x1, y1
+
+
+def enlarge(s, shapes, kmax=2.4, cx=CX, cy=CY):
+    """The 'large in the middle' state: shapes scaled about their box onto (cx, cy), text and lines scaled too, drawn
+    last above a white veil ('!!veil') over the rest of the slide."""
+    x0, y0, x1, y1 = bbox(shapes)
+    k = min(MAXW * E / (x1 - x0), MAXH * E / (y1 - y0), kmax)
+    nx, ny = cx * E - (x1 - x0) * k / 2, cy * E - (y1 - y0) * k / 2
+    veil = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.5), 0, Inches(9.5), Inches(5.15))
+    veil.fill.solid(); veil.fill.fore_color.rgb = WHITE; veil.line.fill.background(); nostyle(veil)
+    alpha = etree.SubElement(veil._element.find('.//' + qn('a:srgbClr')), qn('a:alpha')); alpha.set('val', '88000')
+    veil._element.xpath('./*[1]/p:cNvPr')[0].set('name', '!!veil')
+    tree = s.shapes._spTree
+    for sh in shapes:
+        el = sh._element
+        for xf in el.iter(qn('a:xfrm'), qn('p:xfrm')):
+            off, ext = xf.find(qn('a:off')), xf.find(qn('a:ext'))
+            if xf.getparent().getparent() is not el and xf.getparent() is not el:   # only the shape's own frame
+                continue
+            off.set('x', str(int(nx + (int(off.get('x')) - x0) * k))); off.set('y', str(int(ny + (int(off.get('y')) - y0) * k)))
+            ext.set('cx', str(int(int(ext.get('cx')) * k))); ext.set('cy', str(int(int(ext.get('cy')) * k)))
+            break
+        for t in el.iter(qn('a:rPr'), qn('a:defRPr'), qn('a:endParaRPr')):
+            if t.get('sz'):
+                t.set('sz', str(int(round(int(t.get('sz')) * k / 50.0) * 50)))
+        for b in el.iter(qn('a:bodyPr')):
+            for a in ('lIns', 'rIns', 'tIns', 'bIns'):
+                if b.get(a):
+                    b.set(a, str(int(int(b.get(a)) * k)))
+            for na in b.findall(qn('a:normAutofit')):
+                b.remove(na); etree.SubElement(b, qn('a:noAutofit'))
+        for ln in el.iter(qn('a:ln')):
+            if ln.get('w'):
+                ln.set('w', str(int(min(int(ln.get('w')) * k, 50800))))
+        tree.remove(el); tree.append(el)
+    return k
+
+
+def nostyle(sh):
+    """No theme style (no shadow, no theme line): every colour is set explicitly."""
+    st = sh._element.find(qn('p:style'))
+    if st is not None:
+        sh._element.remove(st)
+
+
+def box(s, name, x, y, w, h, fill=None, line=None, shape=MSO_SHAPE.ROUNDED_RECTANGLE, paras=(), anchor=MSO_ANCHOR.MIDDLE,
+        align=PP_ALIGN.CENTER, inset=0.05, radius=None, lw=1.0):
+    """paras = [[(text, size, bold, colour), ...], ...]."""
+    sh = s.shapes.add_shape(shape, Inches(x), Inches(y), Inches(w), Inches(h))
+    sh._element.xpath('./*[1]/p:cNvPr')[0].set('name', name)
+    nostyle(sh)
+    if fill is None:
+        sh.fill.background()
+    else:
+        sh.fill.solid(); sh.fill.fore_color.rgb = fill
+    if line is None:
+        sh.line.fill.background()
+    else:
+        sh.line.color.rgb = line; sh.line.width = Pt(lw)
+    if radius is not None and shape == MSO_SHAPE.ROUNDED_RECTANGLE:
+        sh.adjustments[0] = radius
+    tf = sh.text_frame; tf.word_wrap = True; tf.vertical_anchor = anchor
+    tf.margin_left = tf.margin_right = Inches(inset); tf.margin_top = tf.margin_bottom = Inches(0.02)
+    for i, runs in enumerate(paras):
+        pa = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        pa.alignment = align
+        for t, sz, b, c in runs:
+            r = pa.add_run(); r.text = t; r.font.size = Pt(sz); r.font.bold = b; r.font.name = 'Arial'
+            r.font.color.rgb = c
+    return sh
+
+
+def arrow(s, name, x0, y0, x1, y1, colour=GREY, w=2.0, points=None):
+    """Straight arrow (x0, y0) -> (x1, y1), or a polyline through points with the head at the end."""
+    if points is None:
+        c = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x0), Inches(y0), Inches(x1), Inches(y1))
+    else:
+        fb = s.shapes.build_freeform(Inches(points[0][0]), Inches(points[0][1]), scale=1.0)
+        fb.add_line_segments([(Inches(px), Inches(py)) for px, py in points[1:]], close=False)
+        c = fb.convert_to_shape(); c.fill.background()
+    c._element.xpath('./*[1]/p:cNvPr')[0].set('name', name)
+    nostyle(c)
+    c.line.color.rgb = colour; c.line.width = Pt(w)
+    ln = c.line._get_or_add_ln()
+    tail = etree.SubElement(ln, qn('a:tailEnd')); tail.set('type', 'triangle'); tail.set('w', 'med'); tail.set('len', 'med')
+    return c
+
+
+def title(s, text, ref):
+    """Slide title in the style of the deck (copy of the title shape of slide ref)."""
+    src = [sh for sh in ref.shapes if sh.name == 'Rectangle 2005562350'][0]
+    el = copy.deepcopy(src._element); s.shapes._spTree.append(el)
+    sh = s.shapes[-1]; sh.text_frame.paragraphs[0].runs[0].text = text
+    for r in sh.text_frame.paragraphs[0].runs[1:]:
+        r._r.getparent().remove(r._r)
+    sh._element.xpath('./*[1]/p:cNvPr')[0].set('name', 'title')
+    return sh
+
+
+ORDER = []                                            # (slide, group key) in presentation order
+
+
+def add(s, key):
+    ORDER.append((s, key))
+
+
+def seq(slides, key, tag):
+    """A build sequence: one number for all, '!!' names, Morph into every slide after the first."""
+    for i, s in enumerate(slides):
+        rename_all(s, tag)
+        if i:
+            morph(s)
+        add(s, key)
+
+
+# ===================================================================================================== 1-5: unchanged
+for i in (1, 2, 3, 4, 5):
+    add(OWN[i - 1], 'o%d' % i)
+
+# ===================================================================================================== 6: project (item 3)
+FIN = OWN[12]                                         # the owner's finished project slide
+GN = {1: range(75, 82), 2: range(82, 89), 3: range(89, 98)}
+
+
+def groups(s):
+    return {g: [by_name(s, 'Google Shape;%d;p5' % n) for n in rng] for g, rng in GN.items()}
+
+
+states = []
+for shown, big in ((0, None), (1, 1), (1, None), (2, 2), (2, None), (3, 3), (3, None)):
+    s = dup(FIN); g = groups(s)
+    for k in range(shown + 1, 4):
+        drop(*g[k])
+    if big:
+        enlarge(s, g[big])
+    states.append(s)
+seq(states, 'project', 'prj')
+
+# ===================================================================================================== 7, 8: dividers
+add(OWN[13], 'o14'); add(OWN[14], 'o15')
+
+# ===================================================================================================== 9: SoC model (items 4, 5)
+BASE = OWN[19]                                        # frame of the SoC model slide (side label, number, footer)
+
+
+def soc_slide(parts):
+    s = dup(BASE)
+    drop(*content(s))
+    G = {}
+    # --- FPGA ---------------------------------------------------------------------------------------------------
+    f = [box(s, '!!F:panel', 0.75, 0.95, 1.95, 2.85, RGBColor(0xEE, 0xF3, 0xFC), radius=0.08),
+         box(s, '!!F:label', 0.80, 1.00, 1.85, 0.30, paras=[[('FPGA  ·  100 MHz [1, 2]', 9, True, DARK)]]),
+         box(s, '!!F:acc', 0.90, 1.40, 1.65, 2.15, BLUE, radius=0.08,
+             paras=[[('Accelerator', 12, True, WHITE)], [('simulated + implemented [1, 2]', 8.5, False, WHITE)],
+                    [('cycles · power · area', 8.5, True, RGBColor(0xFF, 0xF1, 0x76))]])]
+    G['F'] = f
+    # --- processor side -----------------------------------------------------------------------------------------
+    p = [box(s, '!!P:panel', 2.82, 0.95, 3.55, 2.85, RGBColor(0xF3, 0xF6, 0xFB), radius=0.06),
+         box(s, '!!P:label', 2.87, 1.00, 3.45, 0.45, paras=[[('processor side (hard logic)', 9, True, DARK)],
+                                                          [('cycles  ·  ', 8.5, True, GREEN), ('no power, no area', 8.5, True, RED)]]),
+         box(s, '!!P:cdc', 2.95, 2.55, 1.45, 1.00, LBLUE, radius=0.1,
+             paras=[[('Clock converter', 10.5, True, DARK)], [('cycles', 8.5, True, GREEN)], [('no power, no area', 8.5, False, RED)]]),
+         box(s, '!!P:ada', 4.80, 2.55, 1.45, 1.00, LBLUE, radius=0.1,
+             paras=[[('ACE5-Lite adapter', 10.5, True, DARK)], [('cycles', 8.5, True, GREEN)], [('no power, no area', 8.5, False, RED)]]),
+         arrow(s, '!!P:a1', 2.58, 3.05, 2.92, 3.05, BLUE, 2.5), arrow(s, '!!P:a2', 4.43, 3.05, 4.77, 3.05, BLUE, 2.5)]
+    G['P'] = p
+    # --- CPU cluster ---------------------------------------------------------------------------------------------
+    c = [box(s, '!!C:panel', 6.49, 0.95, 3.26, 2.85, RGBColor(0xE6, 0xF4, 0xF2), radius=0.06),
+         box(s, '!!C:label', 6.54, 1.00, 3.15, 0.30, paras=[[('CPU cluster  ·  2.00 GHz [3]', 9, True, DARK)]]),
+         box(s, '!!C:core', 6.64, 1.35, 2.96, 0.85, TEAL, radius=0.1,
+             paras=[[('Cortex-A510 core', 11, True, WHITE)], [('L1 64 KB · L2 512 KB · no L3 [3]', 8, False, WHITE)],
+                    [('cycles [4] · energy [4, 5] · area [5]', 8, True, RGBColor(0xFF, 0xF1, 0x76))]]),
+         box(s, '!!C:dsu', 6.64, 2.55, 2.96, 1.00, TEAL, radius=0.1,
+             paras=[[('DSU-110', 11, True, WHITE)], [('ACP port + SCU', 8, False, WHITE)],
+                    [('cycles [3] · L2 energy [5]', 8, True, RGBColor(0xFF, 0xF1, 0x76))]]),
+         box(s, '!!C:a', 7.98, 2.21, 0.28, 0.33, BLUE, shape=MSO_SHAPE.UP_DOWN_ARROW),
+         arrow(s, '!!C:a2', 6.28, 3.05, 6.61, 3.05, BLUE, 2.5)]
+    G['C'] = c
+    # --- DRAM: outside the CPU cluster (owner: other colour) ----------------------------------------------------
+    d = [box(s, '!!D:dram', 6.64, 4.02, 2.96, 0.68, ORANGE, radius=0.12,
+             paras=[[('DRAM', 11, True, WHITE)], [('cycles [3] · energy [4] · no area', 8, False, WHITE)]]),
+         box(s, '!!D:a', 7.98, 3.58, 0.28, 0.42, ORANGE, shape=MSO_SHAPE.UP_DOWN_ARROW)]
+    G['D'] = d
+    src = box(s, '!!src', 0.75, 4.05, 5.6, 0.62, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
+              paras=[[('Sources', 8.5, True, DARK)],
+                     [('[1] Vitis    [2] Vivado    [3] Sniper config file    [4] Sniper simulation    [5] McPAT', 8.5, False, GREY)]])
+    for k in 'FPCD':
+        if k not in parts:
+            drop(*G[k])
+    return s, G
+
+
+socs = []
+for parts, big in (('F', 'F'), ('F', None), ('FP', 'P'), ('FP', None), ('FPC', 'C'), ('FPC', None), ('FPCD', 'D'), ('FPCD', None)):
+    s, G = soc_slide(parts)
+    if big:
+        enlarge(s, G[big], kmax=1.9)
+    socs.append(s)
+seq(socs[1:] if False else socs, 'soc', 'soc')
+
+# ===================================================================================================== CPU and SoC path (item 6)
+s = dup(OWN[22]); drop(*content(s))
+side_label(s).text_frame.paragraphs[0].runs[0].text = 'One Run: CPU vs SoC'
+title(s, 'One run of a benchmark: CPU alone vs SoC', OWN[30])
+bw, gap = 1.258, 0.27
+X = [0.80 + i * (bw + gap) for i in range(6)]
+YEL = RGBColor(0xFF, 0xF1, 0x76)
+
+
+def step(name, x, y, w, h, fill, head, detail, refs):
+    return box(s, name, x, y, w, h, fill, radius=0.12,
+               paras=[[(head, 10.5, True, WHITE)], [(detail, 9, False, WHITE)], [(refs, 9, True, YEL)]])
+
+
+box(s, 'cpu_tag', 0.80, 1.42, 1.10, 0.32, TEAL, radius=0.5, paras=[[('CPU', 12, True, WHITE)]])
+step('cpu_run', 0.80, 1.82, X[4] + bw - 0.80, 0.90, TEAL, 'CPU runs the kernel', 'inputs from DRAM, output stays in its cache', '[4, 5]')
+arrow(s, 'cpu_a', X[4] + bw + 0.02, 2.27, X[5] - 0.02, 2.27, GREY, 2)
+step('cpu_read', X[5], 1.82, bw, 0.90, TEAL, 'CPU reads the output', 'from its cache', '[4, 5]')
+box(s, 'soc_tag', 0.80, 2.98, 1.10, 0.32, BLUE, radius=0.5, paras=[[('SoC', 12, True, WHITE)]])
+SOC = [(TEAL, 'CPU starts the FPGA', 'writes AXI-Lite registers', '[2]'),
+       (BLUE, 'FPGA reads the inputs', 'from DRAM, through ACP', '[2, 3]'),
+       (BLUE, 'FPGA computes', 'on-chip arrays', '[1, 2]'),
+       (BLUE, 'FPGA writes the output', 'to DRAM, through ACP', '[2, 3]'),
+       (BLUE, 'FPGA tells the CPU', 'done (interrupt)', '[2]'),
+       (TEAL, 'CPU reads the output', 'from DRAM', '[4, 5]')]
+for i, (col, h, d, r) in enumerate(SOC):
+    step('soc_%d' % i, X[i], 3.38, bw, 1.05, col, h, d, r)
+    if i:
+        arrow(s, 'soc_a%d' % i, X[i - 1] + bw + 0.02, 3.905, X[i] - 0.02, 3.905, GREY, 2)
+box(s, 'legend', 0.80, 4.55, 8.9, 0.3, align=PP_ALIGN.LEFT,
+    paras=[[('Sources:  ', 8.5, True, DARK), ('[1] Vitis    [2] Vivado    [3] Sniper config file    [4] Sniper simulation    [5] McPAT', 8.5, False, GREY),
+            ('        ', 8.5, False, GREY), ('■ ', 9, False, TEAL), ('CPU  ', 8.5, False, GREY), ('■ ', 9, False, BLUE), ('FPGA', 8.5, False, GREY)]])
+add(s, 'path')
+
+# ===================================================================================================== 10-14: unchanged (latency, benchmarks, top module, top code, pragmas)
+for i in (21, 22, 24, 25, 26):
+    add(OWN[i - 1], 'o%d' % i)
+
+# ===================================================================================================== 15: design rule (item 12)
+RB = OWN[26]
+CARDS = [(1, 'Keep', 'only designs with a correct output that are faster than the CPU', BLUE),
+         (2, 'Correct', 'build a few designs in Vivado; scale every HLS resource number by routed / HLS', VIOLET),
+         (3, 'Remove', 'every design that is both bigger and slower than another one', TEAL),
+         (4, 'Pick', 'the 3 designs with the smallest corrected share of the chip (s)', ORANGE),
+         (5, 'Build', 'all 3 in Vivado; keep the one with the lowest measured NCF', GREEN)]
+CW, CH = 2.72, 1.30
+POS = {1: (0.80, 1.40), 2: (3.92, 1.40), 3: (7.04, 1.40), 4: (2.36, 2.95), 5: (5.48, 2.95)}
+
+
+def tint(c, f=0.42):
+    return RGBColor(*[int(v + (255 - v) * f) for v in c])
+
+
+def rule_slide(n_shown, big=None, feedback=False):
+    s = dup(RB); drop(*content(s))
+    title(s, 'Our rule: how one design per benchmark is chosen', OWN[30])
+    G = {}
+    for n, head, text, col in CARDS:
+        if n > n_shown:
+            continue
+        x, y = POS[n]
+        G[n] = [box(s, '!!c%d' % n, x, y, CW, CH, col, radius=0.12),
+                box(s, '!!c%dd' % n, x + 0.02, y - 0.02, 0.80, CH, paras=[[(str(n), 60, True, tint(col))]], inset=0),
+                box(s, '!!c%dh' % n, x + 0.80, y + 0.12, CW - 0.90, 0.34, align=PP_ALIGN.LEFT, inset=0,
+                    paras=[[(head, 15, True, WHITE)]]),
+                box(s, '!!c%dt' % n, x + 0.80, y + 0.46, CW - 0.90, CH - 0.56, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
+                    inset=0, paras=[[(text, 9.5, False, WHITE)]])]
+    links = {2: ((POS[1][0] + CW + 0.04, 2.05), (POS[2][0] - 0.04, 2.05)),
+             3: ((POS[2][0] + CW + 0.04, 2.05), (POS[3][0] - 0.04, 2.05)),
+             5: ((POS[4][0] + CW + 0.04, 3.60), (POS[5][0] - 0.04, 3.60))}
+    for n in range(2, n_shown + 1):
+        if n == 4:
+            x3 = POS[3][0] + CW / 2; x4 = POS[4][0] + CW / 2
+            arrow(s, '!!l4', 0, 0, 0, 0, GREY, 2, points=[(x3, 2.72), (x3, 2.83), (x4, 2.83), (x4, 2.93)])
+        else:
+            (a, b), (c_, d) = links[n]
+            arrow(s, '!!l%d' % n, a, b, c_, d, GREY, 2)
+    if feedback:
+        box(s, '!!fb', 2.36, 4.55, 5.84, 0.42, RGBColor(0xFD, 0xEC, 0xEC), RED, radius=0.3, lw=1.25,
+            paras=[[('Vivado misses 100 MHz  →  take the next design of the list', 12, True, RED)]])
+        x5 = POS[5][0] + CW / 2; x4 = POS[4][0] + CW / 2
+        arrow(s, '!!fb1', x5, 4.27, x5, 4.53, RED, 2)
+        arrow(s, '!!fb2', x4, 4.53, x4, 4.27, RED, 2)
+    if big:
+        enlarge(s, G[big], kmax=2.3)
+    return s
+
+
+rules = []
+for n in range(1, 6):
+    rules.append(rule_slide(n, big=n))
+    rules.append(rule_slide(n))
+rules.append(rule_slide(5, feedback=True))
+seq(rules, 'rule', 'rul')
+
+# ===================================================================================================== 16: output check
+add(OWN[29], 'o30')
+
+# ===================================================================================================== 17: FPGA area (item 13)
+a1, a2 = OWN[30], OWN[31]
+f1, c1 = by_name(a1, 'Picture 2005562351'), by_name(a1, 'Rectangle 2005562352')
+h = 3.62; w = f1.width / f1.height * h
+f1.left, f1.top, f1.width, f1.height = Inches(CX - w / 2), Inches(1.32), Inches(w), Inches(h)
+c1.left, c1.width, c1.top = Inches(CX - 2.6), Inches(5.2), Inches(1.32 + h + 0.02)
+c1.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
+c2 = by_name(a2, 'Rectangle 2005562352'); c2.text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT
+seq([a1, a2], 'area', 'area')
+
+# ===================================================================================================== 18-21
+for i in (33, 34, 35, 36):
+    add(OWN[i - 1], 'o%d' % i)
+
+# ===================================================================================================== message boxes (items 7-11)
+D = AB.table()
+below = {(m, a): sum(1 for d in AB.best(D, m).values() if d['ncf'][(m, a)] < 1) for m in AB.MODES for a in AB.ALPHAS}
+assert (below[('A', 0.2)], below[('B', 0.2)], below[('A', 0.5)], below[('B', 0.5)], below[('A', 0.8)], below[('B', 0.8)]) == (6, 8, 1, 2, 0, 0), below
+G5 = 'g'
+
+
+def rewrite(sh, paras):
+    """New text with the owner's style: same size, dark text, highlights in the owner's colour (accent 5), red."""
+    tf = sh.text_frame; p0 = tf.paragraphs[0]
+    size = [r.font.size for p in tf.paragraphs for r in p.runs if r.font.size][0]
+    hi = [r for p in tf.paragraphs for r in p.runs if r._r.find('.//' + qn('a:schemeClr')) is not None]
+    hi_rpr = copy.deepcopy(hi[0]._r.find(qn('a:rPr'))) if hi else None
+    for p in list(tf.paragraphs)[1:]:
+        p._p.getparent().remove(p._p)
+    for r in list(p0.runs):
+        r._r.getparent().remove(r._r)
+    for i, runs in enumerate(paras):
+        pa = p0 if i == 0 else tf.add_paragraph()
+        pa.alignment = PP_ALIGN.CENTER
+        for t, kind in runs:
+            r = pa.add_run(); r.text = t; r.font.size = size; r.font.name = 'Arial'
+            if kind == G5 and hi_rpr is not None:
+                r._r.remove(r._r.find(qn('a:rPr'))); n = copy.deepcopy(hi_rpr); n.set('sz', str(int(size.pt * 100)))
+                r._r.insert(0, n)
+            else:
+                r.font.color.rgb = RED if kind == 'r' else DARK
+
+
+def centre(*boxes, gap=0.12):
+    tot = sum(b.height for b in boxes) / E + gap * (len(boxes) - 1)
+    y = CY - tot / 2
+    for b in boxes:
+        b.left = Inches(CX - b.width / E / 2); b.top = Inches(y); y += b.height / E + gap
+
+
+def msg(i):
+    return [sh for sh in OWN[i - 1].shapes if sh.name.startswith('Rounded Rectangle')]
+
+
+# 22/23 one benchmark (owner said 1 of 9 in B at alpha 0.5: the data say 2, aes and gemm_blocked)
+m = msg(38)[0]
+rewrite(m, [[('At α = 0.2: ', ''), ('6 of 9', G5), (' in A, ', ''), ('8 of 9', G5), (' in B;', '')],
+            [('At α = 0.5: ', ''), ('1 of 9', G5), (' in A, ', ''), ('2 of 9', G5), (' in B;', '')],
+            [('At α = 0.8: ', ''), ('none', 'r'), ('.', '')]])
+centre(m)
+seq([OWN[36], OWN[37]], 'one', 'one')
+# 24/25 s_max
+m = msg(40)[0]; rewrite(m, [[('Only a ', ''), ('small', G5), (' eFPGA pays off.', '')]]); centre(m)
+seq([OWN[38], OWN[39]], 'smax', 'smax')
+add(OWN[40], 'o41'); add(OWN[41], 'o42')
+# 28/29 intermittent: f_c is the smallest share, so 'at least'
+m = msg(44)[0]
+rewrite(m, [[('At α = 0.2: at least ', ''), ('19–69 % (A)', G5), (' / ', ''), ('16–95 % (B)', G5)],
+            [('At α = 0.5: at least ', ''), ('77 % (A)', G5), (' / ', ''), ('65 %, 91 % (B)', G5)],
+            [('of the runs on the eFPGA.', '')]])
+centre(m)
+seq([OWN[42], OWN[43]], 'fc', 'fc')
+add(OWN[44], 'o45')
+
+
+def two_box_set(first, a, b, tbl, key, line2):
+    """Charts large (no box), + box 1, + box 2, then the charts smaller with the table next to them (items 10, 11)."""
+    pics = []
+    for s in (first, a, b):
+        pic = by_name(s, 'Picture 2005562351'); pics.append(pic)
+        w = 9.15; h = pic.height / pic.width * w
+        pic.left, pic.top, pic.width, pic.height = Inches(0.62), Inches(1.36), Inches(w), Inches(h)
+        for sh in list(s.shapes):
+            if sh.name == 'TextBox 2005562352':
+                drop(sh)
+    one = msg_shapes(a)[0]
+    one_b, two = msg_shapes(b)
+    for bx in (one, one_b):
+        rewrite(bx, [[('Look at the ', ''), ('set', 'r'), (' of benchmarks, ', ''), ('not one by one', 'r'), ('.', '')]])
+    rewrite(two, line2)
+    centre(one)
+    centre(one_b, two)
+    seq([first, a, b, tbl], key, key)
+
+
+def msg_shapes(s):
+    return [sh for sh in s.shapes if sh.name.startswith('Rounded Rectangle')]
+
+
+two_box_set(OWN[45], OWN[46], OWN[47], OWN[48], 'rep',
+            [[('At α = 0.2: ', ''), ('all 9', G5), (' benchmarks stay sustainable;', '')],
+             [('At α = 0.5: only ', ''), ('1', G5), (' (A) / ', ''), ('3', G5), (' (B);', '')],
+             [('At α = 0.8: ', ''), ('none', 'r'), ('.', '')]])
+add(OWN[49], 'o50'); add(OWN[50], 'o51'); add(OWN[51], 'o52')
+two_box_set(OWN[52], OWN[53], OWN[54], OWN[55], 'cor',
+            [[('At α = 0.2: up to ', ''), ('4', G5), (' (A) / ', ''), ('5', G5), (' (B) benchmarks stay sustainable;', '')],
+             [('At α = 0.5: only ', ''), ('1', G5), (';', '')],
+             [('At α = 0.8: ', ''), ('none', 'r'), ('.', '')]])
+add(OWN[56], 'o57'); add(OWN[57], 'o58'); add(OWN[58], 'git')
+add(OWN[59], 'backup'); add(OWN[60], 'b1'); add(OWN[61], 'b2')
+
+# ===================================================================================================== order, drop the rest
+used = {id(s) for s, _ in ORDER}
+lst = prs.slides._sldIdLst
+ids = {s.slide_id: el for el in lst for s in prs.slides if int(el.get('id')) == s.slide_id}
+for s in list(prs.slides):
+    if id(s) not in used:
+        el = ids[s.slide_id]; prs.part.drop_rel(el.get(qn('r:id'))); lst.remove(el)
+for s, _ in ORDER:
+    el = ids[s.slide_id]; lst.remove(el); lst.append(el)
+
+# ===================================================================================================== numbers (item 1), footer (item 2)
+MAIN = []
+for s, k in ORDER:
+    if k == 'backup':
+        break
+    if k not in MAIN:
+        MAIN.append(k)
+TOT = len(MAIN)
+NUM_W, NUM_H = 0.80, 0.43                           # 13 pt Open Sans: '00/00' ~ 0.48 in wide, digits ~ 0.13 in high
+
+
+def number_text(k):
+    if k in MAIN:
+        return '%02d/%02d' % (MAIN.index(k) + 1, TOT)
+    if k.startswith('b') and k != 'backup':
+        return 'B%s' % k[1:]
+    return None
+
+
+for s, k in ORDER:
+    old = [sh for sh in s.shapes if sh.left / E > 9.25 and sh.top / E > 5.0 and sh.name != 'section_nav'
+           and not sh.name.startswith('!!num')]
+    drop(*old)
+    t = number_text(k)
+    if t:
+        nb = box(s, '!!num', 10 - NUM_W, 5.625 - NUM_H, NUM_W, NUM_H, BLUE, shape=MSO_SHAPE.RECTANGLE, inset=0,
+                 paras=[[(t, 13, False, WHITE)]])
+        nb.text_frame.margin_top = nb.text_frame.margin_bottom = 0
+        r = nb.text_frame.paragraphs[0].runs[0]; r.font.name = 'Open Sans'
+    for sh in s.shapes:
+        if 'section_nav' in sh.name:
+            sh.left, sh.width, sh.top, sh.height = Inches(1.4), Inches(7.2), Inches(5.2), Inches(0.37)
+            tf = sh.text_frame; tf.word_wrap = False; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+
+for s, _ in ORDER:                                   # shape ids unique on every slide (copied shapes keep their id)
+    seen, ids_ = set(), [int(e.get('id')) for e in s.shapes._spTree.iter(qn('p:cNvPr'))]
+    top = max(ids_ + [1])
+    for e in s.shapes._spTree.iter(qn('p:cNvPr')):
+        if int(e.get('id')) in seen:
+            top += 1; e.set('id', str(top))
+        seen.add(int(e.get('id')))
+
+prs.save(OUT)
+print('slides', len(ORDER), 'main numbers', TOT, '->', OUT)

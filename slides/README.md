@@ -1,5 +1,19 @@
 # Slides
 
+**Since 2026-12-02 the deck is `all_slides.pptx` (+ `all_slides.pdf`), made from the owner's hand-edited deck:**
+`master/owner_2026-12-02.pptx` (the owner's edits) → `python3 scripts/rework_1202.py` → `all_slides.pptx`.
+The script adds what the owner asked on 2026-12-02: slide numbers `NN/TT` (TT = 36 main slides, backup `B1`, `B2`),
+the part footer centred, builds with the PowerPoint **Morph** transition (each part first large in the middle, then in
+its place: project overview, SoC model, design rule, FPGA area, message boxes), the new SoC model (FPGA, processor side,
+CPU cluster side by side, DRAM outside in orange), the CPU / SoC path on its own slide with sources [1]-[5], and the
+message texts checked against the data (`ab_data.py`). 72 pages = 36 numbered slides + their build steps + backup.
+Morph plays in PowerPoint; the PDF shows every build step as a page.
+
+The folders below are the generated pieces of the deck before 2026-12-02 (charts, tables, formulas); a change to the
+deck now goes into the master and `rework_1202.py`, or into a later master the owner edits.
+
+## Older one-slide-per-folder pieces (until 2026-12-01)
+
 One slide per folder, in presentation order (the slide number is the position; a message slide NNm_ follows NN_). Each folder has:
 
 - `slide.pptx`: the slide (one page, same template)
