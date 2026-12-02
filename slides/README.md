@@ -15,8 +15,10 @@ Morph plays in PowerPoint; the PDF shows every build step as a page.
   already has it and must not add it again; if a copy is made otherwise, digit = cut + 2 px exactly.
 - the cut-out under a digit: white 3 px inside the digit's outline; card colour in a bay that opens toward the card;
   white over card pieces cut off from the card body.
-- neighbouring cards: **5 px** between a card's right edge and the next digit.
-- slide 17 (output check, the owner's version) stays before its card build, for comparison; both carry number 17.
+- neighbouring cards: **25 px** between a card's right edge and the next digit; rows 20 px further apart (owner 18:16).
+- the 3 px band inside a digit's outline is white wherever it meets white (page or cut-off piece), card-coloured
+  only between card and card; white continues 10 px left of the card edge where it meets it (no card sliver in Slides).
+- the owner's old slide 17 is removed (18:16); the card build is slide 17.
 
 The folders below are the generated pieces of the deck before 2026-12-02 (charts, tables, formulas); a change to the
 deck now goes into the master and `rework_1202.py`, or into a later master the owner edits.

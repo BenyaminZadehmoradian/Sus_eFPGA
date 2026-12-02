@@ -451,7 +451,7 @@ CARDS = [(1, 'Keep', 'only designs with a correct output that are faster than th
          (5, 'Build', 'all 3 in Vivado; keep the one with the lowest measured NCF', RGBColor(0x2E, 0x8B, 0x47))]
 CARD_R = 0.16                                         # owner 2026-12-02 16:51: rounder corners (share of the short side)
 CW, CH = 2.35, 1.25                                   # card (sharp corners, as the owner's drawing)
-ROWY = (1.35, 2.85)                                   # top of card row 1 and row 2
+ROWY = (1.35, 2.85 + 20 / 192.0)                      # top of card row 1 and row 2 (owner 18:16: rows 20 px further apart)
 HEAD_PT = 16
 CUT_TAG = ''                                          # cut picture file suffix (other card sizes)
 SLOT = {1: (0.72, 1.35), 2: (3.80, 1.35), 3: (6.88, 1.35), 4: (2.26, 2.85), 5: (5.34, 2.85)}   # left of the digit
@@ -516,9 +516,12 @@ def card_cut_png(n, png, dx, dw, dh, x, y, col=None):
     D = np.array(m) > 127
     R = np.array(card) > 127
     H, W = D.shape
-    lab, _ = ndimage.label(R & ~D)
+    D2 = ndimage.binary_dilation(D, np.ones((11, 11), bool))   # thin channels along the outline do not join pieces
+    lab, _ = ndimage.label(R & ~D2)
     body = set(lab[:, -1][lab[:, -1] > 0])                      # card pieces that reach past the digit
-    K = np.isin(lab, list(body))
+    _, (iy, ix) = ndimage.distance_transform_edt(lab == 0, return_indices=True)
+    lab = lab[iy, ix]                                            # band along the outline joins its nearest piece
+    K = np.isin(lab, list(body)) & R & ~D
     dead = R & ~D & ~K
     ix0 = int(round(x0))
     strip = np.zeros_like(D); strip[int(y0):int(y1) + 1, :ix0 + 1] = True
@@ -529,11 +532,20 @@ def card_cut_png(n, png, dx, dw, dh, x, y, col=None):
     touch = set(lab2[:, ix0][edge]) - {0}
     bay = np.isin(lab2, [k for k in touch if k not in open_])
     under = np.array(Image.fromarray((D & R).astype(np.uint8) * 255).filter(ImageFilter.MinFilter(7))) > 127
-    grow = np.ones((7, 7), bool)                                  # 3 px past the card's edge: no seam left
+    grow = np.ones((13, 13), bool)                                # 6 px past the card edge (owner 18:16: no white seam)
     dead = ndimage.binary_dilation(dead, grow) & ~K
     bay = ndimage.binary_dilation(bay, grow) & ~dead
+    white = under | dead
+    # owner 18:16 (digit drawn 2 px right of its cut): the 3 px band inside the outline stays card-coloured only
+    # where card lies on both sides; next to white (page or cut-off piece) it is white, so no card sliver shows
+    plain = (~R & ~D & ~bay) | dead
+    white |= ndimage.binary_dilation(plain, np.ones((9, 9), bool)) & D & R
+    pad = 10                                                     # the card edge may land a screen pixel off: white
+    for yy in range(max(int(y0), 0), min(int(y1) + 1, H)):       # continues 10 px left of it wherever it meets the edge
+        if white[yy, min(ix0 + 2, W - 1)]:
+            white[yy, max(ix0 - pad, 0):ix0 + 3] = True
     out = np.zeros((H, W, 4), np.uint8)
-    out[under | dead] = (255, 255, 255, 255)
+    out[white] = (255, 255, 255, 255)
     if col is not None:
         out[bay] = (col[0], col[1], col[2], 255)
     path = os.path.join(DIGIT_DIR, 'cut_%d%s.png' % (n, CUT_TAG))
@@ -559,7 +571,7 @@ def slots():
     for n, _, _, col in CARDS:
         iw, ih = Image.open(digit_png(n, col)).size
         unit[n] = (CH + DPAD) * iw / ih * 0.58 + CW
-    gap = 5 / 192.0                                   # owner 2026-12-02 17:50: 5 px (at 1920 px) between neighbours
+    gap = 25 / 192.0                                  # owner 2026-12-02 17:50: 5 px, 18:16: 20 px more = 25 px (at 1920 px)
     out, x = {}, 0.72 + (9.0 - sum(unit[k] for k in (1, 2, 3)) - 2 * gap) / 2
     for k in (1, 2, 3):
         out[k] = (x, ROWY[0]); x += unit[k] + gap
@@ -606,8 +618,9 @@ def rule_slide(n_shown, big=None, feedback=False, cards=None, head_title='Our ru
         box(s, '!!fb', 2.75, 4.45, 5.55, 0.42, RGBColor(0xFD, 0xEC, 0xEC), RED, radius=0.3, lw=1.25,
             paras=[[('Vivado misses 100 MHz  →  take the next design of the list', 12, True, RED)]])
         x4, x5 = [CARDX[k] + CW / 2 for k in (4, 5)]
-        arrow(s, '!!fb1', x5, 4.12, x5, 4.43, RED, 2)
-        arrow(s, '!!fb2', x4, 4.43, x4, 4.12, RED, 2)
+        yb = ROWY[1] + CH + 0.02
+        arrow(s, '!!fb1', x5, yb, x5, 4.43, RED, 2)
+        arrow(s, '!!fb2', x4, 4.43, x4, yb, RED, 2)
     if final:
         final(s)
     if big:
@@ -623,7 +636,7 @@ rules.append(rule_slide(5, feedback=True))
 seq(rules, 'rule', 'rul')
 
 # ===================================================================================================== 16: output check
-add(OWN[29], 'o30')
+# owner 2026-12-02 18:16: his old output-check slide removed (the card build below replaces it)
 
 # owner 2026-12-02 17:56: the output check built like the rule slide (cards one by one), AFTER the old slide 17,
 # which stays for comparison (same number 17)
@@ -649,7 +662,7 @@ def check_final(s):
 
 
 _saved = (CW, CH, ROWY, HEAD_PT, CUT_TAG)
-CW, CH, ROWY, HEAD_PT, CUT_TAG = 1.95, 1.0, (1.28, 2.53), 13, '_ck'
+CW, CH, ROWY, HEAD_PT, CUT_TAG = 1.95, 1.0, (1.28, 2.53 + 20 / 192.0), 13, '_ck'
 CK = dict(cards=CHECK, head_title=CK_TITLE, title_ref=OWN[29], side='Output check')
 checks = []
 for n in range(1, 6):
