@@ -1,6 +1,6 @@
 # Where the time goes: stencil3d (now faster than the CPU)
 
-Scenario: everything in DRAM; FPGA xc7k70tfbg676-1 at 100 MHz with the fixed interface (`../method/estimation_method_dram_case.md`
+Memory case: everything in DRAM; FPGA xc7k70tfbg676-1 at 100 MHz with the fixed interface (`../method/estimation_method_dram_case.md`
 §4–§5: no crossbar, 16 outstanding reads and writes); CPU times -O3. Tags: [calculation] = arithmetic on the numbers of
 this repository.
 

@@ -2,7 +2,7 @@
 
 > **2026-12-03: every design again with the generic names; knn in fixed point.** Every design with power was implemented
 > and simulated again with the wrapper of `../accelerator_wrapper/` (the same names in every benchmark), the same flow
-> (case R-U__W-full-U-dw (inputs in DRAM, output written straight to DRAM), CPU control path, default Vivado settings). Column `source` says which run each row comes
+> (memory case R-U__W-full-U-dw (inputs in DRAM, output written straight to DRAM), CPU control path, default Vivado settings). Column `source` says which run each row comes
 > from; the rows of designs that were rejected before (100 MHz not met, did not fit) are the earlier runs, marked
 > "(earlier run, old names)". Against the tables of 2026-12-01: cycles, BRAM and DSP of every design are the same; LUT
 > changes by -5.0 % to +1.6 % (161 of 179 designs, placement and routing), the accelerator's dynamic energy by -5.9 % to
@@ -17,7 +17,7 @@
 > `multi_workload/` are rebuilt with it.
 >
 > **2026-12-01: 37 more designs (199 in all, 173 faster than the CPU).** The designs of the set-front study (chosen to lower
-> the NCF of co-resident sets) were implemented with the same flow as the other 162 (case R-U__W-full-U-dw (inputs in DRAM, output written straight to DRAM), CPU
+> the NCF of co-resident sets) were implemented with the same flow as the other 162 (memory case R-U__W-full-U-dw (inputs in DRAM, output written straight to DRAM), CPU
 > control path, default Vivado settings, all 37 OK). Rows of the earlier 162 designs are unchanged. The best single design of
 > every benchmark is the same; co-resident sets get better (alpha 0.2: 206 sustainable sets instead of 183); reprogrammed sets
 > are unchanged. The resource-check columns of implementation_results.csv now come from the current runs of every design
@@ -30,7 +30,7 @@
 > dont_touch, study k98 of the eFPGA-CPU repository) raises the NCF of the best designs by 0 to 0.75 % (aes about 3 %) and
 > changes no benchmark's best design.
 >
-> **2026-11-30, two changes.** (1) Every design was implemented again with the case of this repository (inputs in DRAM,
+> **2026-11-30, two changes.** (1) Every design was implemented again with the memory case of this repository (inputs in DRAM,
 > the FPGA writes the result straight to DRAM) and with the CPU's control path: the SoC
 > time now runs from the CPU's first register write to the moment the CPU knows the result is ready (aes V3301: 2.393 us,
 > of which the control path is about 0.7 us). Effect (median per benchmark): aes time +19 % and energy +6 %, spmv_ellpack
@@ -92,7 +92,7 @@
 > gemm_blocked V3201 0.833, gemm V3001 0.860, knn V266 0.910, spmv_ellpack V3801 0.964, nw V3703 1.235, stencil2d V3803
 > 1.358, viterbi V1018 1.500, stencil3d V1120 1.525. The figures and `multi_workload/` are rebuilt with it.
 
-Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the scenario "everything
+Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the memory case "everything
 in DRAM":
 
 | file | one row per | content |

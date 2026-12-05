@@ -1,14 +1,14 @@
-# How the SoC numbers are estimated: the "everything in DRAM" scenario
+# How the SoC numbers are estimated: the "everything in DRAM" memory case
 
 This file explains, step by step, how the time, power and energy of the SoC (CPU + FPGA accelerator) are obtained for
-the scenario **everything in DRAM**. The CPU-alone side of the same comparison is explained in `../../cpu_alone/README.md`;
+the memory case **everything in DRAM**. The CPU-alone side of the same comparison is explained in `../../cpu_alone/README.md`;
 the CPU's own part of the SoC (reading the result from DRAM) in `../cpu_reads_result/README.md`; the FPGA designs
 in `../fpga_designs/`.
 
 Tags used below: **[quote]** = exact text of a document, **[calculation]** = arithmetic shown here,
 **[assumption Mx]** = a modelling choice of the project (numbered, with its reason).
 
-## 1. The scenario
+## 1. The memory case
 
 | | state |
 |---|---|
@@ -58,7 +58,7 @@ Every transaction moves one 64-byte line (two beats of 256 bits). Its latency is
 | L2 data access `L2` | L2 `data_access_time = 12` (cycles) | 12 x 0.5 = 6 ns |
 | DRAM access `DRAM` | `latency = 45` (ns), `per_controller_bandwidth = 50` (GB/s) | 45 + 64 B / 50 GB/s = 45 + 1.28 = 46.28 ns |
 
-The two transactions of this scenario:
+The two transactions of this memory case:
 
 | transaction | measured from | path | latency | FPGA cycles at 100 MHz |
 |---|---|---|---:|---:|
@@ -68,7 +68,7 @@ The two transactions of this scenario:
 **What comes from where.** Only the base values come from the configuration file: 10 cycles (directory), 12 cycles
 (L2 data), 45 ns (DRAM latency) and 50 GB/s (DRAM bandwidth). Every other number in the two tables above (5 ns, 6 ns,
 46.28 ns, 51.28 ns, 6 cycles) is our own arithmetic from these base values [calculation]; no document gives them
-directly. (The L2 term is not used in this scenario: no line is in the L2.)
+directly. (The L2 term is not used in this memory case: no line is in the L2.)
 
 **Where the delay is applied.** The AXI port of the accelerator has five separate channels: read address (AR), read
 data (R), write address (AW), write data (W) and write response (B). The memory delay is put on only two places:
@@ -146,7 +146,7 @@ output written through the path must again equal `check.data`.
 
 ## 6. Is the design faster than the CPU?
 
-Only designs that beat the CPU in this scenario go on to timing and power:
+Only designs that beat the CPU in this memory case go on to timing and power:
 
 - **SoC end to end** = `T_soc_compute` (section 5) + the CPU reading the result once from DRAM (`consume_dram`,
   `../cpu_reads_result/cpu_reads_result.csv`).
@@ -297,7 +297,7 @@ All energies are time x power, over the time `T_soc_compute` of section 5.
 | memory (L2, DRAM) | (number of read transactions x E_read) + (number of write transactions x E_write), the same energy model as the CPU run (fork of Sniper [9]): 4.096 nJ per 64-byte DRAM read or write, 0.255 nJ per L2 data access |
 | CPU reading the result from DRAM | measured, `../cpu_reads_result/cpu_reads_result.csv` (dynamic + static) |
 
-Energy per transaction in this scenario:
+Energy per transaction in this memory case:
 - `R-U`: one DRAM read = **4.096 nJ**.
 - `W-full-U-dw`: one DRAM write = **4.096 nJ** (no L2 access: the line is in no cache).
 
