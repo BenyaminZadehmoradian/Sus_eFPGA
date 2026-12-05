@@ -1,5 +1,15 @@
 # Sustainability of one design on the FPGA, and the implementation results of every design
 
+> **2026-12-05: 33 more designs (218 with power, 184 faster than the CPU).** Designs on the resource front of the
+> co-resident sets and designs the rules had picked but Vivado had rejected only with the earlier interface were run with the
+> same flow (fixed interface, generic names, memory case R-U__W-full-U-dw, CPU control path, default Vivado settings): 33 met
+> 100 MHz and have power; 16 were rejected (11 do not fit: LUT as distributed RAM; 5 miss 100 MHz), see
+> `../fpga_designs/README.md`. Rows of the earlier designs are unchanged, except that the knn rows now take `T_compute_cycles`
+> from the fixed-point search table (they still had the integer version's) and knn V142 is marked selected (it is the next
+> design of R07-R08 after V128 was rejected). The best single design of every benchmark is the same. In the exact set search
+> the co-resident optimum of 13 to 21 of the 511 sets is slightly lower (at most 4.2 %); the number of sustainable sets and
+> the largest sustainable set are unchanged for every α and every accounting; reprogrammed sets are unchanged.
+>
 > **2026-12-03: every design again with the generic names; knn in fixed point.** Every design with power was implemented
 > and simulated again with the wrapper of `../accelerator_wrapper/` (the same names in every benchmark), the same flow
 > (memory case R-U__W-full-U-dw (inputs in DRAM, output written straight to DRAM), CPU control path, default Vivado settings). Column `source` says which run each row comes

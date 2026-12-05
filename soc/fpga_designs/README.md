@@ -34,7 +34,8 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 > (WNS -0.132 ns; it is a selected design, so its row in `selected_variants.csv` says so), stencil3d V291 (-0.030 ns) and
 > nw V3703 (-0.259 ns); like every rejected design they have no power number. knn is now the fixed-point kernel
 > (`../../benchmarks/README.md`): its own search (210 designs, round `space_q_full`) and its own selection with the same
-> rules; two of its five selected designs (V128, V143) are not run yet.
+> rules; two of its selected designs (V128, V143) missed 100 MHz (run on 2026-12-05); the next design of their rules is
+> V267 (not run yet) and V142 (done).
 
 Every time, power and energy here uses the data of `../../benchmarks/` (main coverage set) and the fixed interface: the
 CPU times (`../../cpu_alone/`) and every selected design marked "done" (FPGA side run with both, 2026-11-09). With the
@@ -52,14 +53,14 @@ says `effort high`, and their slack is the one of that second try).
 
 | benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
 |---|---:|---:|---:|---:|---:|---:|
-| gemm | 332 | 231 | 5 | 79 | 7 | 7 |
-| gemm_blocked | 363 | 314 | 4 | 163 | 9 | 8 |
-| stencil2d | 323 | 293 | 42 | 107 | 8 | 8 |
-| stencil3d | 294 | 269 | 49 | 83 | 6 | 6 |
+| gemm | 332 | 231 | 6 | 78 | 7 | 7 |
+| gemm_blocked | 363 | 314 | 5 | 162 | 9 | 8 |
+| stencil2d | 323 | 293 | 47 | 102 | 8 | 8 |
+| stencil3d | 294 | 269 | 51 | 81 | 6 | 6 |
 | aes | 325 | 315 | 0 | 105 | 5 | 5 |
-| knn (fixed point, since 2026-12-03) | 210 | 108 | 1 | 40 | 5 | 3 (V128, V143 not run yet) |
+| knn (fixed point, since 2026-12-03) | 210 | 108 | 4 | 37 | 6 | 3 (V128, V143 rejected; V267 not run yet) |
 | viterbi | 306 | 54 (round `extra_int32_k82` only, see below) | 3 | 50 | 0 | — (4 designs chosen by hand, done; see below) |
-| nw | 276 | 274 | 31 | 40 | 2 | 2 |
+| nw | 276 | 274 | 32 | 39 | 2 | 2 |
 | spmv_ellpack | 318 | 256 | 5 | 106 | 6 | 6 |
 
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
@@ -75,6 +76,12 @@ says `effort high`, and their slack is the one of that second try).
     V116 (−0.154 ns), V264 (−0.701 ns), V224 (−3.164 ns), V203 (−1.195 ns), V194 (−1.273 ns); stencil3d V215 (−0.729 ns);
   - stencil2d V117, V149 and V1111 met 100 MHz, but the separate implementation of the adapter (processor-side logic)
     did not finish, so their flow stopped.
+  - run again with the fixed interface and the generic names on 2026-12-05 (they had been rejected only with the earlier
+    interface, or by the run of 2026-11-30 that was not marked here yet): does not fit (LUT as distributed RAM, 13,400
+    sites): gemm V119, V223, V278, V299, gemm_blocked V1402, V1406, stencil2d V212, V1115, stencil3d V107, V127, V190,
+    V209, V211, V3008; 100 MHz not met with the default settings: gemm_blocked V2118, nw V200, stencil2d V275, V1000,
+    V1117, V3000, V3010, V3011, V3203, knn V128, V143, V296 (worst slack of each in `vivado_rejected`). knn V143 was the
+    pick of R01-R06 and V128 of R07-R08: the next design of R01-R06 is V267 (not run yet), that of R07-R08 is V142 (done).
 
   Each is replaced by the next design of its rules; to save rounds, the next designs were run at the same time.
 - **viterbi:** on this FPGA the reference design V0 did not finish in HLS within the time limit of the search, so the
