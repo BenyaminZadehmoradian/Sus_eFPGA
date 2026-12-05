@@ -76,7 +76,7 @@ EQ = {
     "nf_member": [r"every member below 1 $\;\Leftrightarrow\;$",
                   r"$s_\mathrm{set} < \dfrac{(1-\alpha)\,(1 - \max_b \mathrm{op}_b)}{6.807\,\alpha}, \quad"
                   r" \mathrm{op}_b = \dfrac{E_b}{E_{\mathrm{cpu},b}}$"],
-    "nf_share": [r"$\eta = \dfrac{s_\mathrm{set}}{\sum_b s_b} \approx 0.66 \quad (0.55 \ldots 1.00)$"],
+    "nf_share": [r"$\eta = \dfrac{s_\mathrm{set}}{\sum_b s_b} \approx 0.66 \quad (0.51 \ldots 1.00)$"],
 }
 
 

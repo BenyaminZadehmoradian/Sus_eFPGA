@@ -55,10 +55,10 @@ says `effort high`, and their slack is the one of that second try).
 |---|---:|---:|---:|---:|---:|---:|
 | gemm | 332 | 231 | 6 | 78 | 7 | 7 |
 | gemm_blocked | 363 | 314 | 5 | 162 | 9 | 8 |
-| stencil2d | 323 | 293 | 47 | 102 | 8 | 8 |
+| stencil2d | 323 | 293 | 50 | 102 | 8 | 8 |
 | stencil3d | 294 | 269 | 51 | 81 | 6 | 6 |
 | aes | 325 | 315 | 0 | 105 | 5 | 5 |
-| knn (fixed point, since 2026-12-03) | 210 | 108 | 4 | 37 | 6 | 3 (V128, V143 rejected; V267 not run yet) |
+| knn (fixed point, since 2026-12-03) | 210 | 108 | 4 | 37 | 6 | 4 (V128, V143 rejected) |
 | viterbi | 306 | 54 (round `extra_int32_k82` only, see below) | 3 | 50 | 0 | — (4 designs chosen by hand, done; see below) |
 | nw | 276 | 274 | 32 | 39 | 2 | 2 |
 | spmv_ellpack | 318 | 256 | 5 | 106 | 6 | 6 |
@@ -81,7 +81,10 @@ says `effort high`, and their slack is the one of that second try).
     sites): gemm V119, V223, V278, V299, gemm_blocked V1402, V1406, stencil2d V212, V1115, stencil3d V107, V127, V190,
     V209, V211, V3008; 100 MHz not met with the default settings: gemm_blocked V2118, nw V200, stencil2d V275, V1000,
     V1117, V3000, V3010, V3011, V3203, knn V128, V143, V296 (worst slack of each in `vivado_rejected`). knn V143 was the
-    pick of R01-R06 and V128 of R07-R08: the next design of R01-R06 is V267 (not run yet), that of R07-R08 is V142 (done).
+    pick of R01-R06 and V128 of R07-R08: the next design of R01-R06 is V267, that of R07-R08 is V142 (both done; V267 on 2026-12-05, second run).
+
+  Run on 2026-12-05 (second run, k108), 100 MHz not met with the default settings: stencil2d V1004 (−0.159 ns), V2104
+  (−0.369 ns), V2110 (−0.017 ns).
 
   Each is replaced by the next design of its rules; to save rounds, the next designs were run at the same time.
 - **viterbi:** on this FPGA the reference design V0 did not finish in HLS within the time limit of the search, so the

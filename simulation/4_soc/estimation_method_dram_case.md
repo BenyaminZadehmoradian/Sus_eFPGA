@@ -248,8 +248,8 @@ Since 2026-11-29 the names inside the SAIF are rewritten before `read_saif`: the
 blank are removed from every escaped name, as the IEEE 1364 rule above says, so the names equal the design nets. Only the
 names change, never the switching activity; on one design per benchmark every rewritten name was checked to appear only
 once in the SAIF, so no activity is merged or lost. This step is not an AMD command (AMD does not document a rewrite);
-it is the project's own choice, stated here. With it, the coverage of the 218 designs with power is 73.0 % to 99.97 % of
-the nets (median 99.84 %; 69 designs at 99.9 % or more; before the rewrite 55 % to 90 %). Every net that is still unmatched is a net inside a LUT-RAM cell (a small
+it is the project's own choice, stated here. With it, the coverage of the 227 designs with power is 73.0 % to 99.98 % of
+the nets (median 99.85 %; 71 designs at 99.9 % or more; before the rewrite 55 % to 90 %). Every net that is still unmatched is a net inside a LUT-RAM cell (a small
 memory that Vivado builds from LUTs: the internal outputs such as `O0`, `OA`, `DPO0`, `SPO0` of a cell like
 `ram_reg_256_511_9_9`); designs with many LUT-RAM memories have the lowest coverage. These nets get Vivado's default
 rates. The FPGA part (accelerator) has no encrypted IP.

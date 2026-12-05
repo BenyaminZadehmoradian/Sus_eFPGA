@@ -31,7 +31,7 @@ simulation/
   5_sustainability/    normalised carbon footprint (NCF): one design, and several benchmarks on one FPGA
 ```
 
-## Status (2026-11-25)
+## Status (2026-12-05)
 
 Benchmarks (all faster on the SoC than on the CPU alone): gemm, gemm_blocked, stencil2d, stencil3d, viterbi, knn, aes,
 nw and spmv_ellpack.
@@ -45,6 +45,7 @@ nw and spmv_ellpack.
 | FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`simulation/3_fpga/design_space/where_the_time_goes_stencil3d.md`) |
 | FPGA designs: viterbi | done: 4 designs chosen by hand (the search table has no eligible design, `simulation/3_fpga/design_space/README.md`), all faster than the CPU |
 | FPGA designs: nw, spmv_ellpack | done, all 8 selected designs, plus the later round `extra_int32_k82` (`simulation/3_fpga/design_space/README.md`) |
+| implemented designs | 330 runs in `simulation/3_fpga/implementation/data/implementation_results.csv`: 227 met 100 MHz and have power, 191 of them faster than the CPU alone; every design re-run with the generic wrapper names; knn = the fixed-point version |
 | sustainability | done for every implemented design of the nine benchmarks (`simulation/5_sustainability/`) |
 
 ## Benchmarks tested but not included
