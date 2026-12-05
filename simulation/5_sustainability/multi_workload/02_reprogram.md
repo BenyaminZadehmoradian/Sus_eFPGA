@@ -22,7 +22,7 @@
 سه طرحِ **aes V3301** و **gemm V3001** و **spmv_ellpack V3001**،
 با **α = 0.2**.
 مثالِ کاملِ بخشِ ۵ هم همین سه طرح و همین α است.
-عددها از فایلِ `../implementation_results.csv` می‌آیند.
+عددها از فایلِ `../../3_fpga/implementation/data/implementation_results.csv` می‌آیند.
 
 ## ۲. فرمول‌ها
 
@@ -107,7 +107,7 @@ spmv: 6.9056 + 0.2857
 e1 = 86.887 µJ
 ```
 
-طرفِ CPU از ستونِ `E_cpu_e2e_total_uJ` ِ `../single_design_ncf.csv`
+طرفِ CPU از ستونِ `E_cpu_e2e_total_uJ` ِ `../data/single_design_ncf.csv`
 (CPU کرنل را اجرا می‌کند و بعد نتیجه را از کشِ خودش می‌خواند):
 
 ```
@@ -165,7 +165,7 @@ NCF = 0.2 × (8.5187 + 7.590)
 بزرگ‌ترین طرح مالِ viterbi است
 و اندازه را ۲۷.۴ درصد تعیین می‌کند.
 بهینه پنج طرح را عوض می‌کند.
-عددها از ستون‌های `u_max_pct` و انرژیِ کارِ فایلِ `../implementation_results.csv` هستند:
+عددها از ستون‌های `u_max_pct` و انرژیِ کارِ فایلِ `../../3_fpga/implementation/data/implementation_results.csv` هستند:
 
 | بنچمارک | تک‌تک | بهینه |
 |---|---|---|

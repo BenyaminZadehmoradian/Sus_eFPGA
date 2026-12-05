@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Review of the three multi-workload scenarios (co-resident, reprogrammed, intermittent) on the designs of this repository.
 
-  python3 scripts/make_multi_workload.py            (from the multi_workload folder; reads ../single_design_ncf.csv, ../implementation_results.csv)
+  python3 scripts/make_multi_workload.py            (from the multi_workload folder; reads ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv)
 
 Writes data/*.csv and figures/. Every number comes from the two csv files above.
 Deterministic: the same inputs give the same files.
@@ -31,8 +31,8 @@ def num(x):
 
 
 # ---------------------------------------------------------------- designs
-single = list(csv.DictReader(open(os.path.join(UP, "single_design_ncf.csv"))))
-impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "implementation_results.csv")))}
+single = list(csv.DictReader(open(os.path.join(UP, "data", "single_design_ncf.csv"))))
+impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "implementation", "data", "implementation_results.csv")))}
 A_CPU = float(single[0]["A_cpu_mm2"]); A_DIE = float(single[0]["A_die_mm2"])
 cands = {}
 for r in single:
@@ -40,7 +40,7 @@ for r in single:
         continue
     i = impl[(r["benchmark"], r["variant"])]
     # end to end (owner 2026-11-30): energy and time of a run include the CPU reading the result (from DRAM on the SoC,
-    # from its cache on the CPU alone) and the eFPGA leaking during that read; read from ../single_design_ncf.csv
+    # from its cache on the CPU alone) and the eFPGA leaking during that read; read from ../data/single_design_ncf.csv
     s = float(i["u_max_pct"]) / 100; P = float(i["P_fpga_static_W"])
     T, E = float(r["T_soc_e2e_us"]), float(r["E_soc_e2e_total_uJ"])
     cands.setdefault(r["benchmark"], []).append(dict(
@@ -67,7 +67,7 @@ def ncf(a, A_f, E, E_cpu):
     return emb + (1 - a) * E / E_cpu, emb, (1 - a) * E / E_cpu
 
 
-# check: the single-design NCF of this script = the one in ../single_design_ncf.csv
+# check: the single-design NCF of this script = the one in ../data/single_design_ncf.csv
 worst = 0.0
 for r in single:
     if r["faster_than_cpu_e2e"] != "yes":

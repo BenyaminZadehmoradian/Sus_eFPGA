@@ -15,7 +15,7 @@ import make_ab_slides as MS  # noqa: E402
 from slide_shapes import rect, MSO_SHAPE, MSO_ANCHOR, PANEL, LB, DARK, BLUE, GREY, C  # noqa: E402
 
 SUS = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-W = sorted(glob.glob(os.path.join(SUS, 'soc', 'accelerator_wrapper', '*', 'src', '*_top.cpp')))
+W = sorted(glob.glob(os.path.join(SUS, 'simulation', '3_fpga', 'interface', '*', 'src', '*_top.cpp')))
 assert len(W) == 9, W
 for w in W:
     t = open(w).read()

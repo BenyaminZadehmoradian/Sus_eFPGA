@@ -32,8 +32,8 @@ def one(path, **kv):
     return next(r for r in csv.DictReader(open(SUS + path)) if all(r[k] == v for k, v in kv.items()))
 
 
-imp = one('/soc/sustainability/implementation_results.csv', benchmark=B_, variant=V_)
-n5 = next(r for r in csv.DictReader(open(SUS + '/soc/sustainability/single_design_ncf.csv'))
+imp = one('/simulation/3_fpga/implementation/data/implementation_results.csv', benchmark=B_, variant=V_)
+n5 = next(r for r in csv.DictReader(open(SUS + '/simulation/5_sustainability/data/single_design_ncf.csv'))
           if r['benchmark'] == B_ and r['variant'] == V_ and abs(float(r['alpha']) - 0.5) < 1e-9)
 Tc, Tce = float(imp['T_cpu_us']), float(n5['T_cpu_e2e_us'])
 Ts, Tse = float(imp['T_soc_us']), float(n5['T_soc_e2e_us'])
@@ -48,9 +48,9 @@ def cpu(path, case):
                 T=float(r['core_roi_time_us']))
 
 
-k = cpu('/cpu_alone/cpu_dram_case_all_columns.csv', 'cold')
-c = cpu('/cpu_alone/cpu_dram_case_all_columns.csv', 'consume_cached')
-rd = cpu('/soc/cpu_reads_result/cpu_reads_result_all_columns.csv', 'consume_dram')
+k = cpu('/simulation/2_cpu_alone/data/cpu_dram_case_all_columns.csv', 'cold')
+c = cpu('/simulation/2_cpu_alone/data/cpu_dram_case_all_columns.csv', 'consume_cached')
+rd = cpu('/simulation/4_soc/data/cpu_reads_result_all_columns.csv', 'consume_dram')
 CPU = [k['cd'] + c['cd'], k['cs'] + c['cs'], k['dd'] + c['dd'], k['ds'] + c['ds']]
 Ece = float(n5['E_cpu_e2e_total_uJ'])
 assert abs(sum(CPU) - Ece) < 2e-3

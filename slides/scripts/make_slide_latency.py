@@ -1,5 +1,5 @@
 """Slide 6: latency of one 64-byte transaction, from the CPU config file lines to FPGA cycles, for the case used for every
-design (R-U + W-full-U-dw). Config lines: cpu_alone/config/cortex-a510-FSC.cfg. Owner 2026-12-01: version C.
+design (R-U + W-full-U-dw). Config lines: simulation/2_cpu_alone/scripts/config/cortex-a510-FSC.cfg. Owner 2026-12-01: version C.
 Run from anywhere: python3 slides/scripts/make_slide_latency.py"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -31,7 +31,7 @@ rows = [('frequency = 2.00', '105', 'CPU clock 2 GHz, 1 cycle = 0.5 ns', '0.5'),
         ('dram latency = 45', '241', 'DRAM access', '45'),
         ('per_controller_bandwidth = 50', '243', '64-byte line at 50 GB/s', '1.28')]
 
-CFGF = os.path.join(MS.AB.SUS, 'cpu_alone/config/cortex-a510-FSC.cfg')
+CFGF = os.path.join(MS.AB.SUS, 'simulation/2_cpu_alone/scripts/config/cortex-a510-FSC.cfg')
 L_ = open(CFGF).read().split('\n')
 for txt, ln, _, _ in rows:
     key, val = txt.split(' = ')

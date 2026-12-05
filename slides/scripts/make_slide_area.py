@@ -2,7 +2,7 @@
 Source: AMD UG475 v1.20 (March 13, 2024), page 280, Figure 4-26 "XC7K70T FB676, FBG676, and FBV676 Die Dimensions with
 Capacitor Locations": DIE 5.99 x 9.68 mm. scripts/ug475_fig4_26.png = that figure cropped from page 280 (200 dpi render of
 the PDF downloaded from docs.amd.com, sha1 4633eb48c641b4c3731123844dd6993b6fa2a65a), the two die sizes circled in red.
-A_cpu: McPAT processor area of the CPU (soc/sustainability/single_design_ncf.csv, A_cpu_mm2).
+A_cpu: McPAT processor area of the CPU (simulation/5_sustainability/data/single_design_ncf.csv, A_cpu_mm2).
 Run from anywhere: python3 slides/scripts/make_slide_area.py"""
 import csv
 import os
@@ -19,7 +19,7 @@ import slide_shapes as ML  # noqa: E402  (rect helper)
 FOLDER = '17_fpga_area'
 W_MM, H_MM = 5.99, 9.68
 A = round(W_MM * H_MM, 2)
-r = next(csv.DictReader(open(AB.SD + '/single_design_ncf.csv')))
+r = next(csv.DictReader(open(AB.SD + '/data/single_design_ncf.csv')))
 assert abs(float(r['A_die_mm2']) - W_MM * H_MM) < 0.01, r['A_die_mm2']        # same number as the tables
 A_CPU = float(r['A_cpu_mm2'])
 DARK, GREY, BLUE, RED = ML.DARK, ML.GREY, ML.BLUE, RGBColor(0xC6, 0x28, 0x28)

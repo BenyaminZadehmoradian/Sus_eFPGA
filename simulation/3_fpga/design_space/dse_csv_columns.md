@@ -1,4 +1,4 @@
-# Columns of `dse/<benchmark>_dse.csv`
+# Columns of `data/<benchmark>_dse.csv`
 
 Each row of the file is one design (one set of HLS directives on the same kernel). Every design was run through
 C simulation, HLS synthesis and C/RTL co-simulation, and its AXI ports were recorded in the co-simulation waveform.
@@ -6,7 +6,7 @@ C simulation, HLS synthesis and C/RTL co-simulation, and its AXI ports were reco
 The DSE co-simulation uses one outstanding read and one outstanding write and short fixed memory delays (2 cycles per
 read, 2 cycles per write); it only sorts the designs. `T_compute` does not depend on these settings; `T_read` and
 `T_write` do. The SoC numbers use the fixed interface (16 outstanding
-transactions, no crossbar; `../method/estimation_method_dram_case.md` §4) and the everything-in-DRAM delays (same file, §3),
+transactions, no crossbar; `../../4_soc/estimation_method_dram_case.md` §4) and the everything-in-DRAM delays (same file, §3),
 so `T_read` / `T_write` here are NOT the SoC times.
 
 Units: cycles of the 100 MHz accelerator clock (1 cycle = 10 ns); resources = HLS estimate after synthesis.
@@ -65,9 +65,9 @@ The column "example" is the row of gemm, design V1000.
 |---|---|---|
 | `vivado_rejected` | empty, or why Vivado rejected the design when it was implemented: "100 MHz timing not met" (with the worst setup slack, after the second, high-effort try), "implementation did not finish" (does not fit, or could not be placed and routed), or "processor-side adapter implementation did not finish"; then with which interface it was implemented: "fixed interface", or "earlier interface (with crossbar)" for designs rejected before 2026-11-09 and not run again | (empty) |
 | `soc_end_to_end_us_predicted` | (eligible designs only) predicted SoC time in the everything-in-DRAM memory case = (`T_compute` + IO) x 10 ns + the CPU reading the result from DRAM. IO = the cycles of moving all data through the whole path to the processor; measured once per benchmark and the same for every design of it (gemm 1596 cycles; `how_variants_are_selected.md`) | `111.24` |
-| `cpu_alone_end_to_end_us` | CPU alone, -O3: the kernel with cold caches + reading the result from its own cache (`../../cpu_alone/cpu_dram_case_end_to_end.csv`) | `817.79` |
+| `cpu_alone_end_to_end_us` | CPU alone, -O3: the kernel with cold caches + reading the result from its own cache (`../../2_cpu_alone/data/cpu_dram_case_end_to_end.csv`) | `817.79` |
 | `faster_than_cpu` | `yes` when the predicted SoC time is shorter than the CPU alone; "(Vivado rejected)" is added when the design cannot be used | `yes` |
-| `selected` | `yes` = at least one of the selection rules (R01–R24, or R25 = smallest s) picks it; then it is also in `selected_variants.csv` | `yes` |
+| `selected` | `yes` = at least one of the selection rules (R01–R24, or R25 = smallest s) picks it; then it is also in `data/selected_variants.csv` | `yes` |
 
 ## Example calculation (gemm V1000)
 

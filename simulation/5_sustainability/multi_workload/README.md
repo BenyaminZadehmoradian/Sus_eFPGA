@@ -21,7 +21,7 @@
 >
 > **وضعیت داده‌ها (۲۰۲۶-۱۱-۲۹):**
 > همه‌ی عددهای این پوشه از جدول‌های فعلیِ همین مخزن آمده‌اند:
-> دو فایلِ `../single_design_ncf.csv` و `../implementation_results.csv`
+> دو فایلِ `../data/single_design_ncf.csv` و `../../3_fpga/implementation/data/implementation_results.csv`
 > (۱۶۲ طرح، ۹ بنچمارک).
 > توانِ همه‌ی طرح‌ها دوباره اندازه گرفته شده است
 > (نام‌های فایلِ SAIF اصلاح شد؛ `../README.md`).
@@ -33,7 +33,7 @@
 > روی SoC از DRAM، به‌اضافه‌ی نشتیِ eFPGA در همان مدت؛
 > روی CPU ِ تنها از کشِ خودش.
 > ستون‌ها: `E_soc_e2e_total_uJ`، `E_cpu_e2e_total_uJ`، `T_soc_e2e_us`، `T_cpu_e2e_us`
-> در `../single_design_ncf.csv`.
+> در `../data/single_design_ncf.csv`.
 > NCF ِ طرح‌ها ۰ تا ۴۰ درصد بالا رفت (میانه‌ی ۴.۴ درصد در α = 0.2)؛
 > بیشترین تغییر stencil2d و stencil3d است که خروجیِ بزرگ دارند.
 > بهترین طرحِ هر بنچمارک عوض نشده.
@@ -75,13 +75,13 @@
 
 از کجا:
 
-- عددِ 8.519: ستونِ `A_cpu_mm2` در `../single_design_ncf.csv`
+- عددِ 8.519: ستونِ `A_cpu_mm2` در `../data/single_design_ncf.csv`
   (8.51866، مساحتِ Processor در McPAT).
 - عددِ 57.983: ستونِ `A_die_mm2` همان فایل.
 
 ### مثال برای s
 
-ردیفِ aes V3301 در `../implementation_results.csv`:
+ردیفِ aes V3301 در `../../3_fpga/implementation/data/implementation_results.csv`:
 
 ```
 LUT_pct 7.67   FF_pct 4.53
@@ -114,7 +114,7 @@ embodied
 <img src="figures/formulas/op_fw.png" width="219" alt="op fw">
 
 مثال: ستون‌های `E_soc_e2e_total_uJ` = 0.1929
-و `E_cpu_e2e_total_uJ` = 6.8876 ِ همان طرح در `../single_design_ncf.csv`:
+و `E_cpu_e2e_total_uJ` = 6.8876 ِ همان طرح در `../data/single_design_ncf.csv`:
 
 ```
 operational
@@ -124,7 +124,7 @@ NCF = 0.7610 + 0.0140
     = 0.7750
 ```
 
-عددِ 0.1929 از کجا (ستون‌های `../implementation_results.csv`):
+عددِ 0.1929 از کجا (ستون‌های `../../3_fpga/implementation/data/implementation_results.csv`):
 
 ```
 E_soc_e2e_total_uJ (kernel + CPU reads the result from DRAM)   0.1920
@@ -135,7 +135,7 @@ E_soc_e2e_total_uJ (kernel + CPU reads the result from DRAM)   0.1920
 ```
 
 همین 0.7750 در ستونِ `NCF_fw` ِ
-`../single_design_ncf.csv` (ردیفِ aes V3301، α = 0.5) آمده.
+`../data/single_design_ncf.csv` (ردیفِ aes V3301، α = 0.5) آمده.
 
 زمان ثابت (ft)، با `P = E / T`:
 
@@ -242,7 +242,7 @@ multi_workload/
   - سناریوی ۳: `intermittent_*.csv`
   - جست‌وجوی کامل، همه‌ی ۵۱۱ مجموعه: `sets_full.csv`
   - همان جست‌وجو با روش‌های A و B: `sets_full_A.csv`، `sets_full_B.csv`
-    (و `../multi_design_ncf_A.csv`، `../multi_design_ncf_B.csv`)
+    (و `../data/multi_design_ncf_A.csv`، `../data/multi_design_ncf_B.csv`)
 - پوشه‌ی `scripts/`:
   - جدول‌ها و شکل‌های فایل‌های ۱ تا ۳: `make_multi_workload.py`
   - جست‌وجوی کامل: `make_sets_full.py` ← `data/sets_full.csv`
@@ -261,7 +261,7 @@ python3 scripts/make_formula_images.py
 ```
 
 اسکریپت اول چک می‌کند که NCF ِ تک‌طرحی‌اش
-با `../single_design_ncf.csv` یکی باشد (اختلاف < 1e-5).
+با `../data/single_design_ncf.csv` یکی باشد (اختلاف < 1e-5).
 خروجی‌اش هر بار یکسان است.
 
 ## خلاصه‌ی نتیجه‌ها
@@ -274,7 +274,7 @@ python3 scripts/make_formula_images.py
    کمتر از ۱ % با بهینه فاصله دارد و تا ۳۲ % بدتر می‌شود.
    در α = 0.2، ۶۵ مجموعه فقط با انتخابِ مشترک پایدار می‌شوند
    (۱۶۸ در برابرِ ۱۰۳)؛ بزرگ‌ترین مجموعه‌ی پایدار ۵ بنچمارک است.
-2. **جدولِ `../multi_design_ncf.csv`** حالا همین جست‌وجوی کامل است
+2. **جدولِ `../data/multi_design_ncf.csv`** حالا همین جست‌وجوی کامل است
    (همه‌ی طرح‌ها، یک اینترفیسِ مشترک، یکی در هر لحظه).
    نسخه‌ی قبلی از هر بنچمارک چند طرح داشت و این اثر را
    فقط تا ۱.۳ درصد نشان می‌داد.

@@ -1,6 +1,7 @@
 """Slide 32: the GIT repository, with the folder structure the owner chose on 2026-12-01 (numbered in the order of the
-work, every folder README.md + data/ + scripts/ + figures/, plus 6_paper/). This is the PROPOSED structure; the
-repository itself has not been moved yet. Run from anywhere: python3 slides/scripts/make_slide_git.py"""
+work, every folder README.md + data/ + scripts/ + figures/, plus 6_paper/). Applied to the repository on 2026-12-05 with
+one change (owner 20:58): folders 1-5 are inside simulation/, next to paper/ and slides/. The slide itself is not
+rebuilt yet (owner: slides untouched for now). Run from anywhere: python3 slides/scripts/make_slide_git.py"""
 import os
 import sys
 

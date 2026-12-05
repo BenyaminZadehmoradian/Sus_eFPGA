@@ -17,7 +17,7 @@
   | L3 | none (`levels = 2`) | | | | |
   | DRAM | | | | 45 ns + queueing | 50 GB/s per controller, `history_list` queue model |
 
-- **Program:** `harness/cpu_harness.cpp` reads `input.data`, runs the UNCHANGED integer kernel and compares the result
+- **Program:** `scripts/harness/cpu_harness.cpp` reads `input.data`, runs the UNCHANGED integer kernel and compares the result
   with `check.data` (column `check`: every row is `PASS (0 / N mismatches)`). Compiled with gcc / g++ `-O2` and `-O3` (column
   `opt`); **the comparison uses -O3** (faster than -O2 for stencil2d, stencil3d and gemm_blocked, within 0.1 % for
   gemm, viterbi and knn, 0.77 µs slower for aes); -O2 is listed for reference.
@@ -28,14 +28,14 @@
   numbers (checked: 3 runs, spread 0 %).
 
 Command (one run):
-`setarch x86_64 -R run-sniper -n 1 -c config/cortex-a510-FSC.cfg -g power/technology_node=28 -g power/vdd=1.0
+`setarch x86_64 -R run-sniper -n 1 -c scripts/config/cortex-a510-FSC.cfg -g power/technology_node=28 -g power/vdd=1.0
 --roi -s markers:stats --trace-args="-sniper:flowff 1000" [--no-cache-warming] -- ./<benchmark>_cpu input.data check.data <mode>`
 
 ## Technology node and voltage: 28 nm, 1.0 V
 
 The configuration file says `technology_node = 22` and `vdd = 1.2`. The runs override both with `-g
 power/technology_node=28 -g power/vdd=1.0`, without editing the file, so that the CPU is modelled in the SAME technology
-as the FPGA it is compared with (AMD Kintex-7 xc7k70tfbg676-1, see `../soc/fpga_designs/`):
+as the FPGA it is compared with (AMD Kintex-7 xc7k70tfbg676-1, see `../3_fpga/design_space/`):
 
 - **28 nm** = the technology of the FPGA. Xilinx DS180 (7 Series FPGAs Data Sheet: Overview, v1.17) [2]: "Built on a
   state-of-the-art, high-performance, low-power (HPL), 28 nm, high-k metal gate (HKMG) process technology". A CPU in
@@ -60,7 +60,7 @@ file `cacti/technology.cc` [5].
    0.4 × value(22 nm). Examples from the code: `g_tp.peri_global.C_ox += curr_alpha * c_ox[...]` (gate capacitance),
    `... Vth += curr_alpha * v_th[...]` (threshold voltage), `... I_on_n += curr_alpha * I_on_n[...]` (on-current). The
    same applies to the other capacitances, the channel lengths, the leakage currents and the wires. Areas come from the
-   same interpolated sizes, so the CPU area of McPAT (used in `../soc/sustainability/`) is an interpolated estimate too.
+   same interpolated sizes, so the CPU area of McPAT (used in `../5_sustainability/`) is an interpolated estimate too.
 4. **The voltage.** Each node's table has its own nominal voltage for the high-performance transistor:
    `vdd[0] = 0.9` at 32 nm and `vdd[0] = 0.8` at 22 nm. With a user voltage (here `vdd = 1.0`, which McPAT keeps as
    `vdd_real`), the currents of each node are first rescaled to 1.0 V, and only then interpolated:

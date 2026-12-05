@@ -16,7 +16,7 @@ RED = RGBColor(0xB4, 0x30, 0x30); LRED = RGBColor(0xFB, 0xE6, 0xE6)
 
 # faster: best design (lowest NCF, alpha 0.5, among the designs faster than the CPU) of each benchmark, end-to-end times from the Sus table
 best = {}
-for r in csv.DictReader(open(SUS + '/soc/sustainability/single_design_ncf.csv')):
+for r in csv.DictReader(open(SUS + '/simulation/5_sustainability/data/single_design_ncf.csv')):
     if float(r['alpha']) == 0.5 and r['faster_than_cpu_e2e'] == 'yes' and (r['benchmark'] not in best or float(r['NCF_fw_A']) < float(best[r['benchmark']]['NCF_fw_A'])):
         best[r['benchmark']] = r
 NAME = {'gemm': 'gemm_ncubed', 'knn': 'md_knn'}
@@ -69,11 +69,11 @@ def box(x, y, w, h, fill, lines, align=PP_ALIGN.LEFT, shape=MSO_SHAPE.RECTANGLE)
 box(0.8, 0.92, 8.8, 0.3, None, [("MachSuite benchmarks we tried: is the SoC faster than the CPU alone?", 14, True, DARK)])
 
 
-# designs tried per benchmark = rows of the DSE table (HLS + C/RTL cosimulation of each pragma set): soc/fpga_designs/dse/<b>_dse.csv;
+# designs tried per benchmark = rows of the DSE table (HLS + C/RTL cosimulation of each pragma set): simulation/3_fpga/design_space/data/<b>_dse.csv;
 # kernels without a faster design: eFPGA-CPU benchmarks/<b>/results/fpga/dse/dse_all_int32.csv (rows counted 2026-12-01)
 NDSE = {}
 for b in ('aes', 'gemm', 'gemm_blocked', 'knn', 'nw', 'spmv_ellpack', 'stencil2d', 'stencil3d', 'viterbi'):
-    NDSE[NAME.get(b, b)] = sum(1 for _ in csv.DictReader(open(SUS + '/soc/fpga_designs/dse/%s_dse.csv' % b)))
+    NDSE[NAME.get(b, b)] = sum(1 for _ in csv.DictReader(open(SUS + '/simulation/3_fpga/design_space/data/%s_dse.csv' % b)))
 NDSE.update({'md_grid': 201, 'sort_radix': 201, 'spmv_crs': 201, 'fft_strided': 251, 'bfs_bulk': 201, 'bfs_queue': 201,
              'sort_merge': 201, 'kmp': 201})
 

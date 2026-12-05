@@ -42,7 +42,7 @@ upstream matrix structure (`cols`) and draws `nzval` and `vec` in `[-LIM, LIM]` 
 | `input_range_LIM.md` | the input range `[-LIM, LIM]` of each benchmark: what LIM is, how it was found, the value per benchmark |
 | `coverage_sets.md` | the `cover/` folders: extra data sets so that together they hold every allowed input value; coverage per benchmark |
 | `common/fullrange.h` | the data generator shared by every `gen_data.c` |
-| `common/support.c` | MachSuite's unchanged `support.c` (reading the `%%`-separated `.data` files), the same in every MachSuite benchmark; needed to build the CPU and the FPGA test programs (`../cpu_alone/worked_example.md`, `../soc/method/worked_example.md`); its licence is `common/LICENSE.MachSuite` |
+| `common/support.c` | MachSuite's unchanged `support.c` (reading the `%%`-separated `.data` files), the same in every MachSuite benchmark; needed to build the CPU and the FPGA test programs (`../2_cpu_alone/worked_example.md`, `../4_soc/worked_example.md`); its licence is `common/LICENSE.MachSuite` |
 
 ## Files in each folder
 
@@ -88,9 +88,9 @@ upstream matrix structure (`cols`) and draws `nzval` and `vec` in `[-LIM, LIM]` 
 - `cover/set_<k>/` (only gemm, gemm_blocked, stencil2d, aes) — extra data sets, see `coverage_sets.md`.
 
 Status (2026-11-09): every result in this repository uses the data of this folder (`input.data` / `check.data` = the
-main coverage set): the CPU results (`../cpu_alone/`, `../soc/cpu_reads_result/`) and every FPGA design that has timing,
-power and energy (`../soc/fpga_designs/selected_variants.csv` "done", `../soc/sustainability/`). Designs not yet run with
-it are marked **in progress** there. The one exception is the design-space search table (`../soc/fpga_designs/dse/`):
+main coverage set): the CPU results (`../2_cpu_alone/`, `../4_soc/cpu_reads_result.md`) and every FPGA design that has timing,
+power and energy (`../3_fpga/design_space/data/selected_variants.csv` "done", `../5_sustainability/`). Designs not yet run with
+it are marked **in progress** there. The one exception is the design-space search table (`../3_fpga/design_space/data/`):
 its cycle counts and correctness checks come from runs with an earlier data set of the same range; a design's cycle
 count does not depend on the input values (checked: the 15 designs run with both sets have identical cycle counts).
 

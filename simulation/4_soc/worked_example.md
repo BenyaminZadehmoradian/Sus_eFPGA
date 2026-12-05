@@ -7,7 +7,7 @@ This file follows ONE design, **gemm V144**, from the files in this repository t
 > writes, 32-bit addresses, port buffers in LUT RAM, conservative mode off; `estimation_method_dram_case.md` §4, §5),
 > the wrapper with the generic names (`accel_top`, `read_port`, `write_port`), the case `R-U__W-full-U-dw` (read 6,
 > write 6 cycles, no cache), the CPU starting the accelerator and learning its end through the control path (method §5),
-> the main data set of `../../benchmarks/gemm/`, and FPGA power from ONE activity file (SAIF) for the whole run.
+> the main data set of `../1_benchmarks/gemm/`, and FPGA power from ONE activity file (SAIF) for the whole run.
 
 Tools: AMD Vitis HLS [1] and Vivado 2025.2.1 (the project ran them on Linux), part **xc7k70tfbg676-1**. The RTL of the
 path to the processor (ACE5-Lite adapter, ACP memory model, test bench of stage 2) and the scripts that drive the steps
@@ -17,13 +17,13 @@ belong to the eFPGA-CPU project; the commands they run are written out below.
 
 | what | file |
 |---|---|
-| kernel (MachSuite [2] gemm/ncubed, unchanged integer version) | `../../benchmarks/gemm/gemm.c`, `gemm.h`, `support.h` |
-| MachSuite data reader | `../../benchmarks/common/support.c` |
-| accelerator wrapper `accel_top`: two AXI master ports (`read_port` reads, `write_port` writes), read all → kernel → write all | `../accelerator_wrapper/gemm/src/accel_top.cpp`, `accel_top.h` |
-| test bench (same data as the CPU, checks the result) | `../accelerator_wrapper/gemm/tb/tb_accel.cpp` |
-| data | `../../benchmarks/gemm/input.data`, `check.data` |
-| the design's speed pragmas (V144) | `../fpga_designs/selected_variants.csv`, column `pragmas` (6 lines, below) |
-| memory latencies of this case (section 3 of the method) | `../accelerator_wrapper/stall_R-U__W-full-U-dw.json` (read 6, write 6 cycles, all else 0) |
+| kernel (MachSuite [2] gemm/ncubed, unchanged integer version) | `../1_benchmarks/gemm/gemm.c`, `gemm.h`, `support.h` |
+| MachSuite data reader | `../1_benchmarks/common/support.c` |
+| accelerator wrapper `accel_top`: two AXI master ports (`read_port` reads, `write_port` writes), read all → kernel → write all | `../3_fpga/interface/gemm/src/accel_top.cpp`, `accel_top.h` |
+| test bench (same data as the CPU, checks the result) | `../3_fpga/interface/gemm/tb/tb_accel.cpp` |
+| data | `../1_benchmarks/gemm/input.data`, `check.data` |
+| the design's speed pragmas (V144) | `../3_fpga/design_space/data/selected_variants.csv`, column `pragmas` (6 lines, below) |
+| memory latencies of this case (section 3 of the method) | `data/stall_R-U__W-full-U-dw.json` (read 6, write 6 cycles, all else 0) |
 
 The interface pragmas are in the wrapper and are the same for every design. They give 64-byte bursts (2 × 256 bits);
 the number of outstanding reads and writes is set with `-DNUM_OUTSTANDING=16`, and the rest of the fixed interface with
@@ -60,7 +60,7 @@ create_clock -period 10 -name default
 config_interface -m_axi_addr64=false
 config_interface -m_axi_buffer_impl lutram
 config_interface -m_axi_conservative_mode=false
-# design V144 (../fpga_designs/selected_variants.csv, column pragmas)
+# design V144 (../3_fpga/design_space/data/selected_variants.csv, column pragmas)
 set_directive_pipeline -II 4 gemm/inner
 set_directive_unroll -factor 16 gemm/inner
 set_directive_array_partition -type cyclic -dim 1 -factor 8 accel_top a
@@ -90,12 +90,12 @@ The RTL from step 2 is simulated together with these blocks:
   three buffer addresses, the interrupt enables and the start bit into the `control` port, and the interrupt that tells
   the CPU the run has ended (method §5).
 
-| quantity | value | column of `../fpga_designs/selected_variants.csv` |
+| quantity | value | column of `../3_fpga/design_space/data/selected_variants.csv` |
 |---|---:|---|
 | extra cycles of moving the data through the path (`IO`, measured once per benchmark) | 1,596 | `io_cycles` |
 | predicted SoC time (65,557 + 1,596) × 10 ns | 671.53 µs | `soc_compute_us_predicted` |
 | simulated SoC time (chain1 of this design, accelerator start to done) | **671.53 µs** | `soc_compute_us_simulated` |
-| the same run from the CPU's first register write to the CPU knowing the end | **672.253 µs** | `T_soc_us` of `../sustainability/implementation_results.csv` |
+| the same run from the CPU's first register write to the CPU knowing the end | **672.253 µs** | `T_soc_us` of `../3_fpga/implementation/data/implementation_results.csv` |
 
 The chain0 run (no path) must give the stage-1 cycle count exactly. The output written through the path must equal
 `check.data`. Every protocol error counter of the memory model must be 0.
@@ -104,8 +104,8 @@ The chain0 run (no path) must give the stage-1 cycle count exactly. The output w
 
 | | time |
 |---|---:|
-| SoC: 671.53 µs + the CPU reading the result from DRAM 12.99 µs (`../cpu_reads_result/`) | **684.52 µs** (`soc_end_to_end_us_predicted`) |
-| CPU alone: kernel `cold` 811.579 µs + reading the result from its cache 6.2145 µs (`../../cpu_alone/`) | **817.79 µs** |
+| SoC: 671.53 µs + the CPU reading the result from DRAM 12.99 µs (`cpu_reads_result.md`) | **684.52 µs** (`soc_end_to_end_us_predicted`) |
+| CPU alone: kernel `cold` 811.579 µs + reading the result from its cache 6.2145 µs (`../2_cpu_alone/`) | **817.79 µs** |
 | ratio | 817.79 / 684.52 = **1.19×** faster (`speedup_vs_cpu_predicted`) |
 
 With the control path (672.253 µs) the SoC end to end is 685.240 µs (`T_soc_e2e_us`), still faster.
@@ -137,7 +137,7 @@ if WNS ≥ 0 and WHS ≥ 0.
 V144: **WNS = +1.488 ns**, WHS = +0.032 ns at 100 MHz (column `WNS_100MHz_ns`). The HLS estimate of its resources is
 BRAM 64 (23 %), DSP 12 (5 %), LUT 6,304 (15 %), FF 4,530 (5 %) (columns `BRAM` … `FF_pct`); the routed design uses
 LUT 2,660 (6.49 %), FF 4,406 (5.37 %), BRAM 24 tiles (17.78 %), DSP 12 (5.00 %)
-(`../sustainability/implementation_results.csv`), so s = 17.78 % (BRAM).
+(`../3_fpga/implementation/data/implementation_results.csv`), so s = 17.78 % (BRAM).
 
 The clock converter and the adapter are implemented the same way, alone, with only their clocks (100 MHz and 2 GHz).
 They do not meet 2 GHz, so they count for time only (method §7).
@@ -168,7 +168,7 @@ They do not meet 2 GHz, so they count for time only (method §7).
 5. FPGA dynamic power = row `dut` of the report (no crossbar). FPGA static power = the FPGA chip static power (`P_fpga_static_W`) × the
    largest utilization of the routed design.
 
-V144 (`../sustainability/implementation_results.csv`): FPGA chip static power 0.0816 W; [calculation] eFPGA static
+V144 (`../3_fpga/implementation/data/implementation_results.csv`): FPGA chip static power 0.0816 W; [calculation] eFPGA static
 0.0816 W × 17.78 % = 14.5 mW. 99.858 % of the design's nets are annotated from the SAIF (the rest get Vivado's default
 rates, method §8.2).
 
@@ -182,21 +182,21 @@ rates, method §8.2).
   (CPU reading from DRAM) = 124.146 µJ against 1189.573 µJ.
 - The NCF is end to end (2026-11-30): the SoC energy adds the eFPGA leakage while the CPU reads the result,
   [calculation] 0.1778 × 0.0816 W × (685.240 − 672.253) µs = 0.188 µJ, so 124.146 + 0.188 = **124.334 µJ**
-  (column `E_soc_e2e_total_uJ` of `../sustainability/single_design_ncf.csv`), against **1189.573 µJ**.
-- NCF (`../sustainability/single_design_ncf.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =
+  (column `E_soc_e2e_total_uJ` of `../5_sustainability/data/single_design_ncf.csv`), against **1189.573 µJ**.
+- NCF (`../5_sustainability/data/single_design_ncf.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =
   8.52 mm²; [calculation] at α = 0.5: 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 124.334 / 1189.573 = 1.105 + 0.052 =
   **1.157** (> 1: at this weight of the chip area the extra FPGA area costs more than the energy it saves).
 
 ## 8. Another benchmark or another design: what changes
 
 **Another design of gemm:** only the six `set_directive_*` lines of step 2. They are in column `pragmas` of
-`../fpga_designs/selected_variants.csv`, and every design of the search is in `../fpga_designs/dse/gemm_dse.csv`. Everything
+`../3_fpga/design_space/data/selected_variants.csv`, and every design of the search is in `../3_fpga/design_space/data/gemm_dse.csv`. Everything
 else stays the same.
 
 **Another benchmark:** change these, and keep everything else (part, clock, `config_interface`, latencies, IP settings,
 Vivado and power commands):
 
-| benchmark (folder) | `set_top` | wrapper + test bench (`../accelerator_wrapper/<folder>/`) | kernel file (`../../benchmarks/<folder>/`) | define in `cfl` | test bench PASS line |
+| benchmark (folder) | `set_top` | wrapper + test bench (`../3_fpga/interface/<folder>/`) | kernel file (`../1_benchmarks/<folder>/`) | define in `cfl` | test bench PASS line |
 |---|---|---|---|---|---|
 | gemm | `accel_top` | `src/accel_top.cpp`, `tb/tb_accel.cpp` | `gemm.c` | `-DGEMM_INT32` | `PASS (0 / 4096 mismatches, int32)` |
 | gemm_blocked | `accel_top` | `src/accel_top.cpp`, `tb/tb_accel.cpp` | `gemm.c` | `-DGEMM_INT32` | `PASS (0 / 4096 mismatches, int32)` |
@@ -209,8 +209,8 @@ Vivado and power commands):
 | spmv_ellpack | `accel_top` | `src/accel_top.cpp`, `tb/tb_accel.cpp` | `spmv.c` | none | `PASS (0 / 494 mismatches, int32)` |
 
 Also per benchmark:
-- the `-I` folders: `../../benchmarks/<folder>` and `../accelerator_wrapper/<folder>/src`;
-- the pragma lines of the chosen design: `../fpga_designs/selected_variants.csv`;
+- the `-I` folders: `../1_benchmarks/<folder>` and `../3_fpga/interface/<folder>/src`;
+- the pragma lines of the chosen design: `../3_fpga/design_space/data/selected_variants.csv`;
 - in stage 2, the memory image and the number of buffers: they come from the benchmark's own test bench (its inputs
   first, the output last);
 - in step 7, the number of read and write lines (method §9).

@@ -1,5 +1,5 @@
-"""Slide 3: what SoC A and SoC B count (soc/sustainability/accounting_modes.md), with the aes V3301 example.
-Numbers only from soc/sustainability/single_design_ncf.csv (columns P_dram_static_W, P_cpu_static_noDRAM_W, T_soc_us,
+"""Slide 3: what SoC A and SoC B count (simulation/5_sustainability/accounting_modes.md), with the aes V3301 example.
+Numbers only from simulation/5_sustainability/data/single_design_ncf.csv (columns P_dram_static_W, P_cpu_static_noDRAM_W, T_soc_us,
 E_soc_e2e_total_uJ, E_soc_e2e_A_uJ / _B_uJ, E_cpu_e2e_total_uJ, NCF_fw_A / _B). Run from anywhere:
     python3 slides/scripts/make_slide_acct.py"""
 import csv
@@ -19,7 +19,7 @@ import make_ab_slides as MS  # noqa: E402
 
 FOLDER, B, V = '18_soc_accounting', 'aes', 'V3301'
 os.makedirs(os.path.join(MS.SL, FOLDER), exist_ok=True)
-r = next(x for x in csv.DictReader(open(AB.SD + '/single_design_ncf.csv'))
+r = next(x for x in csv.DictReader(open(AB.SD + '/data/single_design_ncf.csv'))
          if x['benchmark'] == B and x['variant'] == V and abs(float(x['alpha']) - 0.5) < 1e-9)
 T = float(r['T_soc_us']); Pd = float(r['P_dram_static_W']); Pc = float(r['P_cpu_static_noDRAM_W'])
 E0 = float(r['E_soc_e2e_total_uJ']); Ec = float(r['E_cpu_e2e_total_uJ'])
@@ -31,7 +31,7 @@ NA, NB = 0.5 * (1 + emb) + 0.5 * EA / Ec, 0.5 * (1 + emb) + 0.5 * EB / Ec
 assert abs(NA - float(r['NCF_fw_A'])) < 2e-4 and abs(NB - float(r['NCF_fw_B'])) < 2e-4, (NA, NB)
 
 # ---- dynamic / static split (same sources as slide 4, make_slide03.py)
-imp = next(x for x in csv.DictReader(open(AB.SD + '/implementation_results.csv')) if x['benchmark'] == B and x['variant'] == V)
+imp = next(x for x in csv.DictReader(open(AB.SUS + '/simulation/3_fpga/implementation/data/implementation_results.csv')) if x['benchmark'] == B and x['variant'] == V)
 
 
 def cpu(path, case):
@@ -40,9 +40,9 @@ def cpu(path, case):
     return dict(cd=float(q['dynamic_total_uJ']) - dd, cs=float(q['static_total_uJ']) - ds, dd=dd, ds=ds)
 
 
-k = cpu('/cpu_alone/cpu_dram_case_all_columns.csv', 'cold')
-c = cpu('/cpu_alone/cpu_dram_case_all_columns.csv', 'consume_cached')
-rd = cpu('/soc/cpu_reads_result/cpu_reads_result_all_columns.csv', 'consume_dram')
+k = cpu('/simulation/2_cpu_alone/data/cpu_dram_case_all_columns.csv', 'cold')
+c = cpu('/simulation/2_cpu_alone/data/cpu_dram_case_all_columns.csv', 'consume_cached')
+rd = cpu('/simulation/4_soc/data/cpu_reads_result_all_columns.csv', 'consume_dram')
 leak = E0 - float(imp['E_soc_e2e_total_uJ'])              # eFPGA leakage while the CPU reads the result
 # parts as slide 4: eFPGA dyn, eFPGA static, CPU dyn, CPU static (core + caches), DRAM dyn, DRAM static
 P = {'CPU alone': (0.0, 0.0, k['cd'] + c['cd'], k['cs'] + c['cs'], k['dd'] + c['dd'], k['ds'] + c['ds'])}

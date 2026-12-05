@@ -2,7 +2,7 @@
 """Figures of the multi-workload scenarios from this folder's tables.
 
   python3 scripts/make_figures.py      (after make_multi_workload.py and make_sets_full.py; reads sets_full.csv,
-                                   intermittent_fc.csv, ../../fpga_designs/selected_variants.csv)
+                                   intermittent_fc.csv, ../../3_fpga/design_space/data/selected_variants.csv)
 
 Style: one panel per alpha, red line at NCF = 1, colours
 orange = each benchmark's own best judged alone, blue = smallest shared fabric, green = lowest NCF (the optimum),
@@ -187,7 +187,7 @@ def scenarios_compare(name):
 def fc_by_rule(name):
     fc = {(r["benchmark"], r["variant"], float(r["alpha"])): r for r in csv.DictReader(open(os.path.join(DATA, "intermittent_fc.csv")))}
     rules = defaultdict(dict)
-    for r in csv.DictReader(open(os.path.join(HERE, "..", "..", "fpga_designs", "selected_variants.csv"))):
+    for r in csv.DictReader(open(os.path.join(HERE, "..", "..", "3_fpga", "design_space", "data", "selected_variants.csv"))):
         for m in re.finditer(r"\b(R\d+)\b", r["rules"]):
             if int(m.group(1)[1:]) <= 25:
                 rules[r["benchmark"]][int(m.group(1)[1:])] = r["variant"]
@@ -249,7 +249,7 @@ def fc_models(name):
 # alone allows, alpha (A_cpu + s A_die) / A_cpu < 1  <=>  s < (1 - alpha) / alpha x A_cpu / A_die; dashed = the smallest s_set of
 # each number of benchmarks k (min_fabric over every subset of that size), dot = the largest alpha it stays below the limit
 def embodied_limit(sc, name):
-    sd = next(csv.DictReader(open(os.path.join(HERE, "..", "single_design_ncf.csv"))))
+    sd = next(csv.DictReader(open(os.path.join(HERE, "..", "data", "single_design_ncf.csv"))))
     A_cpu, A_die = float(sd["A_cpu_mm2"]), float(sd["A_die_mm2"])
     al = [0.1 + 0.8 * i / 400 for i in range(401)]
     lim = [min(100.0, 100 * (1 - a) / a * A_cpu / A_die) for a in al]

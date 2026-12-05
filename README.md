@@ -2,7 +2,7 @@
 
 Research results of the eFPGA-CPU project: the same integer benchmarks run on two systems, compared in time, power and
 energy, in ONE memory case only, "everything in DRAM": at the start the inputs are only in DRAM (no copy in any cache),
-and on the SoC the FPGA writes the result straight to DRAM (`soc/method/estimation_method_dram_case.md`). Every number
+and on the SoC the FPGA writes the result straight to DRAM (`simulation/4_soc/estimation_method_dram_case.md`). Every number
 in this repository is for this memory case ("scenario" in this repository means only a way the FPGA is used: one
 benchmark, intermittent, reprogrammed, co-resident). The two systems:
 
@@ -11,22 +11,24 @@ benchmark, intermittent, reprogrammed, co-resident). The two systems:
 
 ## Folders
 
-| folder | content | start with |
-|---|---|---|
-| `benchmarks/` | the integer kernels that are faster on the SoC than on the CPU alone, their input data and expected output (the same on both systems) | `README.md`, then `input_range_LIM.md` (allowed input range) and `coverage_sets.md` (data sets that cover the range) |
-| `cpu_alone/` | system 1: the CPU-alone simulation, time, power and energy per benchmark | `README.md` (results), `worked_example.md` (one run step by step), then `cpu_model_and_technology.md`, `time_power_energy_method.md`, `csv_columns.md` |
-| `soc/` | system 2: the SoC; how its numbers are estimated, the FPGA designs, the CPU reading the result | `README.md`, then `method/estimation_method_dram_case.md` and `method/worked_example.md` (one design step by step) |
+```
+Sus_eFPGA/
+  README.md          this page
+  simulation/        every run and every result: benchmarks, CPU alone, FPGA, SoC, sustainability
+  paper/             the paper: text, references, figures and charts (made from simulation/)
+  slides/            the presentation and the scripts that make it
+```
+
+`simulation/` is numbered in the order of the work (details and a "where do I find ..." table in
+`simulation/README.md`):
 
 ```
-benchmarks/             kernels and data
-cpu_alone/              system 1: CPU alone
-soc/                    system 2: CPU + FPGA
-  method/                 how it is estimated
-  accelerator_wrapper/    HLS wrapper + tb
-  fpga_designs/           design search + picks
-  cpu_reads_result/       CPU reads the result
-  sustainability/         carbon footprint
-    multi_workload/       several benchmarks
+simulation/
+  1_benchmarks/        the kernels, their input data and expected output (the same on both systems)
+  2_cpu_alone/         system 1: the CPU alone (data/, scripts/)
+  3_fpga/              the FPGA accelerator: interface/, design_space/, implementation/
+  4_soc/               system 2: CPU + FPGA; how its numbers are estimated, CPU reads the result
+  5_sustainability/    normalised carbon footprint (NCF): one design, and several benchmarks on one FPGA
 ```
 
 ## Status (2026-11-25)
@@ -36,14 +38,14 @@ nw and spmv_ellpack.
 
 | part | status |
 |---|---|
-| CPU alone, every benchmark of `benchmarks/` | done |
-| Vivado synthesis and implementation settings | fixed and default for every design in this repository: `synth_design -mode out_of_context`, `opt_design`, `place_design`, `route_design` with no directive or option (`soc/fpga_designs/README.md`) |
-| data interface (one fixed interface for all designs) | done: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port buffers in LUT RAM, conservative mode off (`soc/method/estimation_method_dram_case.md` §4, §5) |
-| FPGA designs, fixed interface + data of `benchmarks/`: gemm, gemm_blocked, stencil2d, stencil3d, aes, knn | done, all 39 selected designs (`soc/fpga_designs/`) |
-| FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`soc/fpga_designs/where_the_time_goes_stencil3d.md`) |
-| FPGA designs: viterbi | done: 4 designs chosen by hand (the search table has no eligible design, `soc/fpga_designs/README.md`), all faster than the CPU |
-| FPGA designs: nw, spmv_ellpack | done, all 8 selected designs, plus the later round `extra_int32_k82` (`soc/fpga_designs/README.md`) |
-| sustainability | done for every implemented design of the nine benchmarks (`soc/sustainability/`) |
+| CPU alone, every benchmark of `simulation/1_benchmarks/` | done |
+| Vivado synthesis and implementation settings | fixed and default for every design in this repository: `synth_design -mode out_of_context`, `opt_design`, `place_design`, `route_design` with no directive or option (`simulation/3_fpga/design_space/README.md`) |
+| data interface (one fixed interface for all designs) | done: no crossbar, 16 outstanding reads and writes, 32-bit addresses, port buffers in LUT RAM, conservative mode off (`simulation/4_soc/estimation_method_dram_case.md` §4, §5) |
+| FPGA designs, fixed interface + data of `simulation/1_benchmarks/`: gemm, gemm_blocked, stencil2d, stencil3d, aes, knn | done, all 39 selected designs (`simulation/3_fpga/design_space/`) |
+| FPGA designs: stencil3d | now faster than the CPU with the fixed interface (`simulation/3_fpga/design_space/where_the_time_goes_stencil3d.md`) |
+| FPGA designs: viterbi | done: 4 designs chosen by hand (the search table has no eligible design, `simulation/3_fpga/design_space/README.md`), all faster than the CPU |
+| FPGA designs: nw, spmv_ellpack | done, all 8 selected designs, plus the later round `extra_int32_k82` (`simulation/3_fpga/design_space/README.md`) |
+| sustainability | done for every implemented design of the nine benchmarks (`simulation/5_sustainability/`) |
 
 ## Benchmarks tested but not included
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sets of benchmarks on one FPGA, EXACT search over ALL designs (every subset of the 9 benchmarks, k = 1..9).
 
-  python3 scripts/make_sets_full.py          (from the multi_workload folder; reads ../single_design_ncf.csv, ../implementation_results.csv,
-                                      ../../fpga_designs/selected_variants.csv; writes data/sets_full.csv and ../multi_design_ncf.csv)
+  python3 scripts/make_sets_full.py          (from the multi_workload folder; reads ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv,
+                                      ../../3_fpga/design_space/data/selected_variants.csv; writes data/sets_full.csv and ../data/multi_design_ncf.csv)
 
 Scenarios (formulas in 01_coresident.md and 02_reprogram.md):
   coresident          all resident, ONE active at a time (one data interface to the processor), one run each:
@@ -21,9 +21,9 @@ Policies per subset x alpha (fixed work, fw):
 Per-kernel test (extra columns): each member judged on the SHARED fabric, with its own energy and the whole fabric area:
   NCF_b = a (A_cpu + A_set)/A_cpu + (1-a) E_b / E_cpu,b; worst_kernel_NCF = max over the members.
 ACCT=A|B (2026-11-30, accounting modes, ../accounting_modes.md): the energy of every design gets the static energy that mode
-counts while the FPGA runs (B: DRAM static, ../single_design_ncf.csv E_dram_static_fpga_run_uJ; A: + the CPU's static without
+counts while the FPGA runs (B: DRAM static, ../data/single_design_ncf.csv E_dram_static_fpga_run_uJ; A: + the CPU's static without
 DRAM, E_cpu_static_fpga_run_uJ); this does not depend on the fabric, so it joins E_work. Outputs get the suffix _A / _B
-(data/sets_full_A.csv, ../multi_design_ncf_A.csv); without ACCT the earlier accounting (NCF_fw) and the plain names.
+(data/sets_full_A.csv, ../data/multi_design_ncf_A.csv); without ACCT the earlier accounting (NCF_fw) and the plain names.
 Deterministic.
 """
 import csv, itertools, os, re, statistics, sys
@@ -36,8 +36,8 @@ ALPHAS = (0.2, 0.5, 0.8)
 ACCT = os.environ.get("ACCT", "")
 assert ACCT in ("", "A", "B"), ACCT
 SFX = "_" + ACCT if ACCT else ""
-single = list(csv.DictReader(open(os.path.join(UP, "single_design_ncf.csv"))))
-impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "implementation_results.csv")))}
+single = list(csv.DictReader(open(os.path.join(UP, "data", "single_design_ncf.csv"))))
+impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "implementation", "data", "implementation_results.csv")))}
 A_CPU = float(single[0]["A_cpu_mm2"]); A_DIE = float(single[0]["A_die_mm2"]); C = A_DIE / A_CPU
 cands = {}
 for r in single:
@@ -67,7 +67,7 @@ B = sorted(cands)
 for b in B:
     cands[b].sort(key=lambda c: (c["s"], c["v"]))
 rules = {}
-for r in csv.DictReader(open(os.path.join(UP, "..", "fpga_designs", "selected_variants.csv"))):
+for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "design_space", "data", "selected_variants.csv"))):
     for m in re.finditer(r"\b(R\d+)\b", r["rules"]):
         if int(m.group(1)[1:]) <= 25:
             rules.setdefault(m.group(1), {})[r["benchmark"]] = r["variant"]
@@ -300,14 +300,14 @@ with open(os.path.join(DATA, "sets_full%s.csv" % SFX), "w", newline="") as f:
     for r in rows:
         w.writerow({k_: ("%.6g" % v if isinstance(v, float) else v) for k_, v in r.items()})
 
-# ../multi_design_ncf.csv (owner 2026-11-29 19:19: the Sus table of benchmark sets = this exact search over EVERY design,
+# ../data/multi_design_ncf.csv (owner 2026-11-29 19:19: the Sus table of benchmark sets = this exact search over EVERY design,
 # with the current models; it replaces the earlier limited search of sus_sustain_tables.py). One row per set x scenario
 # x alpha x policy, fixed-work NCF (NCF_fw) and fixed-time NCF (NCF_ft) of the same assignment.
 MD = ("scenario", "k", "subset", "alpha", "policy", "rule", "variants", "s_set", "A_fpga_mm2", "A_cpu_mm2", "A_die_mm2",
       "E_soc_e2e_total_uJ", "T_soc_e2e_us", "E_cpu_e2e_total_uJ", "T_cpu_e2e_us", "embodied", "operational", "NCF_fw", "NCF_ft", "gap_pct",
       "worst_kernel_NCF", "part")
 PART = single[0]["part"]
-with open(os.path.join(UP, "multi_design_ncf%s.csv" % SFX), "w", newline="") as f:
+with open(os.path.join(UP, "data", "multi_design_ncf%s.csv" % SFX), "w", newline="") as f:
     w = csv.DictWriter(f, MD, lineterminator="\n"); w.writeheader()
     for r in rows:
         d = dict(r, A_cpu_mm2=A_CPU, A_die_mm2=A_DIE, part=PART)

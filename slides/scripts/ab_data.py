@@ -1,6 +1,6 @@
 """Data of the slides, read ONLY from the published tables of this repository (2026-11-30, k103 data).
 
-Two ways to count the SoC energy (soc/sustainability/accounting_modes.md), DRAM counted on both sides:
+Two ways to count the SoC energy (simulation/5_sustainability/accounting_modes.md), DRAM counted on both sides:
   A: + DRAM static and the CPU's static power (without DRAM) while the FPGA runs   (column E_soc_e2e_A_uJ)
   B: + DRAM static while the FPGA runs (CPU power-gated)                             (column E_soc_e2e_B_uJ)
 CPU alone: E_cpu_e2e_total_uJ (McPAT, every component incl. DRAM)."""
@@ -9,7 +9,7 @@ import os
 import statistics
 
 SUS = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-SD = SUS + '/soc/sustainability'
+SD = SUS + '/simulation/5_sustainability'
 RES = ('LUT', 'FF', 'BRAM', 'DSP')
 MODES = ('A', 'B')
 ALPHAS = (0.2, 0.5, 0.8)
@@ -22,14 +22,14 @@ def rows(path):
     return list(csv.DictReader(open(path)))
 
 
-IMP = {(r['benchmark'], r['variant']): r for r in rows(SD + '/implementation_results.csv')}
+IMP = {(r['benchmark'], r['variant']): r for r in rows(SUS + '/simulation/3_fpga/implementation/data/implementation_results.csv')}
 IFC = {(r['benchmark'], r['variant']): r for r in rows(SD + '/multi_workload/data/interface_measured.csv')}
 MED = {k: statistics.median(float(r[k]) for r in IFC.values()) for k in ('LUT', 'FF', 'BRAM18', 'DSP')}
 
 
 def table():
     out = []
-    for r in rows(SD + '/single_design_ncf.csv'):
+    for r in rows(SD + '/data/single_design_ncf.csv'):
         if abs(float(r['alpha']) - 0.5) > 1e-9 or r['faster_than_cpu_e2e'] != 'yes':
             continue
         b, v = r['benchmark'], r['variant']

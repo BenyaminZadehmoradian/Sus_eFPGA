@@ -4,28 +4,28 @@ This folder holds the CPU simulation of the benchmarks for one case: **at the st
 inputs are in DRAM**. It is the CPU half of the worst-case comparison of the project (on the SoC side the FPGA reads the
 inputs from DRAM and writes the result to DRAM). A second measurement gives the cost of **bringing the result to the
 CPU** after the computation. (The same measurement with the result in DRAM, which is the CPU's part of the SoC case,
-is in `../soc/`.)
+is in `../4_soc/`.)
 
 ## Files
 
 | file | content |
 |---|---|
-| `cpu_dram_case.csv` | the results, one row per benchmark x measurement x compiler level (main columns, explained in `csv_columns.md`; power before energy) |
-| `cpu_dram_case_all_columns.csv` | the same rows with every column of the simulation output (energy of every McPAT component [1], provenance) |
-| `cpu_dram_case_end_to_end.csv` | per benchmark (-O3): time, power and energy of the kernel, of reading the result, and of both together (the CPU-alone total; end-to-end power = end-to-end energy / end-to-end time) |
-| `config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU [2] (sha256 `02b5948c...`, the same file in every run) |
-| `harness/` | the C++ program that runs each benchmark in the simulator (`cpu_harness.cpp` + one `spec_<benchmark>.h` per benchmark) |
+| `data/cpu_dram_case.csv` | the results, one row per benchmark x measurement x compiler level (main columns, explained in `csv_columns.md`; power before energy) |
+| `data/cpu_dram_case_all_columns.csv` | the same rows with every column of the simulation output (energy of every McPAT component [1], provenance) |
+| `data/cpu_dram_case_end_to_end.csv` | per benchmark (-O3): time, power and energy of the kernel, of reading the result, and of both together (the CPU-alone total; end-to-end power = end-to-end energy / end-to-end time) |
+| `scripts/config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU [2] (sha256 `02b5948c...`, the same file in every run) |
+| `scripts/harness/` | the C++ program that runs each benchmark in the simulator (`cpu_harness.cpp` + one `spec_<benchmark>.h` per benchmark) |
 | `worked_example.md` | one run (gemm, `cold`, -O3) step by step with the exact commands, from the files here to the numbers in the CSV, and what changes for another benchmark |
 | `cpu_model_and_technology.md` | the simulated CPU (Sniper, caches, DRAM, program, what is measured, command), why 28 nm / 1.0 V, and how McPAT estimates 28 nm although it has no 28 nm data (linear interpolation 0.6 × 32 nm + 0.4 × 22 nm, each rescaled to 1.0 V) |
 | `time_power_energy_method.md` | how time, power and energy are computed (McPAT, DRAM model) |
 | `csv_columns.md` | every column of the CSV files |
 
 The CPU runs use the main coverage data set of each benchmark (nw and spmv_ellpack: their full-range data set, they
-have no coverage sets; `../benchmarks/README.md`), `../benchmarks/<benchmark>/input.data` and
-`check.data` (no value repeated inside the set, `±LIM` included; `../benchmarks/coverage_sets.md`). Every row of the CSV
+have no coverage sets; `../1_benchmarks/README.md`), `../1_benchmarks/<benchmark>/input.data` and
+`check.data` (no value repeated inside the set, `±LIM` included; `../1_benchmarks/coverage_sets.md`). Every row of the CSV
 files names them in `data_files` (`variants/int32_cover/set_0/...` or, for nw and spmv_ellpack, `variants/int32_full/...` in
 the project repository) and gives their sha1 in
-`cpu_dram_case_all_columns.csv` (`data_sha1`), which equals the files of `../benchmarks/`.
+`data/cpu_dram_case_all_columns.csv` (`data_sha1`), which equals the files of `../1_benchmarks/`.
 
 ## The two measurements
 
@@ -38,7 +38,7 @@ the project repository) and gives their sha1 in
 to the CPU** is obtained: it is not computed by hand from the cache latencies, it is simulated with the latencies of
 the cache table of `cpu_model_and_technology.md` (L1, L2 and DRAM access times, the DRAM queue, the stride prefetcher overlapping misses). **CPU alone, end to end** = `cold` + `consume_cached`: the CPU computes the result and then uses it from its
 own cache. Example, gemm (-O3): the result is 4096 words = 256 lines of 64 B; reading it from the cache takes 6.2145 µs
-with 0 DRAM reads. (On the SoC the result is in DRAM: `../soc/`.)
+with 0 DRAM reads. (On the SoC the result is in DRAM: `../4_soc/`.)
 
 ## Results (-O3, used in the comparison)
 

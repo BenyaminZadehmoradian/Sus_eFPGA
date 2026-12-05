@@ -1,7 +1,7 @@
 """Slide 7: the top module of every benchmark as a timeline of one run (owner 2026-12-01: version C).
 read all -> compute -> write all, no overlap; the read and write loops of the wrapper are #pragma HLS PIPELINE II=1,
-ports max_*_burst_length=2 and num_*_outstanding=NUM_OUTSTANDING = 16 (-DNUM_OUTSTANDING=16, soc/method/worked_example.md)
-(soc/accelerator_wrapper/<b>/src/<b>_top.cpp). Run from anywhere: python3 slides/scripts/make_slide_top.py"""
+ports max_*_burst_length=2 and num_*_outstanding=NUM_OUTSTANDING = 16 (-DNUM_OUTSTANDING=16, simulation/4_soc/worked_example.md)
+(simulation/3_fpga/interface/<b>/src/<b>_top.cpp). Run from anywhere: python3 slides/scripts/make_slide_top.py"""
 import os
 import sys
 
@@ -11,7 +11,7 @@ from slide_shapes import C  # noqa: E402
 import make_ab_slides as MS  # noqa: E402
 
 SUS = MS.AB.SUS
-W_ = os.path.join(SUS, 'soc/accelerator_wrapper')
+W_ = os.path.join(SUS, 'simulation/3_fpga/interface')
 for b in sorted(os.listdir(W_)):                       # every wrapper: copy loops pipelined with II=1
     src = os.path.join(W_, b, 'src')
     if os.path.isdir(src):

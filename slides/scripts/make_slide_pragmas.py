@@ -1,6 +1,6 @@
 """Slide 9: the HLS pragmas of the design space exploration, by group, one line each (owner 2026-12-01: general, version B,
 no design counts, no footnote). Every pragma named here is checked to occur in the DSE tables of the 9 benchmarks
-(soc/fpga_designs/dse/*_dse.csv, column 'pragmas'); BIND_OP = set_directive_bind_op + config_op (same function).
+(simulation/3_fpga/design_space/data/*_dse.csv, column 'pragmas'); BIND_OP = set_directive_bind_op + config_op (same function).
 Run from anywhere: python3 slides/scripts/make_slide_pragmas.py"""
 import csv
 import glob
@@ -20,7 +20,7 @@ KEY = {'set_directive_pipeline': 'PIPELINE', 'set_directive_unroll': 'UNROLL', '
        'set_directive_dataflow': 'DATAFLOW', 'set_clock_uncertainty': 'clock uncertainty', 'config_array_partition': 'config',
        'config_rtl': 'config', 'config_compile': 'config'}
 used = set()
-files = sorted(glob.glob(os.path.join(SUS, 'soc', 'fpga_designs', 'dse', '*_dse.csv')))
+files = sorted(glob.glob(os.path.join(SUS, 'simulation', '3_fpga', 'design_space', 'data', '*_dse.csv')))
 assert len(files) == 9, files
 for f in files:
     for r in csv.DictReader(open(f)):

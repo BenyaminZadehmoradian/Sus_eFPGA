@@ -26,8 +26,8 @@
 
 <img src="figures/formulas/in_ncf.png" width="350" alt="in ncf">
 
-مثال (aes V3301؛ ستونِ `u_max_pct` در `../implementation_results.csv`،
-ستون‌های `E_soc_e2e_total_uJ` و `E_cpu_e2e_total_uJ` در `../single_design_ncf.csv`؛
+مثال (aes V3301؛ ستونِ `u_max_pct` در `../../3_fpga/implementation/data/implementation_results.csv`،
+ستون‌های `E_soc_e2e_total_uJ` و `E_cpu_e2e_total_uJ` در `../data/single_design_ncf.csv`؛
 هر اجرا سر‌به‌سر است، یعنی با خواندنِ نتیجه توسطِ CPU):
 
 ```

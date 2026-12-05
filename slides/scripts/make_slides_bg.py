@@ -1,10 +1,10 @@
 """Slides 2, 3, 4, 8, 9 and 30 from the owner's earlier deck (background_src.pptx, owner 2026-12-01), with every
 number and name updated to the current state of this repository:
-  latency model : only the case used for every design, R-U + W-full-U-dw (cpu_alone/config/cortex-a510-FSC.cfg lines)
-  top module    : 16 outstanding, 32-bit addresses, m_axi buffers in LUT RAM (soc/accelerator_wrapper/README.md,
-                  soc/method/worked_example.md step 2)
-  benchmark     : gemm V0 vs the selected design V3001 (soc/fpga_designs/dse/gemm_dse.csv)
-  top code      : soc/accelerator_wrapper/gemm/src/gemm_top.cpp (unchanged) + the build options
+  latency model : only the case used for every design, R-U + W-full-U-dw (simulation/2_cpu_alone/scripts/config/cortex-a510-FSC.cfg lines)
+  top module    : 16 outstanding, 32-bit addresses, m_axi buffers in LUT RAM (simulation/3_fpga/interface/README.md,
+                  simulation/4_soc/worked_example.md step 2)
+  benchmark     : gemm V0 vs the selected design V3001 (simulation/3_fpga/design_space/data/gemm_dse.csv)
+  top code      : simulation/3_fpga/interface/gemm/src/gemm_top.cpp (unchanged) + the build options
 Run from anywhere: python3 slides/scripts/make_slides_bg.py  (then renumber.py and merge_slides.py)"""
 import copy
 import csv

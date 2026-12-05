@@ -1,22 +1,22 @@
 # Worked example: one CPU-alone run, step by step (gemm, case `cold`, -O3)
 
-This file follows ONE row of `cpu_dram_case.csv` from the files in this repository to the numbers in the table:
+This file follows ONE row of `data/cpu_dram_case.csv` from the files in this repository to the numbers in the table:
 **gemm, `cold`, -O3**. The last section lists what changes for another benchmark.
 
 What you need besides this repository: the Sniper simulator [1] (the project used a fork of Sniper with the core model
-`cortex-a77-x86` named in `config/cortex-a510-FSC.cfg`, see `cpu_model_and_technology.md`), its McPAT [2], gcc / g++ on an
+`cortex-a77-x86` named in `scripts/config/cortex-a510-FSC.cfg`, see `cpu_model_and_technology.md`), its McPAT [2], gcc / g++ on an
 x86-64 Linux host, and `setarch` (util-linux).
 
 ## 1. Inputs
 
 | what | file |
 |---|---|
-| kernel (MachSuite [3] gemm/ncubed, unchanged integer version) | `../benchmarks/gemm/gemm.c`, `../benchmarks/gemm/gemm.h`, `../benchmarks/gemm/support.h` |
-| MachSuite data reader | `../benchmarks/common/support.c` |
-| test program (reads the data, marks the measured region, checks the result) | `harness/cpu_harness.cpp`, `harness/spec_common.h` |
-| what is gemm-specific in the test program (arrays, data sections, kernel call, check) | `harness/spec_gemm_ncubed.h` |
-| data the run used | `../benchmarks/gemm/input.data`, `../benchmarks/gemm/check.data` (sha1 in `cpu_dram_case_all_columns.csv`, column `data_sha1`) |
-| CPU model | `config/cortex-a510-FSC.cfg` (never edited) |
+| kernel (MachSuite [3] gemm/ncubed, unchanged integer version) | `../1_benchmarks/gemm/gemm.c`, `../1_benchmarks/gemm/gemm.h`, `../1_benchmarks/gemm/support.h` |
+| MachSuite data reader | `../1_benchmarks/common/support.c` |
+| test program (reads the data, marks the measured region, checks the result) | `scripts/harness/cpu_harness.cpp`, `scripts/harness/spec_common.h` |
+| what is gemm-specific in the test program (arrays, data sections, kernel call, check) | `scripts/harness/spec_gemm_ncubed.h` |
+| data the run used | `../1_benchmarks/gemm/input.data`, `../1_benchmarks/gemm/check.data` (sha1 in `data/cpu_dram_case_all_columns.csv`, column `data_sha1`) |
+| CPU model | `scripts/config/cortex-a510-FSC.cfg` (never edited) |
 
 ## 2. Build (in an empty folder)
 
@@ -72,7 +72,7 @@ python3 $SNIPER/tools/dumpstats.py -d out --partial marker-1-0:marker-2-0 \
     | grep -E "performance_model.nonidle_elapsed_time|performance_model.instruction_count|dram.reads"
 ```
 
-| quantity | Sniper statistic | value | where in `cpu_dram_case.csv` |
+| quantity | Sniper statistic | value | where in `data/cpu_dram_case.csv` |
 |---|---|---:|---|
 | core time of the region | `performance_model.nonidle_elapsed_time` (fs) | 811,579 ns = **811.579 µs** | `time_us` |
 | core cycles = time × 2 GHz | | 811.579 µs × 2 000 = 1,623,158 | `core_cycles` |
@@ -99,7 +99,7 @@ components:
 
 Inside these totals, DRAM (the simulator's own model, `time_power_energy_method.md`): dynamic 775 reads × 4.096 nJ ≈
 3.17 µJ (`E_dram_dyn_uJ`), static 0.5 W × 811.579 µs = 405.79 µJ (`E_dram_static_uJ`). The energy of every
-component is in `cpu_dram_case_all_columns.csv`.
+component is in `data/cpu_dram_case_all_columns.csv`.
 
 ## 7. The second measurement: reading the result (`consume_cached`)
 
@@ -113,7 +113,7 @@ setarch x86_64 -R $SNIPER/run-sniper -n 1 -c $SUS/cpu_alone/config/cortex-a510-F
 
 The program computes the result before the region (so the result is in the cache), and the region only reads every
 result word once. Steps 5 and 6 on `out_read` give 6.2145 µs and 9.538 µJ (gemm, -O3). **CPU alone end to end** =
-811.579 + 6.2145 = 817.793 µs and 1180.035 + 9.538 ≈ 1189.573 µJ (`cpu_dram_case_end_to_end.csv`).
+811.579 + 6.2145 = 817.793 µs and 1180.035 + 9.538 ≈ 1189.573 µJ (`data/cpu_dram_case_end_to_end.csv`).
 
 ## 8. Another benchmark: what changes
 
@@ -147,7 +147,7 @@ and then steps 3–7 with `./stencil2d_cpu`. The `-I` folder must be the benchma
 its own `support.h` / header next to it. Every one of the builds above was checked on the host (step 3) with the
 files of this repository: all print their PASS line.
 
-The data: these results used the main coverage set, `../benchmarks/<benchmark>/input.data` and `check.data`. For another
+The data: these results used the main coverage set, `../1_benchmarks/<benchmark>/input.data` and `check.data`. For another
 coverage set (`cover/set_<k>/`), only the two `.data` files copied in step 2 change.
 
 ## References

@@ -1,6 +1,6 @@
 # SoC side: CPU + FPGA accelerator, everything in DRAM
 
-The second system of the comparison: the same Arm CPU (`../cpu_alone/`) with an FPGA accelerator (AMD Kintex-7
+The second system of the comparison: the same Arm CPU (`../2_cpu_alone/`) with an FPGA accelerator (AMD Kintex-7
 xc7k70tfbg676-1) connected to the processor's coherent port (ACP). The FPGA reads the inputs from DRAM, computes, and
 writes the result to DRAM; the CPU then reads the result from DRAM.
 
@@ -8,35 +8,34 @@ writes the result to DRAM; the CPU then reads the result from DRAM.
 
 | path | content | read it for |
 |---|---|---|
-| `method/estimation_method_dram_case.md` | how every SoC number is estimated, step by step: memory latency from the CPU configuration, simulation of the accelerator and of the path to the processor, timing, power, energy, comparison with the CPU | the method |
-| `method/worked_example.md` | one design (gemm V144) followed through every step with the exact commands, and what changes for another benchmark or design | how a result is made |
-| `accelerator_wrapper/` | the accelerator wrapper (`src/`) and test bench (`tb/`) of each benchmark for Vitis HLS, and the memory-latency file of this case | rebuilding a design |
-| `fpga_designs/` | the accelerator designs of every benchmark: the whole design-space search (`dse/<benchmark>_dse.csv`), the selected designs (`selected_variants.csv`), column guides, status per benchmark | which design, how fast, how large |
-| `fpga_designs/where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (faster than the CPU only since the fixed interface) | the edge case |
-| `cpu_reads_result/` | the CPU's part of the SoC: reading the result from DRAM (Sniper simulation [1]; method, results, CSV) | the cost after the FPGA has finished |
-| `sustainability/` | normalised carbon footprint (area + energy) of every selected design run so far, its implementation and power results (ONE SAIF of the whole run), the NCF figures, and the multi-benchmark scenarios (`sustainability/multi_workload/`) | is CPU + FPGA greener, and what each design costs |
+| `estimation_method_dram_case.md` | how every SoC number is estimated, step by step: memory latency from the CPU configuration, simulation of the accelerator and of the path to the processor, timing, power, energy, comparison with the CPU | the method |
+| `worked_example.md` | one design (gemm V144) followed through every step with the exact commands, and what changes for another benchmark or design | how a result is made |
+| `cpu_reads_result.md` | the CPU's part of the SoC: reading the result from DRAM (Sniper simulation [1]; method and results) | the cost after the FPGA has finished |
+| `data/cpu_reads_result.csv`, `data/cpu_reads_result_all_columns.csv` | the results of that measurement (main columns / every column) | |
+| `data/stall_R-U__W-full-U-dw.json` | the memory latencies of this case for the Vitis HLS co-simulation: read 6 cycles, write 6 cycles at 100 MHz | |
 
 ```
-soc/
+4_soc/
   README.md
-  method/                  the method + one worked example
-  accelerator_wrapper/     HLS wrapper and test bench per benchmark
-  fpga_designs/            design search, selected designs
-  cpu_reads_result/        CPU reads the result from DRAM
-  sustainability/          NCF tables and figures
-    multi_workload/        several benchmarks on one FPGA (Persian)
+  estimation_method_dram_case.md   the method
+  worked_example.md                one design, every step
+  cpu_reads_result.md              CPU reads the result from DRAM
+  data/                            its CSVs + the memory-latency file
 ```
+
+The other parts of the SoC are in their own folders: the FPGA designs in `../3_fpga/` (wrapper, design search,
+routed designs with timing, power and energy) and the carbon footprint in `../5_sustainability/`.
 
 ## How the parts add up
 
 ```
-SoC time      = FPGA computation + moving the data through the path (fpga_designs/)  +  CPU reads the result (cpu_reads_result/)
-CPU alone     = kernel with cold caches + CPU reads the result from its cache        (../cpu_alone/)
+SoC time      = FPGA computation + moving the data through the path (../3_fpga/)  +  CPU reads the result (cpu_reads_result.md)
+CPU alone     = kernel with cold caches + CPU reads the result from its cache        (../2_cpu_alone/)
 ```
 
 Time, power and energy of every selected design that has run through timing and power on xc7k70tfbg676-1 are in
-`sustainability/implementation_results.csv`; designs still running are marked "in progress" in
-`fpga_designs/selected_variants.csv`.
+`../3_fpga/implementation/data/implementation_results.csv`; designs still running are marked "in progress" in
+`../3_fpga/design_space/data/selected_variants.csv`.
 
 ## References
 

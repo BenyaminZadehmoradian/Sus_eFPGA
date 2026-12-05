@@ -1,6 +1,6 @@
 # Columns of the CSV files of this folder
 
-## `cpu_dram_case.csv`
+## `data/cpu_dram_case.csv`
 
 `benchmark`, `case` (`cold` or `consume_cached`, see `README.md`), `what_is_measured`, `opt` (-O2 / -O3), `used_in_comparison`, `check` (result vs
 `check.data`), `instructions`, `core_cycles`, `time_us`, `IPC` (instructions per cycle), `L1D_loads` /
@@ -22,16 +22,16 @@ DRAM (`time_power_energy_method.md`).
 
 Power = energy / `time_us`.
 
-`../soc/cpu_reads_result/cpu_reads_result.csv` has the same columns.
+`../4_soc/data/cpu_reads_result.csv` has the same columns.
 
-## `cpu_dram_case_end_to_end.csv` (-O3)
+## `data/cpu_dram_case_end_to_end.csv` (-O3)
 
 `benchmark`, `opt`, then three groups of time / power / energy of the whole CPU system (`cpu_total` = dynamic + static):
 `kernel_time_us`, `kernel_P_cpu_total_W`, `kernel_E_cpu_total_uJ` (case `cold`);
 `read_result_time_us`, `read_result_P_cpu_total_W`, `read_result_E_cpu_total_uJ` (case `consume_cached`);
 `end_to_end_time_us`, `end_to_end_P_cpu_total_W`, `end_to_end_E_cpu_total_uJ` (the sum of the two; power = energy / time).
 
-## `cpu_dram_case_all_columns.csv`
+## `data/cpu_dram_case_all_columns.csv`
 
 The same rows with every column of the simulation output. Beyond the columns above:
 - provenance: `number_format`, `cache_state_at_roi_start`, `harness`, `data_sha1` (sha1 of the data

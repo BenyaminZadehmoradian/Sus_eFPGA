@@ -12,7 +12,7 @@
 2. مدلِ «همه روی FPGA» و مقایسه با بازبرنامه‌ریزی
 3. آزمونِ هر بنچمارک جداگانه روی FPGA ِ مشترک
 4. یک قانونِ DSE برای همه‌ی بنچمارک‌ها
-5. جدولِ `../multi_design_ncf.csv` حالا همین جست‌وجوست
+5. جدولِ `../data/multi_design_ncf.csv` حالا همین جست‌وجوست
 6. پنج فرمولِ تازه که از همین نتیجه‌ها درآمد (بخش ۶)
 
 زمانِ بازبرنامه‌ریزی در همه‌ی این فایل **صفر** است
@@ -35,7 +35,7 @@ all nine:
 ```
 
 این عددها تعدادِ ردیف‌های `faster_than_cpu_e2e = yes`
-در `../single_design_ncf.csv` (با α = 0.2) است.
+در `../data/single_design_ncf.csv` (با α = 0.2) است.
 شمردنِ همه‌ی ۴.۵ × ۱۰^۱۰ ترکیب ممکن نیست.
 
 ### روش (دقیق، نه تقریبی)
@@ -80,10 +80,10 @@ y هرگز در بهینه لازم نیست.
 
 - هر اجرا سر‌به‌سر است (۲۰۲۶-۱۱-۳۰): بعد از شتاب‌دهنده، CPU نتیجه را یک بار از DRAM می‌خواند.
 - عددِ `E_work` = ستونِ `E_accel_dyn_uJ` به‌اضافه‌ی
-  `E_L2_DRAM_dyn_uJ` در `../implementation_results.csv`،
+  `E_L2_DRAM_dyn_uJ` در `../../3_fpga/implementation/data/implementation_results.csv`،
   به‌اضافه‌ی انرژیِ همین خواندن (`E_soc_e2e_total_uJ` − `E_soc_total_uJ`).
 - عددِ `T` = ستونِ `T_soc_e2e_us` همان فایل.
-- طرفِ CPU: ستون‌های `E_cpu_e2e_total_uJ` و `T_cpu_e2e_us` در `../single_design_ncf.csv`.
+- طرفِ CPU: ستون‌های `E_cpu_e2e_total_uJ` و `T_cpu_e2e_us` در `../data/single_design_ncf.csv`.
 - عددِ `P_max` = بزرگ‌ترین ستونِ `P_fpga_static_W` ِ اعضا (به ضررِ FPGA؛ تا ۲۰۲۶-۱۱-۳۰ میانگین بود، اثر کمتر از 0.06 %).
 
 ### ۲.۱ نتیجه: همه روی FPGA در برابرِ بازبرنامه‌ریزی
@@ -108,7 +108,7 @@ y هرگز در بهینه لازم نیست.
 روشِ A توانِ ایستای CPU ِ بیکار (بدونِ DRAM) را هم می‌شمارد، روشِ B نه
 ([`../accounting_modes.md`](../accounting_modes.md)).
 همین جست‌وجو با `ACCT=A` و `ACCT=B` اجرا شد:
-`data/sets_full_A.csv`، `data/sets_full_B.csv`، `../multi_design_ncf_A.csv`، `../multi_design_ncf_B.csv`.
+`data/sets_full_A.csv`، `data/sets_full_B.csv`، `../data/multi_design_ncf_A.csv`، `../data/multi_design_ncf_B.csv`.
 
 | α | سناریو | پایدار (از ۵۱۱): قبلی / A / B | بزرگ‌ترین: قبلی / A / B |
 |---|---|---|---|
@@ -172,7 +172,7 @@ gap = 100 × (1.48829/1.23461 − 1)
 
 ### ۳.۳ جدولِ Sus
 
-جدولِ `../multi_design_ncf.csv` حالا از همین جست‌وجو ساخته می‌شود
+جدولِ `../data/multi_design_ncf.csv` حالا از همین جست‌وجو ساخته می‌شود
 (همه‌ی طرح‌ها، همین مدل، همان ردیف‌های `data/sets_full.csv`).
 نسخه‌ی قبلیِ آن از هر بنچمارک فقط چند طرح داشت و مدلِ قدیم را داشت
 (هم‌زمان، اینترفیس برای هر طرح جدا)؛
@@ -216,7 +216,7 @@ stencil3d V184:
 ```
 
 - عددِ BRAM و LUT هر طرح: ستون‌های `BRAM_pct` و `LUT_pct`
-  در `../implementation_results.csv`.
+  در `../../3_fpga/implementation/data/implementation_results.csv`.
 - اینترفیسِ nw V3726 ‏3.50 % و stencil3d V184 ‏3.53 % LUT است (`data/interface_measured.csv`).
 - عددِ 83.4769: انرژیِ کارِ stencil3d V184، سر‌به‌سر
   (شتاب‌دهنده، DRAM و CPU که نتیجه را از DRAM می‌خواند؛ نتیجه‌ی stencil3d بزرگ است).
@@ -240,7 +240,7 @@ stencil3d V184:
 سؤال: اگر برای همه‌ی بنچمارک‌ها یک قانونِ انتخابِ طرح به کار ببریم،
 چقدر از بهینه دوریم؟
 ۲۵ قانونِ R01 تا R25 ِ همین مخزن را آزمودیم
-(`../../fpga_designs/selected_variants.csv`، ستونِ `rules`).
+(`../../3_fpga/design_space/data/selected_variants.csv`، ستونِ `rules`).
 برای هر مجموعه بهترینِ ۲۵ قانون را برداشتیم.
 viterbi در هیچ قانونی طرح ندارد،
 پس فقط ۲۵۵ مجموعه‌ی بدونِ viterbi حساب شد.

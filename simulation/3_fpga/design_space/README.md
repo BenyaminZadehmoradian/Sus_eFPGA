@@ -1,52 +1,52 @@
 # FPGA side: the accelerator designs of each benchmark
 
-Every benchmark kernel (`../../benchmarks/`, unchanged) is turned into a hardware accelerator by AMD Vitis HLS [1]. Many
+Every benchmark kernel (`../../1_benchmarks/`, unchanged) is turned into a hardware accelerator by AMD Vitis HLS [1]. Many
 designs are made of the same kernel, each with a different set of HLS directives (pipelining, unrolling, splitting
 arrays into banks, memory type, ...). This search is the design-space exploration (DSE). From it, the designs that
 are faster than the CPU are chosen and simulated with the whole path to the processor
-(`../method/estimation_method_dram_case.md`).
+(`../../4_soc/estimation_method_dram_case.md`).
 
 - **FPGA:** AMD Kintex-7 **xc7k70tfbg676-1** (28 nm, speed grade -1, package FBG676; die 5.99 x 9.68 mm = 57.98 mm²,
   AMD UG475 v1.20, Figure 4-26 [2]).
 - **Tools:** Vitis HLS and Vivado 2025.2.1; accelerator clock 100 MHz.
-- **Fixed for every design:** the C code and the data interface, the **fixed interface (2026-11-09)**: two AXI master ports, one only for reading (`read_port`) and one only for writing (`write_port`) of the wrapper `accel_top` (the same names in every benchmark, `../accelerator_wrapper/`), 64-byte bursts, 16 outstanding reads and 16 outstanding writes, 32-bit addresses, the ports' data buffers in LUT RAM, conservative mode off, and no AXI crossbar
-  (`../method/estimation_method_dram_case.md` §4, §5). Only the directives of the computation change, so every design moves
+- **Fixed for every design:** the C code and the data interface, the **fixed interface (2026-11-09)**: two AXI master ports, one only for reading (`read_port`) and one only for writing (`write_port`) of the wrapper `accel_top` (the same names in every benchmark, `../interface/`), 64-byte bursts, 16 outstanding reads and 16 outstanding writes, 32-bit addresses, the ports' data buffers in LUT RAM, conservative mode off, and no AXI crossbar
+  (`../../4_soc/estimation_method_dram_case.md` §4, §5). Only the directives of the computation change, so every design moves
   the same data in the same AXI transactions.
 
 ## Files
 
 | file | content |
 |---|---|
-| `dse/<benchmark>_dse.csv` | every design of the search of one benchmark: its directives, the correctness checks, cycles, HLS resource estimate, and whether it is predicted faster than the CPU and selected |
-| `selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
-| `dse_csv_columns.md` | what every column of `dse/<benchmark>_dse.csv` means |
-| `how_variants_are_selected.md` | the selection rule step by step, and the columns of `selected_variants.csv` |
+| `data/<benchmark>_dse.csv` | every design of the search of one benchmark: its directives, the correctness checks, cycles, HLS resource estimate, and whether it is predicted faster than the CPU and selected |
+| `data/selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
+| `dse_csv_columns.md` | what every column of `data/<benchmark>_dse.csv` means |
+| `how_variants_are_selected.md` | the selection rule step by step, and the columns of `data/selected_variants.csv` |
 | `where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (computation or data movement) |
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, fixed interface, updated 2026-11-09)
 
 > **2026-12-03: generic names, knn in fixed point.** Every implemented design was run again with the wrapper of
-> `../accelerator_wrapper/` (the same names in every benchmark: `accel_top`, `read_port`, `write_port`, `in1` ..,
+> `../interface/` (the same names in every benchmark: `accel_top`, `read_port`, `write_port`, `in1` ..,
 > `result`) and the case `R-U__W-full-U-dw` with the CPU's control path. The selection of the eight integer benchmarks
 > did not change (the rules do not depend on names; `IO` is 1 cycle smaller with the new case and no design changes from
 > faster to slower or back). Cycles, BRAM and DSP of every design are the same as before; LUT and FF differ a little
 > (placement). Three designs that met 100 MHz before missed it by a few tens of picoseconds now: gemm_blocked V275
-> (WNS -0.132 ns; it is a selected design, so its row in `selected_variants.csv` says so), stencil3d V291 (-0.030 ns) and
+> (WNS -0.132 ns; it is a selected design, so its row in `data/selected_variants.csv` says so), stencil3d V291 (-0.030 ns) and
 > nw V3703 (-0.259 ns); like every rejected design they have no power number. knn is now the fixed-point kernel
-> (`../../benchmarks/README.md`): its own search (210 designs, round `space_q_full`) and its own selection with the same
+> (`../../1_benchmarks/README.md`): its own search (210 designs, round `space_q_full`) and its own selection with the same
 > rules; two of its selected designs (V128, V143) missed 100 MHz (run on 2026-12-05); the next design of their rules is
 > V267 (not run yet) and V142 (done).
 
-Every time, power and energy here uses the data of `../../benchmarks/` (main coverage set) and the fixed interface: the
-CPU times (`../../cpu_alone/`) and every selected design marked "done" (FPGA side run with both, 2026-11-09). With the
+Every time, power and energy here uses the data of `../../1_benchmarks/` (main coverage set) and the fixed interface: the
+CPU times (`../../2_cpu_alone/`) and every selected design marked "done" (FPGA side run with both, 2026-11-09). With the
 fixed interface the data moves faster (no crossbar), so `IO` is smaller and the selection was redone
 (`how_variants_are_selected.md`): designs that are now selected and still running are marked "in progress (fixed
-interface, main data set)" in `selected_variants.csv`. A design that Vivado rejected (100 MHz timing not met, or the design does not fit) is replaced by the next design of
+interface, main data set)" in `data/selected_variants.csv`. A design that Vivado rejected (100 MHz timing not met, or the design does not fit) is replaced by the next design of
 the same rule, as the selection method says.
 
 Vivado settings are fixed and default for every design: `synth_design -mode out_of_context`, then `opt_design`,
 `place_design` and `route_design` with no directive or option. Every time, resource, power and energy number in this
-repository comes from that default run (column `pt_effort` = `effort default` in `../sustainability/implementation_results.csv`).
+repository comes from that default run (column `pt_effort` = `effort default` in `../implementation/data/implementation_results.csv`).
 Some designs that missed 100 MHz with the default settings were tried once more with documented high-effort directives;
 none of them met timing in that try either, so they stay rejected and no reported number depends on it (their `pt_effort`
 says `effort high`, and their slack is the one of that second try).
@@ -66,7 +66,7 @@ says `effort high`, and their slack is the one of that second try).
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
   (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
   61.11 µs + 51.632 µs = 112.74 µs). Moving the data through the path now takes 4158 cycles instead of 8263.
-- **Rejected by Vivado with the fixed interface** (column `vivado_rejected` of `dse/<benchmark>_dse.csv`):
+- **Rejected by Vivado with the fixed interface** (column `vivado_rejected` of `data/<benchmark>_dse.csv`):
   - the implementation did not finish (the design does not fit, or could not be placed and routed): stencil2d V1013,
     V1108, V1109, V188, V239, V1501; stencil3d V128, V137, V176, V206, V217, V260, V296, V1012, V1017, V1104, V1105, V1106,
     V1113, V1114, V1115, V1116, V1117, V1118, V1127, V1128, V1129. Where the cause was read in the Vivado log it is the
@@ -85,16 +85,16 @@ says `effort high`, and their slack is the one of that second try).
 
   Each is replaced by the next design of its rules; to save rounds, the next designs were run at the same time.
 - **viterbi:** on this FPGA the reference design V0 did not finish in HLS within the time limit of the search, so the
-  checks "same interface as V0" and "same AXI transactions as V0" failed for every design and `dse/viterbi_dse.csv` has
+  checks "same interface as V0" and "same AXI transactions as V0" failed for every design and `data/viterbi_dse.csv` has
   no eligible design (V0 was later run alone with a 24 h limit: it finished, about 4 h 40 min, and its output is correct;
   the table was not rebuilt against it). The selection rules therefore pick nothing. Four designs with a correct output
   that fit the FPGA and are faster than the CPU in their co-simulation, V1011, V1013, V1016 and V1018, were chosen by
   hand and run with the fixed interface: all four meet 100 MHz and are faster than the CPU alone (V1011: 967.03 µs
-  against 2041.59 µs). Their timing, power and energy are in `../sustainability/implementation_results.csv`.
+  against 2041.59 µs). Their timing, power and energy are in `../implementation/data/implementation_results.csv`.
 - **nw and spmv_ellpack** (added 2026-11-23): their searches have the round `space_int32` (MachSuite's pragmas + our own,
   201 designs) and one more round each, `extra_int32_tim` (nw: the timing-safe variants of the fastest structure) and
   `extra_int32_nbr` (spmv_ellpack: one-step neighbours of the designs with the smallest FPGA share). Their data are the
-  full-range data sets of `../../benchmarks/` on both sides, with the fixed interface. nw: the rules first picked V3100,
+  full-range data sets of `../../1_benchmarks/` on both sides, with the fixed interface. nw: the rules first picked V3100,
   which Vivado rejected (100 MHz not met, worst slack −0.388 ns), and the next design of its rules, V3113, is done.
   spmv_ellpack: V3000, V3002, V3005 and V3040 are selected; they were implemented on 2026-11-24 (all meet 100 MHz with
   the default settings, done).
@@ -108,16 +108,16 @@ says `effort high`, and their slack is the one of that second try).
   pick was implemented with the default Vivado settings; a design Vivado rejects leaves the pool and the rule picks again,
   until no rule picks a design that was not implemented (two passes, 42 designs). None of them has a lower NCF than the
   best design found before, except two ties: stencil2d V3803 (NCF_fw 1.2483 against V3202 1.2487) and nw V3703 (1.2335,
-  the same as V3102). Column `selected` and `selected_variants.csv` still list the picks of the first selection.
+  the same as V3102). Column `selected` and `data/selected_variants.csv` still list the picks of the first selection.
 - **Round `extra_int32_k82`** (added 2026-11-25, nw, spmv_ellpack, knn, viterbi): one-step neighbours of the designs with
   the lowest NCF, a few hand variants (nw: storage of `ptr` and `M`, unroll of `trace`; viterbi: loop `L_backtrack` not
   pipelined), and for viterbi the reference V0 and 29 earlier designs run again in the same round, so in this round the
-  checks against V0 are valid for viterbi too. The table `dse/viterbi_dse.csv` keeps only that later run of these 30
+  checks against V0 are valid for viterbi too. The table `data/viterbi_dse.csv` keeps only that later run of these 30
   designs (same cycles and resources; 2026-11-28: the column `round` was removed from the search tables). The selection rules were not run again on these rows (column `selected`
   empty); the counts in the table above include them. Designs of this round that were implemented: spmv_ellpack V3700 (lowest
   NCF of spmv_ellpack, 0.955 at α = 0.5), V3701, V3703, V3712; nw V3700 met 100 MHz only with the high-effort directives
   (worst slack with the default settings −0.042 ns), so it is rejected here; nw V3704 does not fit (LUT RAM).
-- The design-space search (`dse/`) ran with an earlier data set of the same range and the earlier interface (not kept
+- The design-space search (`data/`) ran with an earlier data set of the same range and the earlier interface (not kept
   here). It gives only cycle counts, resource estimates and correctness checks; a design's cycle count of the
   computation does not depend on the input values (checked: the 15 selected designs run with both data sets have
   identical cycle counts). Every selected design is re-run with the main data set and the fixed interface before its
