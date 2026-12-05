@@ -13,7 +13,6 @@ range is as large as possible ("tight") and still safe.
 | `stencil2d` | orig, filter | sum of 9 products filter x orig: 9 LIM² | 15,446 | 2,147,210,244 / 2,147,488,281 |
 | `stencil3d` | orig | 6 x centre - sum of 6 neighbours: 12 LIM | 178,956,970 | 2,147,483,640 / 2,147,483,652 |
 | `viterbi` | init, transition, emission | path cost after 140 steps (only additions): 280 LIM | 7,669,584 | 2,147,483,520 / 2,147,483,800 |
-| `knn` | x, y, z | squared distance of two opposite corners: 12 LIM² | 13,377 | 2,147,329,548 / 2,147,650,608 |
 | `aes` | key, text | bytes, no arithmetic overflow possible | 0 .. 255 | — |
 | `nw` | SEQA, SEQB | characters, compared for equality only; scores \|M\| <= 256 | {a, c, g, t} | — |
 | `spmv_ellpack` | nzval, vec | sum of the products of the longest row (10 slots): 10 LIM² | 14,654 | 2,147,397,160 / 2,147,690,250 |
@@ -21,5 +20,9 @@ range is as large as possible ("tight") and still safe.
 Values that are constants of the problem are NOT replaced by random values and are not part of the range: the stencil3d
 coefficients `C = {6, -1}` (3-D Laplacian). The viterbi observations are token numbers, so their range is simply all tokens, `[0, 63]`; the knn neighbour
 list is computed from the positions (the 16 nearest atoms), not drawn.
+
+knn is not in the table: since 2026-12-03 it is the fixed-point version, whose input range is MachSuite's own
+(positions in [0, 20], 18 fractional bits) and whose intermediates are 64-bit; the bounds are in the comments of
+`knn/md.h` and checked on the data in `knn/report.txt` (largest intermediate 2^51.97 of the 2^63 limit).
 
 The data files and how they cover this range: `coverage_sets.md`.

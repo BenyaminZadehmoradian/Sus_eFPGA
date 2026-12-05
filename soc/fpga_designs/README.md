@@ -9,7 +9,7 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 - **FPGA:** AMD Kintex-7 **xc7k70tfbg676-1** (28 nm, speed grade -1, package FBG676; die 5.99 x 9.68 mm = 57.98 mm²,
   AMD UG475 v1.20, Figure 4-26 [2]).
 - **Tools:** Vitis HLS and Vivado 2025.2.1; accelerator clock 100 MHz.
-- **Fixed for every design:** the C code and the data interface, the **fixed interface (2026-11-09)**: two AXI master ports, one only for reading (`gmem_rd`) and one only for writing (`gmem_wr`), 64-byte bursts, 16 outstanding reads and 16 outstanding writes, 32-bit addresses, the ports' data buffers in LUT RAM, conservative mode off, and no AXI crossbar
+- **Fixed for every design:** the C code and the data interface, the **fixed interface (2026-11-09)**: two AXI master ports, one only for reading (`read_port`) and one only for writing (`write_port`) of the wrapper `accel_top` (the same names in every benchmark, `../accelerator_wrapper/`), 64-byte bursts, 16 outstanding reads and 16 outstanding writes, 32-bit addresses, the ports' data buffers in LUT RAM, conservative mode off, and no AXI crossbar
   (`../method/estimation_method_dram_case.md` §4, §5). Only the directives of the computation change, so every design moves
   the same data in the same AXI transactions.
 
@@ -24,6 +24,17 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | `where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (computation or data movement) |
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, fixed interface, updated 2026-11-09)
+
+> **2026-12-03: generic names, knn in fixed point.** Every implemented design was run again with the wrapper of
+> `../accelerator_wrapper/` (the same names in every benchmark: `accel_top`, `read_port`, `write_port`, `in1` ..,
+> `result`) and the case `R-U__W-full-U-dw` with the CPU's control path. The selection of the eight integer benchmarks
+> did not change (the rules do not depend on names; `IO` is 1 cycle smaller with the new case and no design changes from
+> faster to slower or back). Cycles, BRAM and DSP of every design are the same as before; LUT and FF differ a little
+> (placement). Three designs that met 100 MHz before missed it by a few tens of picoseconds now: gemm_blocked V275
+> (WNS -0.132 ns; it is a selected design, so its row in `selected_variants.csv` says so), stencil3d V291 (-0.030 ns) and
+> nw V3703 (-0.259 ns); like every rejected design they have no power number. knn is now the fixed-point kernel
+> (`../../benchmarks/README.md`): its own search (210 designs, round `space_q_full`) and its own selection with the same
+> rules; two of its five selected designs (V128, V143) are not run yet.
 
 Every time, power and energy here uses the data of `../../benchmarks/` (main coverage set) and the fixed interface: the
 CPU times (`../../cpu_alone/`) and every selected design marked "done" (FPGA side run with both, 2026-11-09). With the
@@ -42,13 +53,13 @@ says `effort high`, and their slack is the one of that second try).
 | benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
 |---|---:|---:|---:|---:|---:|---:|
 | gemm | 332 | 231 | 5 | 79 | 7 | 7 |
-| gemm_blocked | 363 | 314 | 3 | 164 | 9 | 9 |
+| gemm_blocked | 363 | 314 | 4 | 163 | 9 | 8 |
 | stencil2d | 323 | 293 | 42 | 107 | 8 | 8 |
-| stencil3d | 294 | 269 | 48 | 84 | 6 | 6 |
+| stencil3d | 294 | 269 | 49 | 83 | 6 | 6 |
 | aes | 325 | 315 | 0 | 105 | 5 | 5 |
-| knn | 273 | 189 | 3 | 99 | 4 | 4 |
+| knn (fixed point, since 2026-12-03) | 210 | 108 | 1 | 40 | 5 | 3 (V128, V143 not run yet) |
 | viterbi | 306 | 54 (round `extra_int32_k82` only, see below) | 3 | 50 | 0 | — (4 designs chosen by hand, done; see below) |
-| nw | 276 | 274 | 30 | 41 | 2 | 2 |
+| nw | 276 | 274 | 31 | 40 | 2 | 2 |
 | spmv_ellpack | 318 | 256 | 5 | 106 | 6 | 6 |
 
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:

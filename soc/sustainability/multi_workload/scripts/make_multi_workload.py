@@ -134,14 +134,14 @@ write("coresident_policy_summary.csv", summ)
 
 # figure 2b: the worked example aes + nw: each accelerator without its interface, plus the one shared interface
 fig, axs = plt.subplots(1, 2, figsize=(6.2, 3.2), sharey=True)
-nw = next(c for c in cands["nw"] if c["v"] == "V3703")
+nw = next(c for c in cands["nw"] if c["v"] == "V3726")   # nw V3703 missed 100 MHz in the 2026-12-03 run; V3726 = the lowest NCF of nw now
 for ax, av in zip(axs, ("V3301", "V3809")):
     a_ = next(c for c in cands["aes"] if c["v"] == av)
     x = range(len(RES))
     b1 = [100 * (nw["u"][k] - nw["i"][k]) for k in RES]
     b2 = [100 * (a_["u"][k] - a_["i"][k]) for k in RES]
     b3 = [100 * max(nw["i"][k], a_["i"][k]) for k in RES]
-    ax.bar(x, b1, color="tab:gray", label="nw V3703 (no interface)")
+    ax.bar(x, b1, color="tab:gray", label="nw V3726 (no interface)")
     ax.bar(x, b2, bottom=b1, color="tab:blue", label="aes %s (no interface)" % av)
     ax.bar(x, b3, bottom=[p + q for p, q in zip(b1, b2)], color="white", edgecolor="black", hatch="//",
            label="one shared interface")

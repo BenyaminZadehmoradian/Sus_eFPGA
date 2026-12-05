@@ -1,8 +1,0 @@
-md/knn int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)
-inputs                       x, y, z: values drawn from [-13377, 13377], exactly uniform per coordinate (MachSuite PRNG, seed 1); NL = 16 nearest (generate.c rule)
-range limit                  12 * LIM^2 <= INT32_MAX; opposite corners: max |intermediate| 2147329548 <= 2147483647, at LIM+1: 2147650608 > INT32_MAX
-rejected raw draws           0; rejected atoms (closer than 1.049 to an earlier one) 0
-largest |intermediate| seen  142082801; smallest neighbour squared distance 37310
-check.data                   int32 kernel output == int64 copy of the kernel (no overflow); every int32 force is 0 (r2inv = 1/r2 = 0 for r2 >= 2)
-coverage x, y, z             range [-13377, 13377] (26755 values), set 26 of 35 (cyclic permutation): 768 slots, 768 distinct = 2.8705 % of the range, lo NOT in, hi NOT in; all 35 sets together cover 100 % of the range
-int32 vs ref.data (double)   n 768, not equal 768, max abs err 1.724e-16, max |ref| 1.72364e-16, err/max|ref| 1.000e+00, rel L2 1.000e+00

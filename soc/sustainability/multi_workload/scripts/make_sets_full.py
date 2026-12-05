@@ -10,7 +10,7 @@ Scenarios (formulas in 01_coresident.md and 02_reprogram.md):
                       s_set = max_r ( sum_b (u_b(r) - i_b(r)) + max_b i_b(r) )
   reprogram           one loaded at a time, reprogramming cost 0 (owner 2026-11-29: no board, T_cfg = 0)
   (all resident AND running together is not possible with one interface: owner 2026-11-29)
-Interface resources i_b: Vivado utilization_hier of the routed design, instances gmem_rd_m_axi_U, gmem_wr_m_axi_U,
+Interface resources i_b: Vivado utilization_hier of the routed design, instances read_port_m_axi_U, write_port_m_axi_U,
 control_s_axi_U (data/interface_measured.csv); a design without a measurement gets the median of the measured ones.
 Policies per subset x alpha (fixed work, fw):
   own            each benchmark its own lowest single-design NCF (judged alone)

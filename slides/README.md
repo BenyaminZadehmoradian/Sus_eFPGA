@@ -9,6 +9,14 @@ CPU cluster side by side, DRAM outside in orange), the CPU / SoC path on its own
 message texts checked against the data (`ab_data.py`). 73 pages = 36 numbered slides + their build steps + backup.
 Morph plays in PowerPoint; the PDF shows every build step as a page.
 
+**Data of 2026-12-03 (all designs again with the generic names; knn = fixed-point kernel):** the owner's master is kept;
+`python3 scripts/refresh_master_data.py` writes `master/owner_2026-12-02_data_2026-12-03.pptx` = the same deck with every
+chart picture made again from the current tables (`make_ab_slides.py`, `make_ratio_slides.py`, `make_slide_acct.py`,
+`make_slide09.py`, `formula_rows.py`; same pixel sizes) and the numbers written as text recomputed (benchmark table,
+comparing-scenario NCF, set tables, knn benchmark change). `rework_1202.py` now reads that file by default.
+Run order after the Sus tables change: the five generators, `refresh_master_data.py`, `rework_1202.py`, then the PDF
+(`soffice --headless --convert-to pdf all_slides.pptx`).
+
 **Numbered card slides (design rule, slide 16; output check, the build after slide 17) — fixed rules (owner 2026-12-02):**
 - each digit picture sits exactly **2 px (at 1920 px slide width) right of its cut-out** (`DIGIT_PIC_DX` in
   `rework_1202.py`). The shift is applied ONCE, there. Any copy made from `all_slides.pptx` (e.g. the Claude Slides copy)

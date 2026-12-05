@@ -12,7 +12,7 @@ the MachSuite ones.
 | `stencil2d` | stencil/stencil2d | 128 x 64 image, 3 x 3 filter | none (integer upstream) |
 | `stencil3d` | stencil/stencil3d | 32 x 32 x 16 grid (height x col x row) | none (integer upstream) |
 | `viterbi` | viterbi/viterbi | 64 states, 64 tokens, 140 observations | `TYPE double` -> `int32_t` (viterbi.h) |
-| `knn` | md/knn | 256 atoms, 16 neighbours each | `TYPE double` -> `int32_t`; `r2inv = 1/(...)` instead of `1.0/(...)`; `lj1 1`, `lj2 2` (were 1.5, 2.0); a pair at distance 0 is skipped |
+| `knn` | md/knn | 256 atoms, 16 neighbours each | fixed point in `int32_t` (since 2026-12-03): positions with 18 fractional bits, forces with 26; 64-bit intermediates, `1.0/x` -> `2^62/x`, a shift back after every multiply; `lj1`, `lj2` = 1.5 and 2.0 exactly; a pair at distance 0 is skipped (md.c / md.h comments) |
 | `aes` | aes/aes | AES-256, one 16-byte block | none (byte kernel upstream) |
 | `nw` | nw/nw | two DNA sequences of 128 characters (Needleman-Wunsch alignment, 129 x 129 score matrix) | none (char + int upstream) |
 | `spmv_ellpack` | spmv/ellpack | 494 x 494 sparse matrix (IEEE 494-bus), 10 slots per row, 1666 nonzeros | `TYPE double` -> `int32_t` (spmv.h) |
@@ -66,14 +66,15 @@ upstream matrix structure (`cols`) and draws `nzval` and `vec` in `[-LIM, LIM]` 
 
 - `check.data` — the output of THIS integer kernel on `input.data` (same format): gemm prod (4096), stencil2d / stencil3d
   sol (8192 / 16384), viterbi path (140 states), knn force x, y, z
-  (256 each), aes ciphertext (16 bytes), nw alignedA and alignedB (one line of 256 characters each; `check_u8.data` = the
+  (256 each, 26 fractional bits), aes ciphertext (16 bytes), nw alignedA and alignedB (one line of 256 characters each; `check_u8.data` = the
   same characters as 512 numbers, read by the check of the FPGA output), spmv_ellpack out (494). A run is correct when its output equals `check.data` exactly. Each value was
   also checked against a 64-bit copy of the kernel (no overflow anywhere).
 - `ref.data` — the reference output in real numbers (text, 17 significant digits) for measuring the error of the integer
   version: gemm, viterbi, knn = the UNCHANGED MachSuite `double` kernel on the same inputs; stencil2d / stencil3d = the exact result (MachSuite is integer already); spmv_ellpack = the UNCHANGED MachSuite `double`
   kernel; nw = an independent textbook Needleman-Wunsch (in `gen_data.c`); aes = OpenSSL AES-256-ECB [2]. For gemm,
-  stencil2d, stencil3d, viterbi, aes, nw and spmv_ellpack the integer output equals the reference exactly. knn differs (the integer kernel gives force 0, the double kernel tiny forces around
-  1e-20): that is the error of the integer format, listed in `report.txt`.
+  stencil2d, stencil3d, viterbi, aes, nw and spmv_ellpack the integer output equals the reference exactly. knn differs by
+  the rounding of the fixed-point format: largest absolute error 6.3e-7 on forces up to 0.56, inside MachSuite's own check
+  tolerance 1e-6 (`report.txt`).
 - `report.txt` — how the data were made and checked, one line per item:
   `inputs` (which arrays, which range), `range limit` (the LIM rule and the all-LIM / all-(LIM+1) check of `input_range_LIM.md`),
   `rejected raw draws` (PRNG draws thrown away to keep the values exactly uniform), `largest |intermediate| seen` on this
@@ -84,7 +85,7 @@ upstream matrix structure (`cols`) and draws `nzval` and `vec` in `[-LIM, LIM]` 
 - `gen_data.c` — the program that made the files above (uses `common/fullrange.h`). It is built inside the eFPGA-CPU
   project, which also has the upstream reference kernels: `flow/data/make_cover.sh` compiles every generator with gcc and
   the undefined-behaviour sanitizer (an int32 overflow stops it) and writes every data set.
-- `cover/set_<k>/` (only gemm, gemm_blocked, stencil2d, knn, aes) — extra data sets, see `coverage_sets.md`.
+- `cover/set_<k>/` (only gemm, gemm_blocked, stencil2d, aes) — extra data sets, see `coverage_sets.md`.
 
 Status (2026-11-09): every result in this repository uses the data of this folder (`input.data` / `check.data` = the
 main coverage set): the CPU results (`../cpu_alone/`, `../soc/cpu_reads_result/`) and every FPGA design that has timing,

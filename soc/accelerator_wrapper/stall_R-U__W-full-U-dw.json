@@ -1,0 +1,21 @@
+{
+  "port_stall_constraint": {
+    "read_port wctrl": "{ delay == 0; }",
+    "read_port wdata": "{ delay == 0; }",
+    "read_port wbrsp": "{ delay == 0; }",
+    "read_port rctrl": "{ delay == 0; }",
+    "read_port rdata": "{ delay == 0; }",
+    "write_port wctrl": "{ delay == 0; }",
+    "write_port wdata": "{ delay == 0; }",
+    "write_port wbrsp": "{ delay == 0; }",
+    "write_port rctrl": "{ delay == 0; }",
+    "write_port rdata": "{ delay == 0; }",
+    "control wctrl": "{ delay == 0; }",
+    "control wdata": "{ delay == 0; }",
+    "control wbrsp": "{ delay == 0; }",
+    "control rctrl": "{ delay == 0; }",
+    "control rdata": "{ delay == 0; }",
+    "read_port rd": "{ delay == 6; }",
+    "write_port wr": "{ delay == 6; }"
+  }
+}

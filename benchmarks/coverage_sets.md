@@ -17,14 +17,17 @@ every possible input value.
 | `gemm`, `gemm_blocked` | 2 | `set_1` |
 | `stencil2d` | 4 | `set_1` .. `set_3` |
 | `aes` | 6 | `set_1` .. `set_5` |
-| `knn` | 35 | `set_1` .. `set_34` |
 
 Each extra set has the same four files as the main set (`input.data`, `check.data`, `ref.data`, `report.txt`).
 
 **What they are used for.** Only to check that the output is correct: on every set the kernel output must equal that
-set's `check.data` exactly (done for all 52 sets, every one correct). Time, power and energy are measured with the main
+set's `check.data` exactly (done for every set, every one correct). Time, power and energy are measured with the main
 set only: in this model the time does not depend on the values, and a full simulation of every set would cost many
 times more.
+
+**Why knn has no `cover/` folder (since 2026-12-03).** knn is now the fixed-point version (`README.md`): its positions are
+any 18-fractional-bit value of MachSuite's range [0, 20], 5,242,881 values for 768 places; the main set draws them
+evenly over the whole range, with MachSuite's rule that two atoms are at least 1.049 apart (`report.txt`).
 
 **Why stencil3d and viterbi have no `cover/` folder.** Their range has millions of values (stencil3d 357,913,941,
 viterbi costs 15,339,169) for a few thousand places; covering it would need at least 21,846 and 1,858 sets. There the main set is spread evenly over the whole range and always contains both ends. (The viterbi observations,
@@ -43,7 +46,6 @@ and one value is drawn in each piece. Counted on the files:
 | `gemm`, `gemm_blocked` | 8192 | 11,585 | 8192 (70.71 %) | 2 | 100 % |
 | `stencil2d` | 8201 | 30,893 | 8201 (26.55 %) | 4 | 100 % |
 | `aes` | 48 bytes | 256 | 48 (18.75 %) | 6 | 100 % |
-| `knn` (x, y, z) | 768 | 26,755 | 768 (2.87 %) | 35 | 100 % |
 | `viterbi` obs | 140 | 64 | 64 (100 %) | 1 | 100 % |
 | `viterbi` init, transition, emission | 8256 | 15,339,169 | 8256 (0.054 %) | 1 | 0.054 % |
 | `stencil3d` | 16,384 | 357,913,941 | 16,384 (0.0046 %) | 1 | 0.0046 % |

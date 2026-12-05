@@ -1,8 +1,10 @@
-md/knn int32 full-range data (variants/int32_cover/gen_data.c, coverage sets)
-inputs                       x, y, z: values drawn from [-13377, 13377], exactly uniform per coordinate (MachSuite PRNG, seed 1); NL = 16 nearest (generate.c rule)
-range limit                  12 * LIM^2 <= INT32_MAX; opposite corners: max |intermediate| 2147329548 <= 2147483647, at LIM+1: 2147650608 > INT32_MAX
-rejected raw draws           0; rejected atoms (closer than 1.049 to an earlier one) 0
-largest |intermediate| seen  120996875; smallest neighbour squared distance 354142
-check.data                   int32 kernel output == int64 copy of the kernel (no overflow); every int32 force is 0 (r2inv = 1/r2 = 0 for r2 >= 2)
-coverage x, y, z             range [-13377, 13377] (26755 values), set 0 of 35 (cyclic permutation): 768 slots, 768 distinct = 2.8705 % of the range, lo in, hi in; all 35 sets together cover 100 % of the range
-int32 vs ref.data (double)   n 768, not equal 768, max abs err 6.396e-20, max |ref| 6.3959e-20, err/max|ref| 1.000e+00, rel L2 1.000e+00
+md/knn fixed-point data (variants/q_full/gen_data.c, kernel variants/q/md.c)
+formats                      positions Q18, forces and intermediates Q26 (int64), force output int32
+inputs                       x, y, z every Q18 value of [0, 20] (0 .. 5242880), exactly uniform, MachSuite PRNG seed 1, generate.c rules (distance >= 1.049); NL = 16 nearest
+rejected raw draws           0; rejected atoms (closer than 1.049) 19
+largest |intermediate|       data 4.405e+15 (2^51.97), bound case 5.041e+15 (2^52.16); int64 limit 2^63; numerator 2^62
+bound case force             10.0141 (int32 limit at Q26: 32)
+check.data                   q kernel == __int128 copy (no overflow), every force fits int32; nonzero 768 of 768 (ref nonzero 768)
+one LSB of force             1.490e-08
+q (as double) vs ref.data    n 768, not equal 768, max abs err 6.326e-07, max |ref| 0.560302, err/max|ref| 1.129e-06, rel L2 1.988e-06
+upstream check EPSILON 1e-6 absolute: within

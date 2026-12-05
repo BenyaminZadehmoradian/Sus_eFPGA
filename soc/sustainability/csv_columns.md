@@ -1,7 +1,7 @@
 # Columns of the two sustainability tables
 
 Units: time in µs (or ns where the name says so), energy in µJ, power in W, area in mm², slack in ns.
-Scenario of every number: everything in DRAM (`R-U__W-full-EM-dw`, `../method/estimation_method_dram_case.md`).
+Scenario of every number: everything in DRAM (`R-U__W-full-U-dw`, with the CPU's control path, `../method/estimation_method_dram_case.md`).
 
 ## `single_design_ncf.csv` (one row per design × α)
 

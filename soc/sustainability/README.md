@@ -1,5 +1,21 @@
 # Sustainability of one design on the FPGA, and the implementation results of every design
 
+> **2026-12-03: every design again with the generic names; knn in fixed point.** Every design with power was implemented
+> and simulated again with the wrapper of `../accelerator_wrapper/` (the same names in every benchmark), the same flow
+> (worst case R-U__W-full-U-dw, CPU control path, default Vivado settings). Column `source` says which run each row comes
+> from; the rows of designs that were rejected before (100 MHz not met, did not fit) are the earlier runs, marked
+> "(earlier run, old names)". Against the tables of 2026-12-01: cycles, BRAM and DSP of every design are the same; LUT
+> changes by -5.0 % to +1.6 % (161 of 179 designs, placement and routing), the accelerator's dynamic energy by -5.9 % to
+> +5.6 % (median per benchmark -0.4 % to +0.3 %), NCF_fw at α = 0.5 by -3.1 % to +1.2 % (median 0.0 %). Three designs
+> that met 100 MHz before miss it by a few tens of picoseconds now (gemm_blocked V275 -0.132 ns, stencil3d V291 -0.030 ns,
+> nw V3703 -0.259 ns) and have no power number. knn is now the fixed-point kernel (`../../benchmarks/README.md`): its
+> integer version had an all-zero output, so its numbers are not comparable with the earlier ones; 6 of its 7 designs
+> run so far are implemented (V243 missed 100 MHz). 185 designs have power, 159 of them are faster than the CPU end to
+> end (no design changed from faster to slower or back). Lowest NCF_fw at α = 0.5 among designs faster than the CPU:
+> aes V3301 0.775, gemm_blocked V3201 0.833, gemm V3001 0.860, spmv_ellpack V3001 1.026, nw V3726 1.235 (V3703 1.235
+> before), knn V231 1.350, stencil2d V295 1.450, viterbi V1018 1.500, stencil3d V3007 1.524. The figures and
+> `multi_workload/` are rebuilt with it.
+>
 > **2026-12-01: 37 more designs (199 in all, 173 faster than the CPU).** The designs of the set-front study (chosen to lower
 > the NCF of co-resident sets) were implemented with the same flow as the other 162 (worst case R-U__W-full-U-dw, CPU
 > control path, default Vivado settings, all 37 OK). Rows of the earlier 162 designs are unchanged. The best single design of

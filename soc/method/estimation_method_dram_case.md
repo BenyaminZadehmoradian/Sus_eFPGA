@@ -13,23 +13,28 @@ Tags used below: **[quote]** = exact text of a document, **[calculation]** = ari
 | | state |
 |---|---|
 | inputs | in DRAM only; no copy in any CPU cache |
-| result buffer | an old copy of each result line is in the CPU's L2 cache (Exclusive / Modified): the CPU used that buffer before |
-| what the FPGA does | reads every input line from DRAM, computes, writes every result line through the processor's coherent port |
+| result buffer | in DRAM only; no copy of any result line in any CPU cache |
+| what the FPGA does | is started by the CPU, reads every input line from DRAM, computes, writes every result line through the processor's coherent port, then tells the CPU it has finished |
 | end of the run | the result is in DRAM; the CPU then reads it once from DRAM |
 
-This is the worst case for the FPGA: every read goes to DRAM, and every write must first remove the old copy from the
-CPU cache and then reach DRAM. In the project it is the case named `R-U__W-full-EM-dw`
-(read scenario `R-U`, write scenario `W-full-EM-dw`).
+This is the worst case for the FPGA: every read and every write goes to DRAM. In the project it is the case named
+`R-U__W-full-U-dw` (read scenario `R-U`, write scenario `W-full-U-dw`) **[assumption M78]**. Until 2026-11-30 the tables
+used `R-U__W-full-EM-dw`, in which the CPU also held an old copy of every result line in its L2 that had to be removed
+before the write (7 cycles and 4.351 nJ per written line instead of 6 cycles and 4.096 nJ); the project owner removed
+that cache flush, because the CPU-alone run starts with no copy of the result in any cache either.
 
 ## 2. The modelled system
 
 ```
  FPGA (100 MHz)                      processor side (2 GHz)
- +-------------+  read port   +-----------+    +-----------+    +----------------------------------+
+ +-------------+  read_port   +-----------+    +-----------+    +----------------------------------+
  | accelerator | ===========> | AXI clock | -> | AXI4 ->   | -> | ACP of the Arm DSU-110            |
- | (Vitis HLS) |  write port  | converter |    | ACE5-Lite |    | (directory, L2 of the CPU, DRAM)  |
- +-------------+              | (async)   |    | adapter   |    | = latency model, section 3        |
-                              +-----------+    +-----------+    +----------------------------------+
+ | (Vitis HLS) |  write_port  | converter |    | ACE5-Lite |    | (directory, L2 of the CPU, DRAM)  |
+ | accel_top   |              | (async)   |    | adapter   |    | = latency model, section 3        |
+ |             |  control     +-----------+    +-----------+    +----------------------------------+
+ |             | <=========== | AXI clock | <- CPU: writes the buffer addresses and the start bit (AXI4-Lite)
+ |             | --interrupt->| converter | -> CPU: learns that the run has ended
+ +-------------+              +-----------+
  |<- FPGA part: implemented, ->|<- hard logic of the processor: only its cycles
  |   timed, power measured     |   are counted, no power or area (section 7) ->|
  (no crossbar: the read port only reads and the write port only writes, so their channels are joined by wires)
@@ -59,17 +64,17 @@ The two transactions of this scenario:
 | scenario | measured from | path | latency | FPGA cycles at 100 MHz |
 |---|---|---|---:|---:|
 | `R-U` (read, line in no cache) | read address (AR) to first read data (R) | dir + DRAM | 5 + 46.28 = 51.28 ns | ceil(51.28 / 10) = **6** |
-| `W-full-EM-dw` (full-line write, old copy E/M in L2, written to DRAM) | last write data (WLAST) to write response (B) | dir + L2 + dir (flush of the old copy) + DRAM write | 5 + 6 + 5 + 46.28 = 62.28 ns | ceil(62.28 / 10) = **7** |
+| `W-full-U-dw` (full-line write, line in no cache, written to DRAM) | last write data (WLAST) to write response (B) | dir + DRAM write | 5 + 46.28 = 51.28 ns | ceil(51.28 / 10) = **6** |
 
 **What comes from where.** Only the base values come from the configuration file: 10 cycles (directory), 12 cycles
 (L2 data), 45 ns (DRAM latency) and 50 GB/s (DRAM bandwidth). Every other number in the two tables above (5 ns, 6 ns,
-46.28 ns, 51.28 ns, 62.28 ns, 6 cycles, 7 cycles) is our own arithmetic from these base values [calculation]; no
-document gives them directly.
+46.28 ns, 51.28 ns, 6 cycles) is our own arithmetic from these base values [calculation]; no document gives them
+directly. (The L2 term is not used in this scenario: no line is in the L2.)
 
 **Where the delay is applied.** The AXI port of the accelerator has five separate channels: read address (AR), read
 data (R), write address (AW), write data (W) and write response (B). The memory delay is put on only two places:
 - **read:** between the read address (AR) and the first read data (R): 6 cycles;
-- **write:** between the last write data (WLAST) and the write response (B): 7 cycles.
+- **write:** between the last write data (WLAST) and the write response (B): 6 cycles.
 
 Nowhere else is there an extra wait (0 cycles): the memory accepts read and write addresses and write data at once,
 and the second beat of a 64-byte burst follows the first without a gap.
@@ -79,7 +84,7 @@ Why the write waits for DRAM: the Arm document says when the write response come
 global observability for the transaction." Where the line becomes globally observable in a DSU without L3 is not
 written in the document, so the project takes the slowest choice: the response comes only after the line is written to
 DRAM **[assumption M30]**, and the DRAM write takes as long as a DRAM read (46.28 ns). The case without the DRAM write
-(`W-full-EM`, 16 ns, 2 cycles) is the lower bound.
+(`W-full-U`, directory only, 5 ns, 1 cycle) is the lower bound.
 
 Simplifications **[assumption]**:
 - **M4:** no queueing in DRAM. [calculation] The FPGA sends at most one 64-byte request per 10 ns, and each needs
@@ -89,16 +94,17 @@ Simplifications **[assumption]**:
 ## 4. Stage 1: the accelerator alone, with these latencies (C/RTL co-simulation)
 
 - The benchmark kernel (`../../benchmarks/<b>/`, unchanged) is compiled to RTL by AMD Vitis HLS 2025.2.1 [2], inside a wrapper
-  with the fixed interface of every design (chosen 2026-11-09 by an interface study: the fastest of the variants
-  tried in all four tested benchmarks, and among the fastest the one with the least energy): two AXI master ports,
-  one only for reading (`gmem_rd`) and one only for writing (`gmem_wr`); 64-byte bursts (`max_*_burst_length=2` x
+  `accel_top` (`../accelerator_wrapper/`; the same names in every benchmark since 2026-12-03) with the fixed interface
+  of every design (chosen 2026-11-09 by an interface study: the fastest of the variants tried in all four tested
+  benchmarks, and among the fastest the one with the least energy): two AXI master ports, one only for reading
+  (`read_port`) and one only for writing (`write_port`); 64-byte bursts (`max_*_burst_length=2` x
   256 bits); 16 outstanding reads and 16 outstanding writes; 32-bit addresses (`config_interface -m_axi_addr64=false`);
   the data buffers of the ports in LUT RAM (`config_interface -m_axi_buffer_impl lutram`); conservative mode off
   (`config_interface -m_axi_conservative_mode=false`) [2]. Only the speed pragmas change between design variants;
   the interface is the same for all.
 - The RTL is simulated with the benchmark's own test bench (C/RTL co-simulation). The memory delays of section 3 are
-  inserted with the Vitis co-simulation stall feature: read latency 6 on the read-address channel, write latency 7 on
-  the write-response channel, all other channels 0.
+  inserted with the Vitis co-simulation stall feature (`../accelerator_wrapper/stall_R-U__W-full-U-dw.json`): read
+  latency 6 on the read-address channel, write latency 6 on the write-response channel, all other channels 0.
 - The output of the RTL must equal `check.data` exactly.
 - Result: the number of 100 MHz cycles from start to done, and the number of read and write transactions.
 
@@ -108,7 +114,7 @@ Stage 1 puts the delay directly on the accelerator's port. Stage 2 simulates the
 and the processor, in one RTL simulation (Vivado simulator):
 
 1. **No crossbar.** The read port only reads and the write port only writes, so nothing has to be arbitrated: the
-   read channels of `gmem_rd` and the write channels of `gmem_wr` are joined by wires into the one AXI port of the
+   read channels of `read_port` and the write channels of `write_port` are joined by wires into the one AXI port of the
    next block; the port number is added as the top ID bit. (An AXI Crossbar was used before 2026-11-09; with 2-beat
    transactions it accepts a new request from the same port only every 3 cycles. [quote] AMD PG059 [3]: "Each
    arbitration also causes 2 bubble cycles, resulting in 3 cycles (minimum) between successive arbitrations by the
@@ -122,13 +128,23 @@ and the processor, in one RTL simulation (Vivado simulator):
    2 GHz cycles as ceil(latency / 0.5 ns) **[assumption M28]**, and serves the data of the benchmark from a memory image
    of the test bench. It also checks the protocol rules (ID rule, tie-offs, full write strobes); every error counter
    must be 0.
+5. **Control path** (since 2026-11-30). The CPU starts the accelerator from the 2 GHz side through a second AXI Clock
+   Converter (AMD IP, AXI4-Lite, asynchronous) into the accelerator's `control` port: it writes the address of every
+   buffer, the interrupt enables and the start bit, one register write after the other. The end of the run reaches the
+   CPU as the accelerator's interrupt; the CPU then reads the interrupt status register once. The time from the CPU's
+   core to the DSU's peripheral port and from the interrupt line to the core (interrupt controller, operating system)
+   is taken as 0 **[assumption M77]** (a lower bound: the Arm document gives no number, and the CPU simulator does not
+   model device accesses). Like the data path, this clock converter counts only with its cycles (section 7).
 
 Two runs per design:
 - **chain0:** the accelerator with the delays directly on its port. It must give exactly the stage-1 cycle count (a
   check of the test bench).
-- **chain1:** the accelerator through the four blocks above. This is the SoC time.
+- **chain1:** the accelerator through the blocks above, started and stopped by the CPU through the control path.
+  This is the SoC time.
 
-`T_soc_compute` = chain1 cycles x 10 ns. The output written through the path must again equal `check.data`.
+`T_soc_compute` = chain1 time from the CPU's first register write to the moment the CPU knows the run has ended
+(column `T_soc_us`; e.g. gemm V144: 672.253 µs, of which 671.53 µs between the accelerator's start and done). The
+output written through the path must again equal `check.data`.
 
 ## 6. Is the design faster than the CPU?
 
@@ -142,7 +158,8 @@ Only designs that beat the CPU in this scenario go on to timing and power:
 A design is kept when SoC end to end < CPU alone end to end. This is used twice:
 - **to choose the designs** (before any Vivado run): the SoC time is predicted for every design of the search as
   (`T_compute` of the design + `IO`) x 10 ns + `consume_dram`, where `IO` = the extra cycles of moving the data
-  through the whole path, measured in stage 2 and the same for every design of a benchmark. Among the designs predicted
+  through the whole path, measured in stage 2 and the same for every design of a benchmark (aes: 65 cycles for the
+  designs that copy the bytes in parallel, 129 for the others). Among the designs predicted
   faster, 24 selection rules and rule R25 (the design with the smallest share of the FPGA) pick the ones that go on (`../fpga_designs/how_variants_are_selected.md`,
   `../fpga_designs/selected_variants.csv`);
 - **to check each chosen design** after its own stage-2 simulation, with its simulated `T_soc_compute`.
@@ -163,8 +180,8 @@ xc7k70tfbg676-1, with one 100 MHz clock. The design is used only if worst setup 
 - the clock converter and the adapter are implemented the same way, with only their clocks (100 MHz and 2 GHz);
 - in the netlist simulation for power, the signals go from one netlist to the next with **no added port delay**
   (0 ps), and the functional netlists have no gate or wire delays (section 8.1);
-- the only delays in the whole method are the memory latencies of the processor side (section 3: 6 and 7 cycles),
-  which model the directory, L2 and DRAM, not the FPGA.
+- the only delays in the whole method are the memory latencies of the processor side (section 3: 6 and 6 cycles),
+  which model the directory and DRAM, not the FPGA.
 
 (Some HLS directive files contain `set_clock_uncertainty`: that is a scheduling margin for Vitis HLS when it builds the
 RTL, not a constraint of the Vivado implementation.)
@@ -199,16 +216,17 @@ FPGA part (`E_soc_total_uJ`, `A_fpga = s × A_die`); end to end the NCF adds the
 2. **Same behaviour as the RTL.** The result written on the AXI write channel of the netlist run is compared with the
    RTL run edge by edge (every write beat at the same clock edge) and with `check.data`. A design whose netlist run
    differs is stopped.
-3. **Time window.** The RTL run of the same case gives the start time (`ap_start`) and the end time (`ap_done`).
+3. **Time window.** The RTL run of the same case gives the start time (the CPU's first register write) and the end
+   time (the CPU knows the run has ended, section 5); the netlist run must reach both at the same picosecond.
 4. **Writing the SAIF: ONE file for the whole run.** The Vivado simulator (xsim) runs the netlist to the start time,
-   then opens one SAIF file, logs every net of the three designs, runs to `ap_done` and closes the file:
+   then opens one SAIF file, logs every net of the three designs, runs to the end time and closes the file:
    `open_saif whole.saif`, `log_saif [get_objects -r /tb_acp_path/<instance>/core/*]` for the three instances,
-   `run <done − start>`, `close_saif` (commands of AMD UG900 [4]). No phase is split off: reading, computing and writing are
-   all in the same file.
+   `run <end − start>`, `close_saif` (commands of AMD UG900 [4]). No phase is split off: starting, reading, computing,
+   writing and the end notice are all in the same file.
 5. **Reading the SAIF in Vivado.** For the routed FPGA part (the only power that is used; Vivado also reports the other two designs): `open_checkpoint <design>_routed.dcp`,
    `read_saif -strip_path <instance> -out_file unmatched_whole.txt whole.saif`, the operating conditions of section
    8.3, then `report_power` (typical and maximum process).
-6. **From power to energy.** Energy of a part = its power in the report × (done − start).
+6. **From power to energy.** Energy of a part = its power in the report × (end − start).
 
 ### 8.2 Coverage of the SAIF (`saif_nets_annotated_pct_min`)
 
@@ -232,8 +250,8 @@ Since 2026-11-29 the names inside the SAIF are rewritten before `read_saif`: the
 blank are removed from every escaped name, as the IEEE 1364 rule above says, so the names equal the design nets. Only the
 names change, never the switching activity; on one design per benchmark every rewritten name was checked to appear only
 once in the SAIF, so no activity is merged or lost. This step is not an AMD command (AMD does not document a rewrite);
-it is the project's own choice, stated here. With it, the coverage is 73 % to 100 % of the nets (100 % in 89 of the 162
-designs; before the rewrite 55 % to 90 %). Every net that is still unmatched is a net inside a LUT-RAM cell (a small
+it is the project's own choice, stated here. With it, the coverage of the 185 designs with power is 73.0 % to 99.97 % of
+the nets (median 99.84 %; 60 designs at 99.9 % or more; before the rewrite 55 % to 90 %). Every net that is still unmatched is a net inside a LUT-RAM cell (a small
 memory that Vivado builds from LUTs: the internal outputs such as `O0`, `OA`, `DPO0`, `SPO0` of a cell like
 `ram_reg_256_511_9_9`); designs with many LUT-RAM memories have the lowest coverage. These nets get Vivado's default
 rates. The FPGA part (accelerator) has no encrypted IP.
@@ -283,10 +301,10 @@ All energies are time x power, over the time `T_soc_compute` of section 5.
 
 Energy per transaction in this scenario:
 - `R-U`: one DRAM read = **4.096 nJ**.
-- `W-full-EM-dw`: one L2 data access (the old copy is flushed) + one DRAM write = 0.255 + 4.096 = **4.351 nJ**.
+- `W-full-U-dw`: one DRAM write = **4.096 nJ** (no L2 access: the line is in no cache).
 
 [calculation] Example, gemm: 512 input lines and 256 result lines:
-512 x 4.096 + 256 x 4.351 = 2097.152 + 1113.856 = 3211.0 nJ = **3.211 µJ** of memory energy.
+(512 + 256) x 4.096 = 3145.728 nJ = **3.146 µJ** of memory energy (column `E_L2_DRAM_dyn_uJ`: 3.1457).
 
 **Energy of moving the data.** The data transfer has no single "transfer power" number; it is the sum of these
 parts, each counted where it happens:
@@ -296,7 +314,7 @@ parts, each counted where it happens:
 | the accelerator's own AXI master logic (request queues, data buffers) | inside the `dut` row of Vivado (section 8) | yes |
 | L2 and DRAM accesses | per transaction, as above (column `E_L2_DRAM_dyn_uJ`) | yes |
 | static power of the FPGA while the data moves | FPGA scaled static × the whole time, which includes the transfer time | yes |
-| clock converter and ACE5-Lite adapter | only their cycles, inside `T_soc_compute` (section 7) | no energy of their own |
+| clock converters (data and control) and ACE5-Lite adapter | only their cycles, inside `T_soc_compute` (section 7) | no energy of their own |
 | the CPU reading the result from DRAM afterwards | measured with Sniper (`../cpu_reads_result/`) | end to end only |
 
 **SoC energy** (`E_soc_total_uJ`) = FPGA + memory.
@@ -314,12 +332,13 @@ are kept.
 | quantity | source |
 |---|---|
 | cycles of the accelerator and of the whole path | simulated (Vitis co-simulation, Vivado simulator) |
-| latency of directory / L2 / DRAM | CPU configuration file + assumptions M4, M13, M28, M30 |
+| latency of directory / DRAM | CPU configuration file + assumptions M4, M13, M28, M30, M78 |
+| CPU starting the accelerator and learning that it has ended | simulated through an AXI4-Lite clock converter (section 5); core-to-port and interrupt-to-core time 0 (M77) |
 | timing of the FPGA part | Vivado, routed design at 100 MHz |
 | FPGA dynamic power | Vivado `report_power` with the activity of the whole run (no glitches) |
 | FPGA static power | Vivado static power of the whole chip (`P_fpga_static_W`) scaled by utilization (M43) |
-| clock converter, adapter | only their cycles (simulated); no power, energy or area, because they are processor-side logic and the 2 GHz timing is not met in fabric (M42, section 7) |
-| switching activity for power | ONE SAIF of the whole run (start to done) of the routed netlists, no added delays (section 8.1) |
+| clock converters, adapter | only their cycles (simulated); no power, energy or area, because they are processor-side logic and the 2 GHz timing is not met in fabric (M42, section 7) |
+| switching activity for power | ONE SAIF of the whole run (CPU's first command to the CPU knowing the end) of the routed netlists, no added delays (section 8.1) |
 | SAIF coverage | share of design nets with simulated activity, per design in the results table; the rest get Vivado's default rates (section 8.2) |
 | L2 / DRAM energy | the simulator's energy model per access |
 | CPU reading the result | Sniper simulation (`../cpu_reads_result/README.md`) |

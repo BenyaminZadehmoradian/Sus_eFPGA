@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ab_data as AB  # noqa: E402
 
 SL = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(SL, 'master', 'owner_2026-12-02.pptx')
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(SL, 'master', 'owner_2026-12-02_data_2026-12-03.pptx')   # refresh_master_data.py
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(SL, 'all_slides.pptx')
 E = 914400
 A = 'http://schemas.openxmlformats.org/drawingml/2006/main'
@@ -579,11 +579,11 @@ def bench_changes_slide():
              [(' ', 'already integer in MachSuite'), (' ', '(uint8, char, int32)'), (' ', ''), (' ', 'kernel used as it is')]),
             ('Number type only', BLUE, 'gemm, gemm_blocked, spmv_ellpack, viterbi',
              [(' ', '// <bench>.h'), ('-', '#define TYPE double'), ('+', '#define TYPE int32_t')]),
-            ('Number type + 4 lines', ORANGE, 'knn (md.h, md.c)',
+            ('Fixed point (int32)', ORANGE, 'knn (md.h, md.c)',   # 2026-12-03: knn = fixed-point kernel (Sus benchmarks/knn)
              [(' ', '// md.h'), ('-', '#define TYPE double'), ('+', '#define TYPE int32_t'),
-              ('-', '#define lj1 1.5'), ('+', '#define lj1 1'), ('-', '#define lj2 2.0'), ('+', '#define lj2 2'),
-              (' ', '// md.c'), ('-', 'r2inv = 1.0/r2;'), ('+', 'if (r2 == 0) continue;'),
-              ('+', 'r2inv = 1/r2;')])]
+              ('+', '#define POS_Q 18, FRC_Q 26'), ('-', '#define lj1 1.5'), ('+', 'lj1 = 3 << (FRC_Q - 1)'),
+              (' ', '// md.c'), ('-', 'r2inv = 1.0/(...);'), ('+', 'if (den == 0) continue;'),
+              ('+', 'r2inv = (1 << 62) / den;'), ('+', 'x * y  ->  (x * y) >> Q')])]
     w, g = 2.85, 0.12
     for i, (head, col, who, lines) in enumerate(cols):
         x = 0.8 + i * (w + g)
@@ -595,7 +595,7 @@ def bench_changes_slide():
         paras=[[('Everything else in the kernels is MachSuite as published; ', 10, False, DARK),
                 ('- ', 10, True, MONO_RED), ('MachSuite line   ', 10, False, DARK), ('+ ', 10, True, MONO_GREEN),
                 ('our line', 10, False, DARK)],
-               [('knn: r2 = dx*dx + dy*dy + dz*dz; integer positions can coincide (1.0/0 = inf), so distance 0 is skipped; 1/ is integer division.',
+               [('knn: positions with 18 fraction bits, forces with 26, 64-bit intermediates; lj1, lj2 = 1.5 and 2.0 exactly; a pair at distance 0 is skipped.',
                  9, False, GREY)]])
     return s
 
@@ -1082,7 +1082,7 @@ add(OWN[40], 'o41'); add(OWN[41], 'o42')
 # 28/29 intermittent: f_c is the smallest share, so 'at least'
 m = msg(44)[0]
 rewrite(m, [[('At α = 0.2: at least ', ''), ('19–69 % (A)', G5), (' / ', ''), ('16–95 % (B)', G5)],
-            [('At α = 0.5: at least ', ''), ('77 % (A)', G5), (' / ', ''), ('65 %, 91 % (B)', G5)],
+            [('At α = 0.5: at least ', ''), ('78 % (A)', G5), (' / ', ''), ('65 %, 91 % (B)', G5)],
             [('of the runs on the eFPGA.', '')]])
 centre(m)
 seq([OWN[42], OWN[43]], 'fc', 'fc')
@@ -1122,7 +1122,7 @@ add(OWN[50], 'o51')
 seq(formula_steps(OWN[51], 'coresident'), 'o52', 'crf')
 add(stacked_chart(OWN[56], 'coresident'), 'o57')
 two_box_set(OWN[52], OWN[53], OWN[54], OWN[55], 'cor',
-            [[('At α = 0.2: up to ', ''), ('4', G5), (' (A) / ', ''), ('5', G5), (' (B) benchmarks stay sustainable;', '')],
+            [[('At α = 0.2: up to ', ''), ('4', G5), (' (A and B) benchmarks stay sustainable;', '')],
              [('At α = 0.5: only ', ''), ('1', G5), (';', '')],
              [('At α = 0.8: ', ''), ('none', 'r'), ('.', '')]])
 add(OWN[57], 'o58'); add(OWN[58], 'git')
