@@ -6,10 +6,10 @@ DRAM" (inputs only in DRAM, result written straight to DRAM).
 
 | file | content |
 |---|---|
-| `data/implementation_results.csv` | one row per design (318 rows): status of every flow step, timing (worst setup / hold slack at 100 MHz), resources of the routed design (LUT, FF, BRAM, DSP and their share of the chip), power and energy of every part, SoC time, the HLS-versus-routed resource check |
+| `data/implementation_results.csv` | one row per design (330 rows): status of every flow step, timing (worst setup / hold slack at 100 MHz), resources of the routed design (LUT, FF, BRAM, DSP and their share of the chip), power and energy of every part, SoC time, the HLS-versus-routed resource check |
 | `csv_columns.md` | what every column means, with units |
 
-Of the 318 rows, 218 designs passed every step and have power and energy; 100 were stopped by a check (100 MHz not met,
+Of the 330 rows, 227 designs passed every step and have power and energy; 103 were stopped by a check (100 MHz not met,
 or the design does not fit the FPGA; the reason of each is in `../design_space/data/<benchmark>_dse.csv`, column
 `vivado_rejected`).
 

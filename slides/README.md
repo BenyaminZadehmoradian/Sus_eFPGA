@@ -17,6 +17,15 @@ comparing-scenario NCF, set tables, knn benchmark change). `rework_1202.py` now 
 Run order after the Sus tables change: the five generators, `refresh_master_data.py`, `rework_1202.py`, then the PDF
 (`soffice --headless --convert-to pdf all_slides.pptx`).
 
+**2026-12-05: the owner's improved slides + two new slides.** After `rework_1202.py` run
+`python3 scripts/make_slides_1205.py` (new slides 'FPGA power' and 'Reading the CSV files', in the owner's style) and
+`python3 scripts/splice_owner_1205.py` (in place on `all_slides.pptx`): the owner's slides of `master/owner_1205/`
+(SoC model, latency model on two slides, output check, SoC A and SoC B with a chart, benchmarks chart, the two formula
+builds, co-resident table) replace the old pages, scaled from 13.33 to 10 in; their numbers come from the current tables
+(benchmark order and speed-ups, co-resident table, chart picture); slide 4 says sustainability has two parts; slide 5 shows
+the A / alpha legend on the large scenario pages; every citation is [n] of the References slide ([9] = the CPU configuration
+file, new); page numbers recomputed (42 numbered slides, 89 pages). Then the PDF.
+
 **Numbered card slides (design rule, slide 16; output check, the build after slide 17) — fixed rules (owner 2026-12-02):**
 - each digit picture sits exactly **2 px (at 1920 px slide width) right of its cut-out** (`DIGIT_PIC_DX` in
   `rework_1202.py`). The shift is applied ONCE, there. Any copy made from `all_slides.pptx` (e.g. the Claude Slides copy)

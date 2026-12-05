@@ -3,6 +3,14 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-05 (later): 9 more designs (227 with power, 191 faster than the CPU).** The last rule pick of knn (V267, after
+> V128 and V143 were rejected) and the 11 set-front designs that were not HLS twins of an implemented design, same flow
+> (fixed interface, generic names, memory case R-U__W-full-U-dw, CPU control path, default Vivado settings): 9 met 100 MHz
+> and have power; stencil2d V1004, V2104, V2110 miss 100 MHz (worst slack -0.159, -0.369, -0.017 ns; marked in the
+> design-space table). Every earlier row is unchanged (knn V142 `n_rules_O3` 10 -> 12, the rules it took over from V128).
+> New lowest NCF_fw of spmv_ellpack among designs faster than the CPU: V3710 1.010 (V3001 1.026). In the exact set search
+> 6 to 96 of the 511 sets per scenario and policy are slightly lower (at most 1.7 %); the largest sustainable sets are unchanged.
+>
 > **2026-12-05: 33 more designs (218 with power, 184 faster than the CPU).** Designs on the resource front of the
 > co-resident sets and designs the rules had picked but Vivado had rejected only with the earlier interface were run with the
 > same flow (fixed interface, generic names, memory case R-U__W-full-U-dw, CPU control path, default Vivado settings): 33 met
