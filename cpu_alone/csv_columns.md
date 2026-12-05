@@ -34,7 +34,7 @@ Power = energy / `time_us`.
 ## `cpu_dram_case_all_columns.csv`
 
 The same rows with every column of the simulation output. Beyond the columns above:
-- provenance: `number_format`, `soc_scenario`, `cache_state_at_roi_start`, `harness`, `data_sha1` (sha1 of the data
+- provenance: `number_format`, `cache_state_at_roi_start`, `harness`, `data_sha1` (sha1 of the data
   files), `program_output` (the harness check line), `core_model`, `inst_mode_init`, `measured` (which region was used);
 - time: `core_roi_time_us` (= `time_us`), `simout_time_us` (Sniper's global time, not used) [1], `cpiUnknown_us` and
   `core_roi_time_excl_unknown_us` (time Sniper books as unknown instructions, kept in the time);

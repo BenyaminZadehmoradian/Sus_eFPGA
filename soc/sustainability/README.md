@@ -2,7 +2,7 @@
 
 > **2026-12-03: every design again with the generic names; knn in fixed point.** Every design with power was implemented
 > and simulated again with the wrapper of `../accelerator_wrapper/` (the same names in every benchmark), the same flow
-> (worst case R-U__W-full-U-dw, CPU control path, default Vivado settings). Column `source` says which run each row comes
+> (case R-U__W-full-U-dw (inputs in DRAM, output written straight to DRAM), CPU control path, default Vivado settings). Column `source` says which run each row comes
 > from; the rows of designs that were rejected before (100 MHz not met, did not fit) are the earlier runs, marked
 > "(earlier run, old names)". Against the tables of 2026-12-01: cycles, BRAM and DSP of every design are the same; LUT
 > changes by -5.0 % to +1.6 % (161 of 179 designs, placement and routing), the accelerator's dynamic energy by -5.9 % to
@@ -17,7 +17,7 @@
 > `multi_workload/` are rebuilt with it.
 >
 > **2026-12-01: 37 more designs (199 in all, 173 faster than the CPU).** The designs of the set-front study (chosen to lower
-> the NCF of co-resident sets) were implemented with the same flow as the other 162 (worst case R-U__W-full-U-dw, CPU
+> the NCF of co-resident sets) were implemented with the same flow as the other 162 (case R-U__W-full-U-dw (inputs in DRAM, output written straight to DRAM), CPU
 > control path, default Vivado settings, all 37 OK). Rows of the earlier 162 designs are unchanged. The best single design of
 > every benchmark is the same; co-resident sets get better (alpha 0.2: 206 sustainable sets instead of 183); reprogrammed sets
 > are unchanged. The resource-check columns of implementation_results.csv now come from the current runs of every design
@@ -30,8 +30,8 @@
 > dont_touch, study k98 of the eFPGA-CPU repository) raises the NCF of the best designs by 0 to 0.75 % (aes about 3 %) and
 > changes no benchmark's best design.
 >
-> **2026-11-30, two changes.** (1) Every design was implemented again with the worst case R-U__W-full-U-dw (the FPGA
-> writes the result straight to DRAM, no older copy of it in the CPU cache) and with the CPU's control path: the SoC
+> **2026-11-30, two changes.** (1) Every design was implemented again with the case of this repository (inputs in DRAM,
+> the FPGA writes the result straight to DRAM) and with the CPU's control path: the SoC
 > time now runs from the CPU's first register write to the moment the CPU knows the result is ready (aes V3301: 2.393 us,
 > of which the control path is about 0.7 us). Effect (median per benchmark): aes time +19 % and energy +6 %, spmv_ellpack
 > +3 % / +0.3 %, knn +2 % / +0.2 %, the others below 1 % / 0.3 %. 22 designs are no longer faster than the CPU end to end,
@@ -137,7 +137,7 @@ A_fpga = s · A_die
   dynamic energy of the accelerator (`E_accel_dyn_uJ`, from Vivado `report_power` with the switching activity
   of a simulation of the routed netlist) + leakage of the whole XC7K70T chip × s × time (`E_efpga_static_uJ`,
   from `P_fpga_static_W`) + dynamic energy of the L2 / DRAM accesses of the transfers (`E_L2_DRAM_dyn_uJ`).
-  In the case used for every number here (worst case R-U__W-full-U-dw) all these accesses go to DRAM: inputs are read
+  In the case used for every number here (inputs in DRAM, output written straight to DRAM: R-U__W-full-U-dw) all these accesses go to DRAM: inputs are read
   from DRAM and the output is written to DRAM, no L2 access, so `E_L2_DRAM_dyn_uJ` = (64-B lines read + lines written) x
   4.096 nJ (DRAM model of the CPU-side Sniper run). Checked 2026-12-01 for all 199 designs: run case R-U__W-full-U-dw with
   CPU case cold, cosim latencies read 6 / write 6 cycles at 100 MHz, the stage-2 and power runs of the same case, the memory

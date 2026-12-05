@@ -91,7 +91,7 @@ One slide per folder, in presentation order (the slide number is the position; a
 | 42 | `39_reprogram_ratio` | Reprogramming: Run Ratio (aes V3301 + gemm_blocked V3201, A and B) |
 | 43 | `40_coresident_ratio` | Co-Resident: Run Ratio (aes V3809 + gemm_blocked V2002, A and B) |
 
-Data (2026-12-01, rebuilt, 199 designs): the current tables of this repository (worst case R-U__W-full-U-dw, CPU control path
+Data (2026-12-01, rebuilt, 199 designs): the current tables of this repository (case R-U__W-full-U-dw (inputs in DRAM, output written straight to DRAM), CPU control path
 counted). Slides 18, 22, 28, 31, 33, 35, 37, 39 and 41 show the two ways to count the SoC energy side by side
 (`../soc/sustainability/accounting_modes.md`): DRAM dynamic and static counted on both sides; **A** adds the CPU's static
 power (without DRAM) while the FPGA runs, **B** does not (CPU power-gated). Slide 17 explains A and B. Slides 24, 34 and 40 use

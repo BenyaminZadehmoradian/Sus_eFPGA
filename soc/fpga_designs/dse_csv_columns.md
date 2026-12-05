@@ -3,9 +3,9 @@
 Each row of the file is one design (one set of HLS directives on the same kernel). Every design was run through
 C simulation, HLS synthesis and C/RTL co-simulation, and its AXI ports were recorded in the co-simulation waveform.
 
-The DSE co-simulation uses one outstanding read and one outstanding write and the memory delays of the project's main
-scenario (inputs and the old copy of the output in the CPU's L2: 2 cycles per read, 2 cycles per write). `T_compute`
-does not depend on these settings; `T_read` and `T_write` do. The SoC numbers use the fixed interface (16 outstanding
+The DSE co-simulation uses one outstanding read and one outstanding write and short fixed memory delays (2 cycles per
+read, 2 cycles per write); it only sorts the designs. `T_compute` does not depend on these settings; `T_read` and
+`T_write` do. The SoC numbers use the fixed interface (16 outstanding
 transactions, no crossbar; `../method/estimation_method_dram_case.md` §4) and the everything-in-DRAM delays (same file, §3),
 so `T_read` / `T_write` here are NOT the SoC times.
 

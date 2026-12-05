@@ -2,14 +2,13 @@
 // sections of input.data/check.data, kernel call, check) is one spec header, compiled in with g++ -include spec_<b>.h;
 // the kernel is the UNCHANGED SRC_KERNEL of bench.conf, the data the same TB_DATA files as the FPGA testbench.
 //   cpu_harness input.data check.data MODE
-// MODE = cache state built BEFORE the ROI, and what is inside the ROI (run_cpu.sh case in brackets):
-//   k_warm_prod  inputs read (cached), output-only arrays zeroed (cached)   ROI = kernel  (warm_prod)   R-EM + W-full-EM
-//   k_warm       inputs read (cached), outputs not touched                   ROI = kernel  (warm; with
-//                --no-cache-warming: cold, nothing cached)                                 R-EM + W-full-U / R-U + W-full-U
-//   k_cold_in    inputs evicted by READING 4 MiB of other data (Sniper does not model CLFLUSH), then output-only
-//                arrays zeroed                                               ROI = kernel  (cold_in)     R-U + W-full-EM
+// MODE = cache state built BEFORE the ROI, and what is inside the ROI (run_cpu.sh case in brackets). Used for the
+// published numbers (inputs in DRAM):
+//   k_warm       run with --no-cache-warming: nothing cached                ROI = kernel   (cold)
 //   c_cached     outputs = reference result written by the CPU (cached)     ROI = consumer (consume_cached)
 //   c_dram       as c_cached, then evicted by reading 4 MiB                  ROI = consumer (consume_dram: after the FPGA)
+// The code also has k_warm without --no-cache-warming, k_warm_prod and k_cold_in (inputs or outputs cached or zeroed
+// before the ROI); they are not used for any published number.
 // Consumer = one read of every 32-bit word of every output array (the least work any user of the result does).
 // Marked region (H6, owner 2026-10-26): the measured work (kernel or consumer) sits between SimMarker(1, r) and
 // SimMarker(2, r) inside the ROI (Sniper wiki "Multiple regions of interest"; run with -s markers:stats), so its

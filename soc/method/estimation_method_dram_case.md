@@ -17,11 +17,10 @@ Tags used below: **[quote]** = exact text of a document, **[calculation]** = ari
 | what the FPGA does | is started by the CPU, reads every input line from DRAM, computes, writes every result line through the processor's coherent port, then tells the CPU it has finished |
 | end of the run | the result is in DRAM; the CPU then reads it once from DRAM |
 
-This is the worst case for the FPGA: every read and every write goes to DRAM. In the project it is the case named
-`R-U__W-full-U-dw` (read scenario `R-U`, write scenario `W-full-U-dw`) **[assumption M78]**. Until 2026-11-30 the tables
-used `R-U__W-full-EM-dw`, in which the CPU also held an old copy of every result line in its L2 that had to be removed
-before the write (7 cycles and 4.351 nJ per written line instead of 6 cycles and 4.096 nJ); the project owner removed
-that cache flush, because the CPU-alone run starts with no copy of the result in any cache either.
+Every read and every write of the FPGA goes to DRAM. In the files of the project this case is named
+`R-U__W-full-U-dw` (read `R-U`: the line is in no cache; write `W-full-U-dw`: a full line, in no cache, written to DRAM)
+**[assumption M78]**. It is the only case used in this repository. The CPU-alone run also starts with no copy of the
+inputs or the result in any cache.
 
 ## 2. The modelled system
 
@@ -61,7 +60,7 @@ Every transaction moves one 64-byte line (two beats of 256 bits). Its latency is
 
 The two transactions of this scenario:
 
-| scenario | measured from | path | latency | FPGA cycles at 100 MHz |
+| transaction | measured from | path | latency | FPGA cycles at 100 MHz |
 |---|---|---|---:|---:|
 | `R-U` (read, line in no cache) | read address (AR) to first read data (R) | dir + DRAM | 5 + 46.28 = 51.28 ns | ceil(51.28 / 10) = **6** |
 | `W-full-U-dw` (full-line write, line in no cache, written to DRAM) | last write data (WLAST) to write response (B) | dir + DRAM write | 5 + 46.28 = 51.28 ns | ceil(51.28 / 10) = **6** |
@@ -83,8 +82,7 @@ Why the write waits for DRAM: the Arm document says when the write response come
 (ACP protocol subset): "Barriers are not supported. The BRESPS[1:0] response for any write transaction indicates
 global observability for the transaction." Where the line becomes globally observable in a DSU without L3 is not
 written in the document, so the project takes the slowest choice: the response comes only after the line is written to
-DRAM **[assumption M30]**, and the DRAM write takes as long as a DRAM read (46.28 ns). The case without the DRAM write
-(`W-full-U`, directory only, 5 ns, 1 cycle) is the lower bound.
+DRAM **[assumption M30]**, and the DRAM write takes as long as a DRAM read (46.28 ns).
 
 Simplifications **[assumption]**:
 - **M4:** no queueing in DRAM. [calculation] The FPGA sends at most one 64-byte request per 10 ns, and each needs

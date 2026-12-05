@@ -1,7 +1,9 @@
 # Sus_eFPGA
 
 Research results of the eFPGA-CPU project: the same integer benchmarks run on two systems, compared in time, power and
-energy, in the scenario "everything in DRAM" (at the start the inputs are only in DRAM):
+energy, in ONE scenario only, "everything in DRAM": at the start the inputs are only in DRAM (no copy in any cache),
+and on the SoC the FPGA writes the result straight to DRAM (`soc/method/estimation_method_dram_case.md`). Every number
+in this repository is for this scenario:
 
 1. **CPU alone:** an Arm Cortex-A510-class CPU at 2 GHz (28 nm, 1.0 V), simulated with Sniper [1] + McPAT [2].
 2. **SoC:** the same CPU with an FPGA accelerator (AMD Kintex-7 xc7k70tfbg676-1, 100 MHz) on the processor's coherent port.

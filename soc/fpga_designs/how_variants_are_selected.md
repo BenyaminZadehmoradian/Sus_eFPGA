@@ -18,10 +18,9 @@ For every eligible design:
   - `IO`: cycles of moving the inputs and the result through the whole path (fixed interface, clock converter,
     adapter, ACP, DRAM latencies) = stage-2 total cycles - `T_compute`, measured on every design already simulated
     with the fixed interface. It is the same for every design of a benchmark (checked: identical for all of them),
-    because every design moves the same data in the same AXI transactions (since 2026-12-03, case R-U__W-full-U-dw,
-    generic names: gemm, gemm_blocked 1596, stencil2d 2110, stencil3d 4157, viterbi 1412, nw 705, spmv_ellpack 1447,
-    knn 864 cycles; aes 129, and 65 for the designs that copy the bytes in parallel; until 2026-11-30, case
-    R-U__W-full-EM-dw: gemm 1597, stencil2d 2111, stencil3d 4158, aes 130; with the earlier interface 2884, 4167, 8263, 144);
+    because every design moves the same data in the same AXI transactions (gemm, gemm_blocked 1596, stencil2d 2110,
+    stencil3d 4157, viterbi 1412, nw 705, spmv_ellpack 1447, knn 864 cycles; aes 129, and 65 for the designs that copy
+    the bytes in parallel);
   - CPU reading the result from DRAM: `../cpu_reads_result/cpu_reads_result.csv`, -O3.
 - **CPU alone** = kernel with cold caches + reading the result from its own cache, -O3
   (`../../cpu_alone/cpu_dram_case_end_to_end.csv`).
