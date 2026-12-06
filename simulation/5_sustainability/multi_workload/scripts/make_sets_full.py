@@ -16,11 +16,9 @@ control_s_axi_U (data/interface_measured.csv); a design without a measurement ge
 Policies per subset x alpha (fixed work, fw):
   own            each benchmark its own lowest single-design NCF (judged alone)
   min_fabric     the smallest shared fabric (ties: lowest NCF)
-  min_ncf        the lowest NCF of the set = the optimum (exact: branch and bound, or a threshold sweep for reprogram);
-                 co-resident: only among assignments that fit on the chip (s_set <= 1, owner 2026-12-06); a set with no
-                 such assignment gets the min_fabric assignment
-Column fits = yes when s_set <= 1 (the set fits on the chip). Idle co-resident designs: leakage counted (s_set x P), no
-dynamic power (assumption: their clock is gated).
+  min_ncf        the lowest NCF of the set = the optimum (exact: branch and bound, or a threshold sweep for reprogram)
+Column fits = yes when s_set <= 1 (the set fits on one XC7K70T); a set with s_set > 1 is kept (owner 2026-12-06: it sizes a
+larger FPGA). Idle co-resident designs: leakage counted (s_set x P), no dynamic power (assumption: their clock is gated).
   best_rule      the best of the 25 uniform rules R01..R25 (one DSE rule for every benchmark; viterbi has no rule pick,
                  so sets with viterbi have no row for it)
 Per-kernel test (extra columns): each member judged on the SHARED fabric, with its own energy and the whole fabric area:
@@ -261,7 +259,7 @@ def reprogram_opt(X, a):
     return best[1]
 
 
-SMAX = 1.0   # owner 2026-12-06: a co-resident set fits on the chip only if s_set <= 1 (column fits)
+SMAX = 1.0   # column fits only (s_set <= 1 = fits on one XC7K70T); not a limit of the search (owner 2026-12-06)
 own = {(b, a): min(cands[b], key=lambda c: (ncf(a, c["s"], c["E"], c["Ec"]), c["v"])) for b in B for a in ALPHAS}
 rows = []
 SC = ("coresident", "reprogram")
@@ -272,19 +270,13 @@ for k in range(1, len(B) + 1):
             for a in ALPHAS:
                 pol = {"own": [own[(b, a)] for b in X]}
                 o = pol["own"]; s0, E0, Ec0, _, _ = ev(sc, o)
-                pol["min_fabric"] = min_ncf_at_fabric(sc, X, a, sf)
                 if sc == "reprogram":
                     pol["min_ncf"] = reprogram_opt(X, a)
-                elif sf > SMAX + 1e-12:
-                    # owner 2026-12-06: no assignment of this set fits on the chip; the optimum is reported as the
-                    # smallest-fabric assignment, marked fits = no
-                    pol["min_ncf"] = pol["min_fabric"]
                 else:
-                    # owner 2026-12-06: the optimum only among assignments that fit (s_set <= 1); start from the
-                    # smallest-fabric assignment (fits) and, when it fits, the 'own' assignment
-                    starts = [pol["min_fabric"]] + ([o] if s0 <= SMAX + 1e-12 else [])
-                    inc = min((local(sc, a, X, st, smax=SMAX) for st in starts), key=lambda z: z[0])
-                    pol["min_ncf"] = bnb(sc, X, a, inc, smax=SMAX)
+                    fab0 = [min(DC[b], key=lambda c: c["s"]) for b in X]
+                    inc = min(local(sc, a, X, o), local(sc, a, X, fab0), key=lambda z: z[0])
+                    pol["min_ncf"] = bnb(sc, X, a, inc)
+                pol["min_fabric"] = min_ncf_at_fabric(sc, X, a, sf)
                 best_rule = None
                 for R in sorted(rules, key=lambda x: int(x[1:])):
                     if all(b in rules[R] and (b, rules[R][b]) in byv for b in X):
