@@ -17,11 +17,20 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 
 | file | content |
 |---|---|
-| `data/<benchmark>_dse.csv` | every design of the search of one benchmark: its directives, the correctness checks, cycles, HLS resource estimate, and whether it is predicted faster than the CPU and selected |
+| `data/<benchmark>_dse.csv` | every design of the search of one benchmark: its directives, the correctness checks, cycles, HLS resource estimate, and whether it is predicted faster than the CPU and selected. Since 2026-12-06 also every design without an answer: rejected by the checks or by Vivado, not faster than the CPU (`faster_than_cpu` = `no`), and made but not run (`dse_check_verdict` = `NOT_RUN`) |
 | `data/selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
 | `dse_csv_columns.md` | what every column of `data/<benchmark>_dse.csv` means |
 | `how_variants_are_selected.md` | the selection rule step by step, and the columns of `data/selected_variants.csv` |
 | `where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (computation or data movement) |
+
+## Benchmarks with no design faster than the CPU (2026-12-06)
+
+`data/sort_radix_dse.csv`, `sort_merge`, `kmp`, `bfs_bulk`, `bfs_queue`, `spmv_crs` and `md_grid`: seven more MachSuite
+kernels searched in the same way on xc7k70tfbg676-1 (about 200 designs each). None is faster than the CPU alone even
+without the path to the processor (`faster_than_cpu` = `no` in every row with a result), so none was implemented and they
+have no folder in `../../1_benchmarks/` and no row in `data/selected_variants.csv`. Their directives name the kernel's own
+wrapper (for example `kmp_top`), not the common `accel_top`. Designs made in another number format (fixed point / double)
+or rewritten by other tools (Merlin, AutoDSE) are not in these tables.
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, fixed interface, updated 2026-11-09)
 
