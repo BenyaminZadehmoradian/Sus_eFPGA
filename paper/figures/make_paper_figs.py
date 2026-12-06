@@ -72,7 +72,7 @@ for scen, out in (("reprogram", "fig_reprogram.pdf"), ("coresident", "fig_coresi
             if a == 0.5:
                 lab = {k: bestk[k]["subset"] for k in K}
         bg(ax); ax.set_title(MT[m]); ax.set_xticks(K)
-        ax.set_xticklabels(["%d" % k + ("\n" + "\n".join({"gemm_blocked": "gemmB", "spmv_ellpack": "spmv"}.get(b, b) for b in lab[k].split()) if k <= 3 else "") for k in K], fontsize=7.5)
+        ax.set_xticklabels(["%d" % k for k in K])
         ax.set_xlabel("k = number of kernels on the eFPGA")
     axs[0].set_ylabel("NCF of the best set")
     fig.legend(handles=[Patch(color=COL[a], label="α = %.1f" % a) for a in AL] +
