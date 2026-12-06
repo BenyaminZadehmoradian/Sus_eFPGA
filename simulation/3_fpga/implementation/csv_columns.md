@@ -73,7 +73,7 @@ process, Vccint 1.0 V / Vccbram 1.0 V / Vccaux 1.8 V, 25 °C)
 
 | column | part | dynamic / static | meaning |
 |---|---|---|---|
-| `T_soc_us` | SoC | | SoC kernel time |
+| `T_soc_us` | SoC | | SoC kernel time, measured in the simulation from the CPU's first register write (buffer addresses, start) through the FPGA reading the inputs from DRAM, computing and writing the result to DRAM, to the CPU knowing the end (interrupt); the CPU reading the result is added in `T_soc_e2e_us` |
 | `E_accel_dyn_uJ` | accelerator | dynamic | row `dut` of the Vivado power report with the simulated switching activity (there is no crossbar: the two ports are joined by wires, which have no logic) |
 | `E_efpga_static_uJ` | eFPGA (share s of the chip) | static | `P_fpga_static_W × u_max × T_soc_us`: the leakage of the whole FPGA chip scaled to the share `s = u_max` the design uses (modelling assumption M43, no document) |
 | `E_L2_DRAM_dyn_uJ` | L2 + DRAM of the SoC run | dynamic | energy per access × number of accesses (DRAM model of the CPU simulation); no L2 / DRAM leakage is charged to the SoC |
