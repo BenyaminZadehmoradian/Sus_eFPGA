@@ -11,7 +11,7 @@ in DRAM":
 | `data/single_design_ncf.csv` | design × α | normalised carbon footprint (NCF) of CPU + FPGA against the CPU alone when ONE design is on the FPGA |
 | `../3_fpga/implementation/data/implementation_results.csv` | design | every design that reached the FPGA flow: status of each step, timing, resources of the routed design, power and energy of every part |
 | `data/multi_design_ncf.csv` | set × scenario × α × policy | NCF when SEVERAL benchmarks use the FPGA (all resident and one used at a time, or one loaded at a time), exact search over every design |
-| `multi_workload/` | scenario | three multi-workload scenarios built from scratch on the designs here (all designs resident, one at a time with reprogramming, FPGA used part of the time): formulas with a numeric example under each, an exact search over all 511 benchmark sets (04_full_search.md: all accelerators resident but one used at a time, since only one AXI interface is built, which is shared and counted once; per-benchmark test, one rule for all), figures; in Persian, phone-readable. Built from the current tables |
+| `multi_workload/` | scenario | three multi-workload scenarios built from scratch on the designs here (all designs resident, one at a time with reprogramming, FPGA used part of the time): formulas with a numeric example under each, an exact search over all 511 benchmark sets (04_full_search.md: all accelerators resident but one used at a time, since only one AXI interface is built, which is shared and counted once; per-benchmark test, one rule for all), figures. Built from the current tables |
 | `figures/` | benchmark | `ncf_for_<benchmark>.png`: NCF of every selected design (rules R01–R24 and R25), 6 panels = basis FW (energy) / FT (power) × α 0.2 / 0.5 / 0.8; each bar = embodied part (bottom) + operational part (top); the box under each panel names the lowest-NCF design, how much faster than the CPU it is, and its s max (largest utilization of the routed design and which resource) |
 | `figures/s_max_limit_embodied.png` | benchmark | largest s_max with the embodied part alone: α (A_cpu + s_max · A_die) / A_cpu < 1 ⇔ s_max < (1 − α)/α · A_cpu / A_die, α 0.1–0.9 (black curve, the same for every design); dashed = s_max of each selected design, dot = the largest α at which it stays below the limit |
 
@@ -72,7 +72,7 @@ A_fpga = s · A_die
 `data/multi_design_ncf.csv` uses the same model for a SET of benchmarks that share the FPGA, with only designs that are
 faster than the CPU. Every set of the 9 benchmarks (511 sets) is searched exactly over every design
 (`multi_workload/scripts/make_sets_full.py`). The CPU alone runs the same benchmarks one after another (energy and time
-summed), and the CPU area is counted once. Formulas with a worked example: `multi_workload/` (in Persian).
+summed), and the CPU area is counted once. Formulas with a worked example: `multi_workload/`.
 
 - **co-resident** (`coresident`): all designs are on the FPGA, but only ONE is used at a time, because only one AXI
   interface to the processor is built. The interface (m_axi read + write + AXI-Lite, measured in the routed designs) is

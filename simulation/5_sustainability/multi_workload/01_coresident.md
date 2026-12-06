@@ -1,55 +1,56 @@
-# سناریوی ۱: همه‌ی بنچمارک‌ها روی FPGA، یکی در هر لحظه
+# Scenario 1: all benchmarks on the FPGA, one used at a time
 
-نامِ انگلیسیِ این سناریو: `co-resident`
+Name of this scenario: `co-resident`
 
-> **داده:** جدول‌های همین مخزن (۲۰۲۶-۱۲-۰۵، نام‌گذاریِ کلی): حالتِ حافظه‌ی «ورودی در DRAM، خروجی مستقیم در DRAM» (R-U__W-full-U-dw) و مسیرِ فرمانِ CPU؛
-> زمانِ SoC از اولین فرمانِ CPU تا لحظه‌ای است که CPU پایان را می‌فهمد.
-> دو روشِ دیگرِ شمردنِ انرژی (A و B) در بخشِ ۴ کنارِ هم آمده‌اند.
-> مدلِ مشترک و نمادها در [فایلِ راهنما](README.md) آمده است.
+> **Data:** the tables of this repository (2026-12-05, generic names): memory case "input in DRAM, output written straight
+> to DRAM" (R-U__W-full-U-dw) and the CPU command path;
+> the SoC time runs from the first CPU command to the moment the CPU learns of the end.
+> The two other ways of counting the energy (A and B) are given side by side in section 4.
+> The common model and the symbols are in the [guide file](README.md).
 
-## ۱. ماشین
+## 1. The machine
 
-- همه‌ی شتاب‌دهنده‌ها روی یک FPGA نشسته‌اند (هم‌زمان **پیاده** شده‌اند).
-- هیچ‌وقت چیزی عوض نمی‌شود (بدونِ بازبرنامه‌ریزی).
-- **در هر لحظه فقط یکی کار می‌کند.**
-  دلیل: فقط **یک** اینترفیس به پردازنده ساخته‌ایم:
-  یک m_axi برای خواندن، یک m_axi برای نوشتن و یک AXI-Lite برای فرمان.
-  پس دو شتاب‌دهنده نمی‌توانند با هم داده بخوانند یا بنویسند.
-- این اینترفیس بینِ همه **مشترک** است:
-  منابعش فقط یک بار شمرده می‌شود.
-- از هر بنچمارک یک اجرا، یکی پس از دیگری.
-- یک CPU همان کارها را یکی پس از دیگری انجام می‌دهد
-  (مقایسه‌ی پایه).
+- All accelerators sit on one FPGA (they are **implemented** together).
+- Nothing is ever changed (no reprogramming).
+- **Only one works at a time.**
+  Reason: we built only **one** interface to the processor:
+  one m_axi for reading, one m_axi for writing and one AXI-Lite for commands.
+  So two accelerators cannot read or write data at the same time.
+- This interface is **shared** by all:
+  its resources are counted only once.
+- One run of each benchmark, one after the other.
+- One CPU does the same jobs one after the other
+  (the baseline).
 
-مثالِ زیرِ همه‌ی فرمول‌های این فایل:
-طرحِ **V3809** از aes و طرحِ **V3726** از nw، با **α = 0.2**.
-مثالِ کاملِ بخشِ ۵ هم همین دو طرح و همین α است.
-هر عدد از یک ردیفِ فایلِ `../../3_fpga/implementation/data/implementation_results.csv` می‌آید.
+Example under every formula of this file:
+design **V3809** of aes and design **V3726** of nw, with **α = 0.2**.
+The full example of section 5 uses the same two designs and the same α.
+Every number comes from one row of `../../3_fpga/implementation/data/implementation_results.csv`.
 
-چرا V3809 و نه V3301؟ بهترین طرحِ aes به‌تنهایی V3301 است.
-ولی V3809 هیچ BRAM ندارد و nw بیشترِ BRAM را لازم دارد.
-پس در کنارِ nw، طرحِ V3809 به FPGA کوچک‌تری می‌رسد (بخشِ ۵).
+Why V3809 and not V3301? The best aes design on its own is V3301.
+But V3809 has no BRAM, and nw needs most of the BRAM.
+So next to nw, V3809 leads to a smaller FPGA (section 5).
 
-## ۲. فرمول‌ها
+## 2. Formulas
 
-### اندازه‌ی FPGA
+### Size of the FPGA
 
-این FPGA باید همه را با هم جا بدهد.
-برای هر منبع جداگانه جمع می‌زنیم،
-بعد بدترین منبع اندازه را تعیین می‌کند.
+This FPGA must hold all designs together.
+We add up each resource separately,
+then the worst resource sets the size.
 
-منبع‌ها چهار تا هستند: LUT، FF، BRAM و DSP.
-سهمِ طرحِ b از منبعِ r را `u_b(r)` می‌نامیم
-و سهمِ اینترفیسِ همان طرح را `i_b(r)`.
-اینترفیس فقط یک بار ساخته می‌شود،
-پس از هر طرح اینترفیسش را کم می‌کنیم
-و بزرگ‌ترین اینترفیس را یک بار اضافه می‌کنیم:
+There are four resources: LUT, FF, BRAM and DSP.
+The share of design b in resource r is `u_b(r)`,
+and the share of the interface of the same design is `i_b(r)`.
+The interface is built only once,
+so we subtract its interface from every design
+and add the largest interface once:
 
 <img src="figures/formulas/co_sset.png" width="343" alt="co sset">
 
-**اینترفیس از کجا می‌آید؟**
-از گزارشِ `utilization_hier` که Vivado برای طرحِ routed می‌دهد.
-جمعِ این سه بخش اینترفیس است:
+**Where does the interface come from?**
+From the `utilization_hier` report Vivado gives for the routed design.
+The interface is the sum of these three parts:
 
 ```
 read_port_m_axi_U
@@ -57,10 +58,11 @@ write_port_m_axi_U
 control_s_axi_U
 ```
 
-برای همه‌ی ۲۲۷ طرح اندازه‌گیری شده است (اجراهای sus_gn و gn2 ِ مخزنِ eFPGA-CPU، ۲۰۲۶-۱۲-۰۳، و k107 و k108، ۲۰۲۶-۱۲-۰۵).
-فایلش `data/interface_measured.csv` است.
+It was measured for all 227 designs (runs sus_gn and gn2 of the eFPGA-CPU repository, 2026-12-03, and k107 and k108,
+2026-12-05).
+Its file is `data/interface_measured.csv`.
 
-بازه:
+Range:
 
 ```
 LUT   1372 .. 1565
@@ -69,18 +71,18 @@ BRAM  0
 DSP   0
 ```
 
-اینترفیس در HLS برای همه یکسان است؛
-Vivado در بعضی طرح‌ها بخشی را که هیچ‌وقت عوض نمی‌شود حذف می‌کند
-(مثلاً در aes نیمه‌ی دومِ هر خطِ خروجی همیشه صفر است).
-knn (نسخه‌ی fixed-point) اینترفیسِ کمی بزرگ‌تری دارد (پوینترهای بیشتر).
-اگر اینترفیس قفل شود تا برای همه دقیقاً یکی باشد (مطالعه‌ی k98 ِ eFPGA-CPU، dont_touch)،
-NCF ِ بهترین طرح‌ها فقط ۰ تا ۰.۷۵ درصد بالا می‌رود (aes حدودِ ۳ درصد)
-و بهترین طرحِ هیچ بنچمارکی عوض نمی‌شود.
-پس اینجا اینترفیسِ واقعیِ هر طرح، همان که Vivado ساخته، شمرده می‌شود.
+The interface is the same for all in HLS;
+in some designs Vivado removes a part that never changes
+(e.g. in aes the second half of every output line is always zero).
+knn (fixed-point version) has a slightly larger interface (more pointers).
+If the interface is locked so that it is exactly the same for all (study k98 of eFPGA-CPU, dont_touch),
+the NCF of the best designs rises by only 0 to 0.75 % (aes about 3 %)
+and the best design of no benchmark changes.
+So here the real interface of every design, the one Vivado built, is counted.
 
-مثال. ستون‌ها `LUT_pct` و `FF_pct` و `BRAM_pct` و `DSP_pct` هستند،
-و اینترفیسِ هر طرح از `data/interface_measured.csv`
-(aes V3809: ‏1377 LUT، 2254 FF؛ nw V3726: ‏1437 LUT، 2510 FF):
+Example. The columns are `LUT_pct`, `FF_pct`, `BRAM_pct` and `DSP_pct`,
+and the interface of every design comes from `data/interface_measured.csv`
+(aes V3809: 1377 LUT, 2254 FF; nw V3726: 1437 LUT, 2510 FF):
 
 ```
         aes    nw   ifc_aes  ifc_nw  total
@@ -95,94 +97,94 @@ A_fpga = 0.2074 × 57.983
        = 12.026 mm²
 ```
 
-چرا بدترین منبع؟ FPGA آرایه‌ای یکنواخت است.
-اگر BRAM کم بیاید، کلِ آرایه باید بزرگ شود،
-حتی اگر LUTها خالی بمانند.
+Why the worst resource? An FPGA is a uniform array.
+If BRAM runs short, the whole array must grow,
+even if the LUTs stay empty.
 
-**ساده‌سازیِ مهم:** یک FPGA مشترک هیچ‌وقت
-از جمعِ چند FPGA جدا بزرگ‌تر نیست:
+**An important simplification:** one shared FPGA is never
+larger than the sum of separate FPGAs:
 
 <img src="figures/formulas/co_ineq.png" width="230" alt="co ineq">
 
-مثال برای aes و nw:
+Example for aes and nw:
 
 ```
 separate FPGAs:  9.69 + 20.74 = 30.43 %
 one FPGA:                      20.74 %
 ```
 
-### زمان و انرژی
+### Time and energy
 
-**از کجا شروع می‌کنیم:** هر طرح **تنها** پیاده و شبیه‌سازی شده است.
-عددهای هر طرح در یک ردیفِ فایلِ `../../3_fpga/implementation/data/implementation_results.csv` هستند.
-هیچ شبیه‌سازی‌ای نداریم که دو طرح با هم روی یک FPGA باشند.
-پس زمان و انرژیِ مجموعه را از عددهای تکی می‌سازیم.
-این یک **تخمین** است، نه شبیه‌سازی.
+**Starting point:** every design was implemented and simulated **alone**.
+The numbers of every design are in one row of `../../3_fpga/implementation/data/implementation_results.csv`.
+There is no simulation with two designs together on one FPGA.
+So the time and energy of the set are built from the single numbers.
+This is an **estimate**, not a simulation.
 
-هر اجرا **سر‌به‌سر** شمرده می‌شود (۲۰۲۶-۱۱-۳۰):
-شتاب‌دهنده کار را انجام می‌دهد و بعد CPU نتیجه را یک بار از DRAM می‌خواند.
+Every run is counted **end to end** (2026-11-30):
+the accelerator does the job and then the CPU reads the result once from DRAM.
 
-ستون‌هایی که به کار می‌آیند، برای همین دو طرح:
+The columns used, for these two designs:
 
 ```
-T_soc_us  (زمانِ شتاب‌دهنده با مسیرِ فرمان، µs)
+T_soc_us  (accelerator time with the command path, µs)
   aes 2.383     nw 131.163
-T_soc_e2e_us  (همان + خواندنِ نتیجه توسطِ CPU)
+T_soc_e2e_us  (the same + the CPU reading the result)
   aes 2.528     nw 131.824
 E_accel_dyn_uJ
   aes 0.0375    nw 12.2306
 E_L2_DRAM_dyn_uJ
   aes 0.0123    nw 0.0492
-E_soc_total_uJ  (شتاب‌دهنده، جمع)
+E_soc_total_uJ  (accelerator, total)
   aes 0.0682    nw 14.4723
-E_soc_e2e_total_uJ  (همان + خواندنِ نتیجه)
+E_soc_e2e_total_uJ  (the same + reading the result)
   aes 0.1981    nw 15.2039
 P_fpga_static_W
   aes 0.07961   nw 0.08060
 ```
 
-در نامِ هر ستون آمده که مالِ کدام بخش است،
-و این‌که دینامیک است (`dyn`)، استاتیک یا نشتی است (`static`)،
-یا جمعِ هر دو (`total`).
-فهرستِ کاملِ ستون‌ها در فایلِ `../csv_columns.md` است.
+The name of every column says which part it belongs to,
+and whether it is dynamic (`dyn`), static or leakage (`static`),
+or the sum of both (`total`).
+The full list of columns is in `../csv_columns.md`.
 
-- ستونِ `E_accel_dyn_uJ`:
-  انرژیِ **دینامیکِ** شتاب‌دهنده
-  (crossbar نداریم: دو پورت فقط با سیم به هم وصل‌اند).
-  از گزارشِ Vivado با فعالیتِ شبیه‌سازی می‌آید.
-- ستونِ `E_L2_DRAM_dyn_uJ`:
-  انرژیِ **دینامیکِ** خواندن و نوشتنِ L2 و DRAM در سمتِ پردازنده.
-- ستونِ `P_fpga_static_W`:
-  توانِ **استاتیکِ** (نشتیِ) **کلِ** تراشه‌ی xc7k70t در گزارشِ Vivado.
-  این تراشه یک FPGA ساده است و پردازنده ندارد.
-  نشتی مالِ همه‌ی ترانزیستورهای تراشه است، چه استفاده شوند چه نه.
-- ستونِ `E_efpga_static_uJ`:
-  انرژیِ **استاتیکِ** eFPGA، یعنی فقط سهمِ s از تراشه برای همین طرح.
-  برابر است با توانِ نشتیِ کلِ تراشه ضربِ s ضربِ T.
-- ستونِ `E_soc_total_uJ`:
-  جمعِ انرژیِ شتاب‌دهنده، L2/DRAM و نشتیِ eFPGA (دینامیک و استاتیک).
-- ستونِ `E_soc_e2e_total_uJ`:
-  همان، به‌اضافه‌ی انرژیِ کلِ CPU وقتی نتیجه را از DRAM می‌خواند
-  (`../../4_soc/cpu_reads_result.md`). تفاوتِ این دو ستون، `E_read`، انرژیِ همین خواندن است:
-  aes 0.1299 و nw 0.7316 میکروژول.
+- Column `E_accel_dyn_uJ`:
+  the **dynamic** energy of the accelerator
+  (there is no crossbar: the two ports are only wired together).
+  It comes from the Vivado report with the simulation activity.
+- Column `E_L2_DRAM_dyn_uJ`:
+  the **dynamic** energy of the L2 and DRAM reads and writes on the processor side.
+- Column `P_fpga_static_W`:
+  the **static** (leakage) power of the **whole** xc7k70t chip in the Vivado report.
+  This chip is a plain FPGA and has no processor.
+  The leakage belongs to every transistor of the chip, used or not.
+- Column `E_efpga_static_uJ`:
+  the **static** energy of the eFPGA, i.e. only the share s of the chip for this design.
+  It equals the leakage power of the whole chip × s × T.
+- Column `E_soc_total_uJ`:
+  the sum of the energy of the accelerator, L2/DRAM and the eFPGA leakage (dynamic and static).
+- Column `E_soc_e2e_total_uJ`:
+  the same, plus the energy of the whole CPU while it reads the result from DRAM
+  (`../../4_soc/cpu_reads_result.md`). The difference of these two columns, `E_read`, is the energy of that read:
+  aes 0.1299 and nw 0.7316 µJ.
 
-**قدمِ ۱: زمان.**
-در هر لحظه فقط یکی کار می‌کند، پس زمان‌ها جمع می‌شوند:
+**Step 1: time.**
+Only one works at a time, so the times add up:
 
 <img src="figures/formulas/co_time.png" width="106" alt="T_set">
 
-زمانِ هر طرح سر‌به‌سر است (`T_soc_e2e_us`):
+The time of every design is end to end (`T_soc_e2e_us`):
 
 ```
 T_set = 2.528 + 131.824
       = 134.352 µs
 ```
 
-**قدمِ ۲: انرژیِ کار.**
-کاری که هر شتاب‌دهنده می‌کند در مجموعه عوض نمی‌شود.
-پس انرژیِ دینامیکِ شتاب‌دهنده، انرژیِ L2 و DRAM،
-و انرژیِ خواندنِ نتیجه توسطِ CPU (`E_read`) برای هر طرح
-همان‌طور از جدول برداشته می‌شوند:
+**Step 2: the energy of the work.**
+The work each accelerator does does not change in the set.
+So the dynamic energy of the accelerator, the L2 and DRAM energy,
+and the energy of the CPU reading the result (`E_read`) of every design
+are taken from the table as they are:
 
 <img src="figures/formulas/co_work.png" width="374" alt="E_work">
 
@@ -194,12 +196,12 @@ nw:  12.2306 + 0.0492 + 0.7316
 sum = 13.1911 µJ
 ```
 
-**قدمِ ۳: توانِ نشتیِ دستگاه.**
-نشتی را نمی‌شود از جدول برداشت،
-چون در مجموعه اندازه‌ی FPGA و مدتِ روشن بودن عوض می‌شوند.
-فقط توانِ نشتیِ دستگاه را برمی‌داریم.
-دو گزارشِ Vivado تقریباً همان عدد را می‌دهند (همان تراشه)؛
-بزرگ‌ترشان را می‌گیریم (به ضررِ FPGA؛ مالک ۲۰۲۶-۱۲-۰۱):
+**Step 3: the leakage power of the device.**
+The leakage cannot be taken from the table,
+because in the set the FPGA size and the time it is on both change.
+We take only the leakage power of the device.
+The two Vivado reports give almost the same number (same chip);
+we take the larger one (against the FPGA; owner 2026-12-01):
 
 <img src="figures/formulas/co_pbar.png" width="215" alt="P max">
 
@@ -208,11 +210,11 @@ P_max = max(0.07961, 0.08060)
       = 0.08060 W
 ```
 
-**قدمِ ۴: انرژیِ مجموعه.**
-انرژیِ کارِ همه، به‌اضافه‌ی نشتیِ یک FPGA به اندازه‌ی s_set
-در کلِ مدتِ T_set.
-کلِ FPGA در همه‌ی این مدت روشن است و نشت می‌کند،
-حتی بخش‌هایی که آن لحظه بیکارند:
+**Step 4: the energy of the set.**
+The work energy of all, plus the leakage of one FPGA of size s_set
+during the whole time T_set.
+The whole FPGA is on and leaking during all that time,
+even the parts that are idle at the moment:
 
 <img src="figures/formulas/co_esoc.png" width="274" alt="E_soc">
 
@@ -223,17 +225,17 @@ E_soc = 13.1911 + 2.2458
       = 15.4369 µJ
 ```
 
-(در مدتی که CPU نتیجه را می‌خواند، FPGA روشن است و نشت می‌کند؛ این در `T_set` آمده است.)
+(While the CPU reads the result, the FPGA is on and leaking; this is included in `T_set`.)
 
-عددِ 0.2074 همان s_set از بخشِ قبل است.
+0.2074 is the s_set of the previous section.
 
-**فرضِ اندازه‌گیری‌نشده:** شتاب‌دهنده‌ی بیکار فقط نشت دارد
-و توانِ دینامیک ندارد، چون کلاکش بسته است (clock gating).
-مالتی‌پلکسر و داوری که اینترفیسِ مشترک لازم دارد
-هم در مساحت و انرژی نیامده؛ هیچ‌کدام پیاده نشده‌اند.
+**Unmeasured assumption:** an idle accelerator only leaks
+and has no dynamic power, because its clock is gated (clock gating).
+The multiplexer and arbiter the shared interface needs
+are not in the area or the energy either; neither was implemented.
 
-**مقایسه با دو FPGA جدا:**
-نشتیِ هر کدام `s × P_fpga_static_W × T_soc_e2e_us` ِ خودش است:
+**Compared with two separate FPGAs:**
+the leakage of each is its own `s × P_fpga_static_W × T_soc_e2e_us`:
 
 ```
 0.0969 × 0.07961 × 2.528   = 0.0195
@@ -241,17 +243,17 @@ E_soc = 13.1911 + 2.2458
 sum                        = 2.2231 µJ
 ```
 
-یک FPGA مشترک تقریباً همان‌قدر نشت می‌کند، یعنی 2.2458 میکروژول.
-در اجرای nw، که بیشترِ زمان است، مساحتِ مشترک با مساحتِ nw برابر است.
-فقط در ۲.۵۳ میکروثانیه‌ی aes کلِ FPGA بزرگ‌تر نشت می‌کند.
-ولی مساحت (embodied) خیلی کمتر است: ۲۰.۷۴ درصد به‌جای ۳۰.۴۳ درصد.
+One shared FPGA leaks about the same, 2.2458 µJ.
+During the nw run, which is most of the time, the shared area equals the area of nw.
+Only during the 2.53 µs of aes does the larger whole FPGA leak.
+But the area (embodied) is much smaller: 20.74 % instead of 30.43 %.
 
-### طرفِ CPU
+### The CPU side
 
 <img src="figures/formulas/co_cpu.png" width="283" alt="co cpu">
 
-مثال، از ستون‌های `E_cpu_e2e_total_uJ` و `T_cpu_e2e_us` ِ `../data/single_design_ncf.csv`
-(CPU کرنل را اجرا می‌کند و بعد نتیجه را از کشِ خودش می‌خواند):
+Example, from the columns `E_cpu_e2e_total_uJ` and `T_cpu_e2e_us` of `../data/single_design_ncf.csv`
+(the CPU runs the kernel and then reads the result from its own cache):
 
 ```
 E_cpu = 6.8876 + 261.4130
@@ -260,11 +262,11 @@ T_cpu = 5.150 + 164.217
       = 169.367 µs
 ```
 
-### مقدارِ NCF برای مجموعه
+### NCF of the set
 
 <img src="figures/formulas/co_ncf.png" width="316" alt="co ncf">
 
-مثال:
+Example:
 
 ```
 NCF = 0.2 × (8.5187 + 12.026)
@@ -274,7 +276,7 @@ NCF = 0.2 × (8.5187 + 12.026)
     = 0.5284
 ```
 
-همین عدد در فایلِ `data/sets_full.csv` آمده است:
+The same number is in `data/sets_full.csv`:
 
 ```
 scenario  coresident
@@ -283,13 +285,13 @@ alpha     0.2
 policy    min_ncf
 ```
 
-### سقفِ تعدادِ بنچمارک‌ها
+### Ceiling on the number of benchmarks
 
-با ساده‌سازیِ [فایلِ راهنما](README.md):
+With the simplification of the [guide file](README.md):
 
 <img src="figures/formulas/co_ceiling.png" width="284" alt="co ceiling">
 
-مثال:
+Example:
 
 ```
 op = 15.4369 / 268.3006
@@ -300,17 +302,17 @@ s_set < 0.8 × (1 − 0.0575)
       = 0.5538   (55.4 %)
 ```
 
-مقدارِ s_set این جفت ۲۰.۷۴ درصد است و زیرِ این سقف است،
-پس این جفت در α = 0.2 پایدار است.
-این همان نتیجه‌ی NCF است که از ۱ کمتر شد (0.5284).
-با α = 0.5 سقف ۱۳.۸ درصد می‌شود و همین جفت پایدار نیست (NCF برابرِ 1.2346).
+The s_set of this pair is 20.74 %, below this ceiling,
+so this pair is sustainable at α = 0.2.
+This is the same result as the NCF, which came out below 1 (0.5284).
+At α = 0.5 the ceiling becomes 13.8 % and the same pair is not sustainable (NCF 1.2346).
 
-مقدارِ s_set با هر بنچمارکِ اضافه بزرگ‌تر می‌شود.
-پس یک سقف وجود دارد و α جایش را تعیین می‌کند.
+s_set grows with every added benchmark.
+So there is a ceiling, and α sets where it is.
 
-**فقط جمله‌ی embodied:**
-اگر انرژی را کنار بگذاریم (op = 0)، سقف فقط به α بستگی دارد.
-شکلِ مشابه برای یک طرح در `../figures/s_max_limit_embodied.png` است.
+**The embodied term alone:**
+if we leave the energy out (op = 0), the ceiling depends only on α.
+The same figure for one design is `../figures/s_max_limit_embodied.png`.
 
 ```
 s < (1 − α) / α × A_cpu / A_die
@@ -321,7 +323,7 @@ s < 0.8 / 0.2 / 6.807
   = 0.588   (58.8 %)
 ```
 
-برعکس: بزرگ‌ترین α که یک s هنوز زیرِ این خط است:
+Conversely: the largest α at which a given s is still below this line:
 
 ```
 α = 1 / (1 + 6.807 s)
@@ -333,136 +335,136 @@ s = 11.9 %:
 
 ![embodied limit](figures/coresident/embodied_limit.png)
 
-*شکل ۱: خطِ سیاه سقف است؛ سبز یعنی پایدار و قرمز یعنی ناپایدار (فقط embodied).
-خطِ‌چین کوچک‌ترین s_set بینِ همه‌ی مجموعه‌های k عضوی است
-(ستونِ `s_set` در ردیف‌های `min_fabric` از فایلِ `data/sets_full.csv`).
-نقطه بزرگ‌ترین α ای است که آن مجموعه هنوز زیرِ سقف است.
-همین شکل برای بازبرنامه‌ریزی در [سناریوی ۲](02_reprogram.md)، بخشِ ۲ آمده است.*
+*Figure 1: the black line is the ceiling; green = sustainable, red = not sustainable (embodied only).
+A dashed line is the smallest s_set among all sets of k members
+(column `s_set` in the `min_fabric` rows of `data/sets_full.csv`).
+The dot is the largest α at which that set is still below the ceiling.
+The same figure for reprogramming is in [scenario 2](02_reprogram.md), section 2.*
 
-**k در شکل چیست؟** تعدادِ بنچمارک‌هایی که با هم روی یک FPGA هستند.
-k = 1 یعنی فقط یکی، و k = 9 یعنی هر ۹ تا.
-هر خطِ‌چین بهترین حالتِ ممکن برای آن k است:
-بینِ همه‌ی مجموعه‌های k عضوی، آن که کمترین s را می‌خواهد
-(هر بنچمارک با بهترین ترکیبِ طرح‌هایش).
+**What is k in the figure?** The number of benchmarks together on one FPGA.
+k = 1 means only one, and k = 9 means all 9.
+Every dashed line is the best possible case for that k:
+among all sets of k members, the one that needs the smallest s
+(every benchmark with the best combination of its designs).
 
-مثال برای k = 2: از ۹ بنچمارک ۳۶ جفت می‌شود ساخت.
-کمترین s را جفتِ aes و gemm_blocked دارد، یعنی ۱۱.۹ درصد.
-پس خطِ k = 2 روی ۱۱.۹ درصد است و هر جفتِ دیگری بالاتر است.
+Example for k = 2: 36 pairs can be built from 9 benchmarks.
+The pair aes and gemm_blocked has the smallest s, 11.9 %.
+So the k = 2 line is at 11.9 % and every other pair is above it.
 
-هر چه k بزرگ‌تر، خط بالاتر و نقطه به چپ:
-برای نگه داشتنِ بنچمارک‌های بیشتر روی FPGA، α باید کوچک‌تر باشد.
+The larger k, the higher the line and the further left the dot:
+to keep more benchmarks on the FPGA, α must be smaller.
 
-- با ۲ بنچمارک (aes و gemm_blocked، s برابرِ ۱۱.۹ درصد) تا α = 0.55 پایدار است.
-  با ۴ بنچمارک فقط تا 0.36.
-  ۹ بنچمارک (۱۱۴.۱ درصد) اصلاً جا نمی‌شود.
-- این سقف خوش‌بینانه است، چون جمله‌ی operational هنوز اضافه نشده.
-  در α = 0.2 هر ۳۶ جفت زیرِ این خط‌اند،
-  ولی با NCF کامل ۳۴ جفت پایدار می‌مانند (بخشِ ۴).
-  در α = 0.5 فقط دو جفت زیرِ خط‌اند و با NCF کامل هر دو پایدار می‌مانند، هر دو با aes.
+- With 2 benchmarks (aes and gemm_blocked, s 11.9 %) it is sustainable up to α = 0.55.
+  With 4 benchmarks only up to 0.36.
+  9 benchmarks (114.1 %) do not fit at all.
+- This ceiling is optimistic, because the operational term is not added yet.
+  At α = 0.2 all 36 pairs are below this line,
+  but with the full NCF 34 pairs stay sustainable (section 4).
+  At α = 0.5 only two pairs are below the line, and with the full NCF both stay sustainable, both with aes.
 
-## ۳. مشاهده‌ها
+## 3. Observations
 
-**بهترینِ هر بنچمارک به‌تنهایی، بهترینِ مجموعه نیست.**
+**The best design of each benchmark on its own is not the best for the set.**
 
-اگر برای هر بنچمارک طرحی را برداریم که **به‌تنهایی** کمترین NCF را دارد
-و این‌ها را کنارِ هم بگذاریم، یک s برای مجموعه به دست می‌آید.
-ولی ترکیبی که کمترین NCF را برای **مجموعه** می‌دهد،
-لزوماً از همان طرح‌ها ساخته نشده.
+If for every benchmark we take the design that **on its own** has the lowest NCF
+and put them together, we get one s for the set.
+But the combination that gives the lowest NCF for the **set**
+is not necessarily made of those designs.
 
-مثال: aes و nw با α = 0.2.
-طرحِ nw در هر دو حالت V3726 است.
-گلوگاه در هر دو حالت BRAM است.
+Example: aes and nw with α = 0.2.
+The nw design is V3726 in both cases.
+The bottleneck in both cases is BRAM.
 
-| انتخاب | طرحِ aes | s مجموعه | NCF مجموعه |
+| Choice | aes design | s of the set | NCF of the set |
 |---|---|---|---|
-| بهترینِ هر کدام به‌تنهایی | V3301 | ۲۸.۱۵ ٪ | 0.6316 |
-| بهترینِ مجموعه | **V3809** | ۲۰.۷۴ ٪ | **0.5284** |
+| best of each on its own | V3301 | 28.15 % | 0.6316 |
+| best for the set | **V3809** | 20.74 % | **0.5284** |
 
-داده: فایلِ `data/coresident_k1to3_all_designs.csv`، ردیف‌های این دو:
+Data: `data/coresident_k1to3_all_designs.csv`, the rows of these two:
 
 ```
 naive (own NCF)
 optimum (min_ncf)
 ```
 
-- طرحِ V3301 به‌تنهایی بهتر است (NCF آن تنها 0.327 و s آن ۷.۶۷ درصد).
-  ولی ۷.۴۱ درصد BRAM دارد و nw از قبل BRAM را گلوگاه کرده است:
-  جمعِ BRAM می‌شود ۲۰.۷۴ + ۷.۴۱ = ۲۸.۱۵ درصد.
-- طرحِ V3809 به‌تنهایی بدتر است (s آن ۹.۶۹ درصد، گلوگاه LUT).
-  ولی BRAM ندارد، پس گلوگاهِ مجموعه بزرگ‌تر نمی‌شود.
-- پس ترکیبِ «بهترین‌های تکی» **۱۹.۵ درصد بدتر** از بهترینِ مجموعه است.
-  با α = 0.5 همین ترکیب‌ها ۲۰.۵ درصد فاصله دارند
-  (بخشِ ۵ هر دو را حساب می‌کند).
+- V3301 is better on its own (its NCF alone is 0.327 and its s 7.67 %).
+  But it has 7.41 % BRAM, and nw has already made BRAM the bottleneck:
+  the BRAM sum becomes 20.74 + 7.41 = 28.15 %.
+- V3809 is worse on its own (its s is 9.69 %, bottleneck LUT).
+  But it has no BRAM, so the bottleneck of the set does not grow.
+- So the combination of the "single bests" is **19.5 % worse** than the best for the set.
+  At α = 0.5 the same combinations are 20.5 % apart
+  (section 5 computes both).
 
-روی همه‌ی طرح‌های سریع‌تر از CPU و همه‌ی مجموعه‌های ۲ و ۳ عضوی (۱۲۰ مجموعه)،
-بهینه با شمردنِ همه‌ی ترکیب‌ها پیدا شد.
-دو روشِ «تک‌تک» را آزمودیم: کمترین NCF برای هر بنچمارک به‌تنهایی،
-و کمترین مساحت برای هر بنچمارک به‌تنهایی.
+Over all designs faster than the CPU and all sets of 2 and 3 members (120 sets),
+the optimum was found by counting all combinations.
+We tested two "one by one" methods: the lowest NCF for each benchmark on its own,
+and the smallest area for each benchmark on its own.
 
-| انتخاب، α = 0.2 | کمتر از ۱ ٪ از بهینه | بیشترین فاصله |
+| Choice, α = 0.2 | within 1 % of the optimum | largest gap |
 |---|---|---|
-| کمترین NCF به‌تنهایی | ۱۳ از ۱۲۰ | ۲۵.۷ ٪ |
-| کمترین مساحت به‌تنهایی | ۱۰ از ۱۲۰ | ۲۵.۷ ٪ |
+| lowest NCF on its own | 13 of 120 | 25.7 % |
+| smallest area on its own | 10 of 120 | 25.7 % |
 
-با α = 0.5 این دو عدد هر دو ۱۱ از ۱۲۰ است.
-داده: فایلِ `data/coresident_policy_summary.csv`
+At α = 0.5 both numbers are 11 of 120.
+Data: `data/coresident_policy_summary.csv`
 
-با [جست‌وجوی کامل](04_full_search.md) (همه‌ی ۵۱۱ مجموعه، ۱ تا ۹ بنچمارک)،
-انتخابِ تک‌تک با α = 0.2 فقط در ۴.۳ درصدِ حالت‌ها کمتر از ۱ درصد با بهینه فاصله دارد،
-یعنی ۲۲ از ۵۱۱ (۹ تا از آن‌ها مجموعه‌های تک‌عضوی‌اند).
-در مجموعه‌های ۲ عضوی ۲۸ درصد، در ۳ عضوی ۴ درصد، و از ۴ عضو به بالا هیچ.
-هر چه مجموعه بزرگ‌تر، بدتر.
+With the [full search](04_full_search.md) (all 511 sets, 1 to 9 benchmarks),
+the one-by-one choice at α = 0.2 is within 1 % of the optimum in only 4.3 % of the cases,
+i.e. 22 of 511 (9 of them are one-member sets).
+In 2-member sets 28 %, in 3-member sets 4 %, and from 4 members up none.
+The larger the set, the worse.
 
-## ۴. نتیجه‌ها
+## 4. Results
 
-جست‌وجوی کامل، همه‌ی ۵۱۱ مجموعه:
+Full search, all 511 sets:
 
-| α | پایدار، بهینه | پایدار، تک‌تک | بزرگ‌ترین |
+| α | sustainable, optimum | sustainable, one by one | largest |
 |---|---|---|---|
-| 0.2 | ۱۶۸ | ۹۸ | ۵ بنچمارک |
-| 0.5 | ۵ | ۳ | ۲ بنچمارک |
-| 0.8 | ۰ | ۰ | — |
+| 0.2 | 168 | 98 | 5 benchmarks |
+| 0.5 | 5 | 3 | 2 benchmarks |
+| 0.8 | 0 | 0 | — |
 
-- در α = 0.5 دو جفت پایدارند و هر دو aes دارند:
-  جفتِ aes و gemm (V1215 و V3001) با NCF برابرِ 0.974،
-  و جفتِ aes و gemm_blocked (V3809 و V2002) با NCF برابرِ 0.935.
-- در α = 0.2 تعدادِ مجموعه‌های پایدار برحسبِ اندازه،
-  برای ۱ تا ۵ بنچمارک: ۹، ۳۴، ۶۵، ۴۸، ۱۲.
+- At α = 0.5 two pairs are sustainable, and both have aes:
+  the pair aes and gemm (V1215 and V3001) with NCF 0.974,
+  and the pair aes and gemm_blocked (V3809 and V2002) with NCF 0.935.
+- At α = 0.2 the number of sustainable sets by size,
+  for 1 to 5 benchmarks: 9, 34, 65, 48, 12.
 
-### دو روشِ دیگرِ شمردنِ انرژی: A و B
+### The two other ways of counting the energy: A and B
 
-عددهای بالا انرژیِ SoC را مثلِ جدولِ `../data/single_design_ncf.csv` (ستونِ `NCF_fw`) می‌شمارند.
-در دو روشِ دیگر توانِ ایستای DRAM (۰.۵ وات) در کلِ مدتی که FPGA کار می‌کند هم شمرده می‌شود.
-روشِ A توانِ ایستای CPU (بدونِ DRAM) را هم در همان مدت می‌شمارد، چون CPU روشن و بیکار می‌ماند.
-روشِ B آن را نمی‌شمارد، یعنی فرض می‌کند CPU در این مدت خاموش است.
-توضیح و عددهای تک‌طرحی: [`../accounting_modes.md`](../accounting_modes.md).
-این انرژیِ اضافه به اندازه‌ی FPGA بستگی ندارد، پس به انرژیِ کارِ هر طرح اضافه می‌شود
-و جست‌وجوی کامل دوباره انجام شد (`data/sets_full_A.csv`، `data/sets_full_B.csv`،
-و `../data/multi_design_ncf_A.csv`، `../data/multi_design_ncf_B.csv`).
+The numbers above count the SoC energy like the table `../data/single_design_ncf.csv` (column `NCF_fw`).
+The two other methods also count the static power of the DRAM (0.5 W) during the whole time the FPGA works.
+Method A also counts the static power of the CPU (without DRAM) during the same time, because the CPU stays on and idle.
+Method B does not count it, i.e. it assumes the CPU is off during that time.
+Explanation and single-design numbers: [`../accounting_modes.md`](../accounting_modes.md).
+This extra energy does not depend on the FPGA size, so it is added to the work energy of every design,
+and the full search was done again (`data/sets_full_A.csv`, `data/sets_full_B.csv`,
+and `../data/multi_design_ncf_A.csv`, `../data/multi_design_ncf_B.csv`).
 
-| α | پایدار، بهینه: قبلی / A / B | بزرگ‌ترین مجموعه: قبلی / A / B |
+| α | sustainable, optimum: earlier / A / B | largest set: earlier / A / B |
 |---|---|---|
-| 0.2 | ۱۶۸ / ۳۹ / ۷۴ | ۵ / ۴ / ۴ |
-| 0.5 | ۵ / ۱ / ۲ | ۲ / ۱ / ۱ |
-| 0.8 | ۰ / ۰ / ۰ | — |
+| 0.2 | 168 / 39 / 74 | 5 / 4 / 4 |
+| 0.5 | 5 / 1 / 2 | 2 / 1 / 1 |
+| 0.8 | 0 / 0 / 0 | — |
 
-- در α = 0.5 روشِ A فقط aes را پایدار نگه می‌دارد (V3301، NCF برابرِ 0.924)
-  و روشِ B ‏aes ‏(0.862) و gemm_blocked ‏(0.970) را، هر کدام تنها؛ هیچ جفتی پایدار نیست.
-- جفتِ aes و nw ِ مثالِ بالا (V3809 و V3726) در α = 0.2:
-  قبلی 0.528، روشِ A برابرِ 0.871، روشِ B برابرِ 0.727.
+- At α = 0.5 method A keeps only aes sustainable (V3301, NCF 0.924),
+  and method B aes (0.862) and gemm_blocked (0.970), each alone; no pair is sustainable.
+- The aes and nw pair of the example above (V3809 and V3726) at α = 0.2:
+  earlier 0.528, method A 0.871, method B 0.727.
 
 ![ncf vs k](figures/coresident/ncf_vs_k.png)
 
-*شکل ۲: بهترین مجموعه‌ی هر اندازه، برای سه مقدارِ α.
-آبی ترکیبی است که کوچک‌ترین FPGA را می‌خواهد.
-NCF آبی در هر سه α و در هر k دقیقاً برابرِ بهینه است.
-نارنجی بهترینِ هر بنچمارک به‌تنهایی است.
-خطِ قرمز جایی است که NCF برابرِ ۱ می‌شود.*
+*Figure 2: the best set of every size, for three values of α.
+Blue is the combination that needs the smallest FPGA.
+The blue NCF equals the optimum exactly for all three α and every k.
+Orange is the best of each benchmark on its own.
+The red line is where NCF equals 1.*
 
-## ۵. مثالِ کامل: جفتِ aes و nw
+## 5. Full example: the pair aes and nw
 
-در این بخش α = 0.2 است.
-داده‌ی سه طرح، درصدِ هر منبع از تراشه‌ی xc7k70t:
+In this section α = 0.2.
+Data of the three designs, share of each resource of the xc7k70t chip:
 
 ```
 nw  V3726  LUT 8.87  FF 6.79
@@ -479,15 +481,15 @@ aes V3809  LUT 9.69  FF 4.77
            E_work 0.1797 µJ
 ```
 
-بنچمارکِ aes به‌تنهایی V3301 را برمی‌گزیند
-(NCF آن 0.327 و s آن ۷.۶۷ درصد است).
-طرحِ V3809 به‌تنهایی بدتر است (s آن ۹.۶۹ درصد است).
+The aes benchmark on its own picks V3301
+(its NCF is 0.327 and its s 7.67 %).
+V3809 on its own is worse (its s is 9.69 %).
 
-اینترفیس‌ها (`data/interface_measured.csv`):
-nw ‏۳.۵۰، aes V3301 و V3809 هر دو ۳.۳۶ درصد LUT.
-با دو طرح، اینترفیسِ مشترک = بزرگ‌تری؛ پس از جمع فقط کوچک‌تری کم می‌شود.
+Interfaces (`data/interface_measured.csv`):
+nw 3.50, aes V3301 and V3809 both 3.36 % LUT.
+With two designs the shared interface = the larger one; so only the smaller one is subtracted from the sum.
 
-**با V3301:**
+**With V3301:**
 
 ```
 BRAM = 20.74 + 7.41        = 28.15 %
@@ -495,9 +497,9 @@ LUT  =  8.87 + 7.67 − 3.36 = 13.18 %
 s_set = 28.15 %
 ```
 
-گلوگاه: BRAM.
+Bottleneck: BRAM.
 
-**با V3809:**
+**With V3809:**
 
 ```
 BRAM = 20.74 + 0           = 20.74 %
@@ -505,14 +507,14 @@ LUT  =  8.87 + 9.69 − 3.36 = 15.20 %
 s_set = 20.74 %
 ```
 
-گلوگاه باز هم BRAM است، ولی کوچک‌تر.
+The bottleneck is still BRAM, but smaller.
 
 ![aes + nw](figures/coresident/example_aes_nw.png)
 
-*شکل ۳: جمعِ منابع. هاشور اینترفیسِ مشترک است (یک بار شمرده می‌شود).
-خطِ قرمز مقدارِ s_set است.*
+*Figure 3: sum of the resources. The hatching is the shared interface (counted once).
+The red line is s_set.*
 
-حسابِ NCF با V3809، گام‌به‌گام:
+The NCF with V3809, step by step:
 
 ```
 A_cpu  = 8.5187 mm²
@@ -539,7 +541,7 @@ operational
 NCF = 0.4823 + 0.0460 = 0.5284
 ```
 
-با V3301 همین حساب این عددها را می‌دهد:
+With V3301 the same calculation gives:
 
 ```
 embodied     0.5832
@@ -547,48 +549,48 @@ operational  0.0484
 NCF          0.6316
 ```
 
-یعنی V3301 در این مجموعه **۱۹.۵ درصد بدتر** است.
-اگر α برابرِ 0.5 باشد، فاصله ۲۰.۵ درصد است:
-1.4883 در برابرِ 1.2346.
-طرحی که به‌تنهایی بدتر بود، در کنارِ nw بهتر است.
-دلیلش این است که گلوگاهش با گلوگاهِ nw فرق دارد.
+So in this set V3301 is **19.5 % worse**.
+At α = 0.5 the gap is 20.5 %:
+1.4883 against 1.2346.
+The design that was worse on its own is better next to nw.
+The reason is that its bottleneck differs from the bottleneck of nw.
 
-## ۶. فایل‌ها
+## 6. Files
 
-هر مجموعه‌ی ۱ تا ۳ عضوی، برای هر α و هر روشِ انتخاب:
+Every set of 1 to 3 members, for every α and every choice method:
 
 ```
 data/
   coresident_k1to3_all_designs.csv
 ```
 
-خلاصه‌ی جدولِ بخشِ ۳:
+Summary of the table of section 3:
 
 ```
 data/
   coresident_policy_summary.csv
 ```
 
-همه‌ی ۵۱۱ مجموعه؛ ردیف‌های این سناریو در ستونِ `scenario` مقدارِ `coresident` دارند:
+All 511 sets; the rows of this scenario have `coresident` in column `scenario`:
 
 ```
 data/sets_full.csv
 ```
 
-اینترفیسِ اندازه‌گیری‌شده‌ی ۲۲۷ طرح:
+The measured interface of the 227 designs:
 
 ```
 data/interface_measured.csv
 ```
 
-ستون‌های مهم:
+Important columns:
 
-- اندازه‌ی FPGA مجموعه: `s_set`
-- زمانِ مجموعه: `T_set_us`
-- انرژیِ مجموعه، سر‌به‌سر: `E_soc_e2e_total_uJ` (طرفِ CPU: `E_cpu_e2e_total_uJ`)
-- سهمِ نشتی از انرژی: `static_share_of_E_soc`
-- جمله‌ی مساحت: `embodied`
-- جمله‌ی انرژی: `operational`
-- مقدارِ نهایی: `NCF`
-- چند درصد بالاتر از بهینه: `gap_pct`
-- آیا طرح‌ها همان بهینه‌اند: `same_as_optimum`
+- FPGA size of the set: `s_set`
+- time of the set: `T_set_us`
+- energy of the set, end to end: `E_soc_e2e_total_uJ` (CPU side: `E_cpu_e2e_total_uJ`)
+- share of the leakage in the energy: `static_share_of_E_soc`
+- area term: `embodied`
+- energy term: `operational`
+- final value: `NCF`
+- how many % above the optimum: `gap_pct`
+- whether the designs are the optimum ones: `same_as_optimum`

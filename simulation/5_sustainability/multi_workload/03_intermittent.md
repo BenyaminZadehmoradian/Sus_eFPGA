@@ -1,34 +1,35 @@
-# سناریوی ۳: FPGA فقط بخشی از وقت کار می‌کند (intermittent)
+# Scenario 3: the FPGA works only part of the time (intermittent)
 
-> **داده:** جدول‌های همین مخزن (۲۰۲۶-۱۲-۰۵، نام‌گذاریِ کلی): حالتِ حافظه‌ی «ورودی در DRAM، خروجی مستقیم در DRAM» (R-U__W-full-U-dw) و مسیرِ فرمانِ CPU.
-> فقط طرح‌های سریع‌تر از CPU (۱۹۱ از ۲۲۷) در این سناریو آمده‌اند.
-> این سناریو فقط با شمردنِ قبلیِ انرژی ساخته شده است (نه A و B؛ `../accounting_modes.md`).
-> مدل مشترک و نمادها: [README.md](README.md).
+> **Data:** the tables of this repository (2026-12-05, generic names): memory case "input in DRAM, output written
+> straight to DRAM" (R-U__W-full-U-dw) and the CPU command path.
+> Only the designs faster than the CPU (191 of 227) are in this scenario.
+> This scenario is built only with the earlier way of counting the energy (not A and B; `../accounting_modes.md`).
+> Common model and symbols: [README.md](README.md).
 
-## ۱. ماشین
+## 1. The machine
 
-- یک طرح روی FPGA است.
-- در طولِ عمرِ سیستم، این کار فقط بخشی از دفعات
-  روی FPGA اجرا می‌شود. بقیه‌ی دفعات CPU انجامش می‌دهد.
-- ردپای ساختِ FPGA (embodied) یک بار پرداخت می‌شود،
-  چه کار کند چه نکند.
-- صرفه‌جوییِ انرژی فقط وقتی به دست می‌آید که کار کند.
+- One design is on the FPGA.
+- Over the lifetime of the system, only part of the runs of this job
+  are done on the FPGA. The CPU does the other runs.
+- The manufacturing footprint of the FPGA (embodied) is paid once,
+  whether it works or not.
+- The energy saving comes only when it works.
 
-سؤال: **دست‌کم چه سهمی از اجراها باید روی FPGA باشد
-تا CPU + FPGA از CPU تنها پایدارتر شود؟**
-این سهم را `f_c` می‌نامیم.
+Question: **what share of the runs must at least be on the FPGA
+for CPU + FPGA to be more sustainable than the CPU alone?**
+This share is called `f_c`.
 
-## ۲. فرمول‌ها
+## 2. Formulas
 
-### مدلِ ایده‌آل (FPGA ِ بیکار هزینه‌ای ندارد)
+### The ideal model (an idle FPGA costs nothing)
 
-از N اجرا، n تا روی FPGA است و `f = n / N`:
+Of N runs, n are on the FPGA and `f = n / N`:
 
 <img src="figures/formulas/in_ncf.png" width="350" alt="in ncf">
 
-مثال (aes V3301؛ ستونِ `u_max_pct` در `../../3_fpga/implementation/data/implementation_results.csv`،
-ستون‌های `E_soc_e2e_total_uJ` و `E_cpu_e2e_total_uJ` در `../data/single_design_ncf.csv`؛
-هر اجرا سر‌به‌سر است، یعنی با خواندنِ نتیجه توسطِ CPU):
+Example (aes V3301; column `u_max_pct` in `../../3_fpga/implementation/data/implementation_results.csv`,
+columns `E_soc_e2e_total_uJ` and `E_cpu_e2e_total_uJ` in `../data/single_design_ncf.csv`;
+every run is end to end, i.e. with the CPU reading the result):
 
 ```
 A_n = 0.0767 × 57.983 / 8.5187
@@ -37,7 +38,7 @@ E_n = 0.1929 / 6.8876
     = 0.02801
 ```
 
-اگر نصفِ اجراها روی FPGA باشد (f = 0.5، α = 0.2):
+If half of the runs are on the FPGA (f = 0.5, α = 0.2):
 
 ```
 NCF = 0.2 × 1.5221
@@ -46,11 +47,11 @@ NCF = 0.2 × 1.5221
     = 0.7156
 ```
 
-نامساویِ NCF < 1 را برای f حل می‌کنیم:
+Solving NCF < 1 for f:
 
 <img src="figures/formulas/in_fc.png" width="292" alt="in fc">
 
-مثال (aes V3301، α = 0.2):
+Example (aes V3301, α = 0.2):
 
 ```
 f_c = 0.2 × 0.5221
@@ -58,19 +59,19 @@ f_c = 0.2 × 0.5221
     = 0.1343   (13.4 %)
 ```
 
-همین عدد در ستونِ `fc_energy_ideal` ِ `data/intermittent_fc.csv` است.
+The same number is in column `fc_energy_ideal` of `data/intermittent_fc.csv`.
 
-- اگر `E_n ≥ 1`: FPGA ارزان‌تر کار نمی‌کند؛ هرگز.
-- اگر `f_c > 1`: باید بیشتر از همه‌ی وقت کار کند؛ هرگز.
+- If `E_n ≥ 1`: the FPGA does not work more cheaply; never.
+- If `f_c > 1`: it would have to work more than all the time; never.
 
-### مدلِ نشتی‌دار (FPGA ِ بیکار هم نشت دارد)
+### The leaky model (an idle FPGA leaks too)
 
-وقتی CPU کار را انجام می‌دهد، FPGA روشن است و نشت دارد:
+While the CPU does the job, the FPGA is on and leaks:
 
 <img src="figures/formulas/in_leaky.png" width="217" alt="in leaky">
 
-مثال (aes V3301، α = 0.2؛ `P_st` = 0.0806 W
-از ستونِ `P_fpga_static_W`):
+Example (aes V3301, α = 0.2; `P_st` = 0.0806 W
+from column `P_fpga_static_W`):
 
 ```
 L_n = 0.0767 × 0.0806
@@ -83,21 +84,21 @@ f_c = (0.10441 + 0.8 × 0.00462)
     = 0.1384   (13.8 %)
 ```
 
-(ستونِ `fc_energy_leaky`)
+(column `fc_energy_leaky`)
 
-با `L_n = 0` همان مدلِ ایده‌آل می‌شود.
+With `L_n = 0` it is the ideal model.
 
-### دو پایه: سهمِ اجراها یا سهمِ زمان
+### Two bases: share of the runs or share of the time
 
-بالا با **انرژیِ هر اجرا** (`E_n`) نوشته شد.
-این یعنی f = سهمِ **دفعاتِ اجرا**.
+The formulas above use the **energy of one run** (`E_n`).
+This means f = the share of the **number of runs**.
 
-اگر f را سهمِ **زمان** بگیریم، به‌جای E_n
-نسبتِ توان می‌آید:
+If f is taken as the share of the **time**, the power ratio
+replaces E_n:
 
 <img src="figures/formulas/in_power.png" width="212" alt="in power">
 
-مثال (aes V3301، `T_soc_e2e_us` = 2.538، `T_cpu_e2e_us` = 5.15):
+Example (aes V3301, `T_soc_e2e_us` = 2.538, `T_cpu_e2e_us` = 5.15):
 
 ```
 P_n = 0.02801 × 5.15 / 2.538
@@ -107,45 +108,45 @@ f_c = 0.10441
     = 0.1384   (13.8 %)
 ```
 
-در طرح‌های ما FPGA از CPU سریع‌تر است (T_soc < T_cpu)،
-پس `P_n > E_n` و این دو پایه یکی نیستند.
+In our designs the FPGA is faster than the CPU (T_soc < T_cpu),
+so `P_n > E_n` and the two bases differ.
 
-## ۳. مشاهده‌ها
+## 3. Observations
 
-### ۳.۱ سهمِ اجراها یا سهمِ زمان؟
+### 3.1 Share of the runs or share of the time?
 
-f را می‌شود دو جور تعریف کرد، و در طرح‌های ما این دو یکی نیستند،
-چون یک اجرا روی FPGA کوتاه‌تر از CPU است (T_soc < T_cpu):
+f can be defined in two ways, and in our designs the two differ,
+because one run on the FPGA is shorter than on the CPU (T_soc < T_cpu):
 
-- «سهمِ اجراها» ← پایه‌ی انرژی (`fc_ideal`، `fc_leaky` در جدول)
-- «سهمِ زمان» ← پایه‌ی توان (`fc_ideal_ft`)
+- "share of the runs" → energy basis (`fc_ideal`, `fc_leaky` in the table)
+- "share of the time" → power basis (`fc_ideal_ft`)
 
 ![two bases](figures/intermittent/energy_vs_power_basis.png)
 
-*شکل ۶: f_c ِ هر طرح با دو پایه (α = 0.2). خط‌چین = برابر.*
+*Figure 6: the f_c of every design with the two bases (α = 0.2). Dashed = equal.*
 
 ![fc models](figures/intermittent/fc_models.png)
 
-*شکل ۶ب: کمترین f_c ِ هر بنچمارک با سه روشِ شمردن (α = 0.2).
-فرق‌ها کوچک‌اند؛ بیشترین فرق stencil3d است (71.4 % در برابرِ 76.7 %).*
+*Figure 6b: the lowest f_c of every benchmark with three ways of counting (α = 0.2).
+The differences are small; the largest is stencil3d (71.4 % against 76.7 %).*
 
-برای f_c های کوچک دو پایه تقریباً یکی‌اند.
-برای f_c های بزرگ، پایه‌ی توان بیشتر «هرگز» می‌گوید:
-در α = 0.2، ۴۲ طرح در برابرِ ۳۷ طرح (از ۱۹۱).
+For small f_c the two bases are almost the same.
+For large f_c the power basis says "never" more often:
+at α = 0.2, 42 designs against 37 (of 191).
 
-### ۳.۲ مساحت تصمیم می‌گیرد، نه توان
+### 3.2 Area decides, not power
 
-در طرح‌های ما E_n بین 0.028 و 0.51 است، پس:
+In our designs E_n is between 0.028 and 0.51, so:
 
 <img src="figures/formulas/in_approx.png" width="211" alt="in approx">
 
-یعنی f_c تقریباً متناسب با A_n است، یعنی با s.
+i.e. f_c is almost proportional to A_n, i.e. to s.
 
-### ۳.۳ انتخابِ pragma f_c را چند برابر جابه‌جا می‌کند
+### 3.3 The choice of pragmas moves f_c several times
 
-در α = 0.2، بینِ کمترین و بیشترین f_c ِ هر بنچمارک:
+At α = 0.2, between the lowest and the highest f_c of every benchmark:
 
-| بنچمارک | کمترین | بیشترین |
+| Benchmark | lowest | highest |
 |---|---|---|
 | aes | 13.4 % | 27.3 % |
 | gemm | 17.5 % | 78.4 % |
@@ -157,59 +158,59 @@ f را می‌شود دو جور تعریف کرد، و در طرح‌های م�
 | stencil3d | 71.4 % | 76.1 % |
 | viterbi | 53.9 % | 77.9 % |
 
-بیشترین نسبت: gemm 4.5 برابر، gemm_blocked 4.2 برابر.
+Largest ratio: gemm 4.5 times, gemm_blocked 4.2 times.
 
-f_c ِ طرحی که هر قانونِ R1..R25 برمی‌گزیند:
+The f_c of the design each rule R1..R25 picks:
 
 ![fc by rule](figures/intermittent/fc_by_rule.png)
 
-*شکل ۷ب: f_c برای طرحِ هر قانون. هاشورِ قرمز = هیچ سهمی کافی نیست.
-viterbi در هیچ قانونی طرح ندارد؛ α = 0.8 برای همه «هرگز» است.*
+*Figure 7b: f_c for the design of every rule. Red hatching = no share is enough.
+viterbi has no design in any rule; α = 0.8 is "never" for all.*
 
-- قانونِ R25 (کمترین s بینِ طرح‌های سریع‌تر از CPU)
-  در α = 0.2 در ۷ بنچمارک از ۸ کمترین f_c ِ قانون‌ها را می‌دهد
-  (در knn و nw قانون‌های دیگری هم به همان طرح می‌رسند)؛
-  در aes طرحِ R25 (V156) با مسیرِ فرمان دیگر از CPU سریع‌تر نیست.
-- قانون‌هایی که سرعت را اول می‌گذارند (R1..R6) در gemm، gemm_blocked،
-  stencil2d و stencil3d طرح‌های بزرگی می‌دهند که هرگز جبران نمی‌کنند.
+- Rule R25 (smallest s among the designs faster than the CPU)
+  gives the lowest f_c of the rules at α = 0.2 in 7 of 8 benchmarks
+  (in knn and nw other rules reach the same design too);
+  in aes the R25 design (V156) is no longer faster than the CPU with the command path.
+- The rules that put speed first (R1..R6) give large designs in gemm, gemm_blocked,
+  stencil2d and stencil3d that never pay off.
 
 ![fc range](figures/intermittent/fc_range.png)
 
-*شکل ۷: بازه‌ی f_c ِ همه‌ی طرح‌های هر بنچمارک
-(α = 0.2، پایه‌ی انرژی، مدلِ ایده‌آل). نقطه = بهترین طرح.*
+*Figure 7: the range of f_c of all designs of every benchmark
+(α = 0.2, energy basis, ideal model). Dot = the best design.*
 
-### ۳.۴ نشتیِ FPGA ِ بیکار
+### 3.4 Leakage of an idle FPGA
 
-اگر FPGA ِ بیکار نشتیِ پایه داشته باشد (مدلِ نشتی‌دار، بخشِ ۲)، f_c
-حداکثر 3.1 % بیشتر می‌شود و هیچ نتیجه‌ای عوض نمی‌شود.
+If an idle FPGA has a base leakage (the leaky model, section 2), f_c
+grows by at most 3.1 % and no result changes.
 
-### ۳.۵ در α = 0.8 هرگز
+### 3.5 Never at α = 0.8
 
-s باید زیرِ 3.7 % باشد (README) و کوچک‌ترین s ِ ما 7.67 % است.
+s would have to be below 3.7 % (README), and our smallest s is 7.67 %.
 
-## ۴. نتیجه‌ها
+## 4. Results
 
-| α | طرح‌های ممکن (از ۱۹۱) | کمترین f_c |
+| α | possible designs (of 191) | lowest f_c |
 |---|---|---|
 | 0.2 | 154 | 13.4 % (aes) |
 | 0.5 | 34 | 53.7 % (aes) |
 | 0.8 | 0 | — |
 
-- در α = 0.5، شش بنچمارک (knn، nw، spmv_ellpack، stencil2d، stencil3d، viterbi)
-  با هیچ طرحی ممکن نیستند.
-- در α = 0.2 همه‌ی بنچمارک‌ها دست‌کم یک طرحِ ممکن دارند.
+- At α = 0.5 six benchmarks (knn, nw, spmv_ellpack, stencil2d, stencil3d, viterbi)
+  are not possible with any design.
+- At α = 0.2 every benchmark has at least one possible design.
 
-### بهترین طرح عوض نمی‌شود
+### The best design does not change
 
-در داده‌ی ما، بهترین طرحِ هر بنچمارک در این سناریو همان بهترین طرح در NCF ِ تک‌طرحی است
-(α = 0.2 و 0.5)، جز یک تقریباً-تساوی: knn در α = 0.2
-(کمترین f_c با V231، 44.70 % در برابرِ V0 44.74 %؛
-کمترین NCF با V0، 0.6065 در برابرِ V231 0.6069).
-f_c و NCF هر دو تقریباً فقط به s بسته‌اند.
-پس این سناریو انتخابِ طرح را عوض نمی‌کند.
-فقط می‌گوید آن طرح چقدر باید استفاده شود.
+In our data the best design of every benchmark in this scenario is the best design of the single-design NCF
+(α = 0.2 and 0.5), except one near-tie: knn at α = 0.2
+(lowest f_c with V231, 44.70 % against V0 44.74 %;
+lowest NCF with V0, 0.6065 against V231 0.6069).
+f_c and NCF both depend almost only on s.
+So this scenario does not change the choice of design.
+It only says how much that design must be used.
 
-## ۵. مثال کامل: aes V3301
+## 5. Full example: aes V3301
 
 ```
 s     = 7.67 %
@@ -217,13 +218,13 @@ A_fpga = 0.0767 × 57.983
        = 4.4473 mm²
 A_n   = 4.4473 / 8.5187
        = 0.5221
-E_soc = 0.1929 µJ   T_soc 2.538 µs   (سر‌به‌سر)
-E_cpu = 6.8876 µJ   T_cpu 5.15 µs    (سر‌به‌سر)
+E_soc = 0.1929 µJ   T_soc 2.538 µs   (end to end)
+E_cpu = 6.8876 µJ   T_cpu 5.15 µs    (end to end)
 E_n   = 0.1929 / 6.8876
        = 0.02801
 ```
 
-**پایه‌ی انرژی، ایده‌آل، α = 0.2:**
+**Energy basis, ideal, α = 0.2:**
 
 ```
 f_c = 0.2 × 0.5221
@@ -232,7 +233,7 @@ f_c = 0.2 × 0.5221
     = 0.1343   (13.4 %)
 ```
 
-**پایه‌ی توان:**
+**Power basis:**
 
 ```
 P_n = 0.02801 × 5.15 / 2.538
@@ -241,7 +242,7 @@ f_c = 0.10441 / (0.8 × 0.94317)
     = 0.1384   (13.8 %)
 ```
 
-**نشتی‌دار:**
+**Leaky:**
 
 ```
 L_n = 0.0767 × 0.0806 W
@@ -253,16 +254,16 @@ f_c = (0.10441 + 0.8 × 0.00462)
     = 0.1384   (13.8 %)
 ```
 
-پس aes باید دست‌کم ۱۳ % از دفعات روی FPGA اجرا شود.
-در α = 0.5 این عدد به 53.7 % می‌رسد
-و در α = 0.8 هرگز ممکن نیست.
+So aes must run on the FPGA in at least 13 % of the runs.
+At α = 0.5 this number reaches 53.7 %,
+and at α = 0.8 it is never possible.
 
-## ۶. فایل‌ها
+## 6. Files
 
-- فایلِ `data/intermittent_fc.csv`:
-  هر طرح × α: A_n، E_n، P_n و سه f_c
-- فایلِ `data/intermittent_fc_summary.csv`:
-  کمترین و بیشترین f_c ِ هر بنچمارک
+- `data/intermittent_fc.csv`:
+  every design × α: A_n, E_n, P_n and the three f_c
+- `data/intermittent_fc_summary.csv`:
+  the lowest and highest f_c of every benchmark
 
-در `data/intermittent_fc.csv`، مقدارِ `never` یعنی
-هیچ سهمی کافی نیست.
+In `data/intermittent_fc.csv`, the value `never` means
+no share is enough.

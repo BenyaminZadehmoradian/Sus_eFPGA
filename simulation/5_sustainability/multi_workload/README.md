@@ -1,92 +1,97 @@
-# چند بنچمارک روی یک FPGA: سه سناریو
+# Several benchmarks on one FPGA: three scenarios
 
-> **۲۰۲۶-۱۲-۰۵، دوم (تازه‌ترین):** ۹ طرحِ تازه با همان جریان (k108) اضافه شد: ۲۲۷ طرح با توان، ۱۹۱ تا سریع‌تر از CPU.
-> بهترین طرحِ تکیِ spmv_ellpack حالا V3710 است (به‌جای V3001)؛ بقیه‌ی بنچمارک‌ها عوض نشدند.
-> بهینه‌ی مجموعه‌ها در ۲۹ تا ۳۷ مجموعه‌ی «همه روی FPGA» و ۸ مجموعه‌ی بازبرنامه‌ریزی (از ۵۱۱) کمی بهتر شد
-> (بیشترین ۱.۷ درصد)؛ تعدادِ مجموعه‌های پایدار و بزرگ‌ترین مجموعه در هر سه α و هر سه روشِ شمردن عوض نشد.
+> **2026-12-05, second (latest):** 9 new designs added with the same flow (k108): 227 designs with power, 191 of them
+> faster than the CPU. The best single design of spmv_ellpack is now V3710 (instead of V3001); the other benchmarks did not change.
+> The optimum of the sets became slightly better in 29 to 37 "all on the FPGA" sets and 8 reprogramming sets (of 511)
+> (at most 1.7 %); the number of sustainable sets and the largest set did not change for any of the three α or the three
+> accounting methods.
 >
-> **۲۰۲۶-۱۲-۰۵، اول:** ۳۳ طرحِ تازه با همان جریان (k107) اضافه شد: ۲۱۸ طرح با توان، ۱۸۴ تا سریع‌تر از CPU.
-> بهترین طرحِ تکیِ هیچ بنچمارکی عوض نشد. در «همه روی FPGA» بهینه‌ی ۱۳ تا ۲۱ مجموعه از ۵۱۱ کمی بهتر شد
-> (بیشترین ۴.۲ درصد)؛ تعدادِ مجموعه‌های پایدار و بزرگ‌ترین مجموعه در هر سه α و هر سه روشِ شمردن عوض نشد؛ بازبرنامه‌ریزی عوض نشد.
+> **2026-12-05, first:** 33 new designs added with the same flow (k107): 218 designs with power, 184 of them faster than
+> the CPU. The best single design of no benchmark changed. In "all on the FPGA" the optimum of 13 to 21 of the 511 sets
+> became slightly better (at most 4.2 %); the number of sustainable sets and the largest set did not change for any of the
+> three α or the three accounting methods; reprogramming did not change.
 >
-> **۲۰۲۶-۱۲-۰۳:** همه‌ی طرح‌ها با نام‌های کلیِ wrapper (`accel_top`، `read_port`، `write_port`) دوباره اجرا شدند
-> و knn حالا نسخه‌ی ممیز ثابت است (خروجیِ نسخه‌ی int32 همه صفر بود).
-> ۱۸۵ طرح با توان، ۱۵۹ تا سریع‌تر از CPU. چرخه‌ها، BRAM و DSP ِ همه یکی ماند؛ NCF ِ طرح‌های دیگر حداکثر ۳.۱ درصد عوض شد.
-> سه طرح دیگر به ۱۰۰ مگاهرتز نرسیدند (از جمله nw V3703؛ بهترینِ nw حالا V3726 با همان NCF).
-> knn ِ تازه گران‌تر است (کمترین NCF ِ آن 1.350 در α = 0.5)، پس «همه روی FPGA» کمتر پایدار شد
-> (در α = 0.2 مجموعه‌های پایدار ۲۰۷ → ۱۶۸).
+> **2026-12-03:** every design was run again with the generic wrapper names (`accel_top`, `read_port`, `write_port`),
+> and knn is now the fixed-point version (the output of the int32 version was all zero).
+> 185 designs with power, 159 of them faster than the CPU. Cycles, BRAM and DSP stayed the same for all; the NCF of the
+> other designs changed by at most 3.1 %.
+> Three designs no longer reach 100 MHz (among them nw V3703; the best nw is now V3726 with the same NCF).
+> The new knn is more expensive (its lowest NCF is 1.350 at α = 0.5), so "all on the FPGA" became less sustainable
+> (at α = 0.2 sustainable sets 207 → 168).
 >
-> **۲۰۲۶-۱۲-۰۱:** ۳۷ طرحِ تازه (k100، با همان جریانِ k103 دوباره ساخته شد) اضافه شد: ۱۹۹ طرح، ۱۷۳ تا سریع‌تر از CPU.
-> بهترین طرحِ تکیِ هر بنچمارک عوض نشد؛ «همه روی FPGA» بهتر شد (در α = 0.2 مجموعه‌های پایدار ۱۸۳ → ۲۰۷)؛ بازبرنامه‌ریزی عوض نشد.
+> **2026-12-01:** 37 new designs added (k100, rebuilt with the same flow as k103): 199 designs, 173 of them faster than
+> the CPU. The best single design of every benchmark did not change; "all on the FPGA" improved (at α = 0.2 sustainable
+> sets 183 → 207); reprogramming did not change.
 >
-> **۲۰۲۶-۱۱-۳۰:** داده‌ها دوباره ساخته شد با حالتِ حافظه‌ی «ورودی در DRAM، خروجی مستقیم در DRAM» (R-U__W-full-U-dw، بدونِ دسترسی به L2) و مسیرِ فرمانِ CPU (نوشتنِ ثبات‌ها و خبرِ پایان) هم شمرده می‌شود.
-> ۲۲ طرح دیگر از CPU سریع‌تر نیستند (۱۴۰ از ۱۶۲ مانده). بهترین NCF ِ هر بنچمارک تقریباً عوض نشد.
-> دو روشِ دیگرِ شمردنِ انرژی (A و B، با توانِ ایستای DRAM و CPU در مدتِ کارِ FPGA)
-> کنارِ روشِ قبلی آمده‌اند: `../accounting_modes.md` و بخش‌های A/B در فایل‌های ۰۱، ۰۲ و ۰۴.
+> **2026-11-30:** the data was rebuilt with the memory case "input in DRAM, output written straight to DRAM"
+> (R-U__W-full-U-dw, no L2 access), and the CPU command path (register writes and the end notice) is counted too.
+> 22 designs are no longer faster than the CPU (140 of 162 remain). The best NCF of every benchmark hardly changed.
+> Two more ways of counting the energy (A and B, with the static power of the DRAM and the CPU while the FPGA runs)
+> were added next to the earlier one: `../accounting_modes.md` and the A/B sections in files 01, 02 and 04.
 >
-> **وضعیت داده‌ها (۲۰۲۶-۱۱-۲۹):**
-> همه‌ی عددهای این پوشه از جدول‌های فعلیِ همین مخزن آمده‌اند:
-> دو فایلِ `../data/single_design_ncf.csv` و `../../3_fpga/implementation/data/implementation_results.csv`
-> (۱۶۲ طرح، ۹ بنچمارک).
-> توانِ همه‌ی طرح‌ها دوباره اندازه گرفته شده است
-> (نام‌های فایلِ SAIF اصلاح شد؛ `../README.md`).
-> عددها، جدول‌ها و شکل‌های این پوشه با داده‌ی تازه دوباره ساخته شده‌اند.
-> تغییرها کوچک‌اند: NCF حداکثر ۰.۵ درصد، و بهترین طرحِ هر بنچمارک عوض نشده.
+> **Data status (2026-11-29):**
+> every number in this folder comes from the current tables of this repository:
+> the two files `../data/single_design_ncf.csv` and `../../3_fpga/implementation/data/implementation_results.csv`
+> (162 designs, 9 benchmarks).
+> The power of every design was measured again
+> (SAIF net names corrected; `../README.md`).
+> The numbers, tables and figures of this folder were rebuilt with the new data.
+> The changes are small: NCF at most 0.5 %, and the best design of every benchmark did not change.
 >
-> **۲۰۲۶-۱۱-۳۰: NCF حالا «سر‌به‌سر» (end to end) است.**
-> انرژی و زمانِ هر اجرا خواندنِ نتیجه توسطِ CPU را هم دارد:
-> روی SoC از DRAM، به‌اضافه‌ی نشتیِ eFPGA در همان مدت؛
-> روی CPU ِ تنها از کشِ خودش.
-> ستون‌ها: `E_soc_e2e_total_uJ`، `E_cpu_e2e_total_uJ`، `T_soc_e2e_us`، `T_cpu_e2e_us`
-> در `../data/single_design_ncf.csv`.
-> NCF ِ طرح‌ها ۰ تا ۴۰ درصد بالا رفت (میانه‌ی ۴.۴ درصد در α = 0.2)؛
-> بیشترین تغییر stencil2d و stencil3d است که خروجیِ بزرگ دارند.
-> بهترین طرحِ هر بنچمارک عوض نشده.
+> **2026-11-30: NCF is now end to end.**
+> The energy and time of every run include the CPU reading the result:
+> on the SoC from DRAM, plus the leakage of the eFPGA during that time;
+> on the CPU alone from its own cache.
+> Columns: `E_soc_e2e_total_uJ`, `E_cpu_e2e_total_uJ`, `T_soc_e2e_us`, `T_cpu_e2e_us`
+> in `../data/single_design_ncf.csv`.
+> The NCF of the designs rose by 0 to 40 % (median 4.4 % at α = 0.2);
+> the largest change is in stencil2d and stencil3d, which have large outputs.
+> The best design of every benchmark did not change.
 
-## این پوشه چه می‌گوید
+## What this folder says
 
-وقتی چند کار (بنچمارک) داریم و یک FPGA، سه راه برای استفاده از آن هست:
-همه‌ی شتاب‌دهنده‌ها با هم روی FPGA بمانند،
-یکی‌یکی روی آن بار شوند،
-یا FPGA فقط بخشی از وقت کار کند و بقیه را CPU انجام دهد.
-این پوشه هر سه را از پایه روی طرح‌های همین مخزن می‌سازد
-و می‌پرسد: در هر کدام CPU + FPGA کِی از CPU ِ تنها پایدارتر است؟
+When we have several jobs (benchmarks) and one FPGA, there are three ways to use it:
+all accelerators stay on the FPGA together,
+they are loaded onto it one at a time,
+or the FPGA works only part of the time and the CPU does the rest.
+This folder builds all three from scratch on the designs of this repository
+and asks: in each of them, when is CPU + FPGA more sustainable than the CPU alone?
 
-| سناریو | فایل |
+| Scenario | File |
 |---|---|
-| همه روی FPGA، یکی در هر لحظه (یک اینترفیسِ مشترک) | [01_coresident.md](01_coresident.md) |
-| یکی‌یکی، با بازبرنامه‌ریزی | [02_reprogram.md](02_reprogram.md) |
-| FPGA فقط بخشی از وقت | [03_intermittent.md](03_intermittent.md) |
-| جست‌وجوی کامل روی همه‌ی ۵۱۱ مجموعه | [04_full_search.md](04_full_search.md) |
+| All on the FPGA, one used at a time (one shared interface) | [01_coresident.md](01_coresident.md) |
+| One at a time, with reprogramming | [02_reprogram.md](02_reprogram.md) |
+| FPGA only part of the time | [03_intermittent.md](03_intermittent.md) |
+| Full search over all 511 sets | [04_full_search.md](04_full_search.md) |
 
-زیرِ هر فرمول یک **مثالِ عددی** آمده
-و گفته شده هر عدد از کدام فایل و کدام ستون می‌آید.
-مثالِ اصلیِ این فایل: طرحِ aes V3301 با α = 0.5.
+Under every formula there is a **numerical example**,
+with the file and column each number comes from.
+The main example of this file: design aes V3301 at α = 0.5.
 
-## مدل مشترک
+## Common model
 
-این مدل همان مدلِ `../README.md` است.
-اینجا فقط خلاصه‌اش آمده تا هر فایل جدا خوانده شود.
+This model is the model of `../README.md`.
+Only a summary is given here, so that each file can be read on its own.
 
-### نمادها
+### Symbols
 
-- مساحت CPU (از McPAT): `A_cpu` = 8.519 mm²
-- مساحت die ِ xc7k70t: `A_die` = 5.99 × 9.68 = 57.983 mm²
-- بزرگ‌ترین سهم از منابع FPGA (LUT، FF، BRAM یا DSP): `s`
-- مساحت FPGA: `A_fpga = s × A_die`
-- انرژی SoC برای یک اجرا، سر‌به‌سر: `E_soc`؛ انرژی CPU برای همان اجرا، سر‌به‌سر: `E_cpu`
-  (سر‌به‌سر یعنی با خواندنِ نتیجه توسطِ CPU)
-- سهم ردپای ساخت (embodied) از ردپای کل CPU: `α` = 0.2، 0.5 یا 0.8
+- CPU area (from McPAT): `A_cpu` = 8.519 mm²
+- die area of the xc7k70t: `A_die` = 5.99 × 9.68 = 57.983 mm²
+- largest share of the FPGA resources (LUT, FF, BRAM or DSP): `s`
+- FPGA area: `A_fpga = s × A_die`
+- SoC energy of one run, end to end: `E_soc`; CPU energy of the same run, end to end: `E_cpu`
+  (end to end = including the CPU reading the result)
+- share of the embodied (manufacturing) footprint in the total footprint of the CPU: `α` = 0.2, 0.5 or 0.8
 
-از کجا:
+Where from:
 
-- عددِ 8.519: ستونِ `A_cpu_mm2` در `../data/single_design_ncf.csv`
-  (8.51866، مساحتِ Processor در McPAT).
-- عددِ 57.983: ستونِ `A_die_mm2` همان فایل.
+- 8.519: column `A_cpu_mm2` in `../data/single_design_ncf.csv`
+  (8.51866, the Processor area in McPAT).
+- 57.983: column `A_die_mm2` of the same file.
 
-### مثال برای s
+### Example for s
 
-ردیفِ aes V3301 در `../../3_fpga/implementation/data/implementation_results.csv`:
+Row aes V3301 in `../../3_fpga/implementation/data/implementation_results.csv`:
 
 ```
 LUT_pct 7.67   FF_pct 4.53
@@ -98,13 +103,13 @@ A_fpga = 0.0767 × 57.983
        = 4.4473 mm²
 ```
 
-همین عدد در ستونِ `u_max_pct` هم آمده.
+The same number is in column `u_max_pct`.
 
-### فرمول NCF
+### NCF formula
 
 <img src="figures/formulas/ncf_def.png" width="258" alt="ncf def">
 
-مثال (aes V3301، α = 0.5):
+Example (aes V3301, α = 0.5):
 
 ```
 embodied
@@ -114,12 +119,12 @@ embodied
  = 0.7610
 ```
 
-کار ثابت (fw):
+Fixed work (fw):
 
 <img src="figures/formulas/op_fw.png" width="219" alt="op fw">
 
-مثال: ستون‌های `E_soc_e2e_total_uJ` = 0.1929
-و `E_cpu_e2e_total_uJ` = 6.8876 ِ همان طرح در `../data/single_design_ncf.csv`:
+Example: columns `E_soc_e2e_total_uJ` = 0.1929
+and `E_cpu_e2e_total_uJ` = 6.8876 of the same design in `../data/single_design_ncf.csv`:
 
 ```
 operational
@@ -129,7 +134,7 @@ NCF = 0.7610 + 0.0140
     = 0.7750
 ```
 
-عددِ 0.1929 از کجا (ستون‌های `../../3_fpga/implementation/data/implementation_results.csv`):
+Where 0.1929 comes from (columns of `../../3_fpga/implementation/data/implementation_results.csv`):
 
 ```
 E_soc_e2e_total_uJ (kernel + CPU reads the result from DRAM)   0.1920
@@ -139,15 +144,15 @@ E_soc_e2e_total_uJ (kernel + CPU reads the result from DRAM)   0.1920
 = 0.1929
 ```
 
-همین 0.7750 در ستونِ `NCF_fw` ِ
-`../data/single_design_ncf.csv` (ردیفِ aes V3301، α = 0.5) آمده.
+The same 0.7750 is in column `NCF_fw` of
+`../data/single_design_ncf.csv` (row aes V3301, α = 0.5).
 
-زمان ثابت (ft)، با `P = E / T`:
+Fixed time (ft), with `P = E / T`:
 
 <img src="figures/formulas/op_ft.png" width="308" alt="op ft">
 
-مثال: زمان‌ها از ستون‌های `T_soc_e2e_us` = 2.538
-و `T_cpu_e2e_us` = 5.15:
+Example: times from columns `T_soc_e2e_us` = 2.538
+and `T_cpu_e2e_us` = 5.15:
 
 ```
 P_soc = 0.1929 / 2.538
@@ -161,16 +166,16 @@ NCF_ft = 0.7610 + 0.0284
        = 0.7894
 ```
 
-(میکروژول بر میکروثانیه همان وات است.)
+(Microjoules per microsecond are watts.)
 
-اگر NCF کمتر از ۱ باشد،
-CPU + FPGA از CPU تنها پایدارتر است.
+If NCF is below 1,
+CPU + FPGA is more sustainable than the CPU alone.
 
-### با دو روشِ دیگرِ شمردن: A و B
+### With the two other ways of counting: A and B
 
-هر دو روش توانِ ایستای DRAM (۰.۵ وات) را در مدتِ کارِ FPGA به E_soc اضافه می‌کنند؛
-A توانِ ایستای CPU ِ بیکار (بدونِ DRAM) را هم اضافه می‌کند ([`../accounting_modes.md`](../accounting_modes.md)).
-مثال (aes V3301، α = 0.5؛ ستون‌های `E_soc_e2e_A_uJ`، `E_soc_e2e_B_uJ`، `NCF_fw_A`، `NCF_fw_B`):
+Both add the static power of the DRAM (0.5 W) during the FPGA run to E_soc;
+A also adds the static power of the idle CPU (without DRAM) ([`../accounting_modes.md`](../accounting_modes.md)).
+Example (aes V3301, α = 0.5; columns `E_soc_e2e_A_uJ`, `E_soc_e2e_B_uJ`, `NCF_fw_A`, `NCF_fw_B`):
 
 ```
 DRAM static  0.5 W × 2.393 µs     = 1.1965 µJ
@@ -183,27 +188,27 @@ NCF_A = 0.7610 + 0.5 × 2.2502 / 6.8876 = 0.9244
 NCF_B = 0.7610 + 0.5 × 1.3894 / 6.8876 = 0.8619
 ```
 
-پس با A و B جمله‌ی operational دیگر کوچک نیست و سقفِ s پایین‌تر می‌آید.
+So with A and B the operational term is no longer small, and the ceiling on s comes down.
 
-### یک ساده‌سازی که همه‌جا به کار می‌آید
+### A simplification used everywhere
 
-جمله‌ی embodied را باز کنیم:
+Expanding the embodied term:
 
 <img src="figures/formulas/emb_lin.png" width="206" alt="emb lin">
 
-مثال: `6.807 = 57.983 / 8.5187`.
-برای aes V3301: `0.5 + 0.5 × 0.0767 × 6.807 = 0.7610`
-(همان عددِ بالا).
+Example: `6.807 = 57.983 / 8.5187`.
+For aes V3301: `0.5 + 0.5 × 0.0767 × 6.807 = 0.7610`
+(the same number as above).
 
-جمله‌ی operational در طرح‌های ما کوچک است
-(0.014 تا 0.26 برای α = 0.5، طرح‌های سریع‌تر از CPU).
-پس NCF تقریباً فقط به s بستگی دارد.
-برای اینکه NCF < 1 بشود، باید:
+The operational term is small in our designs
+(0.014 to 0.26 at α = 0.5, designs faster than the CPU).
+So NCF depends almost only on s.
+For NCF < 1 we need:
 
 <img src="figures/formulas/s_ceiling.png" width="254" alt="s ceiling">
 
-اینجا `op = E_soc / E_cpu` است (بدونِ ضریب).
-مثال (aes V3301، α = 0.5، op = 0.1929/6.8876 = 0.0280):
+Here `op = E_soc / E_cpu` (without the factor).
+Example (aes V3301, α = 0.5, op = 0.1929/6.8876 = 0.0280):
 
 ```
 s < 0.5 × (1 − 0.0280)
@@ -211,19 +216,19 @@ s < 0.5 × (1 − 0.0280)
   = 0.1428   (14.3 %)
 ```
 
-پس aes V3301 با s = 7.67 % زیرِ سقف است.
+So aes V3301 with s = 7.67 % is below the ceiling.
 
-| α | بیشترین s (با op = 0) |
+| α | largest s (with op = 0) |
 |---|---|
 | 0.2 | 58.8 % |
 | 0.5 | 14.7 % |
 | 0.8 | 3.7 % |
 
-کوچک‌ترین s ِ ما 7.67 % است (aes V3301).
-پس در α = 0.8 هیچ طرحی پایدار نمی‌شود،
-هر سناریویی که باشد.
+Our smallest s is 7.67 % (aes V3301).
+So at α = 0.8 no design is sustainable,
+whatever the scenario.
 
-## فایل‌های این پوشه
+## Files of this folder
 
 ```
 multi_workload/
@@ -241,20 +246,20 @@ multi_workload/
   scripts/             makes data/, figures/
 ```
 
-- پوشه‌ی `data/`:
-  - سناریوی ۱: `coresident_*.csv` (مجموعه‌های ۱ تا ۳ عضوی)
-  - سناریوی ۲: `reprogram_*.csv`
-  - سناریوی ۳: `intermittent_*.csv`
-  - جست‌وجوی کامل، همه‌ی ۵۱۱ مجموعه: `sets_full.csv`
-  - همان جست‌وجو با روش‌های A و B: `sets_full_A.csv`، `sets_full_B.csv`
-    (و `../data/multi_design_ncf_A.csv`، `../data/multi_design_ncf_B.csv`)
-- پوشه‌ی `scripts/`:
-  - جدول‌ها و شکل‌های فایل‌های ۱ تا ۳: `make_multi_workload.py`
-  - جست‌وجوی کامل: `make_sets_full.py` ← `data/sets_full.csv`
-  - شکل‌ها: `make_figures.py`
-  - تصویرِ فرمول‌ها: `make_formula_images.py` ← `figures/formulas/`
+- Folder `data/`:
+  - scenario 1: `coresident_*.csv` (sets of 1 to 3 members)
+  - scenario 2: `reprogram_*.csv`
+  - scenario 3: `intermittent_*.csv`
+  - full search, all 511 sets: `sets_full.csv`
+  - the same search with methods A and B: `sets_full_A.csv`, `sets_full_B.csv`
+    (and `../data/multi_design_ncf_A.csv`, `../data/multi_design_ncf_B.csv`)
+- Folder `scripts/`:
+  - tables and figures of files 1 to 3: `make_multi_workload.py`
+  - full search: `make_sets_full.py` → `data/sets_full.csv`
+  - figures: `make_figures.py`
+  - formula pictures: `make_formula_images.py` → `figures/formulas/`
 
-ساختن دوباره، از داخل همین پوشه:
+Rebuild, from inside this folder:
 
 ```
 python3 scripts/make_multi_workload.py
@@ -265,45 +270,45 @@ python3 scripts/make_figures.py
 python3 scripts/make_formula_images.py
 ```
 
-اسکریپت اول چک می‌کند که NCF ِ تک‌طرحی‌اش
-با `../data/single_design_ncf.csv` یکی باشد (اختلاف < 1e-5).
-خروجی‌اش هر بار یکسان است.
+The first script checks that its single-design NCF
+equals `../data/single_design_ncf.csv` (difference < 1e-5).
+Its output is the same every time.
 
-## خلاصه‌ی نتیجه‌ها
+## Summary of the results
 
-1. **همه روی FPGA، یکی در هر لحظه** ([01_coresident.md](01_coresident.md)):
-   این پروژه فقط یک اینترفیس دارد، پس در هر لحظه یکی کار می‌کند
-   و اینترفیس یک بار شمرده می‌شود.
-   بهترینِ هر بنچمارک به‌تنهایی، بهترینِ مجموعه نیست:
-   با جست‌وجوی کامل (۵۱۱ مجموعه) فقط در ۴ % حالت‌ها
-   کمتر از ۱ % با بهینه فاصله دارد و تا ۳۲ % بدتر می‌شود.
-   در α = 0.2، ۷۰ مجموعه فقط با انتخابِ مشترک پایدار می‌شوند
-   (۱۶۸ در برابرِ ۹۸)؛ بزرگ‌ترین مجموعه‌ی پایدار ۵ بنچمارک است.
-2. **جدولِ `../data/multi_design_ncf.csv`** حالا همین جست‌وجوی کامل است
-   (همه‌ی طرح‌ها، یک اینترفیسِ مشترک، یکی در هر لحظه).
-   نسخه‌ی قبلی از هر بنچمارک چند طرح داشت و این اثر را
-   فقط تا ۱.۳ درصد نشان می‌داد.
-3. **یکی‌یکی، با بازبرنامه‌ریزی** ([02_reprogram.md](02_reprogram.md)):
-   هزینه‌ی بازبرنامه‌ریزی (زمان، توان و انرژی) صفر گرفته شده است.
-   FPGA فقط به اندازه‌ی بزرگ‌ترین طرح است، پس در α = 0.2
-   هر ۵۱۱ مجموعه پایدارند.
-   طرح‌ها باید با هم انتخاب شوند:
-   بهینه جای خالیِ زیرِ بزرگ‌ترین طرح را با طرحِ کم‌مصرف‌تر پر می‌کند.
-   انتخابِ تک‌تک حداکثر ۲.۵ درصد بدتر است.
-4. **FPGA بخشی از وقت** ([03_intermittent.md](03_intermittent.md)):
-   مساحت تصمیم می‌گیرد، نه توان.
-   انتخابِ pragma حدِ لازم را تا ۴.۵ برابر جابه‌جا می‌کند.
-5. **جست‌وجوی کامل** ([04_full_search.md](04_full_search.md)):
-   یک قانونِ DSE برای همه فقط در ۴ % حالت‌ها نزدیکِ بهینه است.
-   در ۷۱ مجموعه‌ی پایدار (α = 0.2) یک عضو به‌تنهایی ناپایدار است.
-6. **فرمول‌های تازه** (بخشِ ۶ ِ [04_full_search.md](04_full_search.md)):
-   پایداری را تقریباً فقط s تعیین می‌کند (op ≈ 0.15، سر‌به‌سر).
-   از جدولِ منابع، بدونِ جست‌وجو، سقفِ تعداد بنچمارک پیدا می‌شود
-   (α = 0.2: ۸، α = 0.5: ۳؛ جست‌وجو: ۵ و ۲).
-   بازبرنامه‌ریزی (با هزینه‌ی صفر) تقریباً همیشه
-   از «همه روی FPGA» پایدارتر است.
-7. **روش‌های A و B** (بخشِ ۲.۲ ِ [04_full_search.md](04_full_search.md)):
-   با توانِ ایستای DRAM (و در A ِ CPU) در مدتِ کارِ FPGA، مجموعه‌های پایدار کم می‌شوند.
-   در α = 0.2، «همه روی FPGA» از ۱۶۸ به ۳۹ (A) و ۷۴ (B) می‌رسد
-   و بازبرنامه‌ریزی از ۵۱۱ به ۴۲۶ و ۵۰۷.
-   در α = 0.5 فقط ۱ (A) و ۵ (B) مجموعه‌ی بازبرنامه‌ریزی پایدار می‌ماند.
+1. **All on the FPGA, one used at a time** ([01_coresident.md](01_coresident.md)):
+   this project has only one interface, so one design works at a time
+   and the interface is counted once.
+   The best design of each benchmark on its own is not the best for the set:
+   with the full search (511 sets) it is within 1 % of the optimum in only 4 % of the cases,
+   and it is up to 32 % worse.
+   At α = 0.2, 70 sets are sustainable only with the joint choice
+   (168 against 98); the largest sustainable set has 5 benchmarks.
+2. **The table `../data/multi_design_ncf.csv`** is now this full search
+   (all designs, one shared interface, one used at a time).
+   The earlier version had a few designs per benchmark and showed this effect
+   only up to 1.3 %.
+3. **One at a time, with reprogramming** ([02_reprogram.md](02_reprogram.md)):
+   the cost of reprogramming (time, power and energy) is taken as zero.
+   The FPGA is only as large as the largest design, so at α = 0.2
+   all 511 sets are sustainable.
+   The designs must be chosen together:
+   the optimum fills the free room under the largest design with a lower-energy design.
+   Choosing each one alone is at most 2.5 % worse.
+4. **FPGA part of the time** ([03_intermittent.md](03_intermittent.md)):
+   area decides, not power.
+   The choice of pragmas moves the required share by up to 4.5 times.
+5. **Full search** ([04_full_search.md](04_full_search.md)):
+   one DSE rule for all is near the optimum in only 4 % of the cases.
+   In 71 sustainable sets (α = 0.2) one member alone is not sustainable.
+6. **New formulas** (section 6 of [04_full_search.md](04_full_search.md)):
+   sustainability is set almost only by s (op ≈ 0.15, end to end).
+   From the resource table, without a search, a ceiling on the number of benchmarks is found
+   (α = 0.2: 8, α = 0.5: 3; search: 5 and 2).
+   Reprogramming (at zero cost) is almost always
+   more sustainable than "all on the FPGA".
+7. **Methods A and B** (section 2.2 of [04_full_search.md](04_full_search.md)):
+   with the static power of the DRAM (and, in A, of the CPU) during the FPGA run, fewer sets are sustainable.
+   At α = 0.2, "all on the FPGA" goes from 168 to 39 (A) and 74 (B),
+   and reprogramming from 511 to 426 and 507.
+   At α = 0.5 only 1 (A) and 5 (B) reprogramming sets stay sustainable.

@@ -22,7 +22,7 @@ simulation/
     data/
   5_sustainability/         normalised carbon footprint (NCF)
     data/  figures/           one design on the FPGA
-    multi_workload/           several benchmarks on one FPGA (Persian)
+    multi_workload/           several benchmarks on one FPGA
 ```
 
 | question | where |
