@@ -16,7 +16,7 @@ Sus_eFPGA/
   README.md          this page
   simulation/        every run and every result: benchmarks, CPU alone, FPGA, SoC, sustainability
   paper/             the paper: text, references, figures and charts (made from simulation/)
-  slides/            the presentation and the scripts that make it
+  slides/            the presentation (PDF)
 ```
 
 `simulation/` is numbered in the order of the work (details and a "where do I find ..." table in
