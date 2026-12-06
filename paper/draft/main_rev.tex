@@ -203,17 +203,7 @@ Note that based on Equation~\ref{eq:NCF-CPU-eFPGA}, it is evident that the CPU+e
 \textit{NCF} = \alpha \frac{A_{\textit{CPU}}+A_{\textit{eFPGA}}}{A_{\textit{CPU}}} + (1-\alpha)\frac{E_{\textit{SoC}}}{E_{\textit{CPU}}}.
 \label{eq:NCF-CPU-eFPGA}
 \end{equation}
-$E_{\textit{CPU}}$ is the whole CPU system (core, caches and DRAM, dynamic and static) over its run. $E_{\textit{SoC}}$ is the eFPGA dynamic energy, its static energy (the share $s_{\textit{eFPGA}}$ of the FPGA's static power, see Section~\ref{sec:setup}), the L2/DRAM accesses and the DRAM static energy over the SoC run; accounting A also adds the static power of the idle CPU (without DRAM), accounting B assumes the CPU is power-gated. Figure~\ref{fig:accounting} lists what each side counts. Because the CPU+eFPGA has the larger area, it can only be more sustainable if $E_{\textit{SoC}} < E_{\textit{CPU}}$ by a sufficient margin.
-
-\begin{figure}[tb]
-\centering
-\includegraphics[width=\columnwidth]{../figures/slide41_soc_accounting.png}
-\vspace{-3mm}
-\caption{\color{blue}What the energy of the CPU alone and of the SoC contains, in accountings A (the CPU stays on and waits) and B (the CPU is power-gated while the eFPGA runs).}
-\label{fig:accounting}
-\vspace{-4mm}
-\end{figure}
-
+$E_{\textit{CPU}}$ is the whole CPU system (core, caches and DRAM, dynamic and static) over its run. $E_{\textit{SoC}}$ is the eFPGA dynamic energy, its static energy (the share $s_{\textit{eFPGA}}$ of the FPGA's static power, see Section~\ref{sec:setup}), the L2/DRAM accesses and the DRAM static energy over the SoC run; accounting A also adds the static power of the idle CPU (without DRAM), accounting B assumes the CPU is power-gated. Because the CPU+eFPGA has the larger area, it can only be more sustainable if $E_{\textit{SoC}} < E_{\textit{CPU}}$ by a sufficient margin.
 
 }
 
@@ -315,48 +305,18 @@ Kernel & $s_{\textit{eFPGA}}$ & limit & $A_n$ & speedup & $E_n$ B & $E_n$ A\\
 
 \old{In terms of the workloads, we use eight benchmarks from MachSuite~\cite{machsuite} which are representative for low-level kernels suitable for hardware acceleration. The benchmarks and their inputs (same inputs were used for the CPU as for the eFPGA) are listed in Table~\ref{tbl:benchmarks} alongside the number of instances $r$ on the eFPGA to achieve iso-performance, normalized iso-perfor\-mance eFPGA area ($A_n$) and power consumption ($P_n$), and the eFPGA scaling factor $s_{\textit{eFPGA}}$ with respect to the standalone testbed FPGA.}
 
-\new{In terms of the workloads, we use 17 MachSuite~\cite{machsuite} kernels in integer or fixed-point form, with the same code and the same input data on the CPU and the eFPGA. For each kernel we explore its design space with HLS pragmas (3,089 designs over the 9 kernels below), check the output of every design in co-simulation, and implement the designs picked by a selection rule. Figures~\ref{fig:pragmas} and~\ref{fig:functions} show the HLS pragmas we explored, Figure~\ref{fig:rule} how one design per kernel is chosen: keep correct designs faster than the CPU, correct the HLS resource estimate towards routed Vivado results, remove designs that are both bigger and slower, pick the three with the smallest corrected share $s_{\textit{eFPGA}}$, implement all three and keep the lowest NCF; a design that misses 100\,MHz is replaced by the next one. For 8 kernels no design is faster than the CPU, even before the data movement is counted. Table~\ref{tbl:benchmarks-new} lists the 9 remaining kernels with their lowest-NCF design at $\alpha=0.5$.
-
-\begin{figure}[tb]
-\centering
-\includegraphics[width=\columnwidth]{../figures/slide31_hls_pragmas.png}
-\vspace{-3mm}
-\caption{\color{blue}The HLS pragmas explored, grouped by loops, memory, operators, and functions and tool settings.}
-\label{fig:pragmas}
-\vspace{-4mm}
-\end{figure}
-
-
-\begin{figure}[tb]
-\centering
-\includegraphics[width=\columnwidth]{../figures/slide35_functions_tool.png}
-\vspace{-3mm}
-\caption{\color{blue}Function and tool settings explored: INLINE, DISAGGREGATE and clock uncertainty.}
-\label{fig:functions}
-\vspace{-4mm}
-\end{figure}
-
-
-\begin{figure}[tb]
-\centering
-\includegraphics[width=\columnwidth]{../figures/slide37_selection_rule.png}
-\vspace{-3mm}
-\caption{\color{blue}How one design per kernel is chosen.}
-\label{fig:rule}
-\vspace{-4mm}
-\end{figure}
-}
+\new{In terms of the workloads, we use 17 MachSuite~\cite{machsuite} kernels in integer or fixed-point form, with the same code and the same input data on the CPU and the eFPGA. For each kernel we explore its design space with HLS pragmas (3,089 designs over the 9 kernels below), check the output of every design in co-simulation, and implement the designs picked by a set of selection rules. For 8 kernels no design is faster than the CPU, even before the data movement is counted. Table~\ref{tbl:benchmarks-new} lists the 9 remaining kernels with their lowest-NCF design at $\alpha=0.5$.}
 
 \section{Evaluation}
 
-\begin{figure}[tb]
+\begin{figure*}[tb]
 \centering
-\includegraphics[width=\columnwidth]{../figures/bench_ncf.pdf}
+\includegraphics[width=0.8\textwidth]{../figures/slide31_single_ncf.png}
 \vspace{-4mm}
-\caption{\color{blue}NCF of the CPU+eFPGA compared to the CPU, lowest-NCF design of each kernel, accountings A (top) and B (bottom), $\alpha=0.8$, $0.5$, $0.2$. Dark: embodied part; light: operational part.}
+\caption{\color{blue}NCF of the CPU+eFPGA compared to the CPU, lowest-NCF design of each kernel ($s$ = its share of the FPGA), accountings A (left) and B (right), $\alpha=0.2$, $0.5$, $0.8$.}
 \label{fig:per-benchmark-new}
 \vspace{-3mm}
-\end{figure}
+\end{figure*}
 
 \old{We now evaluate whether the CPU+eFPGA is more sustainable than the CPU. In these experiments, the workloads are always run on the eFPGA as it minimizes power/energy consumption, and thus the operational footprint. We first consider the case where a workload runs continuously, followed by considering intermittent workload execution. }
 
@@ -382,14 +342,14 @@ We perform the evaluation assuming continuous workload execution in three steps.
 
 \new{Second, when the operational footprint dominates ($\alpha=0.2$), the CPU+eFPGA is more sustainable for 8 of the 9 kernels in accounting B: {\sf aes} 0.466, {\sf gemm\_blocked} 0.579, {\sf gemm} 0.584, {\sf knn} 0.718, {\sf spmv\_ellpack} 0.728, {\sf nw} 0.730, {\sf viterbi} 0.900 and {\sf stencil2d} 0.983; {\sf stencil3d} stays at 1.014. In accounting A, where the idle CPU still leaks, 6 of 9 remain below one. The kernels with a large design (21\% to 27\% of the FPGA: {\sf knn}, {\sf nw}, {\sf stencil2d}, {\sf stencil3d}, {\sf viterbi}) need this dominance of the operational footprint, although they cut the energy to 25\% to 61\% of the CPU's.}
 
-\begin{figure}[tb]
+\begin{figure*}[tb]
 \centering
-\includegraphics[width=0.85\columnwidth]{../figures/reprogram_ncf_vs_k_B.png}
+\includegraphics[width=0.8\textwidth]{../figures/slide37_reprogram.png}
 \vspace{-3mm}
-\caption{\color{blue}Alternate execution {\it with} reconfiguration: NCF of the best set of $k$ kernels (exact search over all 511 sets and all designs), accounting B.}
+\caption{\color{blue}Alternate execution {\it with} reconfiguration: NCF of the best set of $k$ kernels (exact search over all 511 sets and all designs), accountings A (left) and B (right); hatched: embodied part.}
 \label{fig:multiple-with-reconfig-new}
 \vspace{-5mm}
-\end{figure}
+\end{figure*}
 
 \vspace{1mm}
 \noindent{\bf (2) Multiple workloads, alternate execution w/ reconfiguration in-between.}
@@ -403,14 +363,14 @@ Figure~\ref{fig:multiple-with-reconfig} reports the maximum number of workloads 
 %Note further that the carbon savings are higher with decreasing $\alpha$, around 37\% to 38\% for $\alpha=0.5$ and around 2\% to 37\% for $\alpha=0.2$. The reason is as that the operational footprint increases in importance, the significance of the reduction in operational footprint achieved by running on the eFPGA increases.
 
 
-\begin{figure}[tb]
+\begin{figure*}[tb]
 \centering
-\includegraphics[width=0.85\columnwidth]{../figures/coresident_ncf_vs_k_B.png}
+\includegraphics[width=0.8\textwidth]{../figures/slide41_coresident.png}
 \vspace{-3mm}
-\caption{\color{blue}Alternate execution {\it without} reconfiguration (all $k$ kernels resident, one shared interface): NCF of the best set of each size, accounting B.}
+\caption{\color{blue}Alternate execution {\it without} reconfiguration (all $k$ kernels resident, one shared interface): NCF of the best set of each size, accountings A (left) and B (right); hatched: embodied part.}
 \label{fig:multiple-no-reconfig-new}
 \vspace{-5mm}
-\end{figure}
+\end{figure*}
 
 \vspace{1mm}
 \noindent{\bf (3) Multiple workloads, alternate execution w/o reconfiguration in-between.}
@@ -445,14 +405,14 @@ Rearranging this formula, while denoting $f=n/N$, the CPU+eFPGA is sustainable i
 \end{equation}
 with $f_c$ defined as the eFPGA's {\it critical execution time fraction}. The meaning is that the workload needs to run on the eFPGA for at least a fraction $f_c$ of the time for the CPU+eFPGA to be more sustainable.
 
-\begin{figure}[tb]
+\begin{figure*}[tb]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fc_range_B.png}
+\includegraphics[width=0.8\textwidth]{../figures/slide35_fc.png}
 \vspace{-6mm}
-\caption{\color{blue}Critical fraction $f_c$ of the runs that must execute on the eFPGA, $\alpha=0.2$, accounting B: the dot is the best design of each kernel, the bar spans all its designs that can be sustainable.}
+\caption{\color{blue}Smallest fraction $f_c$ (\%) of the runs that must execute on the eFPGA, best design of each kernel, $\alpha=0.2$ and $0.5$, accountings A (left) and B (right); hatched: no fraction is enough.}
 \label{fig:intermittent-new}
 \vspace{-5mm}
-\end{figure}
+\end{figure*}
 
 
 \old{We make three observations based on Figure~\ref{fig:intermittent} which reports $f_c$. First, the fraction of time a workload needs to run on the eFPGA decreases with decreasing $\alpha$. The less the embodied footprint dominates, the less longer workloads need to run on the eFPGA to offset the incurred embodied footprint of the eFPGA. Conversely, the more the embodied footprint dominates, the larger the fraction of time spent on the eFPGA needs to be for the CPU+eFPGA to be more sustainable. Second, for some workloads, this implies that the operational footprint needs to dominate, e.g., $\alpha=0.2$, as is the case for {\sf FIR}, {\sf FFT}, {\sf VITERBI} and {\sf STENCIL3D}. When the embodied footprint dominates or is significant, e.g., $\alpha = 0.8$ or $\alpha = 0.5$, it turns out to be impossible for the CPU+eFPGA to be more sustainable because the reduced operational footprint can never offset the increased embodied footprint. Third, the eFPGA needs to be used for a substantial fraction of time for the CPU+eFPGA to be sustainable, even if the area and power consumption footprint of the eFPGA implementation is small. In particular, for {\sf AES} which incurs the smallest normalized area and power on the eFPGA, see Table~\ref{tbl:benchmarks}, one needs to execute the workload on the eFPGA for at least 2.5\% ($\alpha=0.2$), 10.0\% ($\alpha=0.5$) and 39.9\% ($\alpha=0.8$) of the time for the CPU+eFPGA to be sustainable. For the next most eFPGA-efficient workload {\sf GEMM}, one needs to execute on the eFPGA for at least 3.6\% ($\alpha=0.2$), 14.6\% ($\alpha=0.5$) and 58.4\% ($\alpha=0.8$) of the time.}
@@ -822,7 +782,7 @@ system is more sustainable than the CPU alone.
 
 \begin{figure*}[!htb]
 \centering
-\includegraphics[width=\textwidth]{bench_all_footprint.png}
+\includegraphics[width=0.8\textwidth]{bench_all_footprint.png}
 \caption{NCF of CPU+eFPGA vs.\ CPU (iso-performance) for all benchmarks.
 Each group shows four scenarios ($\alpha{=}0.8$/$0.2$, FT/FW).
 Stacked bars: embodied (dark, bottom) and operational (light, top).
