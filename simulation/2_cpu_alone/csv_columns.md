@@ -2,7 +2,7 @@
 
 ## `data/cpu_dram_case.csv`
 
-`benchmark`, `case` (`cold` or `consume_cached`, see `README.md`), `what_is_measured`, `opt` (-O2 / -O3), `used_in_comparison`, `check` (result vs
+`benchmark`, `case` (`cold` or `consume_cached`, see `README.md`), `what_is_measured`, `opt` (always -O3), `used_in_comparison`, `check` (result vs
 `check.data`), `instructions`, `core_cycles`, `time_us`, `IPC` (instructions per cycle), `L1D_loads` /
 `L1D_load_misses` / `L1D_stores` / `L1D_store_misses`, `L2_loads` / `L2_load_misses` / `L2_stores` / `L2_store_misses`,
 `DRAM_reads` / `DRAM_writes` (64-byte lines), then the power and energy columns below, then `technology_nm`, `vdd_V`,

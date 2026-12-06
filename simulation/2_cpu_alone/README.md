@@ -54,8 +54,6 @@ with 0 DRAM reads. (On the SoC the result is in DRAM: `../4_soc/`.)
 | nw | 163.871 | 1.592 | 120.00 / 140.88 / 260.88 | 0.3460 / 0.533 | 164.217 / 261.413 |
 | spmv_ellpack | 36.052 | 1.201 | 12.30 / 30.99 / 43.29 | 0.8160 / 1.290 | 36.868 / 44.583 |
 
-The -O2 rows are in the CSV files (column `opt`).
-
 Very short regions (viterbi and aes result reads: 140 bytes and 16 bytes, tens to hundreds of instructions) are reliable for time;
 their energies are small and less certain (McPAT works on Sniper's 100 ns global time steps). The viterbi result read
 (0.123 µs) is shorter than one 100 ns step and has no McPAT energy (–): its end-to-end energy is the kernel energy

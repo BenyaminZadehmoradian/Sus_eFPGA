@@ -18,9 +18,8 @@
   | DRAM | | | | 45 ns + queueing | 50 GB/s per controller, `history_list` queue model |
 
 - **Program:** `scripts/harness/cpu_harness.cpp` reads `input.data`, runs the UNCHANGED integer kernel and compares the result
-  with `check.data` (column `check`: every row is `PASS (0 / N mismatches)`). Compiled with gcc / g++ `-O2` and `-O3` (column
-  `opt`); **the comparison uses -O3** (faster than -O2 for stencil2d, stencil3d and gemm_blocked, within 0.1 % for
-  gemm, viterbi and knn, 0.77 µs slower for aes); -O2 is listed for reference.
+  with `check.data` (column `check`: every row is `PASS (0 / N mismatches)`). Compiled with gcc / g++ `-O3`
+  (column `opt`); every number in this repository uses -O3.
 - **What is measured:** only the marked region around the kernel call (or the result read), between
   `SimMarker(1,0)` and `SimMarker(2,0)` inside Sniper's region of interest (`--roi`, `-s markers:stats`). The fixed
   cost Sniper adds at the edges of the region of interest is therefore not counted. Time = the core's own cycles in the

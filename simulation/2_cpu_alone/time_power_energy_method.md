@@ -12,7 +12,7 @@
   `energy_reads = nread * 8 * 1e-12 * 512 #8 pJ / bit * 512 bit / cache-line` and `static_power = 0.5`, i.e. 4.096 nJ
   per 64-byte line read or written (`E_dram_dyn_uJ`) and 0.5 W static (`E_dram_static_uJ` = 0.5 W x time). These
   constants are model numbers of the simulator (its code says they are extrapolated from 2 pJ/bit at 18 nm), not a
-  datasheet value. Check, gemm `cold` (-O2 and -O3 give the same numbers here): 775 DRAM reads x 4.096 nJ ≈ 3.17 µJ (`E_dram_dyn_uJ` 3.1747); 0.5 W x 811.579 µs =
+  datasheet value. Check, gemm `cold`, -O3: 775 DRAM reads x 4.096 nJ ≈ 3.17 µJ (`E_dram_dyn_uJ` 3.1747); 0.5 W x 811.579 µs =
   405.79 µJ = `E_dram_static_uJ`.
 - The static energy is large because it grows with time for the whole system, DRAM included (gemm `cold`: 697.7 of
   1180.0 µJ, of which 405.8 µJ is DRAM). The project compares CPU and FPGA on dynamic energy and, separately, on total

@@ -19,7 +19,7 @@ prefetcher overlapping misses), not computed by hand. Example, gemm (-O3): 4096 
 (12.987 - 6.2145) µs / 257 = 26.4 ns more per line: less than the 45 ns DRAM latency because the prefetcher keeps
 several line reads in flight.
 
-## Results (-O3, used in the comparison; -O2 rows are in the CSV)
+## Results (-O3)
 
 | benchmark | result size | time (µs) | DRAM reads | power total (W) | energy dynamic / static / total (µJ) |
 |---|---|---:|---:|---:|---|

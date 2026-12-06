@@ -33,7 +33,6 @@ cp $SUS/benchmarks/gemm/input.data $SUS/benchmarks/gemm/check.data .
 - `-DGEMM_INT32` selects the integer type in `gemm.h`.
 - `-include spec_gemm_ncubed.h` puts the gemm part into the general test program.
 - `$SNIPER/include` gives `sim_api.h`, which provides the region markers `SimMarker(1,0)` / `SimMarker(2,0)`.
-- For the -O2 row, use `-O2` in all four lines.
 
 ## 3. Check on the host, without the simulator
 
