@@ -119,15 +119,16 @@ says `effort high`, and their slack is the one of that second try).
   ALL rounds of each benchmark together (viterbi: only round `k82`, the first with a valid reference V0). Every design they
   pick was implemented with the default Vivado settings; a design Vivado rejects leaves the pool and the rule picks again,
   until no rule picks a design that was not implemented (two passes, 42 designs). None of them has a lower NCF than the
-  best design found before, except two ties: stencil2d V3803 (NCF_fw 1.2483 against V3202 1.2487) and nw V3703 (1.2335,
-  the same as V3102). Column `selected` and `data/selected_variants.csv` still list the picks of the first selection.
+  best design found before, except two ties: stencil2d V3803 (NCF 1.2483 against V3202 1.2487) and nw V3703 (1.2335,
+  the same as V3102); these NCF values are of the accounting of that time, without the DRAM static power while the FPGA
+  runs (removed 2026-12-06; the NCF now is given in modes A and B, `../../5_sustainability/accounting_modes.md`). Column `selected` and `data/selected_variants.csv` still list the picks of the first selection.
 - **Round `extra_int32_k82`** (added 2026-11-25, nw, spmv_ellpack, knn, viterbi): one-step neighbours of the designs with
   the lowest NCF, a few hand variants (nw: storage of `ptr` and `M`, unroll of `trace`; viterbi: loop `L_backtrack` not
   pipelined), and for viterbi the reference V0 and 29 earlier designs run again in the same round, so in this round the
   checks against V0 are valid for viterbi too. The table `data/dse/viterbi/` keeps only that later run of these 30
   designs (same cycles and resources; 2026-11-28: the column `round` was removed from the search tables). The selection rules were not run again on these rows (column `selected`
   empty); the counts in the table above include them. Designs of this round that were implemented: spmv_ellpack V3700 (lowest
-  NCF of spmv_ellpack, 0.955 at α = 0.5), V3701, V3703, V3712; nw V3700 met 100 MHz only with the high-effort directives
+  NCF of spmv_ellpack at that time, 0.955 at α = 0.5 in the accounting of that time), V3701, V3703, V3712; nw V3700 met 100 MHz only with the high-effort directives
   (worst slack with the default settings −0.042 ns), so it is rejected here; nw V3704 does not fit (LUT RAM).
 - The design-space search (`data/`) ran with an earlier data set of the same range and the earlier interface (not kept
   here). It gives only cycle counts, resource estimates and correctness checks; a design's cycle count of the

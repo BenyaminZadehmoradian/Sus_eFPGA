@@ -317,10 +317,12 @@ parts, each counted where it happens:
 
 **SoC energy** (`E_soc_total_uJ`) = FPGA + memory.
 
-End to end, the CPU reading the result from DRAM is added. The static power of the CPU while the FPGA runs is
-**not** counted on the SoC side (project owner's decision); the CPU-alone side keeps its own static energy.
-Since 2026-11-30 the NCF uses the end-to-end energies (`../5_sustainability/README.md`): SoC = kernel + the CPU reading
-the result from DRAM + the eFPGA leakage during that read; CPU alone = kernel + reading the result from its cache.
+End to end, the CPU reading the result from DRAM is added. Since 2026-11-30 the NCF uses the end-to-end energies
+(`../5_sustainability/README.md`): SoC = kernel + the CPU reading the result from DRAM + the eFPGA leakage during that
+read; CPU alone = kernel + reading the result from its cache. The SoC energy of the NCF is given in two accounting modes
+only (2026-12-06, `../5_sustainability/accounting_modes.md`): the DRAM's static power is counted while the FPGA runs in
+both (B), and A also counts the CPU's static power without DRAM in that time; the CPU-alone side always has both for
+its whole run.
 
 The CPU and the FPGA are compared on dynamic energy and, separately, on total (dynamic + static) energy; both columns
 are kept.

@@ -3,6 +3,17 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-06: only the two SoC accounting modes A and B.** The third accounting (no static power of the DRAM or of the
+> CPU while the FPGA runs: columns `E_soc_e2e_total_uJ`, `NCF_fw`, `NCF_ft`, `fc_ideal`, `fc_leaky`, `fc_ideal_ft`,
+> `intermittent` of `data/single_design_ncf.csv`, file `data/multi_design_ncf.csv`) is removed everywhere. Every SoC
+> number now counts the DRAM's static power (0.5 W) while the FPGA runs, as the CPU-alone side does; mode A also counts the
+> CPU's static power without DRAM (`accounting_modes.md`). New columns `NCF_ft_A/B`, `fc_ideal_A/B`, `fc_leaky_A/B`,
+> `fc_ideal_ft_A/B`, `intermittent_A/B`; `NCF_fw_A/B` and `E_soc_e2e_A/B_uJ` unchanged (last-digit rounding of 60 energy
+> cells, no NCF changed). Figures `figures/ncf_for_<b>_A.png` / `_B.png`, every multi-workload table and figure per mode
+> (`multi_workload/`). Designs with NCF_fw < 1 among the 191 faster than the CPU: α = 0.2 B 128 / A 103, α = 0.5 B 12 / A 8,
+> α = 0.8 none. Lowest NCF_fw at α = 0.5: aes V3301 B 0.862 / A 0.924, gemm_blocked V3201 B 0.970 / A 1.069; every other
+> benchmark is above 1 in both modes.
+>
 > **2026-12-05 (later): 9 more designs (227 with power, 191 faster than the CPU).** The last rule pick of knn (V267, after
 > V128 and V143 were rejected) and the 11 set-front designs that were not HLS twins of an implemented design, same flow
 > (fixed interface, generic names, memory case R-U__W-full-U-dw, CPU control path, default Vivado settings): 9 met 100 MHz

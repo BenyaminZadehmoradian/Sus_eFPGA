@@ -38,7 +38,7 @@ def table():
         d = dict(benchmark=b, name=NAME.get(b, b), variant=v, s=s, s_res=r['s_res'], A_cpu=float(r['A_cpu_mm2']),
                  A_die=float(r['A_die_mm2']), T_soc=float(r['T_soc_e2e_us']), T_cpu=float(r['T_cpu_e2e_us']),
                  T_fpga=float(r['T_soc_us']), E_cpu=float(r['E_cpu_e2e_total_uJ']), P=float(i['P_fpga_static_W']),
-                 E={m: float(r['E_soc_e2e_%s_uJ' % m]) for m in MODES}, E_pub=float(r['E_soc_e2e_total_uJ']),
+                 E={m: float(r['E_soc_e2e_%s_uJ' % m]) for m in MODES},
                  u={k: float(i[k + '_pct']) / 100 for k in RES})
         d['emb'] = s * d['A_die'] / d['A_cpu']
         d['E_work'] = {m: d['E'][m] - s * d['P'] * d['T_soc'] for m in MODES}   # without the eFPGA's own leakage

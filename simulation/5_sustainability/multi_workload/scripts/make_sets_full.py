@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Sets of benchmarks on one FPGA, EXACT search over ALL designs (every subset of the 9 benchmarks, k = 1..9).
 
-  python3 scripts/make_sets_full.py          (from the multi_workload folder; reads ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv,
-                                      ../../3_fpga/design_space/data/selected_variants.csv; writes data/sets_full.csv and ../data/multi_design_ncf.csv)
+  ACCT=A python3 scripts/make_sets_full.py   (from the multi_workload folder; then the same with ACCT=B; reads
+      ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv,
+      ../../3_fpga/design_space/data/selected_variants.csv; writes data/sets_full_<ACCT>.csv and ../data/multi_design_ncf_<ACCT>.csv)
 
 Scenarios (formulas in 01_coresident.md and 02_reprogram.md):
   coresident          all resident, ONE active at a time (one data interface to the processor), one run each:
@@ -20,10 +21,10 @@ Policies per subset x alpha (fixed work, fw):
                  so sets with viterbi have no row for it)
 Per-kernel test (extra columns): each member judged on the SHARED fabric, with its own energy and the whole fabric area:
   NCF_b = a (A_cpu + A_set)/A_cpu + (1-a) E_b / E_cpu,b; worst_kernel_NCF = max over the members.
-ACCT=A|B (2026-11-30, accounting modes, ../accounting_modes.md): the energy of every design gets the static energy that mode
-counts while the FPGA runs (B: DRAM static, ../data/single_design_ncf.csv E_dram_static_fpga_run_uJ; A: + the CPU's static without
-DRAM, E_cpu_static_fpga_run_uJ); this does not depend on the fabric, so it joins E_work. Outputs get the suffix _A / _B
-(data/sets_full_A.csv, ../data/multi_design_ncf_A.csv); without ACCT the earlier accounting (NCF_fw) and the plain names.
+ACCT=A|B (required; the two SoC accounting modes, ../accounting_modes.md; owner 2026-12-06: only these two): the energy of every
+design is E_soc_e2e_A_uJ / E_soc_e2e_B_uJ of ../data/single_design_ncf.csv, i.e. with the static energy that mode counts while
+the FPGA runs (B: DRAM static; A: + the CPU's static without DRAM); it does not depend on the fabric, so it joins E_work.
+Column NCF_fw of the outputs is the NCF of that mode.
 Deterministic.
 """
 import csv, itertools, os, re, statistics, sys
@@ -34,8 +35,9 @@ UP = os.path.dirname(HERE)
 RES = ("LUT", "FF", "BRAM", "DSP")
 ALPHAS = (0.2, 0.5, 0.8)
 ACCT = os.environ.get("ACCT", "")
-assert ACCT in ("", "A", "B"), ACCT
-SFX = "_" + ACCT if ACCT else ""
+if ACCT not in ("A", "B"):
+    sys.exit("set ACCT=A or ACCT=B (the two SoC accounting modes)")
+SFX = "_" + ACCT
 single = list(csv.DictReader(open(os.path.join(UP, "data", "single_design_ncf.csv"))))
 impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "implementation", "data", "implementation_results.csv")))}
 A_CPU = float(single[0]["A_cpu_mm2"]); A_DIE = float(single[0]["A_die_mm2"]); C = A_DIE / A_CPU
@@ -46,9 +48,7 @@ for r in single:
     i = impl[(r["benchmark"], r["variant"])]
     # end to end (owner 2026-11-30): see make_multi_workload.py
     s = float(i["u_max_pct"]) / 100; P = float(i["P_fpga_static_W"])
-    T, E = float(r["T_soc_e2e_us"]), float(r["E_soc_e2e_total_uJ"])
-    if ACCT:
-        E += float(r["E_dram_static_fpga_run_uJ"]) + (float(r["E_cpu_static_fpga_run_uJ"]) if ACCT == "A" else 0.0)
+    T, E = float(r["T_soc_e2e_us"]), float(r["E_soc_e2e_%s_uJ" % ACCT])
     cands.setdefault(r["benchmark"], []).append(dict(
         b=r["benchmark"], v=r["variant"], u=tuple(float(i[k + "_pct"]) / 100 for k in RES), s=s, T=T, Ed=E - s * P * T,
         P=P, E=E, Ec=float(r["E_cpu_e2e_total_uJ"]), Tc=float(r["T_cpu_e2e_us"])))

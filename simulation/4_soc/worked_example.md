@@ -182,10 +182,16 @@ rates, method §8.2).
   (CPU reading from DRAM) = 124.146 µJ against 1189.573 µJ.
 - The NCF is end to end (2026-11-30): the SoC energy adds the eFPGA leakage while the CPU reads the result,
   [calculation] 0.1778 × 0.0816 W × (685.240 − 672.253) µs = 0.188 µJ, so 124.146 + 0.188 = **124.334 µJ**
-  (column `E_soc_e2e_total_uJ` of `../5_sustainability/data/single_design_ncf.csv`), against **1189.573 µJ**.
+  against **1189.573 µJ**.
+- The two SoC accounting modes (`../5_sustainability/accounting_modes.md`) add the static energy while the FPGA runs:
+  [calculation] DRAM 0.5 W × 672.253 µs = 336.127 µJ (modes A and B) and, in A only, the CPU without DRAM
+  0.3597 W × 672.253 µs = 241.809 µJ: E_soc **B** = 124.334 + 336.127 = **460.461 µJ**, **A** = 460.461 + 241.809 =
+  **702.270 µJ** (columns `E_soc_e2e_B_uJ` / `E_soc_e2e_A_uJ` of `../5_sustainability/data/single_design_ncf.csv`),
+  against **1189.573 µJ** for the CPU alone (its DRAM and its own static power are on for its whole run).
 - NCF (`../5_sustainability/data/single_design_ncf.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =
-  8.52 mm²; [calculation] at α = 0.5: 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 124.334 / 1189.573 = 1.105 + 0.052 =
-  **1.157** (> 1: at this weight of the chip area the extra FPGA area costs more than the energy it saves).
+  8.52 mm²; [calculation] at α = 0.5: B 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 460.461 / 1189.573 = 1.105 + 0.194 =
+  **1.299**, A 1.105 + 0.5 × 702.270 / 1189.573 = 1.105 + 0.295 = **1.400** (> 1: at this weight of the chip area the
+  extra FPGA area costs more than the energy it saves).
 
 ## 8. Another benchmark or another design: what changes
 

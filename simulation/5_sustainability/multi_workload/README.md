@@ -1,5 +1,14 @@
 # Several benchmarks on one FPGA: three scenarios
 
+> **2026-12-06: only the two SoC accounting modes A and B.** In both, the DRAM's static power (0.5 W) is counted while
+> the FPGA runs, as it is on the CPU-alone side; **A** also counts the CPU's static power (without DRAM, CPU on and idle),
+> **B** does not (CPU power-gated) ([`../accounting_modes.md`](../accounting_modes.md)). The earlier third accounting
+> (no static power of the DRAM or the CPU while the FPGA runs) is removed from every table, figure and text here. Every
+> data file and every figure that depends on the energy now comes in two versions, `_A` and `_B`.
+> The notes below this one are the history; their numbers are of the removed accounting.
+
+<details><summary>History (earlier accounting, before 2026-12-06)</summary>
+
 > **2026-12-05, second (latest):** 9 new designs added with the same flow (k108): 227 designs with power, 191 of them
 > faster than the CPU. The best single design of spmv_ellpack is now V3710 (instead of V3001); the other benchmarks did not change.
 > The optimum of the sets became slightly better in 29 to 37 "all on the FPGA" sets and 8 reprogramming sets (of 511)
@@ -48,6 +57,8 @@
 > the largest change is in stencil2d and stencil3d, which have large outputs.
 > The best design of every benchmark did not change.
 
+</details>
+
 ## What this folder says
 
 When we have several jobs (benchmarks) and one FPGA, there are three ways to use it:
@@ -56,6 +67,7 @@ they are loaded onto it one at a time,
 or the FPGA works only part of the time and the CPU does the rest.
 This folder builds all three from scratch on the designs of this repository
 and asks: in each of them, when is CPU + FPGA more sustainable than the CPU alone?
+Every result is given for the two SoC accounting modes, A and B.
 
 | Scenario | File |
 |---|---|
@@ -79,7 +91,7 @@ Only a summary is given here, so that each file can be read on its own.
 - die area of the xc7k70t: `A_die` = 5.99 × 9.68 = 57.983 mm²
 - largest share of the FPGA resources (LUT, FF, BRAM or DSP): `s`
 - FPGA area: `A_fpga = s × A_die`
-- SoC energy of one run, end to end: `E_soc`; CPU energy of the same run, end to end: `E_cpu`
+- SoC energy of one run, end to end, in mode A or B: `E_soc`; CPU energy of the same run, end to end: `E_cpu`
   (end to end = including the CPU reading the result)
 - share of the embodied (manufacturing) footprint in the total footprint of the CPU: `α` = 0.2, 0.5 or 0.8
 
@@ -119,76 +131,59 @@ embodied
  = 0.7610
 ```
 
-Fixed work (fw):
+### The SoC energy in modes A and B
 
-<img src="figures/formulas/op_fw.png" width="219" alt="op fw">
-
-Example: columns `E_soc_e2e_total_uJ` = 0.1929
-and `E_cpu_e2e_total_uJ` = 6.8876 of the same design in `../data/single_design_ncf.csv`:
-
-```
-operational
- = 0.5 × 0.1929 / 6.8876
- = 0.0140
-NCF = 0.7610 + 0.0140
-    = 0.7750
-```
-
-Where 0.1929 comes from (columns of `../../3_fpga/implementation/data/implementation_results.csv`):
+Columns of `../../3_fpga/implementation/data/implementation_results.csv` and `../data/single_design_ncf.csv`
+(aes V3301):
 
 ```
 E_soc_e2e_total_uJ (kernel + CPU reads the result from DRAM)   0.1920
 + eFPGA leak while the CPU reads:
   s × P_fpga_static_W × (T_soc_e2e_us − T_soc_us)
   = 0.0767 × 0.0806 × (2.538 − 2.393)                         0.0009
-= 0.1929
++ DRAM static while the FPGA runs (A and B):
+  0.5 W × T_soc_us = 0.5 × 2.393                               1.1965
+= E_soc, mode B   (column E_soc_e2e_B_uJ)                      1.3894
++ CPU static without DRAM while the FPGA runs (A only):
+  0.3597 W × 2.393                                             0.8608
+= E_soc, mode A   (column E_soc_e2e_A_uJ)                      2.2502
 ```
 
-The same 0.7750 is in column `NCF_fw` of
+On the CPU-alone side the DRAM and the CPU are on for the whole run, so `E_cpu` (column `E_cpu_e2e_total_uJ`,
+6.8876 µJ) has both static powers in it already.
+
+### Fixed work (fw)
+
+<img src="figures/formulas/op_fw.png" width="219" alt="op fw">
+
+```
+operational B = 0.5 × 1.3894 / 6.8876 = 0.1009
+NCF_fw_B      = 0.7610 + 0.1009       = 0.8619
+operational A = 0.5 × 2.2502 / 6.8876 = 0.1634
+NCF_fw_A      = 0.7610 + 0.1634       = 0.9244
+```
+
+The same numbers are in columns `NCF_fw_B` and `NCF_fw_A` of
 `../data/single_design_ncf.csv` (row aes V3301, α = 0.5).
 
-Fixed time (ft), with `P = E / T`:
+### Fixed time (ft), with `P = E / T`
 
 <img src="figures/formulas/op_ft.png" width="308" alt="op ft">
 
-Example: times from columns `T_soc_e2e_us` = 2.538
-and `T_cpu_e2e_us` = 5.15:
+Times from columns `T_soc_e2e_us` = 2.538 and `T_cpu_e2e_us` = 5.15:
 
 ```
-P_soc = 0.1929 / 2.538
-      = 0.0760 W
-P_cpu = 6.8876 / 5.15
-      = 1.3374 W
-operational
- = 0.5 × 0.0760 / 1.3374
- = 0.0284
-NCF_ft = 0.7610 + 0.0284
-       = 0.7894
+P_cpu   = 6.8876 / 5.15  = 1.3374 W
+P_soc B = 1.3894 / 2.538 = 0.5474 W
+NCF_ft_B = 0.7610 + 0.5 × 0.5474 / 1.3374 = 0.9657
+P_soc A = 2.2502 / 2.538 = 0.8866 W
+NCF_ft_A = 0.7610 + 0.5 × 0.8866 / 1.3374 = 1.0925
 ```
 
-(Microjoules per microsecond are watts.)
+(Microjoules per microsecond are watts.) Columns `NCF_ft_B`, `NCF_ft_A`.
 
 If NCF is below 1,
 CPU + FPGA is more sustainable than the CPU alone.
-
-### With the two other ways of counting: A and B
-
-Both add the static power of the DRAM (0.5 W) during the FPGA run to E_soc;
-A also adds the static power of the idle CPU (without DRAM) ([`../accounting_modes.md`](../accounting_modes.md)).
-Example (aes V3301, α = 0.5; columns `E_soc_e2e_A_uJ`, `E_soc_e2e_B_uJ`, `NCF_fw_A`, `NCF_fw_B`):
-
-```
-DRAM static  0.5 W × 2.393 µs     = 1.1965 µJ
-CPU static   0.3597 W × 2.393 µs  = 0.8608 µJ
-
-E_A = 0.1929 + 1.1965 + 0.8608 = 2.2502 µJ
-E_B = 0.1929 + 1.1965          = 1.3894 µJ
-
-NCF_A = 0.7610 + 0.5 × 2.2502 / 6.8876 = 0.9244
-NCF_B = 0.7610 + 0.5 × 1.3894 / 6.8876 = 0.8619
-```
-
-So with A and B the operational term is no longer small, and the ceiling on s comes down.
 
 ### A simplification used everywhere
 
@@ -200,23 +195,26 @@ Example: `6.807 = 57.983 / 8.5187`.
 For aes V3301: `0.5 + 0.5 × 0.0767 × 6.807 = 0.7610`
 (the same number as above).
 
-The operational term is small in our designs
-(0.014 to 0.26 at α = 0.5, designs faster than the CPU).
-So NCF depends almost only on s.
 For NCF < 1 we need:
 
 <img src="figures/formulas/s_ceiling.png" width="254" alt="s ceiling">
 
 Here `op = E_soc / E_cpu` (without the factor).
-Example (aes V3301, α = 0.5, op = 0.1929/6.8876 = 0.0280):
+Example (aes V3301, α = 0.5):
 
 ```
-s < 0.5 × (1 − 0.0280)
-    / (6.807 × 0.5)
-  = 0.1428   (14.3 %)
+B: op = 1.3894 / 6.8876 = 0.2017
+   s < 0.5 × (1 − 0.2017) / (6.807 × 0.5) = 0.1173   (11.7 %)
+A: op = 2.2502 / 6.8876 = 0.3267
+   s < 0.5 × (1 − 0.3267) / (6.807 × 0.5) = 0.0989   (9.9 %)
 ```
 
-So aes V3301 with s = 7.67 % is below the ceiling.
+So aes V3301 with s = 7.67 % is below the ceiling in both modes.
+
+The operational term is not small in A and B:
+over the designs faster than the CPU it is 0.030 to 0.366 in B and 0.039 to 0.447 in A (α = 0.5).
+So NCF depends on s AND on the energy.
+The ceiling with op = 0 (the embodied part alone) is an upper limit that no design can pass:
 
 | α | largest s (with op = 0) |
 |---|---|
@@ -226,7 +224,7 @@ So aes V3301 with s = 7.67 % is below the ceiling.
 
 Our smallest s is 7.67 % (aes V3301).
 So at α = 0.8 no design is sustainable,
-whatever the scenario.
+whatever the scenario and the mode.
 
 ## Files of this folder
 
@@ -237,7 +235,7 @@ multi_workload/
   02_reprogram.md      one at a time
   03_intermittent.md   part of the time
   04_full_search.md    all 511 sets
-  data/                every table (csv)
+  data/                every table (csv), _A and _B
   figures/
     coresident/
     reprogram/
@@ -246,32 +244,34 @@ multi_workload/
   scripts/             makes data/, figures/
 ```
 
-- Folder `data/`:
-  - scenario 1: `coresident_*.csv` (sets of 1 to 3 members)
-  - scenario 2: `reprogram_*.csv`
-  - scenario 3: `intermittent_*.csv`
-  - full search, all 511 sets: `sets_full.csv`
-  - the same search with methods A and B: `sets_full_A.csv`, `sets_full_B.csv`
-    (and `../data/multi_design_ncf_A.csv`, `../data/multi_design_ncf_B.csv`)
-- Folder `scripts/`:
+- Folder `data/` (every file once per mode, `_A` and `_B`):
+  - scenario 1: `coresident_*_A.csv`, `coresident_*_B.csv` (sets of 1 to 3 members)
+  - scenario 2: `reprogram_*_A.csv`, `reprogram_*_B.csv`
+  - scenario 3: `intermittent_*_A.csv`, `intermittent_*_B.csv`
+  - full search, all 511 sets: `sets_full_A.csv`, `sets_full_B.csv`
+    (the same rows as `../data/multi_design_ncf_A.csv`, `../data/multi_design_ncf_B.csv`)
+  - `interface_measured.csv`: the measured interface of every design (no mode)
+- Folder `scripts/` (each with `ACCT=A` or `ACCT=B`, except the last two):
   - tables and figures of files 1 to 3: `make_multi_workload.py`
-  - full search: `make_sets_full.py` → `data/sets_full.csv`
+  - full search: `make_sets_full.py` → `data/sets_full_<mode>.csv`
   - figures: `make_figures.py`
+  - `../accounting_modes.md`: `make_accounting_modes.py`
   - formula pictures: `make_formula_images.py` → `figures/formulas/`
 
 Rebuild, from inside this folder:
 
 ```
-python3 scripts/make_multi_workload.py
-python3 scripts/make_sets_full.py
-ACCT=A python3 scripts/make_sets_full.py
-ACCT=B python3 scripts/make_sets_full.py
-python3 scripts/make_figures.py
+for m in A B; do
+  ACCT=$m python3 scripts/make_multi_workload.py
+  ACCT=$m python3 scripts/make_sets_full.py
+  ACCT=$m python3 scripts/make_figures.py
+done
+python3 scripts/make_accounting_modes.py
 python3 scripts/make_formula_images.py
 ```
 
 The first script checks that its single-design NCF
-equals `../data/single_design_ncf.csv` (difference < 1e-5).
+equals `../data/single_design_ncf.csv` (`NCF_fw_A` / `NCF_fw_B`, difference < 1e-4: the table keeps 4 decimals).
 Its output is the same every time.
 
 ## Summary of the results
@@ -280,35 +280,31 @@ Its output is the same every time.
    this project has only one interface, so one design works at a time
    and the interface is counted once.
    The best design of each benchmark on its own is not the best for the set:
-   with the full search (511 sets) it is within 1 % of the optimum in only 4 % of the cases,
-   and it is up to 32 % worse.
-   At α = 0.2, 70 sets are sustainable only with the joint choice
-   (168 against 98); the largest sustainable set has 5 benchmarks.
-2. **The table `../data/multi_design_ncf.csv`** is now this full search
-   (all designs, one shared interface, one used at a time).
-   The earlier version had a few designs per benchmark and showed this effect
-   only up to 1.3 %.
+   with the full search (511 sets × 3 α) it is within 1 % of the optimum in only 4 % of the cases
+   (B 65, A 66 of 1533), and it is up to 32 % worse.
+   At α = 0.2, B: 74 sets are sustainable with the joint choice against 41 one by one;
+   A: 39 against 25. The largest sustainable set has 4 benchmarks in both modes.
+   At α = 0.5 no set of two or more benchmarks is sustainable.
+2. **The tables `../data/multi_design_ncf_A.csv` and `_B.csv`** are this full search
+   (all designs, one shared interface, one used at a time; and reprogramming).
 3. **One at a time, with reprogramming** ([02_reprogram.md](02_reprogram.md)):
    the cost of reprogramming (time, power and energy) is taken as zero.
-   The FPGA is only as large as the largest design, so at α = 0.2
-   all 511 sets are sustainable.
-   The designs must be chosen together:
-   the optimum fills the free room under the largest design with a lower-energy design.
-   Choosing each one alone is at most 2.5 % worse.
+   The FPGA is only as large as the largest design.
+   At α = 0.2, 507 (B) and 426 (A) of the 511 sets are sustainable, up to all 9 benchmarks.
+   At α = 0.5, 5 sets in B (the largest: aes, gemm, gemm_blocked, NCF 0.998) and only aes alone in A.
+   The designs should be chosen together; choosing each one alone is at most 3.6 % (B) / 3.0 % (A) worse at α = 0.2
+   and 7.3 % / 11.9 % at α = 0.5.
 4. **FPGA part of the time** ([03_intermittent.md](03_intermittent.md)):
-   area decides, not power.
-   The choice of pragmas moves the required share by up to 4.5 times.
+   at α = 0.2, 128 (B) / 103 (A) of the 191 designs can pay off; the lowest required share is aes V3301,
+   16.3 % (B) / 19.4 % (A) of the runs. At α = 0.5 only 12 (B) / 8 (A) designs, aes and gemm_blocked (B) or aes (A).
+   The choice of pragmas moves the required share by up to 3.7 times (B) and 2.8 times (A).
 5. **Full search** ([04_full_search.md](04_full_search.md)):
-   one DSE rule for all is near the optimum in only 4 % of the cases.
-   In 71 sustainable sets (α = 0.2) one member alone is not sustainable.
-6. **New formulas** (section 6 of [04_full_search.md](04_full_search.md)):
-   sustainability is set almost only by s (op ≈ 0.15, end to end).
+   one DSE rule for all is near the optimum in only about 5 % of the cases (all on the FPGA).
+   Of the 74 (B) / 39 (A) sustainable sets at α = 0.2 (all on the FPGA), 35 / 22 have a member that alone is not sustainable.
+6. **Formulas** (section 6 of [04_full_search.md](04_full_search.md)):
+   area still decides at α ≥ 0.5, but the energy term is large (mean op ≈ 0.37 in B, 0.52 in A).
    From the resource table, without a search, a ceiling on the number of benchmarks is found
-   (α = 0.2: 8, α = 0.5: 3; search: 5 and 2).
-   Reprogramming (at zero cost) is almost always
-   more sustainable than "all on the FPGA".
-7. **Methods A and B** (section 2.2 of [04_full_search.md](04_full_search.md)):
-   with the static power of the DRAM (and, in A, of the CPU) during the FPGA run, fewer sets are sustainable.
-   At α = 0.2, "all on the FPGA" goes from 168 to 39 (A) and 74 (B),
-   and reprogramming from 511 to 426 and 507.
-   At α = 0.5 only 1 (A) and 5 (B) reprogramming sets stay sustainable.
+   (α = 0.2: 8, α = 0.5: 3; search: 4 and 1 in both modes).
+   Reprogramming (at zero cost) is more sustainable than or equal to "all on the FPGA" in every case.
+7. **A against B**: A (CPU on and idle while the FPGA runs) is always the worse of the two for the SoC;
+   B is the case of a CPU that is power-gated while its accelerator works.

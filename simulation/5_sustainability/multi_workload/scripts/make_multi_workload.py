@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Review of the three multi-workload scenarios (co-resident, reprogrammed, intermittent) on the designs of this repository.
 
-  python3 scripts/make_multi_workload.py            (from the multi_workload folder; reads ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv)
+  ACCT=A python3 scripts/make_multi_workload.py     (from the multi_workload folder; then the same with ACCT=B; reads
+      ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv)
 
-Writes data/*.csv and figures/. Every number comes from the two csv files above.
+ACCT = the SoC accounting mode (required; owner 2026-12-06: only the two modes A and B, ../accounting_modes.md): the energy
+of a design is E_soc_e2e_A_uJ or E_soc_e2e_B_uJ (DRAM static while the FPGA runs, A also the CPU's static without DRAM).
+Writes data/*_<ACCT>.csv and figures/ (mode figures end in _<ACCT>). Every number comes from the two csv files above.
 Deterministic: the same inputs give the same files.
 """
-import csv, itertools, math, os, statistics
+import csv, itertools, math, os, statistics, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -20,6 +23,9 @@ ALPHAS = (0.2, 0.5, 0.8)
 for _d in ("coresident", "reprogram", "intermittent", "formulas"):
     os.makedirs(os.path.join(HERE, "figures", _d), exist_ok=True)
 os.makedirs(DATA, exist_ok=True)
+ACCT = os.environ.get("ACCT", "")
+if ACCT not in ("A", "B"):
+    sys.exit("set ACCT=A or ACCT=B (the two SoC accounting modes)")
 plt.rcParams.update({"font.size": 10, "svg.hashsalt": "sus", "figure.dpi": 150})
 
 
@@ -42,7 +48,7 @@ for r in single:
     # end to end (owner 2026-11-30): energy and time of a run include the CPU reading the result (from DRAM on the SoC,
     # from its cache on the CPU alone) and the eFPGA leaking during that read; read from ../data/single_design_ncf.csv
     s = float(i["u_max_pct"]) / 100; P = float(i["P_fpga_static_W"])
-    T, E = float(r["T_soc_e2e_us"]), float(r["E_soc_e2e_total_uJ"])
+    T, E = float(r["T_soc_e2e_us"]), float(r["E_soc_e2e_%s_uJ" % ACCT])
     cands.setdefault(r["benchmark"], []).append(dict(
         b=r["benchmark"], v=r["variant"], u={k: float(i[k + "_pct"]) / 100 for k in RES}, s=s, T=T, E=E,
         E_dyn=E - s * P * T,
@@ -73,14 +79,14 @@ for r in single:
     if r["faster_than_cpu_e2e"] != "yes":
         continue
     c = next(x for x in cands[r["benchmark"]] if x["v"] == r["variant"])
-    worst = max(worst, abs(ncf(float(r["alpha"]), c["s"] * A_DIE, c["E"], c["E_cpu"])[0] - float(r["NCF_fw"])))
-assert worst < 1e-5, worst
+    worst = max(worst, abs(ncf(float(r["alpha"]), c["s"] * A_DIE, c["E"], c["E_cpu"])[0] - float(r["NCF_fw_" + ACCT])))
+assert worst < 1e-4, worst   # the table keeps 4 decimals
 own = {(b, a): min(cands[b], key=lambda c: (ncf(a, c["s"] * A_DIE, c["E"], c["E_cpu"])[0], c["v"])) for b in B for a in ALPHAS}
 own_area = {b: min(cands[b], key=lambda c: (c["s"], c["v"])) for b in B}
 
 
 def write(name, rows):
-    with open(os.path.join(DATA, name), "w", newline="") as f:
+    with open(os.path.join(DATA, name.replace(".csv", "_%s.csv" % ACCT)), "w", newline="") as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
         w.writeheader()
         for r in rows:
@@ -185,11 +191,11 @@ rows_in = []
 for r in single:
     if r["faster_than_cpu_e2e"] != "yes":
         continue
-    A_n = float(r["A_fpga_mm2"]) / A_CPU; E_n = float(r["E_soc_e2e_total_uJ"]) / float(r["E_cpu_e2e_total_uJ"])
+    A_n = float(r["A_fpga_mm2"]) / A_CPU; E_n = float(r["E_soc_e2e_%s_uJ" % ACCT]) / float(r["E_cpu_e2e_total_uJ"])
     P_n = E_n * float(r["T_cpu_e2e_us"]) / float(r["T_soc_e2e_us"])
     rows_in.append(dict(benchmark=r["benchmark"], variant=r["variant"], alpha=float(r["alpha"]), A_n=A_n, E_n=E_n,
-                        P_n=P_n, fc_energy_ideal=num(r["fc_ideal"]), fc_energy_leaky=num(r["fc_leaky"]),
-                        fc_power_ideal=num(r["fc_ideal_ft"])))
+                        P_n=P_n, fc_energy_ideal=num(r["fc_ideal_" + ACCT]), fc_energy_leaky=num(r["fc_leaky_" + ACCT]),
+                        fc_power_ideal=num(r["fc_ideal_ft_" + ACCT])))
 write("intermittent_fc.csv", [{k: ("never" if v is None else v) for k, v in r.items()} for r in rows_in])
 summ = []
 for a in ALPHAS:
@@ -215,9 +221,9 @@ for i, b in enumerate(B):
 ax.set_yticks(range(len(B))); ax.set_yticklabels(B)
 ax.set_xlabel("f_c [% of the runs on the FPGA], alpha 0.2"); ax.set_xscale("log")
 ax.set_xticks([10, 20, 30, 50, 100]); ax.set_xticklabels(["10", "20", "30", "50", "100"]); ax.minorticks_off()
-ax.set_title("Intermittent: least and most use needed (all designs)")
+ax.set_title("Intermittent, SoC %s: least and most use needed (all designs)" % ACCT)
 ax.grid(axis="x", alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "intermittent/fc_range.png")); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "intermittent/fc_range_%s.png" % ACCT)); plt.close(fig)
 
 # figure 6: energy basis vs power basis, alpha 0.2
 fig, ax = plt.subplots(figsize=(5, 4))
@@ -228,7 +234,7 @@ lim = [min(min(p) for p in pts) * 0.8, 100]
 ax.plot(lim, lim, "k--", lw=.8)
 ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("f_c, energy basis [%]"); ax.set_ylabel("f_c, power basis [%]")
-ax.set_title("Same designs, two bases (alpha 0.2)")
+ax.set_title("SoC %s: same designs, two bases (alpha 0.2)" % ACCT)
 ax.grid(alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "intermittent/energy_vs_power_basis.png")); plt.close(fig)
-print("designs %d, benchmarks %d" % (sum(len(v) for v in cands.values()), len(B)))
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "intermittent/energy_vs_power_basis_%s.png" % ACCT)); plt.close(fig)
+print("SoC %s: designs %d, benchmarks %d" % (ACCT, sum(len(v) for v in cands.values()), len(B)))

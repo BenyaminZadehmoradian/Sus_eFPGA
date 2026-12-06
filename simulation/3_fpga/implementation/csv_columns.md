@@ -79,7 +79,7 @@ process, Vccint 1.0 V / Vccbram 1.0 V / Vccaux 1.8 V, 25 °C)
 | `E_L2_DRAM_dyn_uJ` | L2 + DRAM of the SoC run | dynamic | energy per access × number of accesses (DRAM model of the CPU simulation); no L2 / DRAM leakage is charged to the SoC |
 | `E_soc_total_uJ` | SoC | dynamic + static | `E_accel_dyn_uJ + E_efpga_static_uJ + E_L2_DRAM_dyn_uJ` = the kernel part of the NCF's `E_soc` |
 | `T_cpu_us`, `E_cpu_total_uJ` | whole CPU system | dynamic + static | CPU alone, cold caches, `-O3` (dynamic and static apart: `../../2_cpu_alone/data/cpu_dram_case.csv`) |
-| `T_soc_e2e_us`, `E_soc_e2e_total_uJ` | SoC + CPU | dynamic + static | `E_soc_total_uJ` + the whole CPU system reading the result from DRAM (`../../4_soc/cpu_reads_result.md`) |
+| `T_soc_e2e_us`, `E_soc_e2e_total_uJ` | SoC + CPU | dynamic + static | `E_soc_total_uJ` + the whole CPU system reading the result from DRAM (`../../4_soc/cpu_reads_result.md`); a part only: the NCF adds the static energy of the DRAM (modes A and B) and of the CPU (mode A) while the FPGA runs (`E_soc_e2e_A_uJ` / `E_soc_e2e_B_uJ`, `../../5_sustainability/csv_columns.md`) |
 | `T_cpu_e2e_us`, `E_cpu_e2e_total_uJ` | whole CPU system | dynamic + static | CPU alone + reading the result from its cache |
 | `faster_than_cpu_e2e` | | | `yes` when the SoC end to end is faster |
 

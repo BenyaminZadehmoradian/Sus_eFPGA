@@ -3,7 +3,8 @@
 > **Data:** the tables of this repository (2026-12-05, 227 designs with power (191 of them faster than the CPU), all run
 > again with the generic wrapper names; knn = fixed-point version): memory case "input in DRAM, output written straight
 > to DRAM" (R-U__W-full-U-dw) and the CPU command path.
-> The result of the search with the two other ways of counting the energy (A and B) is in section 2.2.
+> Every result is given in the two SoC accounting modes (2026-12-06, `../accounting_modes.md`): **B** = DRAM static counted
+> while the FPGA runs (CPU power-gated), **A** = also the CPU's static power without DRAM. Examples use B, A in brackets.
 > Common model and symbols: [README.md](README.md).
 
 Files 1 and 2 computed only the sets of 1 to 3 members
@@ -14,7 +15,7 @@ This file covers six new pieces of work:
 2. the "all on the FPGA" model and the comparison with reprogramming
 3. a test of every benchmark separately on the shared FPGA
 4. one DSE rule for all benchmarks
-5. the table `../data/multi_design_ncf.csv` is now this search
+5. the tables `../data/multi_design_ncf_A.csv` and `_B.csv` are this search
 6. five new formulas that came out of these results (section 6)
 
 The reprogramming time is **zero** in the whole file
@@ -50,7 +51,7 @@ y is never needed in the optimum.
 <img src="figures/formulas/fs_dominance.png" width="350" alt="fs dominance">
 
 Example: in nw 3 of the 6 designs remain.
-All together: 2.5 × 10^11 goes down to 1.7 × 10^10.
+All together: 2.5 × 10^11 goes down to 1.7 × 10^10 (the same in A and B).
 
 **Step 2: branch and bound.**
 Designs are chosen one by one for every benchmark.
@@ -73,7 +74,7 @@ the answer of this method equalled counting all combinations (this check was don
 has not changed).
 The smallest FPGA was the same in all of them too.
 
-Full run: a few minutes, 10728 rows in `data/sets_full.csv`.
+Full run: a few minutes per mode, 10728 rows in `data/sets_full_A.csv` and in `data/sets_full_B.csv`.
 
 ## 2. The "all on the FPGA" model
 
@@ -84,7 +85,9 @@ because this project has only one interface to the processor
 - Every run is end to end (2026-11-30): after the accelerator, the CPU reads the result once from DRAM.
 - `E_work` = column `E_accel_dyn_uJ` plus
   `E_L2_DRAM_dyn_uJ` in `../../3_fpga/implementation/data/implementation_results.csv`,
-  plus the energy of that read (`E_soc_e2e_total_uJ` − `E_soc_total_uJ`).
+  plus the energy of that read (`E_soc_e2e_total_uJ` − `E_soc_total_uJ`),
+  plus the static energy of the mode while the FPGA runs (`E_dram_static_fpga_run_uJ`, in A also
+  `E_cpu_static_fpga_run_uJ`, `../data/single_design_ncf.csv`).
 - `T` = column `T_soc_e2e_us` of the same file.
 - CPU side: columns `E_cpu_e2e_total_uJ` and `T_cpu_e2e_us` in `../data/single_design_ncf.csv`.
 - `P_max` = the largest `P_fpga_static_W` of the members (against the FPGA; until 2026-11-30 it was the mean, effect
@@ -92,35 +95,20 @@ because this project has only one interface to the processor
 
 ### 2.1 Result: all on the FPGA against reprogramming
 
-![ways](figures/coresident/ways_compare.png)
+![ways](figures/coresident/ways_compare_B.png)
 
-*Figure 1: NCF of the best set of every size, in the two scenarios.*
+*Figure 1 (mode B; A: `ways_compare_A.png`): NCF of the best set of every size, in the two scenarios.*
 
-| α = 0.2 | sustainable (of 511) | largest |
-|---|---|---|
-| all on the FPGA | 168 | 5 benchmarks |
-| reprogramming | 511 | 9 |
-
-| α = 0.5 | sustainable (of 511) | largest |
-|---|---|---|
-| all on the FPGA | 5 | 2 benchmarks |
-| reprogramming | 13 | 4 |
-
-### 2.2 With the two other ways of counting the energy: A and B
-
-Both methods also count the static power of the DRAM (0.5 W) during the FPGA run;
-method A also counts the static power of the idle CPU (without DRAM), method B does not
-([`../accounting_modes.md`](../accounting_modes.md)).
-The same search was run with `ACCT=A` and `ACCT=B`:
-`data/sets_full_A.csv`, `data/sets_full_B.csv`, `../data/multi_design_ncf_A.csv`, `../data/multi_design_ncf_B.csv`.
-
-| α | scenario | sustainable (of 511): earlier / A / B | largest: earlier / A / B |
+| α | scenario | sustainable (of 511): B / A | largest: B / A |
 |---|---|---|---|
-| 0.2 | all on the FPGA | 168 / 39 / 74 | 5 / 4 / 4 |
-| 0.2 | reprogramming | 511 / 426 / 507 | 9 / 9 / 9 |
-| 0.5 | all on the FPGA | 5 / 1 / 2 | 2 / 1 / 1 |
-| 0.5 | reprogramming | 13 / 1 / 5 | 4 / 1 / 3 |
-| 0.8 | both | 0 / 0 / 0 | — |
+| 0.2 | all on the FPGA | 74 / 39 | 4 / 4 benchmarks |
+| 0.2 | reprogramming | 507 / 426 | 9 / 9 |
+| 0.5 | all on the FPGA | 2 / 1 | 1 / 1 |
+| 0.5 | reprogramming | 5 / 1 | 3 / 1 |
+| 0.8 | both | 0 / 0 | — |
+
+The search was run with `ACCT=B` and `ACCT=A`:
+`data/sets_full_B.csv`, `data/sets_full_A.csv`, `../data/multi_design_ncf_B.csv`, `../data/multi_design_ncf_A.csv`.
 
 ## 3. What the full search changed
 
@@ -131,57 +119,59 @@ The same search was run with `ACCT=A` and `ACCT=B`:
 Example (aes + nw, α = 0.5, all on the FPGA):
 
 ```
-gap = 100 × (1.48829/1.23461 − 1)
-    = 20.55 %
+B: gap = 100 × (1.61274/1.35905 − 1)
+       = 18.67 %
+A: gap = 100 × (1.70227/1.44857 − 1)
+       = 17.51 %
 ```
 
-(from `data/sets_full.csv`: column `NCF_fw` of the rows
+(from `data/sets_full_B.csv` / `_A.csv`: column `NCF_fw` of the rows
 `own` and `min_ncf` of this set)
 
-![policy gap](figures/coresident/policy_gap_all_sets.png)
+![policy gap](figures/coresident/policy_gap_all_sets_B.png)
 
-*Figure 2: every dot is a set × α. Zero = optimum.*
+*Figure 2 (mode B; A: `policy_gap_all_sets_A.png`): every dot is a set × α. Zero = optimum.*
 
-| All on the FPGA, every k and α | within 1 % | largest |
-|---|---|---|
-| best one by one | 62 of 1533 (4 %) | 32.4 % |
-| smallest FPGA | 1515 of 1533 (99 %) | 2.8 % |
-| one rule for all | 31 of 765 (4 %) | 153.1 % |
+| All on the FPGA, every k and α | within 1 %, B | largest, B | within 1 %, A | largest, A |
+|---|---|---|---|---|
+| best one by one | 65 of 1533 (4 %) | 31.9 % | 66 of 1533 (4 %) | 31.6 % |
+| smallest FPGA | 1277 of 1533 (83 %) | 14.7 % | 1090 of 1533 (71 %) | 26.1 % |
+| one rule for all | 36 of 765 (5 %) | 150.0 % | 32 of 765 (4 %) | 148.3 % |
 
-- For k ≤ 3 "one by one" is near the optimum in 16 % of the cases (62 of 387),
+- For k ≤ 3 "one by one" is near the optimum in 17 % of the cases (65 / 66 of 387),
   for k ≥ 4 never (0 of 1146).
   The more benchmarks, the worse the one-by-one choice.
-- For all 9 benchmarks (α = 0.2): one by one 2.3397,
-  optimum 1.8832, i.e. **24.2 %** worse.
-  Five designs changed: aes V3301 → V3809, gemm_blocked V3201 → V2002, knn V0 → V266,
-  spmv V3710 → V3703, stencil2d V295 → V1110.
-  (`data/sets_full.csv`, column `variants` of the rows `own` and `min_ncf`.)
+- For all 9 benchmarks (α = 0.2): one by one 2.6829,
+  optimum 2.0818, i.e. **28.9 %** worse (B); A 2.8155 against 2.2078, 27.5 %.
+  Seven designs changed (B): aes V3301 → V3809, gemm_blocked V255 → V3208, knn V0 → V266,
+  spmv V3710 → V3703, stencil2d V295 → V1110, stencil3d V184 → V3007, viterbi V1013 → V3703.
+  (`data/sets_full_B.csv`, column `variants` of the rows `own` and `min_ncf`.)
 
 ### 3.2 Sets that are sustainable only with the joint choice
 
 At α = 0.2, all on the FPGA:
 
-- with the one-by-one choice: 98 sets with NCF < 1
-- with the optimum: 168 sets
+- with the one-by-one choice: 41 (B) / 25 (A) sets with NCF < 1
+- with the optimum: 74 (B) / 39 (A) sets
 
-So **70 sets** are sustainable only
+So **33 (B) / 14 (A) sets** are sustainable only
 when the designs are chosen together.
 
-![subset spread](figures/coresident/subset_spread.png)
+![subset spread](figures/coresident/subset_spread_B.png)
 
-*Figure 3: the optimal NCF of all 511 sets. Green = below 1.*
+*Figure 3 (mode B; A: `subset_spread_A.png`): the optimal NCF of all 511 sets. Green = below 1.*
 
 The figures "NCF by number" and "area by number"
 are in section 4 of [01_coresident.md](01_coresident.md).
 
-### 3.3 The Sus table
+### 3.3 The Sus tables
 
-The table `../data/multi_design_ncf.csv` is now built from this search
-(all designs, this model, the same rows as `data/sets_full.csv`).
-Its earlier version had only a few designs per benchmark and the old model
+The tables `../data/multi_design_ncf_B.csv` and `_A.csv` are built from this search
+(all designs, this model, the same rows as `data/sets_full_B.csv` / `_A.csv`).
+An early version had only a few designs per benchmark and an older model
 (concurrent, a separate interface for every design);
 that is why it showed a gap from one by one to the optimum of at most 1.3 %,
-while with all designs it is 32.4 %.
+while with all designs it is about 32 %.
 
 ## 4. Test of every benchmark separately
 
@@ -194,48 +184,52 @@ For every member, with the **whole** shared area and its own energy:
 
 (In reprogramming P_st,b replaces P_max.)
 
-Example: nw + stencil3d, α = 0.2, optimum:
-designs V3726 and V184 (from `data/sets_full.csv`).
+Example (mode B): gemm + stencil3d, α = 0.2, optimum:
+designs V3018 and V3007 (from `data/sets_full_B.csv`).
 
 ```
-BRAM = 20.74 + 23.70
-     = 44.44 %   (bottleneck)
-LUT  = 8.87 + 16.39
-       − 3.50 − 3.53
-       + 3.53       = 21.76 %
-embodied = 0.2 × (1 + 0.4444 × 6.807)
-         = 0.8050
+BRAM = 6.30 + 23.70
+     = 30.00 %   (bottleneck)
+LUT  = 17.20 + 11.76
+       − 3.53 − 3.53
+       + 3.53       = 25.43 %
+embodied = 0.2 × (1 + 0.3000 × 6.807)
+         = 0.6084
 P_max = max(0.0806, 0.0816)
       = 0.0816 W
-NCF_set  = 0.9895   (< 1)
+NCF_set  = 0.8300   (< 1)
 
-stencil3d V184:
- E_b = 83.4769
-     + 0.4444 × 0.0816 × 121.835
-     = 87.8951 µJ
- NCF_b = 0.8050
-       + 0.8 × 87.8951/196.8165
-       = 0.8050 + 0.3573
-       = 1.1622   (> 1)
+stencil3d V3007:
+ E_b = 122.7761
+     + 0.3000 × 0.0816 × 130.865
+     = 125.9797 µJ
+ NCF_b = 0.6084
+       + 0.8 × 125.9797/196.8165
+       = 0.6084 + 0.5121
+       = 1.1205   (> 1)
 ```
 
 - The BRAM and LUT of every design: columns `BRAM_pct` and `LUT_pct`
   in `../../3_fpga/implementation/data/implementation_results.csv`.
-- The interface of nw V3726 is 3.50 % and of stencil3d V184 3.53 % LUT (`data/interface_measured.csv`).
-- 83.4769: the work energy of stencil3d V184, end to end
-  (accelerator, DRAM and the CPU reading the result from DRAM; the result of stencil3d is large).
-- 121.835: column `T_soc_e2e_us` of stencil3d V184.
-- 196.8165: column `E_cpu_e2e_total_uJ` of stencil3d V184.
+- The interface of gemm V3018 and of stencil3d V3007 is 3.53 % LUT (1446 and 1448 LUT, `data/interface_measured.csv`).
+- 122.7761: the work energy of stencil3d V3007 in B, end to end
+  (accelerator, DRAM, the DRAM static power during its FPGA run and the CPU reading the result from DRAM; the result
+  of stencil3d is large).
+- 130.865: column `T_soc_e2e_us` of stencil3d V3007.
+- 196.8165: column `E_cpu_e2e_total_uJ` of stencil3d V3007.
 
 So the set is sustainable, but stencil3d alone is not:
-the others are paying its cost.
+the other member is paying its cost.
 
-| α = 0.2 | sustainable sets | with an unsustainable member |
-|---|---|---|
-| all on the FPGA | 168 | 71 |
-| reprogramming | 511 | 0 |
+| α = 0.2 | sustainable sets, B | with an unsustainable member, B | sustainable sets, A | with an unsustainable member, A |
+|---|---|---|---|---|
+| all on the FPGA | 74 | 35 | 39 | 22 |
+| reprogramming | 507 | 316 | 426 | 363 |
 
-Column `worst_kernel_NCF` in `data/sets_full.csv` is this number.
+In reprogramming many sets have such a member: on the fabric of the largest design, a member that saves little energy
+(op_b near 1, see 6.3) is above 1 even when the set as a whole is below.
+
+Column `worst_kernel_NCF` in `data/sets_full_B.csv` / `_A.csv` is this number.
 If every job must be justified separately,
 only the sets with `worst_kernel_NCF < 1` are acceptable.
 
@@ -249,27 +243,29 @@ For every set we took the best of the 25 rules.
 viterbi has no design in any rule,
 so only the 255 sets without viterbi were computed.
 
-Example (aes + nw, α = 0.5, all on the FPGA):
+Example (aes + nw, α = 0.5, all on the FPGA, mode B):
 
 ```
 R10: aes V1700, nw V3102
 s_set = max(LUT 10.26 + 9.06 − ifc,
             BRAM 0.37 + 20.74)
       = 21.11 %   (BRAM)
-NCF = 1.24746
-gap = 100 × (1.24746/1.23461 − 1)
-    = 1.04 %
+NCF = 1.37365
+gap = 100 × (1.37365/1.35905 − 1)
+    = 1.07 %
 ```
 
-| Common rule | within 1 % | largest gap |
-|---|---|---|
-| all on the FPGA | 4 % | 153.1 % |
-| reprogramming | 40 % | 103.0 % |
+(A: the best rule is R07, aes V1701 and nw V3102, NCF 1.46442, gap 1.09 %.)
+
+| Common rule, every α | within 1 %, B | largest gap, B | within 1 %, A | largest gap, A |
+|---|---|---|---|---|
+| all on the FPGA | 36 of 765 (5 %) | 150.0 % | 32 of 765 (4 %) | 148.3 % |
+| reprogramming | 191 of 765 (25 %) | 96.9 % | 163 of 765 (21 %) | 92.9 % |
 
 - The best rule is often R25 (smallest s among the designs faster than the CPU);
   but in the sets with aes the R25 design (V156) is no longer faster than the CPU,
-  so R25 drops out for those sets and the next rule (often R11 or R10) is much worse;
-  the largest gaps (up to 153.1 %) come from here.
+  so R25 drops out for those sets and the next rule is much worse;
+  the largest gaps (about 150 %) come from here.
 - One common rule is not enough for "all on the FPGA".
   Reason: the rules pick a design without seeing the rest of the set,
   and the bottleneck of the sets differs (BRAM, LUT or DSP).
@@ -281,29 +277,28 @@ Each was tested on all 511 sets.
 All are written for the main case (all on the FPGA, one used at a time,
 shared interface), unless said otherwise.
 
-### 6.1 A simple rule: look only at s
+### 6.1 A simple rule: compare s with a ceiling
 
-The energy term `op = E_soc / E_cpu` is between 0.028 and 0.44 in all sets,
-with a mean of about 0.15
-(end to end, with reading the result; before, without it, 0.008 to 0.25).
-So it can be taken as a constant and only s_set compared with a ceiling:
+The energy term `op = E_soc / E_cpu` of the optimal sets (all on the FPGA, α = 0.2 and 0.5) is between
+0.12 and 0.62 (mean 0.37) in B and between 0.17 and 0.76 (mean 0.52) in A.
+Taking it as a constant (its mean), only s_set is compared with a ceiling:
 
-<img src="figures/formulas/nf_sonly.png" width="234" alt="s only">
+<img src="figures/formulas/nf_sonly.png" width="411" alt="s only">
 
-Example: aes + gemm + spmv_ellpack, α = 0.5, optimum
-(`data/sets_full.csv`, row `coresident`, `min_ncf`):
+Example: aes + gemm + spmv_ellpack, α = 0.5, optimum, B
+(`data/sets_full_B.csv`, row `coresident`, `min_ncf`):
 
 ```
-s_set = 21.95 %  > 13.2 %
+s_set = 22.90 %  > 9.3 %
 → not sustainable
-real NCF = 1.2841   (> 1)
+real NCF = 1.3872   (> 1)
 ```
 
-Accuracy of this rule (with op = 0.1):
+Accuracy of this rule:
 
-- at α = 0.5: 510 of 511 right
-- at α = 0.2: 492 of 511 right
-  (the wrong sets are near the border; with op = 0.13 too, 492 at α = 0.2 and 509 of 511 at α = 0.5)
+- B (op = 0.37): 511 of 511 right at α = 0.5, 483 of 511 at α = 0.2
+- A (op = 0.52): 510 of 511 right at α = 0.5, 490 of 511 at α = 0.2
+  (the wrong sets are near the border: their own op differs from the mean)
 
 ### 6.2 Ceiling on the number of benchmarks, without a search
 
@@ -338,7 +333,7 @@ Result on all sets:
 - The bound was right in all 511 sets (it never exceeded the minimal s_set).
 - The minimal s_set is usually 1.4 times this bound (at most 2.0).
 - The largest number of benchmarks the bound allows:
-  α = 0.2 → 8 (search: 5), α = 0.5 → 3 (search: 2).
+  α = 0.2 → 8 (search: 4 in B and A), α = 0.5 → 3 (search: 1 in B and A).
 
 ### 6.3 Condition that no member loses
 
@@ -349,19 +344,19 @@ The condition of section 4, written as a ceiling on s_set:
 So the member with the largest `op_b`
 (the smallest energy saving against the CPU) sets the ceiling.
 
-Example (the set of section 4, α = 0.2):
+Example (the set of section 4, B, α = 0.2):
 
 ```
-stencil3d: op_b = 87.8951/196.8165
-                = 0.4466
-s_set < 0.8 × (1 − 0.4466)
+stencil3d: op_b = 125.9797/196.8165
+                = 0.6401
+s_set < 0.8 × (1 − 0.6401)
         / (6.807 × 0.2)
-      = 0.3252
-s_set = 0.4444 → stencil3d above 1
+      = 0.2115
+s_set = 0.3000 → stencil3d above 1
 ```
 
 This condition follows directly from the formula of NCF_b
-and matched column `worst_kernel_NCF` in all 1533 cases.
+(column `worst_kernel_NCF`).
 
 ### 6.4 The saving of a shared FPGA
 
@@ -378,9 +373,9 @@ Example: aes V3809 + nw V3726 (column `u_max_pct`):
 
 Over all sets of 2 to 9 members (α = 0.5, optimum):
 
-- median η = 0.65, i.e. sharing saves about a third of the area
+- median η = 0.65 in both modes, i.e. sharing saves about a third of the area
   (one shared FPGA instead of several separate ones; the interface once).
-- Bottleneck of the set: BRAM in 291, LUT in 160, DSP in 51 sets.
+- Bottleneck of the set: BRAM in 294, LUT in 157, DSP in 51 sets (B; A: 286, 158, 58).
 - That is why low-BRAM designs (like aes V3809)
   become the best only in a set.
 
@@ -391,35 +386,34 @@ So we only put the two NCF side by side
 (formulas in [scenario 2](02_reprogram.md)).
 
 Example: aes, gemm and spmv_ellpack with α = 0.5,
-the `min_ncf` rows of `data/sets_full.csv`:
+the `min_ncf` rows of `data/sets_full_B.csv` (A in brackets):
 
 ```
-NCF_co = 1.2841   (s 21.95 %)
-NCF_rp = 0.9641   (s 12.61 %)
+NCF_co = 1.3872   (A 1.4416; s 22.90 %)
+NCF_rp = 1.1051   (A 1.2066; s 12.61 %)
 ```
 
 In reprogramming the FPGA is only as large as the largest design,
 not the sum of the designs, so NCF is lower.
 
 Over all 511 sets and all three α (1533 cases),
-reprogramming is better or equal in all 1533 cases
-(since 2026-12-01, when "all on the FPGA" counts the leakage with the largest P of the members, not the mean).
+reprogramming is better or equal in all 1533 cases, in both modes.
 
 ### Overall result
 
-In all these scenarios sustainability is in practice a question of
-"fitting into an area budget".
-The energy moves the border by only about 10 to 15 % (op ≈ 0.1 to 0.14).
+In all these scenarios the area sets the upper limit (the embodied part alone),
+but in A and B the energy term is large: op ≈ 0.37 (B) to 0.52 (A) on average, which lowers the area budget
+by about a third (B) to a half (A). So both the area and the energy of a design decide.
 
 
 ## 7. Files
 
-- search script: `scripts/make_sets_full.py`
-- `data/sets_full.csv`: every scenario × set × α × choice
+- search script: `scripts/make_sets_full.py` (`ACCT=A` / `ACCT=B`)
+- `data/sets_full_A.csv`, `data/sets_full_B.csv`: every scenario × set × α × choice
 - figure script: `scripts/make_figures.py`
 - formula pictures: `scripts/make_formula_images.py` → `figures/formulas/`
 
-Columns of `data/sets_full.csv`:
+Columns of `data/sets_full_A.csv` and `data/sets_full_B.csv` (energies and NCF in the file's mode):
 
 - `scenario`: `coresident` (all on the FPGA), `reprogram`
 - `policy`: `own` (one by one), `min_fabric`, `min_ncf` (optimum), `best_rule`

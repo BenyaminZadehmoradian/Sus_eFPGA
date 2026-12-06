@@ -5,7 +5,8 @@ Name of this scenario: `co-resident`
 > **Data:** the tables of this repository (2026-12-05, generic names): memory case "input in DRAM, output written straight
 > to DRAM" (R-U__W-full-U-dw) and the CPU command path;
 > the SoC time runs from the first CPU command to the moment the CPU learns of the end.
-> The two other ways of counting the energy (A and B) are given side by side in section 4.
+> Every result is given in the two SoC accounting modes (2026-12-06): **B** = DRAM static counted while the FPGA runs
+> (CPU power-gated), **A** = also the CPU's static power without DRAM. The worked example uses B and gives A next to it.
 > The common model and the symbols are in the [guide file](README.md).
 
 ## 1. The machine
@@ -23,7 +24,7 @@ Name of this scenario: `co-resident`
   (the baseline).
 
 Example under every formula of this file:
-design **V3809** of aes and design **V3726** of nw, with **α = 0.2**.
+design **V3809** of aes and design **V3726** of nw, with **α = 0.2**, mode **B** (A in brackets where it differs).
 The full example of section 5 uses the same two designs and the same α.
 Every number comes from one row of `../../3_fpga/implementation/data/implementation_results.csv`.
 
@@ -166,7 +167,12 @@ The full list of columns is in `../csv_columns.md`.
 - Column `E_soc_e2e_total_uJ`:
   the same, plus the energy of the whole CPU while it reads the result from DRAM
   (`../../4_soc/cpu_reads_result.md`). The difference of these two columns, `E_read`, is the energy of that read:
-  aes 0.1299 and nw 0.7316 µJ.
+  aes 0.1299 and nw 0.7316 µJ. This column has no DRAM or CPU static power for the time the FPGA runs; the mode adds
+  it (next item).
+- Columns `E_dram_static_fpga_run_uJ` and `E_cpu_static_fpga_run_uJ` of `../data/single_design_ncf.csv`:
+  the static energy of the DRAM (0.5 W) and of the CPU without DRAM (0.3597 W) during `T_soc_us`
+  (aes 2.383 µs, nw 131.163 µs): aes 1.1915 / 0.8572 µJ, nw 65.5815 / 47.1805 µJ.
+  Mode B counts the first, mode A both: `E_st,run`.
 
 **Step 1: time.**
 Only one works at a time, so the times add up:
@@ -183,17 +189,19 @@ T_set = 2.528 + 131.824
 **Step 2: the energy of the work.**
 The work each accelerator does does not change in the set.
 So the dynamic energy of the accelerator, the L2 and DRAM energy,
-and the energy of the CPU reading the result (`E_read`) of every design
-are taken from the table as they are:
+the energy of the CPU reading the result (`E_read`) and the static energy of the mode while the FPGA runs
+(`E_st,run`) of every design are taken from the tables as they are:
 
-<img src="figures/formulas/co_work.png" width="374" alt="E_work">
+<img src="figures/formulas/co_work.png" width="518" alt="E_work">
 
 ```
-aes: 0.0375 + 0.0123 + 0.1299
-   = 0.1797 µJ
-nw:  12.2306 + 0.0492 + 0.7316
-   = 13.0114 µJ
-sum = 13.1911 µJ
+B: aes: 0.0375 + 0.0123 + 0.1299 + 1.1915
+      = 1.3712 µJ
+   nw:  12.2306 + 0.0492 + 0.7316 + 65.5815
+      = 78.5928 µJ
+   sum = 79.9640 µJ
+A: + 0.8572 (aes) + 47.1805 (nw)
+   sum = 128.0018 µJ
 ```
 
 **Step 3: the leakage power of the device.**
@@ -221,8 +229,10 @@ even the parts that are idle at the moment:
 ```
 leak = 0.2074 × 0.08060 × 134.352
      = 2.2458 µJ
-E_soc = 13.1911 + 2.2458
-      = 15.4369 µJ
+E_soc B = 79.9640 + 2.2458
+        = 82.2098 µJ
+E_soc A = 128.0018 + 2.2458
+        = 130.2476 µJ
 ```
 
 (While the CPU reads the result, the FPGA is on and leaking; this is included in `T_set`.)
@@ -269,14 +279,17 @@ T_cpu = 5.150 + 164.217
 Example:
 
 ```
-NCF = 0.2 × (8.5187 + 12.026)
-      / 8.5187
-    + 0.8 × 15.4369 / 268.3006
-    = 0.4823 + 0.0460
-    = 0.5284
+NCF B = 0.2 × (8.5187 + 12.026)
+        / 8.5187
+      + 0.8 × 82.2098 / 268.3006
+      = 0.4823 + 0.2451
+      = 0.7275
+NCF A = 0.4823 + 0.8 × 130.2476 / 268.3006
+      = 0.4823 + 0.3884
+      = 0.8707
 ```
 
-The same number is in `data/sets_full.csv`:
+The same numbers are in `data/sets_full_B.csv` and `data/sets_full_A.csv`:
 
 ```
 scenario  coresident
@@ -294,18 +307,19 @@ With the simplification of the [guide file](README.md):
 Example:
 
 ```
-op = 15.4369 / 268.3006
-   = 0.0575
-
-s_set < 0.8 × (1 − 0.0575)
-        / (6.807 × 0.2)
-      = 0.5538   (55.4 %)
+B: op = 82.2098 / 268.3006
+      = 0.3064
+   s_set < 0.8 × (1 − 0.3064)
+           / (6.807 × 0.2)
+         = 0.4076   (40.8 %)
+A: op = 130.2476 / 268.3006 = 0.4855
+   s_set < 0.3024   (30.2 %)
 ```
 
-The s_set of this pair is 20.74 %, below this ceiling,
-so this pair is sustainable at α = 0.2.
-This is the same result as the NCF, which came out below 1 (0.5284).
-At α = 0.5 the ceiling becomes 13.8 % and the same pair is not sustainable (NCF 1.2346).
+The s_set of this pair is 20.74 %, below both ceilings,
+so this pair is sustainable at α = 0.2 in both modes.
+This is the same result as the NCF, which came out below 1 (0.7275 and 0.8707).
+At α = 0.5 the ceiling becomes 10.2 % (B) / 7.6 % (A) and the same pair is not sustainable (NCF 1.3590 / 1.4486).
 
 s_set grows with every added benchmark.
 So there is a ceiling, and α sets where it is.
@@ -337,7 +351,7 @@ s = 11.9 %:
 
 *Figure 1: the black line is the ceiling; green = sustainable, red = not sustainable (embodied only).
 A dashed line is the smallest s_set among all sets of k members
-(column `s_set` in the `min_fabric` rows of `data/sets_full.csv`).
+(column `s_set` in the `min_fabric` rows of `data/sets_full_B.csv`; the same in `_A`).
 The dot is the largest α at which that set is still below the ceiling.
 The same figure for reprogramming is in [scenario 2](02_reprogram.md), section 2.*
 
@@ -359,8 +373,8 @@ to keep more benchmarks on the FPGA, α must be smaller.
   9 benchmarks (114.1 %) do not fit at all.
 - This ceiling is optimistic, because the operational term is not added yet.
   At α = 0.2 all 36 pairs are below this line,
-  but with the full NCF 34 pairs stay sustainable (section 4).
-  At α = 0.5 only two pairs are below the line, and with the full NCF both stay sustainable, both with aes.
+  but with the full NCF only 23 (B) / 17 (A) pairs stay sustainable (section 4).
+  At α = 0.5 at most two pairs are below the line, and with the full NCF none of them is sustainable in either mode.
 
 ## 3. Observations
 
@@ -375,25 +389,25 @@ Example: aes and nw with α = 0.2.
 The nw design is V3726 in both cases.
 The bottleneck in both cases is BRAM.
 
-| Choice | aes design | s of the set | NCF of the set |
-|---|---|---|---|
-| best of each on its own | V3301 | 28.15 % | 0.6316 |
-| best for the set | **V3809** | 20.74 % | **0.5284** |
+| Choice | aes design | s of the set | NCF of the set, B | NCF of the set, A |
+|---|---|---|---|---|
+| best of each on its own | V3301 | 28.15 % | 0.8307 | 0.9740 |
+| best for the set | **V3809** | 20.74 % | **0.7275** | **0.8707** |
 
-Data: `data/coresident_k1to3_all_designs.csv`, the rows of these two:
+Data: `data/coresident_k1to3_all_designs_B.csv` (and `_A`), the rows of these two:
 
 ```
 naive (own NCF)
 optimum (min_ncf)
 ```
 
-- V3301 is better on its own (its NCF alone is 0.327 and its s 7.67 %).
+- V3301 is better on its own (its NCF alone at α = 0.2 is 0.466 in B, 0.566 in A, and its s 7.67 %).
   But it has 7.41 % BRAM, and nw has already made BRAM the bottleneck:
   the BRAM sum becomes 20.74 + 7.41 = 28.15 %.
 - V3809 is worse on its own (its s is 9.69 %, bottleneck LUT).
   But it has no BRAM, so the bottleneck of the set does not grow.
-- So the combination of the "single bests" is **19.5 % worse** than the best for the set.
-  At α = 0.5 the same combinations are 20.5 % apart
+- So the combination of the "single bests" is **14.2 % (B) / 11.9 % (A) worse** than the best for the set.
+  At α = 0.5 the same combinations are 18.7 % (B) / 17.5 % (A) apart
   (section 5 computes both).
 
 Over all designs faster than the CPU and all sets of 2 and 3 members (120 sets),
@@ -401,88 +415,67 @@ the optimum was found by counting all combinations.
 We tested two "one by one" methods: the lowest NCF for each benchmark on its own,
 and the smallest area for each benchmark on its own.
 
-| Choice, α = 0.2 | within 1 % of the optimum | largest gap |
-|---|---|---|
-| lowest NCF on its own | 13 of 120 | 25.7 % |
-| smallest area on its own | 10 of 120 | 25.7 % |
+| Choice, α = 0.2 | within 1 % of the optimum, B | largest gap, B | within 1 %, A | largest gap, A |
+|---|---|---|---|---|
+| lowest NCF on its own | 15 of 120 | 23.8 % | 16 of 120 | 27.2 % |
+| smallest area on its own | 10 of 120 | 28.7 % | 7 of 120 | 38.2 % |
 
-At α = 0.5 both numbers are 11 of 120.
-Data: `data/coresident_policy_summary.csv`
+At α = 0.5 all four numbers are 12 of 120.
+Data: `data/coresident_policy_summary_B.csv`, `_A.csv`
 
 With the [full search](04_full_search.md) (all 511 sets, 1 to 9 benchmarks),
-the one-by-one choice at α = 0.2 is within 1 % of the optimum in only 4.3 % of the cases,
-i.e. 22 of 511 (9 of them are one-member sets).
-In 2-member sets 28 %, in 3-member sets 4 %, and from 4 members up none.
+the one-by-one choice at α = 0.2 is within 1 % of the optimum in only 24 (B) / 25 (A) of the 511 sets
+(9 of them are one-member sets).
+In 2-member sets 10 (B) / 13 (A) of 36, in 3-member sets 5 / 3 of 84, and from 4 members up none.
 The larger the set, the worse.
 
 ## 4. Results
 
 Full search, all 511 sets:
 
-| α | sustainable, optimum | sustainable, one by one | largest |
+| α | sustainable, optimum: B / A | sustainable, one by one: B / A | largest: B / A |
 |---|---|---|---|
-| 0.2 | 168 | 98 | 5 benchmarks |
-| 0.5 | 5 | 3 | 2 benchmarks |
-| 0.8 | 0 | 0 | — |
+| 0.2 | 74 / 39 | 41 / 25 | 4 / 4 benchmarks |
+| 0.5 | 2 / 1 | 2 / 1 | 1 / 1 |
+| 0.8 | 0 / 0 | 0 / 0 | — |
 
-- At α = 0.5 two pairs are sustainable, and both have aes:
-  the pair aes and gemm (V1215 and V3001) with NCF 0.974,
-  and the pair aes and gemm_blocked (V3809 and V2002) with NCF 0.935.
+- At α = 0.5 no set of two or more benchmarks is sustainable:
+  B keeps aes (V3301, NCF 0.862) and gemm_blocked (V3201, 0.970), each alone; A only aes (V3301, 0.924).
 - At α = 0.2 the number of sustainable sets by size,
-  for 1 to 5 benchmarks: 9, 34, 65, 48, 12.
+  for 1 to 4 benchmarks: B 8, 23, 30, 13; A 6, 17, 14, 2.
+- The static energy of the mode does not depend on the FPGA size, so it is part of the work energy of every design
+  (`data/sets_full_B.csv`, `data/sets_full_A.csv`, `../data/multi_design_ncf_B.csv`, `../data/multi_design_ncf_A.csv`;
+  [`../accounting_modes.md`](../accounting_modes.md)).
 
-### The two other ways of counting the energy: A and B
+![ncf vs k](figures/coresident/ncf_vs_k_B.png)
 
-The numbers above count the SoC energy like the table `../data/single_design_ncf.csv` (column `NCF_fw`).
-The two other methods also count the static power of the DRAM (0.5 W) during the whole time the FPGA works.
-Method A also counts the static power of the CPU (without DRAM) during the same time, because the CPU stays on and idle.
-Method B does not count it, i.e. it assumes the CPU is off during that time.
-Explanation and single-design numbers: [`../accounting_modes.md`](../accounting_modes.md).
-This extra energy does not depend on the FPGA size, so it is added to the work energy of every design,
-and the full search was done again (`data/sets_full_A.csv`, `data/sets_full_B.csv`,
-and `../data/multi_design_ncf_A.csv`, `../data/multi_design_ncf_B.csv`).
-
-| α | sustainable, optimum: earlier / A / B | largest set: earlier / A / B |
-|---|---|---|
-| 0.2 | 168 / 39 / 74 | 5 / 4 / 4 |
-| 0.5 | 5 / 1 / 2 | 2 / 1 / 1 |
-| 0.8 | 0 / 0 / 0 | — |
-
-- At α = 0.5 method A keeps only aes sustainable (V3301, NCF 0.924),
-  and method B aes (0.862) and gemm_blocked (0.970), each alone; no pair is sustainable.
-- The aes and nw pair of the example above (V3809 and V3726) at α = 0.2:
-  earlier 0.528, method A 0.871, method B 0.727.
-
-![ncf vs k](figures/coresident/ncf_vs_k.png)
-
-*Figure 2: the best set of every size, for three values of α.
-Blue is the combination that needs the smallest FPGA.
-The blue NCF equals the optimum exactly for all three α and every k.
-Orange is the best of each benchmark on its own.
+*Figure 2 (mode B; mode A: `figures/coresident/ncf_vs_k_A.png`): the best set of every size, for three values of α.
+Green is the optimum, blue the combination that needs the smallest FPGA (close to the optimum, not always equal),
+orange the best of each benchmark on its own.
 The red line is where NCF equals 1.*
 
 ## 5. Full example: the pair aes and nw
 
-In this section α = 0.2.
+In this section α = 0.2, mode B (A in brackets).
 Data of the three designs, share of each resource of the xc7k70t chip:
 
 ```
 nw  V3726  LUT 8.87  FF 6.79
            BRAM 20.74  DSP 0
            T 131.824 µs
-           E_work 13.0114 µJ
+           E_work 78.5928 µJ (A 125.7734)
 aes V3301  LUT 7.67  FF 4.53
            BRAM 7.41  DSP 0
            T 2.538 µs
-           E_work 0.1772 µJ
+           E_work 1.3737 µJ (A 2.2345)
 aes V3809  LUT 9.69  FF 4.77
            BRAM 0  DSP 0
            T 2.528 µs
-           E_work 0.1797 µJ
+           E_work 1.3712 µJ (A 2.2284)
 ```
 
 The aes benchmark on its own picks V3301
-(its NCF is 0.327 and its s 7.67 %).
+(its NCF is 0.466 in B, 0.566 in A, and its s 7.67 %).
 V3809 on its own is worse (its s is 9.69 %).
 
 Interfaces (`data/interface_measured.csv`):
@@ -525,56 +518,59 @@ embodied
  = 0.2 × (8.5187 + 12.026) / 8.5187
  = 0.4823
 
-E_soc
- = 0.1797 + 13.0114
+E_soc B
+ = 1.3712 + 78.5928
    + 0.2074 × 0.08060 W × 134.352 µs
- = 13.1911 + 2.2458
- = 15.4369 µJ
+ = 79.9640 + 2.2458
+ = 82.2098 µJ   (A 130.2476)
 
 E_cpu = 6.8876 + 261.4130
       = 268.3006 µJ
 
 operational
- = 0.8 × 15.4369 / 268.3006
- = 0.0460
+ = 0.8 × 82.2098 / 268.3006
+ = 0.2451       (A 0.3884)
 
-NCF = 0.4823 + 0.0460 = 0.5284
+NCF = 0.4823 + 0.2451 = 0.7275   (A 0.8707)
 ```
 
 With V3301 the same calculation gives:
 
 ```
 embodied     0.5832
-operational  0.0484
-NCF          0.6316
+operational  0.2475   (A 0.3908)
+NCF          0.8307   (A 0.9740)
 ```
 
-So in this set V3301 is **19.5 % worse**.
-At α = 0.5 the gap is 20.5 %:
-1.4883 against 1.2346.
+So in this set V3301 is **14.2 % (B) / 11.9 % (A) worse**.
+At α = 0.5 the gap is 18.7 % (B): 1.6127 against 1.3590,
+and 17.5 % (A): 1.7023 against 1.4486.
 The design that was worse on its own is better next to nw.
 The reason is that its bottleneck differs from the bottleneck of nw.
 
 ## 6. Files
 
-Every set of 1 to 3 members, for every α and every choice method:
+Every set of 1 to 3 members, for every α and every choice method, per mode:
 
 ```
 data/
-  coresident_k1to3_all_designs.csv
+  coresident_k1to3_all_designs_A.csv
+  coresident_k1to3_all_designs_B.csv
 ```
 
 Summary of the table of section 3:
 
 ```
 data/
-  coresident_policy_summary.csv
+  coresident_policy_summary_A.csv
+  coresident_policy_summary_B.csv
 ```
 
 All 511 sets; the rows of this scenario have `coresident` in column `scenario`:
 
 ```
-data/sets_full.csv
+data/sets_full_A.csv
+data/sets_full_B.csv
 ```
 
 The measured interface of the 227 designs:
@@ -587,7 +583,7 @@ Important columns:
 
 - FPGA size of the set: `s_set`
 - time of the set: `T_set_us`
-- energy of the set, end to end: `E_soc_e2e_total_uJ` (CPU side: `E_cpu_e2e_total_uJ`)
+- energy of the set, end to end, in the mode of the file: `E_soc_e2e_total_uJ` (CPU side: `E_cpu_e2e_total_uJ`)
 - share of the leakage in the energy: `static_share_of_E_soc`
 - area term: `embodied`
 - energy term: `operational`

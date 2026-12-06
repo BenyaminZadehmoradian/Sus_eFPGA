@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Every formula of the multi_workload md files as a small picture (figures/formulas/<id>.png), so it reads the same on a
-phone as on a desktop (plain-text formulas mix with the right-to-left Persian text).
+phone as on a desktop.
 
   python3 scripts/make_formula_images.py      (from the multi_workload folder)
 
@@ -33,7 +33,9 @@ EQ = {
                 r"$A_\mathrm{fpga} = s_\mathrm{set} \times A_\mathrm{die}$"],
     "co_ineq": [r"$s_\mathrm{set} \;\leq\; \sum_b \max_r u_b(r) = \sum_b s_b$"],
     "co_time": [r"$T_\mathrm{set} = \sum_b T_b$"],
-    "co_work": [r"$E_{\mathrm{work},b} = E_{\mathrm{accel,\,dyn},b} + E_{\mathrm{L2/DRAM,\,dyn},b} + E_{\mathrm{read},b}$"],
+    "co_work": [r"$E_{\mathrm{work},b} = E_{\mathrm{accel,\,dyn},b} + E_{\mathrm{L2/DRAM,\,dyn},b} + E_{\mathrm{read},b} + E_{\mathrm{st,run},b}$",
+                r"$E_{\mathrm{st,run},b} = P_\mathrm{DRAM,st}\, T_{\mathrm{fpga},b} \;\; (\mathrm{B}), \quad"
+                r" (P_\mathrm{DRAM,st} + P_\mathrm{CPU,st})\, T_{\mathrm{fpga},b} \;\; (\mathrm{A})$"],
     "co_pbar": [r"$P_\mathrm{st,max} = \max_b\; P_{\mathrm{fpga,\,static},b}$"],
     "co_esoc": [r"$E_\mathrm{soc} = \sum_b E_{\mathrm{work},b} + s_\mathrm{set}\, P_\mathrm{st,max}\, T_\mathrm{set}$"],
     "co_cpu": [r"$E_\mathrm{cpu} = \sum_b E_{\mathrm{cpu},b}, \quad T_\mathrm{cpu} = \sum_b T_{\mathrm{cpu},b}$"],
@@ -68,15 +70,15 @@ EQ = {
     # 04 new formulas (section 6)
     "nf_sonly": [r"$\mathrm{NCF} < 1 \;\Leftrightarrow\; s_\mathrm{set} < s^*$",
                  r"$s^* = \dfrac{(1-\alpha)(1-\mathrm{op})}{6.807\,\alpha}$",
-                 r"$\mathrm{op} \approx 0.1:\;\; s^*(0.2) = 52.9\ \%$",
-                 r"$\qquad\qquad\;\; s^*(0.5) = 13.2\ \%$"],
+                 r"$\mathrm{B},\ \mathrm{op} \approx 0.37:\;\; s^*(0.2) = 37.0\ \%,\;\; s^*(0.5) = 9.3\ \%$",
+                 r"$\mathrm{A},\ \mathrm{op} \approx 0.52:\;\; s^*(0.2) = 28.2\ \%,\;\; s^*(0.5) = 7.1\ \%$"],
     "nf_bound": [r"$s_\mathrm{set} \;\geq\; \max_r \left[\, \sum_b \min_{d \in b} (u_d - i_d)(r) + \max_b \min_{d \in b} i_d(r) \,\right]$",
                  r"if this bound $\geq s^*$: never sustainable,",
                  r"whatever designs are chosen"],
     "nf_member": [r"every member below 1 $\;\Leftrightarrow\;$",
                   r"$s_\mathrm{set} < \dfrac{(1-\alpha)\,(1 - \max_b \mathrm{op}_b)}{6.807\,\alpha}, \quad"
                   r" \mathrm{op}_b = \dfrac{E_b}{E_{\mathrm{cpu},b}}$"],
-    "nf_share": [r"$\eta = \dfrac{s_\mathrm{set}}{\sum_b s_b} \approx 0.66 \quad (0.51 \ldots 1.00)$"],
+    "nf_share": [r"$\eta = \dfrac{s_\mathrm{set}}{\sum_b s_b} \approx 0.65 \quad (0.51 \ldots 1.00)$"],
 }
 
 

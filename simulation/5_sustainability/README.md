@@ -10,9 +10,9 @@ in DRAM":
 |---|---|---|
 | `data/single_design_ncf.csv` | design × α | normalised carbon footprint (NCF) of CPU + FPGA against the CPU alone when ONE design is on the FPGA |
 | `../3_fpga/implementation/data/implementation_results.csv` | design | every design that reached the FPGA flow: status of each step, timing, resources of the routed design, power and energy of every part |
-| `data/multi_design_ncf.csv` | set × scenario × α × policy | NCF when SEVERAL benchmarks use the FPGA (all resident and one used at a time, or one loaded at a time), exact search over every design |
+| `data/multi_design_ncf_A.csv`, `data/multi_design_ncf_B.csv` | set × scenario × α × policy | NCF when SEVERAL benchmarks use the FPGA (all resident and one used at a time, or one loaded at a time), exact search over every design; one file per SoC accounting mode (A, B) |
 | `multi_workload/` | scenario | three multi-workload scenarios built from scratch on the designs here (all designs resident, one at a time with reprogramming, FPGA used part of the time): formulas with a numeric example under each, an exact search over all 511 benchmark sets (04_full_search.md: all accelerators resident but one used at a time, since only one AXI interface is built, which is shared and counted once; per-benchmark test, one rule for all), figures. Built from the current tables |
-| `figures/` | benchmark | `ncf_for_<benchmark>.png`: NCF of every selected design (rules R01–R24 and R25), 6 panels = basis FW (energy) / FT (power) × α 0.2 / 0.5 / 0.8; each bar = embodied part (bottom) + operational part (top); the box under each panel names the lowest-NCF design, how much faster than the CPU it is, and its s max (largest utilization of the routed design and which resource) |
+| `figures/` | benchmark × mode | `ncf_for_<benchmark>_A.png`, `ncf_for_<benchmark>_B.png`: NCF of every selected design (rules R01–R24 and R25), 6 panels = basis FW (energy) / FT (power) × α 0.2 / 0.5 / 0.8; each bar = embodied part (bottom) + operational part (top); the box under each panel names the lowest-NCF design, how much faster than the CPU it is, and its s max (largest utilization of the routed design and which resource) |
 | `figures/s_max_limit_embodied.png` | benchmark | largest s_max with the embodied part alone: α (A_cpu + s_max · A_die) / A_cpu < 1 ⇔ s_max < (1 − α)/α · A_cpu / A_die, α 0.1–0.9 (black curve, the same for every design); dashed = s_max of each selected design, dot = the largest α at which it stays below the limit |
 
 The column guide is `csv_columns.md`.
@@ -20,7 +20,13 @@ The column guide is `csv_columns.md`.
 ## The model
 
 NCF compares the carbon footprint of the SoC (CPU + FPGA) with that of the CPU alone. It has an embodied part (chip
-area) and an operational part (energy or power), weighted by α (FOCAL-style first-order model [1]):
+area) and an operational part (energy or power), weighted by α (FOCAL-style first-order model [1]).
+Every SoC number is given in two accounting modes, and only in these two (`accounting_modes.md`):
+
+- **SoC A**: DRAM dynamic and static counted on both sides; while the FPGA runs, the static power of the DRAM AND of the
+  CPU (without DRAM, the CPU on and idle) is counted on the SoC side. Columns `E_soc_e2e_A_uJ`, `NCF_fw_A`, ...
+- **SoC B**: the same, but the CPU is power-gated while the FPGA runs: only the DRAM's static power is counted then.
+  Columns `E_soc_e2e_B_uJ`, `NCF_fw_B`, ...
 
 ```
 NCF_fw = α · (A_cpu + A_fpga) / A_cpu  +  (1 − α) · E_soc / E_cpu          fixed work: the same job, compare energy
@@ -41,7 +47,9 @@ A_fpga = s · A_die
   (`../2_cpu_alone/`).
   McPAT has no 28 nm data: this area is its linear interpolation between the 32 nm and 22 nm tables (weights 0.6 and
   0.4), see `../2_cpu_alone/cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V".
-- **E_soc** (`E_soc_e2e_total_uJ` in `data/single_design_ncf.csv`) = SoC energy end to end, dynamic + static: the kernel
+- **E_soc** (`E_soc_e2e_A_uJ` / `E_soc_e2e_B_uJ` in `data/single_design_ncf.csv`) = SoC energy end to end, dynamic +
+  static: the static energy of the mode while the FPGA runs (`E_dram_static_fpga_run_uJ` = 0.5 W × `T_soc_us`, in A also
+  `E_cpu_static_fpga_run_uJ` = `P_cpu_static_noDRAM_W` × `T_soc_us`) + the kernel
   (`E_soc_total_uJ` in `../3_fpga/implementation/data/implementation_results.csv`) + the whole CPU system reading the result from DRAM
   (`../4_soc/cpu_reads_result.md`) + the eFPGA's leakage during that read (s × `P_fpga_static_W` × (`T_soc_e2e_us` − `T_soc_us`)).
   The kernel part is:
@@ -63,13 +71,13 @@ A_fpga = s · A_die
   (`../3_fpga/design_space/how_variants_are_selected.md`): end to end, SoC time + the CPU reading the result from DRAM, against
   CPU time + the CPU reading the result from its cache. A design that is slower than the CPU is not an accelerator; its
   NCF is listed for completeness only.
-- **Intermittent use** (`fc_*`): if the FPGA design is used for only a fraction f of the runs (the CPU runs the rest),
-  NCF < 1 only when f > f_c. `fc_ideal` ignores the idle FPGA's leakage, `fc_leaky` counts it, `fc_ideal_ft` is the
-  fixed-time version. Empty = NCF > 1 even at f = 1 (column `intermittent` = `never`).
+- **Intermittent use** (`fc_*_A`, `fc_*_B`): if the FPGA design is used for only a fraction f of the runs (the CPU runs
+  the rest), NCF < 1 only when f > f_c. `fc_ideal_*` ignores the idle FPGA's leakage, `fc_leaky_*` counts it,
+  `fc_ideal_ft_*` is the fixed-time version. Empty = NCF > 1 even at f = 1 (column `intermittent_*` = `never`).
 
 ## Several benchmarks on one FPGA
 
-`data/multi_design_ncf.csv` uses the same model for a SET of benchmarks that share the FPGA, with only designs that are
+`data/multi_design_ncf_A.csv` and `data/multi_design_ncf_B.csv` use the same model (mode A / B) for a SET of benchmarks that share the FPGA, with only designs that are
 faster than the CPU. Every set of the 9 benchmarks (511 sets) is searched exactly over every design
 (`multi_workload/scripts/make_sets_full.py`). The CPU alone runs the same benchmarks one after another (energy and time
 summed), and the CPU area is counted once. Formulas with a worked example: `multi_workload/`.
@@ -77,12 +85,12 @@ summed), and the CPU area is counted once. Formulas with a worked example: `mult
 - **co-resident** (`coresident`): all designs are on the FPGA, but only ONE is used at a time, because only one AXI
   interface to the processor is built. The interface (m_axi read + write + AXI-Lite, measured in the routed designs) is
   counted once: s_set = max over LUT / FF / BRAM / DSP of [ sum_b (u_b − i_b) + max_b i_b ], u_b = utilization of design b,
-  i_b = its interface. Time = the sum of the designs' end-to-end times; energy = the designs' FPGA dynamic, L2 / DRAM
-  and result-read energy + the FPGA chip static power (largest of the designs' reports, against the FPGA) × s_set × time.
+  i_b = its interface. Time = the sum of the designs' end-to-end times; energy = the designs' FPGA dynamic, L2 / DRAM,
+  result-read energy and static energy of the mode while each FPGA run lasts + the FPGA chip static power (largest of the designs' reports, against the FPGA) × s_set × time.
 - **reprogrammed** (`reprogram`): one design at a time, the FPGA is reprogrammed between them (reprogramming time,
   power and energy taken as 0: no board to measure them). s_set = the largest s of the designs; time is summed;
-  energy = the sum over the designs of (FPGA dynamic + L2 / DRAM + result-read energy + FPGA chip static × s_set × the
-  design's end-to-end time).
+  energy = the sum over the designs of (FPGA dynamic + L2 / DRAM + result-read energy + static energy of the mode while
+  the FPGA runs + FPGA chip static × s_set × the design's end-to-end time).
 - **Policies**: `own` = each benchmark keeps its own lowest-NCF design; `min_fabric` = the combination with the
   smallest s_set; `min_ncf` = the combination with the lowest NCF (the optimum); `best_rule` = one selection rule for
   every benchmark of the set, the best of R01–R25.

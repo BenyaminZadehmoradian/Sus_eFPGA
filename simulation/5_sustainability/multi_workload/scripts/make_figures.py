@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Figures of the multi-workload scenarios from this folder's tables.
 
-  python3 scripts/make_figures.py      (after make_multi_workload.py and make_sets_full.py; reads sets_full.csv,
-                                   intermittent_fc.csv, ../../3_fpga/design_space/data/selected_variants.csv)
+  ACCT=A python3 scripts/make_figures.py   (then ACCT=B; after make_multi_workload.py and make_sets_full.py with the same
+      ACCT; reads sets_full_<ACCT>.csv, intermittent_fc_<ACCT>.csv, ../../3_fpga/design_space/data/selected_variants.csv)
+
+ACCT = the SoC accounting mode (A or B, ../accounting_modes.md); every figure that depends on it ends in _<ACCT>.png;
+embodied_limit.png (area only) is the same in both modes and has no suffix.
 
 Style: one panel per alpha, red line at NCF = 1, colours
 orange = each benchmark's own best judged alone, blue = smallest shared fabric, green = lowest NCF (the optimum),
 grey = one uniform rule for every benchmark; legend at the bottom; title + subtitle.
 For phone screens: panels stacked vertically, few lines per panel. Deterministic.
 """
-import csv, os, random, re
+import csv, os, random, re, sys
 from collections import defaultdict
 import matplotlib
 matplotlib.use("Agg")
@@ -22,6 +25,9 @@ DATA = os.path.join(HERE, "data")
 FIG = os.path.join(HERE, "figures")
 for _d in ("coresident", "reprogram", "intermittent"):
     os.makedirs(os.path.join(FIG, _d), exist_ok=True)
+ACCT = os.environ.get("ACCT", "")
+if ACCT not in ("A", "B"):
+    sys.exit("set ACCT=A or ACCT=B (the two SoC accounting modes)")
 plt.rcParams.update({"font.size": 10, "svg.hashsalt": "sus", "figure.dpi": 150})
 COL = {"own": "#d95f0e", "min_fabric": "#2c6fbb", "min_ncf": "#2e7d4f", "best_rule": "#6b7b8c"}
 LAB = {"own": "each benchmark's own best, judged alone", "min_fabric": "smallest shared fabric",
@@ -31,7 +37,7 @@ ALPHAS = (0.2, 0.5, 0.8)
 SCN = {"coresident": "all resident, one used at a time, one shared interface",
        "reprogram": "one loaded at a time (T_cfg = 0)"}
 
-rows = list(csv.DictReader(open(os.path.join(DATA, "sets_full.csv"))))
+rows = list(csv.DictReader(open(os.path.join(DATA, "sets_full_%s.csv" % ACCT))))
 for r in rows:
     for k in ("k", ):
         r[k] = int(r[k])
@@ -46,12 +52,16 @@ KMAX = max(r["k"] for r in rows)
 def finish(fig, title, sub, handles, ncol=1, legend_y=0.0):
     H = fig.get_figheight()
     fig.text(0.5, 1 - 0.08 / H, title, ha="center", va="top", fontsize=13)
+    if title != "Largest FPGA area, embodied part only":
+        sub = "SoC %s · %s" % (ACCT, sub)
     fig.text(0.5, 1 - 0.36 / H, sub, ha="center", va="top", fontsize=8.5, color="#555")
     fig.legend(handles=handles, loc="lower center", ncol=ncol, fontsize=8.5, frameon=False,
                bbox_to_anchor=(0.5, legend_y))
 
 
 def save(fig, name):
+    if "embodied_limit" not in name:
+        name = name.replace(".png", "_%s.png" % ACCT)
     fig.savefig(os.path.join(FIG, name), bbox_inches="tight", metadata={"Software": None})
     plt.close(fig)
 
@@ -185,7 +195,7 @@ def scenarios_compare(name):
 
 # ---------- 6. intermittent: f_c per uniform rule (as fc_by_rule_ideal)
 def fc_by_rule(name):
-    fc = {(r["benchmark"], r["variant"], float(r["alpha"])): r for r in csv.DictReader(open(os.path.join(DATA, "intermittent_fc.csv")))}
+    fc = {(r["benchmark"], r["variant"], float(r["alpha"])): r for r in csv.DictReader(open(os.path.join(DATA, "intermittent_fc_%s.csv" % ACCT)))}
     rules = defaultdict(dict)
     for r in csv.DictReader(open(os.path.join(HERE, "..", "..", "3_fpga", "design_space", "data", "selected_variants.csv"))):
         for m in re.finditer(r"\b(R\d+)\b", r["rules"]):
@@ -222,7 +232,7 @@ def fc_by_rule(name):
 
 # ---------- 7. intermittent: three models for the best design of each benchmark (as fc_models)
 def fc_models(name):
-    fc = list(csv.DictReader(open(os.path.join(DATA, "intermittent_fc.csv"))))
+    fc = list(csv.DictReader(open(os.path.join(DATA, "intermittent_fc_%s.csv" % ACCT))))
     a = 0.2
     best = {}
     for r in fc:
@@ -236,11 +246,15 @@ def fc_models(name):
     for j, (key, lab, c) in enumerate((("fc_energy_ideal", "share of runs, idle FPGA free", "#2c6fbb"),
                                        ("fc_energy_leaky", "share of runs, idle FPGA leaks", "#d95f0e"),
                                        ("fc_power_ideal", "share of time, idle FPGA free", "#6b7b8c"))):
-        ax.barh([i + (j - 1) * w for i in range(len(bs))], [100 * float(best[b][key]) for b in bs], height=w, color=c, label=lab)
+        ys = [i + (j - 1) * w for i in range(len(bs))]
+        nv = [best[b][key] == "never" for b in bs]     # in mode A/B a basis can say 'never' where the ideal energy basis does not
+        ax.barh([y for y, n in zip(ys, nv) if not n], [100 * float(best[b][key]) for b, n in zip(bs, nv) if not n], height=w,
+                color=c, label=lab)
+        ax.barh([y for y, n in zip(ys, nv) if n], [100] * sum(nv), height=w, color="none", edgecolor=c, hatch="///", lw=.8)
     ax.set_yticks(range(len(bs))); ax.set_yticklabels(["%s %s" % (b, best[b]["variant"]) for b in bs], fontsize=8.5)
     ax.invert_yaxis(); ax.set_xlabel("f_c [%]"); ax.grid(axis="x", alpha=.35)
     fig.tight_layout(rect=(0, 0.12, 1, 0.92))
-    finish(fig, "Three ways to count f_c", "lowest-f_c design of each benchmark · α = 0.2",
+    finish(fig, "Three ways to count f_c", "lowest-f_c design of each benchmark · α = 0.2 · hatched to 100 %: never",
            ax.get_legend_handles_labels()[0])
     save(fig, name)
 
@@ -285,7 +299,7 @@ def embodied_limit(sc, name):
     save(fig, name)
 
 
-ncf_vs_k("coresident", "coresident/ncf_vs_k.png", pols=("own", "min_fabric"))
+ncf_vs_k("coresident", "coresident/ncf_vs_k.png", pols=("own", "min_fabric", "min_ncf"))
 # fabric_vs_k: removed from 01_coresident.md (owner 2026-11-29 19:10), not drawn any more
 subset_spread("coresident", "coresident/subset_spread.png")
 NOTE = {}
