@@ -49,10 +49,10 @@ with 0 DRAM reads. (On the SoC the result is in DRAM: `../4_soc/`.)
 | stencil2d | 80.573 | 1.464 | 48.67 / 69.27 / 117.94 | 12.5565 / 19.220 | 93.129 / 137.164 |
 | stencil3d | 116.555 | 1.339 | 55.87 / 100.20 / 156.07 | 27.5155 / 40.748 | 144.071 / 196.816 |
 | viterbi | 2041.465 | 1.469 | 1243.43 / 1755.07 / 2998.50 | 0.1230 / – | 2041.588 / 2998.497 |
-| knn | 65.950 | 1.364 | 33.26 / 56.70 / 89.96 | 1.3595 / 2.002 | 67.309 / 91.959 |
+| knn | 161.953 | 1.134 | 44.37 / 139.23 / 183.60 | 1.3685 / 1.956 | 163.321 / 185.555 |
 | aes | 5.005 | 1.350 | 2.46 / 4.30 / 6.76 | 0.1450 / 0.129 | 5.150 / 6.888 |
 | nw | 163.871 | 1.592 | 120.00 / 140.88 / 260.88 | 0.3460 / 0.533 | 164.217 / 261.413 |
-| spmv_ellpack | 36.052 | 1.201 | 12.30 / 30.99 / 43.29 | 0.8160 / 1.290 | 36.868 / 44.583 |
+| spmv_ellpack | 36.051 | 1.201 | 12.30 / 30.99 / 43.29 | 0.8160 / 1.290 | 36.867 / 44.583 |
 
 Very short regions (viterbi and aes result reads: 140 bytes and 16 bytes, tens to hundreds of instructions) are reliable for time;
 their energies are small and less certain (McPAT works on Sniper's 100 ns global time steps). The viterbi result read

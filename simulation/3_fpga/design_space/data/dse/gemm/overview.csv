@@ -1,5 +1,5 @@
 variant,dse_check_verdict,dse_check_why,T_compute,LUT_pct,FF_pct,BRAM_pct,DSP_pct,faster_than_cpu,selected
-V0,REJECT,F: function,262164,10,4,8,1,,
+V0,REJECT,"F: function; first run stopped at the HLS time limit (exit 124); V0 run again in round extra_int32_k109: cosim PASS, AXI output PASS, the same 262164 cycles and resources",262164,10,4,8,1,,
 V1,NOT_RUN,"not run (or not collected yet)",,,,,,,
 V2,NOT_RUN,"not run (or not collected yet)",,,,,,,
 V3,NOT_RUN,"not run (or not collected yet)",,,,,,,

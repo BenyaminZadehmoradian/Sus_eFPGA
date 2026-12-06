@@ -1,5 +1,5 @@
 variant,hls_exit,chk_F_function,chk_I_interface,chk_C_copy_loops,chk_R_fits_part,chk_T_axi_same,out_axi_check,dse_check_verdict,dse_check_why,eligible,vivado_rejected
-V0,124,FAIL,PASS,PASS,PASS,PASS,PASS,REJECT,F: function,no,
+V0,124,FAIL,PASS,PASS,PASS,PASS,PASS,REJECT,"F: function; first run stopped at the HLS time limit (exit 124); V0 run again in round extra_int32_k109: cosim PASS, AXI output PASS, the same 262164 cycles and resources",no,
 V1,,,,,,,,NOT_RUN,"not run (or not collected yet)",,
 V2,,,,,,,,NOT_RUN,"not run (or not collected yet)",,
 V3,,,,,,,,NOT_RUN,"not run (or not collected yet)",,

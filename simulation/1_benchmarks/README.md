@@ -20,8 +20,9 @@ the MachSuite ones.
 ## The other MachSuite kernels
 
 MachSuite [1] has 19 kernels. These were tested in the same way (integer version, whole input range, design-space
-search on xc7k70tfbg676-1) but no FPGA design was faster than the CPU alone, so they are not included: fft/strided,
-sort/radix, sort/merge, kmp, bfs/bulk, bfs/queue, spmv/crs and md/grid.
+search on xc7k70tfbg676-1) but no FPGA design was faster than the CPU alone, so they have no folder here and no implemented
+design; their search tables are in `../3_fpga/design_space/data/dse/`: fft/strided, sort/radix, sort/merge, kmp, bfs/bulk,
+bfs/queue, spmv/crs and md/grid.
 
 Two are not used, because no meaningful integer version exists:
 

@@ -22,12 +22,12 @@ x86-64 Linux host, and `setarch` (util-linux).
 
 ```bash
 SUS=/path/to/Sus_eFPGA; SNIPER=/path/to/sniper
-gcc -O3 -DGEMM_INT32 -I$SUS/benchmarks/gemm -c $SUS/benchmarks/gemm/gemm.c       -o gemm.o
-gcc -O3 -DGEMM_INT32 -I$SUS/benchmarks/gemm -c $SUS/benchmarks/common/support.c  -o support.o
-g++ -O3 -DGEMM_INT32 -I$SUS/benchmarks/gemm -I$SNIPER/include \
-    -include $SUS/cpu_alone/harness/spec_gemm_ncubed.h -c $SUS/cpu_alone/harness/cpu_harness.cpp -o cpu_harness.o
+gcc -O3 -DGEMM_INT32 -I$SUS/simulation/1_benchmarks/gemm -c $SUS/simulation/1_benchmarks/gemm/gemm.c       -o gemm.o
+gcc -O3 -DGEMM_INT32 -I$SUS/simulation/1_benchmarks/gemm -c $SUS/simulation/1_benchmarks/common/support.c  -o support.o
+g++ -O3 -DGEMM_INT32 -I$SUS/simulation/1_benchmarks/gemm -I$SNIPER/include \
+    -include $SUS/simulation/2_cpu_alone/scripts/harness/spec_gemm_ncubed.h -c $SUS/simulation/2_cpu_alone/scripts/harness/cpu_harness.cpp -o cpu_harness.o
 g++ gemm.o support.o cpu_harness.o -o gemm_ncubed_cpu
-cp $SUS/benchmarks/gemm/input.data $SUS/benchmarks/gemm/check.data .
+cp $SUS/simulation/1_benchmarks/gemm/input.data $SUS/simulation/1_benchmarks/gemm/check.data .
 ```
 
 - `-DGEMM_INT32` selects the integer type in `gemm.h`.
@@ -47,7 +47,7 @@ from the simulator option in step 4, not from the mode.
 ## 4. Run in Sniper
 
 ```bash
-setarch x86_64 -R $SNIPER/run-sniper -n 1 -c $SUS/cpu_alone/config/cortex-a510-FSC.cfg \
+setarch x86_64 -R $SNIPER/run-sniper -n 1 -c $SUS/simulation/2_cpu_alone/scripts/config/cortex-a510-FSC.cfg \
     -g power/technology_node=28 -g power/vdd=1.0 --trace-args="-sniper:flowff 1000" \
     -s markers:stats --roi --no-cache-warming -d out -- ./gemm_ncubed_cpu input.data check.data k_warm
 ```
@@ -105,7 +105,7 @@ component is in `data/cpu_dram_case_all_columns.csv`.
 Same binary, same command **without** `--no-cache-warming`, and mode `c_cached`:
 
 ```bash
-setarch x86_64 -R $SNIPER/run-sniper -n 1 -c $SUS/cpu_alone/config/cortex-a510-FSC.cfg \
+setarch x86_64 -R $SNIPER/run-sniper -n 1 -c $SUS/simulation/2_cpu_alone/scripts/config/cortex-a510-FSC.cfg \
     -g power/technology_node=28 -g power/vdd=1.0 --trace-args="-sniper:flowff 1000" \
     -s markers:stats --roi -d out_read -- ./gemm_ncubed_cpu input.data check.data c_cached
 ```
@@ -134,12 +134,12 @@ exactly the same.
 So, for example, stencil2d:
 
 ```bash
-gcc -O3 -I$SUS/benchmarks/stencil2d -c $SUS/benchmarks/stencil2d/stencil.c -o stencil.o
-gcc -O3 -I$SUS/benchmarks/stencil2d -c $SUS/benchmarks/common/support.c -o support.o
-g++ -O3 -I$SUS/benchmarks/stencil2d -I$SNIPER/include -include $SUS/cpu_alone/harness/spec_stencil2d.h \
-    -c $SUS/cpu_alone/harness/cpu_harness.cpp -o cpu_harness.o
+gcc -O3 -I$SUS/simulation/1_benchmarks/stencil2d -c $SUS/simulation/1_benchmarks/stencil2d/stencil.c -o stencil.o
+gcc -O3 -I$SUS/simulation/1_benchmarks/stencil2d -c $SUS/simulation/1_benchmarks/common/support.c -o support.o
+g++ -O3 -I$SUS/simulation/1_benchmarks/stencil2d -I$SNIPER/include -include $SUS/simulation/2_cpu_alone/scripts/harness/spec_stencil2d.h \
+    -c $SUS/simulation/2_cpu_alone/scripts/harness/cpu_harness.cpp -o cpu_harness.o
 g++ stencil.o support.o cpu_harness.o -o stencil2d_cpu
-cp $SUS/benchmarks/stencil2d/*.data .
+cp $SUS/simulation/1_benchmarks/stencil2d/*.data .
 ```
 
 and then steps 3–7 with `./stencil2d_cpu`. The `-I` folder must be the benchmark's own folder, because each kernel has

@@ -1,5 +1,5 @@
 variant,dse_check_verdict,dse_check_why,T_compute,LUT_pct,FF_pct,BRAM_pct,DSP_pct,faster_than_cpu,selected
-V0,REJECT,"F: function; I: no csynth report; C: copy-loop II read_obs=1,read_init=1,read_tr=1,read_em=1,write_path=?; T: no waveform",,,,,,,
+V0,REJECT,"F: function; I: no csynth report; C: copy-loop II read_obs=1,read_init=1,read_tr=1,read_em=1,write_path=?; T: no waveform; first run stopped at the HLS time limit (exit 124); V0 run again in round extra_int32_k109: finished, AXI output PASS, T_compute 567751, but HLS LUT 176 % / BRAM 146 % of the xc7k70t (does not fit)",,,,,,,
 V100,REJECT,I: interface differs; T: no waveform,350772,41,8,36,0,,
 V101,REJECT,I: interface differs; T: no waveform,619182,51,14,27,0,,
 V102,REJECT,I: interface differs; R: >100% BRAM; T: no waveform,352302,52,9,104,30,,

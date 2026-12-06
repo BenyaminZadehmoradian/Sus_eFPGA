@@ -32,11 +32,11 @@ the three `config_interface` lines of step 2. The pragmas of a design only chang
 Quick check without Vitis (C level, with the open-source AMD `ap_int` headers, github Xilinx/HLS_arbitrary_Precision_Types [3]):
 
 ```bash
-gcc -O1 -DGEMM_INT32 -I$SUS/benchmarks/gemm -c $SUS/benchmarks/gemm/gemm.c -o gemm.o
-gcc -O1 -DGEMM_INT32 -I$SUS/benchmarks/gemm -c $SUS/benchmarks/common/support.c -o support.o
-g++ -O1 -DGEMM_INT32 -DNUM_OUTSTANDING=16 -I<ap_int include> -I$SUS/benchmarks/gemm -I$SUS/soc/accelerator_wrapper/gemm/src \
-    $SUS/soc/accelerator_wrapper/gemm/src/accel_top.cpp $SUS/soc/accelerator_wrapper/gemm/tb/tb_accel.cpp gemm.o support.o -o tb
-./tb $SUS/benchmarks/gemm/input.data $SUS/benchmarks/gemm/check.data
+gcc -O1 -DGEMM_INT32 -I$SUS/simulation/1_benchmarks/gemm -c $SUS/simulation/1_benchmarks/gemm/gemm.c -o gemm.o
+gcc -O1 -DGEMM_INT32 -I$SUS/simulation/1_benchmarks/gemm -c $SUS/simulation/1_benchmarks/common/support.c -o support.o
+g++ -O1 -DGEMM_INT32 -DNUM_OUTSTANDING=16 -I<ap_int include> -I$SUS/simulation/1_benchmarks/gemm -I$SUS/simulation/3_fpga/interface/gemm/src \
+    $SUS/simulation/3_fpga/interface/gemm/src/accel_top.cpp $SUS/simulation/3_fpga/interface/gemm/tb/tb_accel.cpp gemm.o support.o -o tb
+./tb $SUS/simulation/1_benchmarks/gemm/input.data $SUS/simulation/1_benchmarks/gemm/check.data
 # PASS (0 / 4096 mismatches, int32)
 ```
 
@@ -47,13 +47,13 @@ Run with `vitis-run --mode hls --tcl run.tcl`:
 ```tcl
 open_project -reset prj
 set_top accel_top
-set cfl "-DGEMM_INT32 -I$SUS/benchmarks/gemm -I$SUS/soc/accelerator_wrapper/gemm/src -DNUM_OUTSTANDING=16"
-add_files $SUS/soc/accelerator_wrapper/gemm/src/accel_top.cpp -cflags $cfl
-add_files $SUS/benchmarks/gemm/gemm.c               -cflags $cfl
-add_files -tb $SUS/soc/accelerator_wrapper/gemm/tb/tb_accel.cpp -cflags $cfl
-add_files -tb $SUS/benchmarks/common/support.c         -cflags $cfl
-add_files -tb $SUS/benchmarks/gemm/input.data
-add_files -tb $SUS/benchmarks/gemm/check.data
+set cfl "-DGEMM_INT32 -I$SUS/simulation/1_benchmarks/gemm -I$SUS/simulation/3_fpga/interface/gemm/src -DNUM_OUTSTANDING=16"
+add_files $SUS/simulation/3_fpga/interface/gemm/src/accel_top.cpp -cflags $cfl
+add_files $SUS/simulation/1_benchmarks/gemm/gemm.c               -cflags $cfl
+add_files -tb $SUS/simulation/3_fpga/interface/gemm/tb/tb_accel.cpp -cflags $cfl
+add_files -tb $SUS/simulation/1_benchmarks/common/support.c         -cflags $cfl
+add_files -tb $SUS/simulation/1_benchmarks/gemm/input.data
+add_files -tb $SUS/simulation/1_benchmarks/gemm/check.data
 open_solution -reset sol -flow_target vivado
 set_part xc7k70tfbg676-1
 create_clock -period 10 -name default
@@ -69,8 +69,8 @@ set_directive_array_partition -type cyclic -dim 1 -factor 8 accel_top b
 set_directive_bind_storage -type ram_1wnr -impl bram accel_top b
 csim_design -argv "input.data check.data"
 csynth_design
-cosim_stall -check $SUS/soc/accelerator_wrapper/stall_R-U__W-full-U-dw.json
-cosim_design -tool xsim -trace_level all -argv "input.data check.data" -user_stall $SUS/soc/accelerator_wrapper/stall_R-U__W-full-U-dw.json
+cosim_stall -check $SUS/simulation/4_soc/data/stall_R-U__W-full-U-dw.json
+cosim_design -tool xsim -trace_level all -argv "input.data check.data" -user_stall $SUS/simulation/4_soc/data/stall_R-U__W-full-U-dw.json
 ```
 
 The C simulation and the co-simulation must both print `PASS (0 / 4096 mismatches, int32)`. In addition, the result

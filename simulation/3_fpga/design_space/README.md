@@ -25,8 +25,8 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 
 ## Benchmarks with no design faster than the CPU (2026-12-06)
 
-`data/dse/sort_radix/`, `sort_merge`, `kmp`, `bfs_bulk`, `bfs_queue`, `spmv_crs` and `md_grid`: seven more MachSuite
-kernels searched in the same way on xc7k70tfbg676-1 (about 200 designs each). None is faster than the CPU alone even
+`data/dse/sort_radix/`, `sort_merge`, `kmp`, `bfs_bulk`, `bfs_queue`, `spmv_crs`, `md_grid` and `fft_strided`: eight more
+MachSuite kernels searched in the same way on xc7k70tfbg676-1 (about 200 designs each; fft_strided 253 in five rounds). None is faster than the CPU alone even
 without the path to the processor (`faster_than_cpu` = `no` in every row with a result), so none was implemented and they
 have no folder in `../../1_benchmarks/` and no row in `data/selected_variants.csv`. Their directives name the kernel's own
 wrapper (for example `kmp_top`), not the common `accel_top`. Designs made in another number format (fixed point / double)
@@ -60,17 +60,19 @@ Some designs that missed 100 MHz with the default settings were tried once more 
 none of them met timing in that try either, so they stay rejected and no reported number depends on it (their `pt_effort`
 says `effort high`, and their slack is the one of that second try).
 
-| benchmark | designs in the search | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
-|---|---:|---:|---:|---:|---:|---:|
-| gemm | 332 | 231 | 6 | 78 | 7 | 7 |
-| gemm_blocked | 363 | 314 | 5 | 162 | 9 | 8 |
-| stencil2d | 323 | 293 | 50 | 102 | 8 | 8 |
-| stencil3d | 294 | 269 | 51 | 81 | 6 | 6 |
-| aes | 325 | 315 | 0 | 105 | 5 | 5 |
-| knn (fixed point, since 2026-12-03) | 210 | 108 | 4 | 37 | 6 | 4 (V128, V143 rejected) |
-| viterbi | 306 | 54 (round `extra_int32_k82` only, see below) | 3 | 50 | 0 | — (4 designs chosen by hand, done; see below) |
-| nw | 276 | 274 | 32 | 39 | 2 | 2 |
-| spmv_ellpack | 318 | 256 | 5 | 106 | 6 | 6 |
+| benchmark | designs with a result | made, not run | eligible (correct, see `dse_csv_columns.md`) | rejected by Vivado | predicted faster than the CPU | selected | selected with timing + power done |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| gemm | 361 | 100 | 246 | 6 | 95 | 7 | 7 |
+| gemm_blocked | 391 | 64 | 340 | 5 | 191 | 9 | 8 |
+| stencil2d | 355 | 98 | 321 | 50 | 158 | 8 | 8 |
+| stencil3d | 329 | 89 | 304 | 51 | 149 | 6 | 6 |
+| aes | 388 | 64 | 370 | 0 | 160 | 5 | 5 |
+| knn (fixed point, since 2026-12-03) | 210 | 98 | 108 | 4 | 41 | 6 | 4 (V128, V143 rejected) |
+| viterbi | 353 | 73 | 97 (rounds from `extra_int32_k82` on, see below) | 3 | 85 | 0 | — (4 designs chosen by hand, done; see below) |
+| nw | 344 | 62 | 340 | 32 | 117 | 2 | 2 |
+| spmv_ellpack | 358 | 93 | 288 | 5 | 139 | 6 | 6 |
+
+Counted from `data/dse/<benchmark>/all_columns.csv` (2026-12-06, with round `extra_int32_k109`): "made, not run" = `dse_check_verdict` `NOT_RUN`; "selected" = column `selected` (the first selection, see below).
 
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
   (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
@@ -98,8 +100,10 @@ says `effort high`, and their slack is the one of that second try).
   Each is replaced by the next design of its rules; to save rounds, the next designs were run at the same time.
 - **viterbi:** on this FPGA the reference design V0 did not finish in HLS within the time limit of the search, so the
   checks "same interface as V0" and "same AXI transactions as V0" failed for every design and `data/dse/viterbi/` has
-  no eligible design (V0 was later run alone with a 24 h limit: it finished, about 4 h 40 min, and its output is correct;
-  the table was not rebuilt against it). The selection rules therefore pick nothing. Four designs with a correct output
+  no eligible design in its first rounds (V0 was later run alone with a 24 h limit: it finished, about 4 h 40 min, and its
+  output is correct; run once more in round `extra_int32_k109`: AXI output PASS, 567,751 cycles, but 176 % of the LUT of the
+  xc7k70t, so V0 itself does not fit. Its row in `data/dse/viterbi/` is still that of the first run, with these later results
+  in `dse_check_why`). The selection rules therefore pick nothing. Four designs with a correct output
   that fit the FPGA and are faster than the CPU in their co-simulation, V1011, V1013, V1016 and V1018, were chosen by
   hand and run with the fixed interface: all four meet 100 MHz and are faster than the CPU alone (V1011: 967.03 µs
   against 2041.59 µs). Their timing, power and energy are in `../implementation/data/implementation_results.csv`.
@@ -125,8 +129,8 @@ says `effort high`, and their slack is the one of that second try).
 - **Round `extra_int32_k82`** (added 2026-11-25, nw, spmv_ellpack, knn, viterbi): one-step neighbours of the designs with
   the lowest NCF, a few hand variants (nw: storage of `ptr` and `M`, unroll of `trace`; viterbi: loop `L_backtrack` not
   pipelined), and for viterbi the reference V0 and 29 earlier designs run again in the same round, so in this round the
-  checks against V0 are valid for viterbi too. The table `data/dse/viterbi/` keeps only that later run of these 30
-  designs (same cycles and resources; 2026-11-28: the column `round` was removed from the search tables). The selection rules were not run again on these rows (column `selected`
+  checks against V0 are valid for viterbi too. The table `data/dse/viterbi/` keeps only that later run of the 29
+  designs (V0: see above) (same cycles and resources; 2026-11-28: the column `round` was removed from the search tables). The selection rules were not run again on these rows (column `selected`
   empty); the counts in the table above include them. Designs of this round that were implemented: spmv_ellpack V3700 (lowest
   NCF of spmv_ellpack at that time, 0.955 at α = 0.5 in the accounting of that time), V3701, V3703, V3712; nw V3700 met 100 MHz only with the high-effort directives
   (worst slack with the default settings −0.042 ns), so it is rejected here; nw V3704 does not fit (LUT RAM).
