@@ -57,6 +57,13 @@ content rises by rows; divider: old label drawn into its dot, dots close up, the
 are named `!!anim:*`; the PDF is made from `<out_for_pdf.pptx>` (without them). Font: Arial (Fira Sans of the HTML is
 not a PowerPoint standard font).
 
+**2026-12-06 12:20: Claude Slides copy (every shape native).** `python3 scripts/to_claude_slides.py <out_for_pdf.pptx of
+template_1206.py> <deck folder>/project <img dir> <urls json> <deck of move_backup_1206.py>` writes one
+`project/slides/pNN.html` per page: text boxes, rectangles, rounded boxes, ellipses, custom shapes (svg paths), lines and
+arrows (svg), tables (one box per cell) and pictures (cropped png, uploaded as assets; sha -> url in the json) at their
+places, in the template of the animated HTML (bands, section dots, rolling page number, rise by rows); dividers are
+written by hand in the same markup. The deck: Claude Slides artifact "Sustainability Comparison — CPU vs CPU + eFPGA".
+
 **Numbered card slides (design rule, slide 16; output check, the build after slide 17) — fixed rules (owner 2026-12-02):**
 - each digit picture sits exactly **2 px (at 1920 px slide width) right of its cut-out** (`DIGIT_PIC_DX` in
   `rework_1202.py`). The shift is applied ONCE, there. Any copy made from `all_slides.pptx` (e.g. the Claude Slides copy)
