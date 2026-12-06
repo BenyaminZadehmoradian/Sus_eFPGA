@@ -394,12 +394,7 @@ class Conv:
                 st = [s for s in st if not s.startswith(('background', 'border'))]
                 if tb is None:
                     return out
-        sh_ = el.find('.//' + A + 'effectLst')
-        if sh_ is not None and sh_.find(A + 'outerShdw') is not None and (fill or ln):
-            o = sh_.find(A + 'outerShdw')
-            c = css_color(self.th.color(o)) or 'rgba(0,0,0,.2)'
-            st.append('box-shadow:0 %gpx %gpx %s' % (round(int(o.get('dist', '0')) / EMU_PX, 1),
-                                                    min(160, round(int(o.get('blurRad', '0')) / EMU_PX, 1)), c))
+        # no shadows on any shape (owner 2026-12-06 12:33)
         if rot:
             st.append('transform:rotate(%gdeg)' % rot)
         if tb is None:
@@ -445,18 +440,30 @@ CELL = '<div class="cell"><div class="dt"></div></div>'
 
 
 def nav(sec, first):
+    """Dots + label of the HTML footer (.big-dots); first = the section's first page (HTML anw)."""
     if sec is None:
         return '<div class="nav">%s</div>' % (CELL * 4)
     n, w = SECS[sec - 1]
     k = 'k%d' % sec
-    rings = '<div class="rp %s"></div><div class="rp r2 %s"></div>' % (k, k) if first else ''
+    rings = ('<div class="rp r1 %s"></div><div class="rp r2 %s"></div><div class="rp r3"></div>' % (k, k)) if first else ''
     rest = '<div class="rest %s">%s</div>' % (k, CELL * (4 - sec)) if sec < 4 else ''
-    return ('<div class="nav">%s<div class="cell lit"><div class="dt on %s"></div>%s</div><div class="lab">'
+    return ('<div class="nav">%s<div class="cell lit">%s<div class="dt on %s"></div></div><div class="lab">'
             '<p class="num %s">%s</p><div class="bar"></div><p class="word">%s</p></div>%s</div>') % (
-        CELL * (sec - 1), k, rings, k, n, w, rest)
+        CELL * (sec - 1), rings, k, k, n, w, rest)
+
+
+def nav_exit(prev):
+    """Divider after section prev (HTML exit01): its label is drawn into the dot, the later dots close up."""
+    n, w = SECS[prev - 1]
+    k = 'k%d' % prev
+    rest = '<div class="rest xs%d">%s</div>' % (prev, CELL * (4 - prev)) if prev < 4 else ''
+    return ('<div class="nav">%s<div class="cell lit"><div class="rp xr %s"></div><div class="rp xr2"></div>'
+            '<div class="dt on xd %s"></div></div><div class="lab xl"><p class="num %s">%s</p><div class="bar"></div>'
+            '<p class="word">%s</p></div>%s</div>') % (CELL * (prev - 1), k, k, k, n, w, rest)
 
 
 def pgnum(n, prev, tot):
+    """Page number as 65 px digit cells (HTML pv11); only a changed digit rolls."""
     if n is None:
         return ''
     ds, ps = str(n), str(prev) if prev is not None else ''
@@ -465,12 +472,26 @@ def pgnum(n, prev, tot):
         j = i - (len(ds) - len(ps))          # aligned from the right
         old = ps[j] if 0 <= j < len(ps) else None
         if ps and old != ch:
-            cells.append('<div class="dg"><p class="d nw">%s</p>%s</div>' % (
-                ch, '<p class="d old">%s</p>' % old if old is not None else ''))
+            cells.append('<div class="dg">%s<p class="d nw">%s</p></div>' % (
+                '<p class="d old">%s</p>' % old if old is not None else '', ch))
         else:
             cells.append('<div class="dg"><p class="d">%s</p></div>' % ch)
     t = '<p class="tot">/ %d</p>' % tot if tot else ''
-    return '<div class="pgn">%s%s</div>' % (''.join(cells), t)
+    return '<div class="pgn">%s</div>%s' % (''.join(cells), t)
+
+
+def divider_html(sid, d, cur, prev, num, pnum, tot):
+    kind, nn, title = d
+    had = prev is not None and prev['sec'] is not None and prev['div'] is None
+    navh = nav_exit(prev['sec']) if had else nav(None, False)
+    if kind == 'sec':
+        body = '<p class="sdn k%d">%s</p>\n<p class="sdt">%s</p>\n<div class="sdb k%d"></div>' % (cur, nn, esc(title), cur)
+    else:
+        body = '<p class="sdt">%s</p>\n<div class="sdb"></div>' % esc(nn)
+        if nn == 'Thank you':
+            body += '\n<p class="sdq">Questions?</p>'
+    return '<section id="%s" class="dv%s" data-transition="fade">\n%s\n<div class="bot">%s%s</div>\n%s\n</section>\n' % (
+        sid, ' ex' if had else '', TOP, navh, pgnum(num, pnum, tot if isinstance(num, int) else 0), body)
 
 
 TOP = ('<div class="top"><img class="lf" src="%s" alt="Faculty of Engineering and Architecture">'
@@ -499,7 +520,9 @@ def main(deck, proj, imgdir, urls_json=None, info_deck=None):
         inf = info[k]; prev = info[k - 1] if k else None
         sid = 'p%02d' % (k + 1)
         if inf['div']:
-            continue                                   # dividers are written by hand (template markup)
+            open(os.path.join(proj, 'slides', sid + '.html'), 'w').write(divider_html(
+                sid, inf['div'], inf['sec'], prev, inf['num'], prev['num'] if prev else None, tot))
+            continue
         first_sec = inf['sec'] is not None and prev is not None and prev['div'] is not None
         first_num = prev is None or prev['num'] != inf['num']
         elems = []
