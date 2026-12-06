@@ -14,3 +14,4 @@ blue). New figures: `../figures/bench_ncf.pdf` (`../figures/make_bench_ncf.py` f
 `simulation/5_sustainability/multi_workload/figures/` (`reprogram_ncf_vs_k_B.png`, `coresident_ncf_vs_k_B.png`,
 `fc_range_B.png`). Build from this folder: pdflatex, bibtex, pdflatex, pdflatex on `main_rev`.
 The four figures of the first draft that were not among its files are removed from `main_rev.tex`.
+Slides 31, 35, 37 and 41 (pages of slides/all_slides.pdf) are used as figures: ../figures/slide31_hls_pragmas.png, slide35_functions_tool.png, slide37_selection_rule.png, slide41_soc_accounting.png (cropped from the slide, no other change).

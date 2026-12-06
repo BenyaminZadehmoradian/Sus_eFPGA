@@ -203,7 +203,17 @@ Note that based on Equation~\ref{eq:NCF-CPU-eFPGA}, it is evident that the CPU+e
 \textit{NCF} = \alpha \frac{A_{\textit{CPU}}+A_{\textit{eFPGA}}}{A_{\textit{CPU}}} + (1-\alpha)\frac{E_{\textit{SoC}}}{E_{\textit{CPU}}}.
 \label{eq:NCF-CPU-eFPGA}
 \end{equation}
-$E_{\textit{CPU}}$ is the whole CPU system (core, caches and DRAM, dynamic and static) over its run. $E_{\textit{SoC}}$ is the eFPGA dynamic energy, its static energy (the share $s_{\textit{eFPGA}}$ of the FPGA's static power, see Section~\ref{sec:setup}), the L2/DRAM accesses and the DRAM static energy over the SoC run; accounting A also adds the static power of the idle CPU (without DRAM), accounting B assumes the CPU is power-gated. Because the CPU+eFPGA has the larger area, it can only be more sustainable if $E_{\textit{SoC}} < E_{\textit{CPU}}$ by a sufficient margin.
+$E_{\textit{CPU}}$ is the whole CPU system (core, caches and DRAM, dynamic and static) over its run. $E_{\textit{SoC}}$ is the eFPGA dynamic energy, its static energy (the share $s_{\textit{eFPGA}}$ of the FPGA's static power, see Section~\ref{sec:setup}), the L2/DRAM accesses and the DRAM static energy over the SoC run; accounting A also adds the static power of the idle CPU (without DRAM), accounting B assumes the CPU is power-gated. Figure~\ref{fig:accounting} lists what each side counts. Because the CPU+eFPGA has the larger area, it can only be more sustainable if $E_{\textit{SoC}} < E_{\textit{CPU}}$ by a sufficient margin.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{../figures/slide41_soc_accounting.png}
+\vspace{-3mm}
+\caption{\color{blue}What the energy of the CPU alone and of the SoC contains, in accountings A (the CPU stays on and waits) and B (the CPU is power-gated while the eFPGA runs).}
+\label{fig:accounting}
+\vspace{-4mm}
+\end{figure}
+
 
 }
 
@@ -305,7 +315,37 @@ Kernel & $s_{\textit{eFPGA}}$ & limit & $A_n$ & speedup & $E_n$ B & $E_n$ A\\
 
 \old{In terms of the workloads, we use eight benchmarks from MachSuite~\cite{machsuite} which are representative for low-level kernels suitable for hardware acceleration. The benchmarks and their inputs (same inputs were used for the CPU as for the eFPGA) are listed in Table~\ref{tbl:benchmarks} alongside the number of instances $r$ on the eFPGA to achieve iso-performance, normalized iso-perfor\-mance eFPGA area ($A_n$) and power consumption ($P_n$), and the eFPGA scaling factor $s_{\textit{eFPGA}}$ with respect to the standalone testbed FPGA.}
 
-\new{In terms of the workloads, we use 17 MachSuite~\cite{machsuite} kernels in integer or fixed-point form, with the same code and the same input data on the CPU and the eFPGA. For each kernel we explore its design space with HLS pragmas (3,089 designs over the 9 kernels below), check the output of every design in co-simulation, and implement the designs picked by a set of selection rules. For 8 kernels no design is faster than the CPU, even before the data movement is counted. Table~\ref{tbl:benchmarks-new} lists the 9 remaining kernels with their lowest-NCF design at $\alpha=0.5$.}
+\new{In terms of the workloads, we use 17 MachSuite~\cite{machsuite} kernels in integer or fixed-point form, with the same code and the same input data on the CPU and the eFPGA. For each kernel we explore its design space with HLS pragmas (3,089 designs over the 9 kernels below), check the output of every design in co-simulation, and implement the designs picked by a selection rule. Figures~\ref{fig:pragmas} and~\ref{fig:functions} show the HLS pragmas we explored, Figure~\ref{fig:rule} how one design per kernel is chosen: keep correct designs faster than the CPU, correct the HLS resource estimate towards routed Vivado results, remove designs that are both bigger and slower, pick the three with the smallest corrected share $s_{\textit{eFPGA}}$, implement all three and keep the lowest NCF; a design that misses 100\,MHz is replaced by the next one. For 8 kernels no design is faster than the CPU, even before the data movement is counted. Table~\ref{tbl:benchmarks-new} lists the 9 remaining kernels with their lowest-NCF design at $\alpha=0.5$.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{../figures/slide31_hls_pragmas.png}
+\vspace{-3mm}
+\caption{\color{blue}The HLS pragmas explored, grouped by loops, memory, operators, and functions and tool settings.}
+\label{fig:pragmas}
+\vspace{-4mm}
+\end{figure}
+
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{../figures/slide35_functions_tool.png}
+\vspace{-3mm}
+\caption{\color{blue}Function and tool settings explored: INLINE, DISAGGREGATE and clock uncertainty.}
+\label{fig:functions}
+\vspace{-4mm}
+\end{figure}
+
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{../figures/slide37_selection_rule.png}
+\vspace{-3mm}
+\caption{\color{blue}How one design per kernel is chosen.}
+\label{fig:rule}
+\vspace{-4mm}
+\end{figure}
+}
 
 \section{Evaluation}
 
