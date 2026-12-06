@@ -281,7 +281,8 @@ Its output is the same every time.
    and the interface is counted once.
    The best design of each benchmark on its own is not the best for the set:
    with the full search (511 sets × 3 α) it is within 1 % of the optimum in only 4 % of the cases
-   (B 65, A 66 of 1533), and it is up to 32 % worse.
+   (B 65, A 66 of 1497 whose optimum fits on the chip), and it is up to 32 % worse.
+   Only assignments that fit (s_set ≤ 1, column `fits`) count; 12 sets of 7 to 9 benchmarks fit in no way.
    At α = 0.2, B: 74 sets are sustainable with the joint choice against 41 one by one;
    A: 39 against 25. The largest sustainable set has 4 benchmarks in both modes.
    At α = 0.5 no set of two or more benchmarks is sustainable.

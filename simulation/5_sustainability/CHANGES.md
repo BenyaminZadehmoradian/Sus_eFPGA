@@ -3,6 +3,14 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-06: co-resident sets must fit on the chip.** New column `fits` (`yes` when s_set ≤ 1) in
+> `data/multi_design_ncf_A/B.csv` and `multi_workload/data/sets_full_A/B.csv`. The co-resident optimum (`min_ncf`) is now
+> taken only among assignments that fit; 12 sets (7 to 9 benchmarks, 36 set × α) fit in no way and get the smallest-FPGA
+> assignment, marked `no` (before, 31 (A) / 26 (B) optimum rows had s_set > 1). Every changed row had NCF > 1, so the
+> number of sustainable sets and the largest sustainable set are unchanged; gap statistics in
+> `multi_workload/04_full_search.md` are now over the 1497 set × α whose optimum fits. Idle co-resident designs: leakage
+> counted, no dynamic power (clock gated, stated in `multi_workload/01_coresident.md`).
+
 > **2026-12-06: only the two SoC accounting modes A and B.** The third accounting (no static power of the DRAM or of the
 > CPU while the FPGA runs: columns `E_soc_e2e_total_uJ`, `NCF_fw`, `NCF_ft`, `fc_ideal`, `fc_leaky`, `fc_ideal_ft`,
 > `intermittent` of `data/single_design_ncf.csv`, file `data/multi_design_ncf.csv`) is removed everywhere. Every SoC

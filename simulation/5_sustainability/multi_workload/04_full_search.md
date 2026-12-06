@@ -132,20 +132,20 @@ A: gap = 100 × (1.70227/1.44857 − 1)
 
 *Figure 2 (mode B; A: `policy_gap_all_sets_A.png`): every dot is a set × α. Zero = optimum.*
 
-| All on the FPGA, every k and α | within 1 %, B | largest, B | within 1 %, A | largest, A |
+The optimum only counts assignments that fit on the chip (s_set ≤ 1, column `fits`, 2026-12-06).
+For 12 sets (36 set × α, 7 to 9 benchmarks) no assignment fits; they are left out of this table.
+
+| All on the FPGA, every k and α (optimum fits) | within 1 %, B | largest, B | within 1 %, A | largest, A |
 |---|---|---|---|---|
-| best one by one | 65 of 1533 (4 %) | 31.9 % | 66 of 1533 (4 %) | 31.6 % |
-| smallest FPGA | 1277 of 1533 (83 %) | 14.7 % | 1090 of 1533 (71 %) | 26.1 % |
+| best one by one | 65 of 1497 (4 %) | 31.9 % | 66 of 1497 (4 %) | 31.6 % |
+| smallest FPGA | 1248 of 1497 (83 %) | 14.7 % | 1070 of 1497 (71 %) | 26.1 % |
 | one rule for all | 36 of 765 (5 %) | 150.0 % | 32 of 765 (4 %) | 148.3 % |
 
 - For k ≤ 3 "one by one" is near the optimum in 17 % of the cases (65 / 66 of 387),
-  for k ≥ 4 never (0 of 1146).
+  for k ≥ 4 never (0 of 1110).
   The more benchmarks, the worse the one-by-one choice.
-- For all 9 benchmarks (α = 0.2): one by one 2.6829,
-  optimum 2.0818, i.e. **28.9 %** worse (B); A 2.8155 against 2.2078, 27.5 %.
-  Seven designs changed (B): aes V3301 → V3809, gemm_blocked V255 → V3208, knn V0 → V266,
-  spmv V3710 → V3703, stencil2d V295 → V1110, stencil3d V184 → V3007, viterbi V1013 → V3703.
-  (`data/sets_full_B.csv`, column `variants` of the rows `own` and `min_ncf`.)
+- The "one by one" choice itself does not fit on the chip in 280 (B) / 286 (A) of these 1497 cases.
+- All 9 benchmarks: no assignment fits (smallest s_set 1.14), so there is no optimum for k = 9.
 
 ### 3.2 Sets that are sustainable only with the joint choice
 
@@ -417,5 +417,7 @@ Columns of `data/sets_full_A.csv` and `data/sets_full_B.csv` (energies and NCF i
 
 - `scenario`: `coresident` (all on the FPGA), `reprogram`
 - `policy`: `own` (one by one), `min_fabric`, `min_ncf` (optimum), `best_rule`
+- `fits`: `yes` when s_set ≤ 1 (the set fits on the chip); the co-resident optimum (`min_ncf`) is taken only among
+  assignments that fit; a set where none fits gets the smallest-FPGA assignment, marked `no`
 - `s_set`, `A_fpga_mm2`, `embodied`, `operational`,
   `NCF_fw`, `NCF_ft`, `gap_pct`, `worst_kernel_NCF`

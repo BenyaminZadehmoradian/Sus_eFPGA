@@ -16,7 +16,11 @@ control_s_axi_U (data/interface_measured.csv); a design without a measurement ge
 Policies per subset x alpha (fixed work, fw):
   own            each benchmark its own lowest single-design NCF (judged alone)
   min_fabric     the smallest shared fabric (ties: lowest NCF)
-  min_ncf        the lowest NCF of the set = the optimum (exact: branch and bound, or a threshold sweep for reprogram)
+  min_ncf        the lowest NCF of the set = the optimum (exact: branch and bound, or a threshold sweep for reprogram);
+                 co-resident: only among assignments that fit on the chip (s_set <= 1, owner 2026-12-06); a set with no
+                 such assignment gets the min_fabric assignment
+Column fits = yes when s_set <= 1 (the set fits on the chip). Idle co-resident designs: leakage counted (s_set x P), no
+dynamic power (assumption: their clock is gated).
   best_rule      the best of the 25 uniform rules R01..R25 (one DSE rule for every benchmark; viterbi has no rule pick,
                  so sets with viterbi have no row for it)
 Per-kernel test (extra columns): each member judged on the SHARED fabric, with its own energy and the whole fabric area:
@@ -257,6 +261,7 @@ def reprogram_opt(X, a):
     return best[1]
 
 
+SMAX = 1.0   # owner 2026-12-06: a co-resident set fits on the chip only if s_set <= 1 (column fits)
 own = {(b, a): min(cands[b], key=lambda c: (ncf(a, c["s"], c["E"], c["Ec"]), c["v"])) for b in B for a in ALPHAS}
 rows = []
 SC = ("coresident", "reprogram")
@@ -267,13 +272,19 @@ for k in range(1, len(B) + 1):
             for a in ALPHAS:
                 pol = {"own": [own[(b, a)] for b in X]}
                 o = pol["own"]; s0, E0, Ec0, _, _ = ev(sc, o)
+                pol["min_fabric"] = min_ncf_at_fabric(sc, X, a, sf)
                 if sc == "reprogram":
                     pol["min_ncf"] = reprogram_opt(X, a)
+                elif sf > SMAX + 1e-12:
+                    # owner 2026-12-06: no assignment of this set fits on the chip; the optimum is reported as the
+                    # smallest-fabric assignment, marked fits = no
+                    pol["min_ncf"] = pol["min_fabric"]
                 else:
-                    fab0 = [min(DC[b], key=lambda c: c["s"]) for b in X]
-                    inc = min(local(sc, a, X, o), local(sc, a, X, fab0), key=lambda z: z[0])
-                    pol["min_ncf"] = bnb(sc, X, a, inc)
-                pol["min_fabric"] = min_ncf_at_fabric(sc, X, a, sf)
+                    # owner 2026-12-06: the optimum only among assignments that fit (s_set <= 1); start from the
+                    # smallest-fabric assignment (fits) and, when it fits, the 'own' assignment
+                    starts = [pol["min_fabric"]] + ([o] if s0 <= SMAX + 1e-12 else [])
+                    inc = min((local(sc, a, X, st, smax=SMAX) for st in starts), key=lambda z: z[0])
+                    pol["min_ncf"] = bnb(sc, X, a, inc, smax=SMAX)
                 best_rule = None
                 for R in sorted(rules, key=lambda x: int(x[1:])):
                     if all(b in rules[R] and (b, rules[R][b]) in byv for b in X):
@@ -287,6 +298,7 @@ for k in range(1, len(B) + 1):
                 for p, mem in pol.items():
                     s, E, Ec, T, Tc = ev(sc, mem); v = ncf(a, s, E, Ec)
                     rows.append(dict(scenario=sc, k=k, subset=" ".join(X), alpha=a, policy=p,
+                                     fits="yes" if s <= SMAX + 1e-12 else "no",
                                      rule=best_rule[1] if p == "best_rule" else "",
                                      variants=" ".join(c["v"] for c in mem), s_set=s, A_fpga_mm2=s * A_DIE,
                                      embodied=a * (1 + s * C), operational=(1 - a) * E / Ec, NCF_fw=v,
@@ -303,7 +315,7 @@ with open(os.path.join(DATA, "sets_full%s.csv" % SFX), "w", newline="") as f:
 # ../data/multi_design_ncf.csv (owner 2026-11-29 19:19: the Sus table of benchmark sets = this exact search over EVERY design,
 # with the current models; it replaces the earlier limited search of sus_sustain_tables.py). One row per set x scenario
 # x alpha x policy, fixed-work NCF (NCF_fw) and fixed-time NCF (NCF_ft) of the same assignment.
-MD = ("scenario", "k", "subset", "alpha", "policy", "rule", "variants", "s_set", "A_fpga_mm2", "A_cpu_mm2", "A_die_mm2",
+MD = ("scenario", "k", "subset", "alpha", "policy", "rule", "variants", "s_set", "fits", "A_fpga_mm2", "A_cpu_mm2", "A_die_mm2",
       "E_soc_e2e_total_uJ", "T_soc_e2e_us", "E_cpu_e2e_total_uJ", "T_cpu_e2e_us", "embodied", "operational", "NCF_fw", "NCF_ft", "gap_pct",
       "worst_kernel_NCF", "part")
 PART = single[0]["part"]
