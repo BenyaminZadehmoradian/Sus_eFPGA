@@ -14,7 +14,7 @@ The four figures of the first draft that were not among its files are removed fr
 Figures of the revision = slides 31, 35, 37 and 41 (the numbers printed on the slides; pages 46, 53, 60, 71 of slides/all_slides.pdf), cropped only: ../figures/slide31_single_ncf.png, slide35_fc.png, slide37_reprogram.png, slide41_coresident.png.
 ICCAD_2026_reviews.pdf = the rebuttal of the first submission (reviewer points). The revision takes these points into account in the text itself (blue), not as answers.
 ICCAD_2026_reviews.txt = the full reviews (A-E) and the authors' response. Used for the revision's writing: intro shortened
-(country table and 2050 projection marked red), "area area" fixed, results stated as this paper's own, Figure 1 sources
+(2050 projection marked red; Table 1 kept, owner), "area area" fixed, results stated as this paper's own, Figure 1 sources
 cited, production-volume / NRE limitation stated. `references_rev.bib` = references.bib with the review's fixes
 (uncertainty title, GreenScale authors) and the Figure 1 product reports; main_rev uses it, main.tex keeps references.bib.
 Still open: the bit.ly URL of Shao-ISCAat50 (original URL not known here).

@@ -77,12 +77,12 @@ We conclude that the sustainability of CPU+eFPGA is highly dependent on eFPGA ch
 
 \section{Introduction}
 
-Information and Communication Technology (ICT) is responsible for 2.1\% to 3.9\% of the worldwide greenhouse gas (GHG) emissions~\cite{Freitag}. \old{Although this may seem a small contribution, it is not. If ICT were a country, it would be ranked among the top-8 countries in terms of their carbon emissions~\cite{emissions-per-country}, see Table~\ref{tbl:countries}. ICT is in fact surpassing the international shipping and aviation industries --- two industry sectors that are not particularly green. Moreover, if all other sectors were to adhere to the Paris agreement and reach the net-zero target (i.e., be climate neutral) by 2050, ICT would account for 35.1\% of global GHG emissions if it were to stay at its GHG emission level of 2020~\cite{Freitag}. }Unfortunately, ICT follows a trend of increasing GHG emissions that runs counter to the Paris agreement~\cite{eeckhout-cacm}.
+Information and Communication Technology (ICT) is responsible for 2.1\% to 3.9\% of the worldwide greenhouse gas (GHG) emissions~\cite{Freitag}. Although this may seem a small contribution, it is not. If ICT were a country, it would be ranked among the top-8 countries in terms of their carbon emissions~\cite{emissions-per-country}, see Table~\ref{tbl:countries}. ICT is in fact surpassing the international shipping and aviation industries --- two industry sectors that are not particularly green. \old{Moreover, if all other sectors were to adhere to the Paris agreement and reach the net-zero target (i.e., be climate neutral) by 2050, ICT would account for 35.1\% of global GHG emissions if it were to stay at its GHG emission level of 2020~\cite{Freitag}. }Unfortunately, ICT follows a trend of increasing GHG emissions that runs counter to the Paris agreement~\cite{eeckhout-cacm}.
 
 There are two major contributors to the total carbon footprint of a computing device, namely its embodied footprint and its operational footprint. {\it Embodied} carbon refers to GHG emissions as a result of raw material extraction, manufacturing, assembly, and packaging, i.e., the upstream carbon footprint before a device is ready to use. {\it Operational} carbon refers to GHG emissions due to device usage throughout its lifetime, and is affected by the carbon intensity of the electricity grid where the device is used (i.e., the mix of brown versus green energy sources), intensity of use, and lifetime. Gupta et al.~\cite{gupta-hpca2021} report that the embodied footprint mostly dominates for battery-operated devices, such as smartwatches, smartphones, tablets, laptops, etc., while the operational footprint mostly dominates for always-connected devices, such as desktop computers, gaming consoles, servers, etc. Current technology trends suggest that the embodied footprint will dominate in the future across all device types~\cite{kaya-micro}, primarily because of continued semiconductor technology scaling which increases the carbon footprint per cm$^2$ of silicon~\cite{imec} (pushing up the embodied footprint) combined with continued device energy efficiency improvements and green energy usage (pushing down the operational footprint).
 
 \begin{table}[t]
-\centering\color{red}
+\centering
 \vspace{5mm}
 \begin{tabular}{|r|l|rr|}
 \hline
@@ -104,7 +104,7 @@ There are two major contributors to the total carbon footprint of a computing de
  &{\it International shipping} &1.4\% &746.9\\
  &{\it International aviation} &0.9\% &498.2 \\ \hline
 \end{tabular}%
-\caption{\color{red}[REMOVE] List of countries by carbon emissions in 2023~\cite{emissions-per-country}.}
+\caption{List of countries by carbon emissions in 2023~\cite{emissions-per-country}.}
 \label{tbl:countries}
 \vspace{-5mm}
 \end{table}
