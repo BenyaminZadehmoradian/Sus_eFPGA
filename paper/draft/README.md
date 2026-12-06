@@ -12,4 +12,4 @@ written from the results of this repository, is blue (figures and table: caption
 `simulation/5_sustainability/data/single_design_ncf.csv`), and the multi-workload figures of the slides copied from
 The four figures of the first draft that were not among its files are removed from `main_rev.tex`.
 Figures of the revision = slides 31, 35, 37 and 41 (the numbers printed on the slides; pages 46, 53, 60, 71 of slides/all_slides.pdf), cropped only: ../figures/slide31_single_ncf.png, slide35_fc.png, slide37_reprogram.png, slide41_coresident.png.
-ICCAD_2026_reviews.pdf = the rebuttal of the first submission (reviewer points). main_rev.tex answers them where our results allow, in blue paragraphs that start with "(Reviewer X)".
+ICCAD_2026_reviews.pdf = the rebuttal of the first submission (reviewer points). The revision takes these points into account in the text itself (blue), not as answers.
