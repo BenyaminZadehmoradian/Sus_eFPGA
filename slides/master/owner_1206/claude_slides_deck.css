@@ -82,10 +82,6 @@ section { background: #FFFFFF; padding: 0; }
 @keyframes ig2 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #A779D900; } 45% { transform: scale(1.7); background-color: #7B3FB5; box-shadow: 0 0 28px 10px #A779D9AA; } 70% { transform: scale(.9); background-color: #7B3FB5; box-shadow: 0 0 18px 4px #A779D999; } 100% { transform: scale(1); background-color: #7B3FB5; box-shadow: 0 0 14px 2px #A779D988; } }
 @keyframes ig3 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } 45% { transform: scale(1.7); background-color: #E8743B; box-shadow: 0 0 28px 10px #E8743BAA; } 70% { transform: scale(.9); background-color: #E8743B; box-shadow: 0 0 18px 4px #E8743B99; } 100% { transform: scale(1); background-color: #E8743B; box-shadow: 0 0 14px 2px #E8743B88; } }
 @keyframes ig4 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } 45% { transform: scale(1.7); background-color: #C62828; box-shadow: 0 0 28px 10px #EF5350AA; } 70% { transform: scale(.9); background-color: #C62828; box-shadow: 0 0 18px 4px #EF535099; } 100% { transform: scale(1); background-color: #C62828; box-shadow: 0 0 14px 2px #EF535088; } }
-.dt.on.ig.k1 { animation: ig1 900ms ease-out 300ms both; }
-.dt.on.ig.k2 { animation: ig2 900ms ease-out 300ms both; }
-.dt.on.ig.k3 { animation: ig3 900ms ease-out 300ms both; }
-.dt.on.ig.k4 { animation: ig4 900ms ease-out 300ms both; }
 @keyframes wave { 0% { opacity: .8; transform: scale(.8); } 100% { opacity: 0; transform: scale(9); } }
 @keyframes halo { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: .9; } 100% { opacity: 0; transform: scale(5); } }
 .rp { position: absolute; left: 0; top: 0; width: 40px; height: 40px; box-sizing: border-box; border: 3px solid #E8743B; border-radius: 20px; opacity: 0; }
@@ -119,10 +115,6 @@ section { background: #FFFFFF; padding: 0; }
 @keyframes xd1 { 0% { transform: scale(1); background-color: #2E7D32; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #43A04788; } 45% { transform: scale(1.55); background-color: #43A047; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #43A047CC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } }
 @keyframes xd3 { 0% { transform: scale(1); background-color: #E8743B; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #E8743B88; } 45% { transform: scale(1.55); background-color: #F09A6B; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #E8743BCC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } }
 @keyframes xd4 { 0% { transform: scale(1); background-color: #C62828; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #EF535088; } 45% { transform: scale(1.55); background-color: #EF5350; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #EF5350CC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } }
-.dt.on.xd { transform: scale(.65); background: #A9C4F5; border-color: #A9C4F5; box-shadow: none; }
-.dt.on.xd.k1 { animation: xd1 900ms ease-in-out 600ms both; }
-.dt.on.xd.k3 { animation: xd3 900ms ease-in-out 600ms both; }
-.dt.on.xd.k4 { animation: xd4 900ms ease-in-out 600ms both; }
 @keyframes xs1 { 0% { transform: translateX(0); } 70% { transform: translateX(-657px); } 85% { transform: translateX(-625px); } 100% { transform: translateX(-633px); } }
 @keyframes xs3 { 0% { transform: translateX(0); } 70% { transform: translateX(-691px); } 85% { transform: translateX(-659px); } 100% { transform: translateX(-667px); } }
 .dt.xs1 { transform: translateX(-633px); animation: xs1 900ms ease-out 900ms both; }
@@ -136,3 +128,35 @@ section { background: #FFFFFF; padding: 0; }
 .sdt.in.ex { animation-delay: 1450ms; }
 .sdb.in.ex { animation-delay: 1600ms; }
 .sdq.in.ex { animation-delay: 1750ms; }
+
+/* Claude Slides plays only transform/opacity reliably on the section dot (owner 12:47: rings moved, dot did not):
+   the dot's colour change and glow are split into layers that each animate opacity and transform only.
+   .dt = the coloured dot (scale), .dc = the grey dot over it (fades), .gl = glow layers (fade). */
+.gl, .dc { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 20px; box-sizing: border-box; }
+.dc { background: #A9C4F5; }
+.dt.on.ig { box-shadow: none; animation: igs 900ms ease-out 300ms both; }
+@keyframes igs { 0% { transform: scale(.65); } 45% { transform: scale(1.7); } 70% { transform: scale(.9); } 100% { transform: scale(1); } }
+.dc.ig { left: 4px; top: 4px; width: 32px; height: 32px; border-radius: 16px; opacity: 0; animation: igc 900ms ease-out 300ms both; }
+@keyframes igc { 0% { opacity: 1; transform: scale(.65); } 45% { opacity: 0; transform: scale(1.7); } 70% { opacity: 0; transform: scale(.9); } 100% { opacity: 0; transform: scale(1); } }
+.gl.igf { opacity: 0; animation: igf 900ms ease-out 300ms both; }
+@keyframes igf { 0% { opacity: 0; transform: scale(.65); } 45% { opacity: 1; transform: scale(1.7); } 70% { opacity: .35; transform: scale(.9); } 100% { opacity: 0; transform: scale(1); } }
+.gl.igs { animation: igg 900ms ease-out 300ms both; }
+@keyframes igg { 0% { opacity: 0; transform: scale(.65); } 45% { opacity: .5; transform: scale(1.7); } 70% { opacity: 1; transform: scale(.9); } 100% { opacity: 1; transform: scale(1); } }
+.dt.on.xd { transform: scale(.65); box-shadow: none; animation: xds 900ms ease-in-out 600ms both; }
+@keyframes xds { 0% { transform: scale(1); } 45% { transform: scale(1.55); } 75% { transform: scale(.45); } 100% { transform: scale(.65); } }
+.dc.xd { transform: scale(.65); animation: xdc 900ms ease-in-out 600ms both; }
+@keyframes xdc { 0% { opacity: 0; transform: scale(1); } 45% { opacity: 0; transform: scale(1.55); } 75% { opacity: 1; transform: scale(.45); } 100% { opacity: 1; transform: scale(.65); } }
+.gl.xdg { opacity: 0; animation: xdg 900ms ease-in-out 600ms both; }
+@keyframes xdg { 0% { opacity: .35; transform: scale(1); } 45% { opacity: 1; transform: scale(1.55); } 75% { opacity: 0; transform: scale(.45); } 100% { opacity: 0; transform: scale(.65); } }
+.gl.igf.k1 { box-shadow: 0 0 28px 10px #43A047AA; }
+.gl.igs.k1 { box-shadow: 0 0 14px 2px #43A04788; }
+.gl.xdg.k1 { box-shadow: 0 0 40px 16px #43A047CC; }
+.gl.igf.k2 { box-shadow: 0 0 28px 10px #A779D9AA; }
+.gl.igs.k2 { box-shadow: 0 0 14px 2px #A779D988; }
+.gl.xdg.k2 { box-shadow: 0 0 40px 16px #A779D9CC; }
+.gl.igf.k3 { box-shadow: 0 0 28px 10px #E8743BAA; }
+.gl.igs.k3 { box-shadow: 0 0 14px 2px #E8743B88; }
+.gl.xdg.k3 { box-shadow: 0 0 40px 16px #E8743BCC; }
+.gl.igf.k4 { box-shadow: 0 0 28px 10px #EF5350AA; }
+.gl.igs.k4 { box-shadow: 0 0 14px 2px #EF535088; }
+.gl.xdg.k4 { box-shadow: 0 0 40px 16px #EF5350CC; }
