@@ -10,7 +10,7 @@ DRAM" (inputs only in DRAM, result written straight to DRAM).
 | `csv_columns.md` | what every column means, with units |
 
 Of the 330 rows, 227 designs passed every step and have power and energy; 103 were stopped by a check (100 MHz not met,
-or the design does not fit the FPGA; the reason of each is in `../design_space/data/<benchmark>_dse.csv`, column
+or the design does not fit the FPGA; the reason of each is in `../design_space/data/dse/<benchmark>/`, column
 `vivado_rejected`).
 
 ## The steps of every row

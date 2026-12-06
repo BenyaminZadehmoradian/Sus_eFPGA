@@ -190,7 +190,7 @@ rates, method §8.2).
 ## 8. Another benchmark or another design: what changes
 
 **Another design of gemm:** only the six `set_directive_*` lines of step 2. They are in column `pragmas` of
-`../3_fpga/design_space/data/selected_variants.csv`, and every design of the search is in `../3_fpga/design_space/data/gemm_dse.csv`. Everything
+`../3_fpga/design_space/data/selected_variants.csv`, and every design of the search is in `../3_fpga/design_space/data/dse/gemm/`. Everything
 else stays the same.
 
 **Another benchmark:** change these, and keep everything else (part, clock, `config_interface`, latencies, IP settings,

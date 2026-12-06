@@ -139,7 +139,7 @@ text(s, 1.11, 1.86, 11.6, 0.55, [[('One row per item, a header row, the unit in 
                                   ('_ns', BLUE, True), (' ns.  Every column is explained in ', GREY, False),
                                   ('csv_columns.md', BLUE, True), (' next to the file.', GREY, False)]], 13)
 rows = [('simulation/2_cpu_alone/data/cpu_dram_case_end_to_end.csv', 'benchmark', 'end_to_end_time_us, end_to_end_E_cpu_total_uJ'),
-        ('simulation/3_fpga/design_space/data/<b>_dse.csv', 'design tried', 'pragma_summary, T_compute, LUT_pct, eligible, vivado_rejected'),
+        ('simulation/3_fpga/design_space/data/dse/<b>/all_columns.csv', 'design tried', 'pragma_summary, T_compute, LUT_pct, eligible, vivado_rejected'),
         ('simulation/3_fpga/design_space/data/selected_variants.csv', 'selected design', 'rules, soc_end_to_end_us_predicted, WNS_100MHz_ns'),
         ('simulation/3_fpga/implementation/data/implementation_results.csv', 'routed design', 'status_*, WNS_100MHz_ns, u_max_pct, E_accel_dyn_uJ'),
         ('simulation/4_soc/data/cpu_reads_result.csv', 'benchmark × compiler level', 'time_us, E_cpu_total_uJ (CPU reads the result)'),

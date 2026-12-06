@@ -69,11 +69,11 @@ def box(x, y, w, h, fill, lines, align=PP_ALIGN.LEFT, shape=MSO_SHAPE.RECTANGLE)
 box(0.8, 0.92, 8.8, 0.3, None, [("MachSuite benchmarks we tried: is the SoC faster than the CPU alone?", 14, True, DARK)])
 
 
-# designs tried per benchmark = rows of the DSE table (HLS + C/RTL cosimulation of each pragma set): simulation/3_fpga/design_space/data/<b>_dse.csv;
+# designs tried per benchmark = rows of the DSE table (HLS + C/RTL cosimulation of each pragma set): simulation/3_fpga/design_space/data/dse/<b>/all_columns.csv;
 # kernels without a faster design: eFPGA-CPU benchmarks/<b>/results/fpga/dse/dse_all_int32.csv (rows counted 2026-12-01)
 NDSE = {}
 for b in ('aes', 'gemm', 'gemm_blocked', 'knn', 'nw', 'spmv_ellpack', 'stencil2d', 'stencil3d', 'viterbi'):
-    NDSE[NAME.get(b, b)] = sum(1 for _ in csv.DictReader(open(SUS + '/simulation/3_fpga/design_space/data/%s_dse.csv' % b)))
+    NDSE[NAME.get(b, b)] = sum(1 for _ in csv.DictReader(open(SUS + '/simulation/3_fpga/design_space/data/dse/%s/all_columns.csv' % b)))
 NDSE.update({'md_grid': 201, 'sort_radix': 201, 'spmv_crs': 201, 'fft_strided': 251, 'bfs_bulk': 201, 'bfs_queue': 201,
              'sort_merge': 201, 'kmp': 201})
 

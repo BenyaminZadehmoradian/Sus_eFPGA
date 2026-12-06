@@ -1,0 +1,216 @@
+variant,T_compute,T_read,T_write,cosim_total,speedup_compute_vs_V0,compute_loops_II,soc_end_to_end_us_predicted,cpu_alone_end_to_end_us,faster_than_cpu
+V0,207373,1795,2046,211227,1.0,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=1 last_1:II=2 update_1_update_2:II=3,,500.61,no
+V100,311757,1795,2046,315611,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V101,293325,1795,2046,297179,0.71,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1:II=8,,500.61,no
+V102,213437,1795,2046,217291,0.97,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V103,356845,1795,2046,360699,0.58,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V104,,,,,,hist_1:II=8 local_1:II=31 sum_1:II=3 last_1:II=32 update_1:II=8,,500.61,
+V105,199111,1795,2046,202965,1.04,hist_1_hist_2:II=2 hist_1:II=4 local_1_local_2:II=2 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V106,236031,1795,2046,239885,0.88,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V107,203333,1795,2046,207187,1.02,init_1:II=1 hist_1:II=4 local_1_local_2:II=1 sum_1:II=3 last_1:II=1 update_1:II=12,,500.61,no
+V108,326079,1795,2046,329933,0.64,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V109,260511,1795,2046,264365,0.8,hist_1_hist_2:II=5 local_2:II=2 sum_1:II=3 last_1:II=2 update_1_update_2:II=3,,500.61,no
+V110,184877,1795,2046,188731,1.12,hist_1:II=5 local_2:II=1 sum_1:II=2 last_1:II=1 update_1:II=12,,500.61,no
+V111,293311,1795,2046,297165,0.71,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V112,339197,1795,2046,343051,0.61,hist_1_hist_2:II=6 local_2:II=6 sum_1:II=1 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V113,246277,1795,2046,250131,0.84,init_1:II=1 hist_1:II=5 local_1_local_2:II=3 sum_1:II=2 last_1:II=5 update_1:II=8,,500.61,no
+V114,217533,1795,2046,221387,0.95,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=1 last_1:II=11 update_1_update_2:II=2,,500.61,no
+V115,301501,1795,2046,305355,0.69,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=3 last_1:II=16 update_1_update_2:II=6,,500.61,no
+V116,176669,1795,2046,180523,1.17,hist_1:II=5 local_1:II=8 sum_1:II=2 last_1:II=8 update_1:II=12,,500.61,no
+V117,324047,1795,2046,327901,0.64,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V118,330237,1795,2046,334091,0.63,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V119,229127,1795,2046,232981,0.91,hist_1:II=8 local_1_local_2:II=2 sum_1:II=1 last_1:II=16 update_1:II=8,,500.61,no
+V120,309709,1795,2046,313563,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V121,307709,1795,2046,311563,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V122,139901,1795,2046,143755,1.48,init_1:II=1 hist_1:II=4 local_1:II=1 sum_1:II=2 last_1:II=1 update_1:II=8,,500.61,no
+V123,260573,1795,2046,264427,0.8,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=2,,500.61,no
+V124,311727,1795,2046,315581,0.67,hist_1_hist_2:II=5 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V125,200439,1795,2046,204293,1.03,hist_1_hist_2:II=2 local_1:II=16 sum_1:II=1 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V126,188879,1795,2046,192733,1.1,hist_1_hist_2:II=2 hist_1:II=4 local_1_local_2:II=2 sum_1:II=1 last_1:II=5 update_1_update_2:II=2,,500.61,no
+V127,281023,1795,2046,284877,0.74,hist_1_hist_2:II=5 local_1_local_2:II=4 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V128,123485,1795,2046,127339,1.68,init_1:II=1 hist_1:II=5 local_1:II=1 sum_1:II=2 last_1:II=1 update_1:II=8,,500.61,no
+V129,276927,1795,2046,280781,0.75,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V130,215533,1795,2046,219387,0.96,hist_1_hist_2:II=5 local_1_local_2:II=1 sum_1:II=1 last_1:II=1 update_1_update_2:II=3,,500.61,no
+V131,249709,1795,2046,253563,0.83,hist_1_hist_2:II=3 local_1:II=23 sum_1:II=2 last_1:II=16 update_1:II=8,,500.61,no
+V132,168493,1795,2046,172347,1.23,hist_1_hist_2:II=2 local_1:II=1 sum_1:II=1 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V133,309663,1795,2046,313517,0.67,hist_1_hist_2:II=3 local_2:II=6 sum_1:II=3 last_1:II=2 update_1_update_2:II=3,,500.61,no
+V134,154245,1795,2046,158099,1.34,init_1:II=1 hist_1:II=4 local_1:II=1 sum_1:II=2 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V135,,,,,,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,
+V136,265647,1795,2046,269501,0.78,hist_1_hist_2:II=5 local_1_local_2:II=4 sum_1:II=3 last_1:II=8 update_1_update_2:II=3,,500.61,no
+V137,,,,,,hist_1:II=4 local_1_local_2:II=3 sum_1:II=2 last_1:II=4 update_1:II=8,,500.61,
+V138,301517,1795,2046,305371,0.69,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1:II=4 update_1_update_2:II=3,,500.61,no
+V139,269837,1795,2046,273691,0.77,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V140,172557,1795,2046,176411,1.2,init_1:II=1 hist_1:II=5 local_1:II=12 sum_1:II=1 last_1:II=11 update_1:II=8,,500.61,no
+V141,203263,1795,2046,207117,1.02,hist_1_hist_2:II=2 local_1:II=2 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=2,,500.61,no
+V142,297437,1795,2046,301291,0.7,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V143,115263,1795,2046,119117,1.8,hist_1:II=5 local_1:II=1 sum_1:II=2 last_1:II=1 update_1:II=8,,500.61,no
+V144,203293,1795,2046,207147,1.02,hist_1_hist_2:II=2 local_1:II=1 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V145,389247,1795,2046,393101,0.53,hist_1_hist_2:II=6 local_2:II=6 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V146,158191,1795,2046,162045,1.31,hist_1:II=5 local_1:II=12 sum_1:II=2 last_1:II=11 update_1:II=8,,500.61,no
+V147,279061,1795,2046,282915,0.74,hist_1:II=5 hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=1 update_1:II=12 update_1_update_2:II=3,,500.61,no
+V148,307677,1795,2046,311531,0.67,hist_1_hist_2:II=5 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V149,229853,1795,2046,233707,0.9,init_1:II=1 hist_1_hist_2:II=3 local_1:II=5 sum_1:II=2 last_1:II=5 update_1:II=12,,500.61,no
+V150,242149,1795,2046,246003,0.86,hist_1_hist_2:II=3 local_2:II=1 sum_1:II=2 last_1:II=1 update_1_update_2:II=3 update_1:II=12,,500.61,no
+V151,324047,1795,2046,327901,0.64,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1:II=16 update_1_update_2:II=3,,500.61,no
+V152,,,,,,hist_1:II=5 local_1_local_2:II=2 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,
+V153,,,,,,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,
+V154,344495,1795,2046,348349,0.6,hist_1_hist_2:II=5 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V155,357871,1795,2046,361725,0.58,hist_1:II=12 local_1_local_2:II=4 sum_1:II=2 last_1:II=32 update_1:II=8,,500.61,no
+V156,328141,1795,2046,331995,0.63,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=2,,500.61,no
+V157,360879,1795,2046,364733,0.57,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V158,160285,1795,2046,164139,1.29,init_1:II=1 hist_1:II=4 local_1:II=8 sum_1:II=2 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V159,328125,1795,2046,331979,0.63,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1:II=16 update_1_update_2:II=3,,500.61,no
+V160,307709,1795,2046,311563,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V161,170447,1795,2046,174301,1.22,hist_1:II=5 local_1:II=12 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V162,313821,1795,2046,317675,0.66,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1:II=11 update_1_update_2:II=3,,500.61,no
+V163,272863,1795,2046,276717,0.76,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V164,105055,1795,2046,108909,1.97,hist_1:II=4 local_1:II=1 sum_1:II=1 last_1:II=1 update_1:II=8,,500.61,no
+V165,303519,1795,2046,307373,0.68,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1:II=4 update_1_update_2:II=3,,500.61,no
+V166,221679,1795,2046,225533,0.94,hist_1_hist_2:II=3 local_1:II=1 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V167,137695,1795,2046,141549,1.51,hist_1:II=4 local_1:II=8 sum_1:II=3 last_1:II=8 update_1:II=8,,500.61,no
+V168,293341,1795,2046,297195,0.71,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=2,,500.61,no
+V169,328141,1795,2046,331995,0.63,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V170,203309,1795,2046,207163,1.02,hist_1:II=4 local_1_local_2:II=3 sum_1:II=2 last_1:II=4 update_1:II=8,,500.61,no
+V171,295343,1795,2046,299197,0.7,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V172,324031,1795,2046,327885,0.64,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V173,207373,1795,2046,211227,1.0,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=1 last_1:II=2 update_1_update_2:II=3,,500.61,no
+V174,141837,1795,2046,145691,1.46,hist_1_hist_2:II=2 local_1:II=2 sum_1:II=1 last_1:II=2 update_1_update_2:II=2,,500.61,no
+V175,238093,1795,2046,241947,0.87,hist_1_hist_2:II=3 local_1:II=1 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=6,,500.61,no
+V176,266797,1795,2046,270651,0.78,init_1:II=1 hist_1:II=5 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V177,,,,,,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,
+V178,308655,1795,2046,312509,0.67,hist_1_hist_2:II=5 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V179,223693,1795,2046,227547,0.93,init_1:II=1 hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=2 last_1:II=5 update_1_update_2:II=2,,500.61,no
+V180,291295,1795,2046,295149,0.71,hist_1:II=8 hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1:II=8 update_1:II=12 update_1_update_2:II=3,,500.61,no
+V181,330237,1795,2046,334091,0.63,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V182,168509,1795,2046,172363,1.23,hist_1:II=4 local_1_local_2:II=1 sum_1:II=2 last_1:II=1 update_1_update_2:II=3,,500.61,no
+V183,215485,1795,2046,219339,0.96,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V184,285117,1795,2046,288971,0.73,hist_1_hist_2:II=5 local_1_local_2:II=4 sum_1:II=3 last_1:II=16 update_1_update_2:II=6,,500.61,no
+V185,148029,1795,2046,151883,1.4,hist_1:II=5 local_1:II=1 sum_1:II=3 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V186,326079,1795,2046,329933,0.64,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V187,311757,1795,2046,315611,0.67,hist_1_hist_2:II=5 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V188,249501,1795,2046,253355,0.83,hist_1_hist_2:II=3 local_1:II=23 sum_1:II=2 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V189,219535,1795,2046,223389,0.94,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=2 last_1:II=11 update_1_update_2:II=2,,500.61,no
+V190,328141,1795,2046,331995,0.63,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V191,182813,1795,2046,186667,1.13,init_1:II=1 hist_1:II=4 local_1:II=8 sum_1:II=1 last_1:II=8 update_1_update_2:II=3,,500.61,no
+V192,293311,1795,2046,297165,0.71,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=2,,500.61,no
+V193,190989,1795,2046,194843,1.09,hist_1_hist_2:II=5 local_1:II=2 sum_1:II=1 last_1:II=2 update_1_update_2:II=6,,500.61,no
+V194,276973,1795,2046,280827,0.75,init_1:II=1 hist_1:II=8 local_1_local_2:II=3 sum_1:II=2 last_1:II=8 update_1:II=8,,500.61,no
+V195,326071,1795,2046,329925,0.64,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V196,211453,1795,2046,215307,0.98,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=3 last_1:II=2 update_1_update_2:II=6,,500.61,no
+V197,158205,1795,2046,162059,1.31,hist_1:II=5 local_1:II=12 sum_1:II=2 last_1:II=11 update_1_update_2:II=2,,500.61,no
+V198,217599,1795,2046,221453,0.95,hist_1:II=5 local_1_local_2:II=3 sum_1:II=1 last_1:II=8 update_1_update_2:II=2,,500.61,no
+V199,268813,1795,2046,272667,0.77,hist_1_hist_2:II=2 local_2:II=2 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=4,,500.61,no
+V200,293325,1795,2046,297179,0.71,init_1:II=1 hist_1:II=8 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1:II=8,,500.61,no
+V201,242111,1795,2046,245965,0.86,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=1 last_1:II=8 update_1_update_2:II=2,,500.61,no
+V202,359543,1795,2046,363397,0.58,hist_1_hist_2:II=3 local_2:II=6 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V203,265733,1795,2046,269587,0.78,init_1:II=1 hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=3 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V204,217543,1795,2046,221397,0.95,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=1 last_1:II=11 update_1_update_2:II=2 update_1:II=8,,500.61,no
+V205,297439,1795,2046,301293,0.7,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V206,141919,1795,2046,145773,1.46,hist_1:II=4 local_1:II=4 sum_1:II=1 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V207,209341,1795,2046,213195,0.99,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=3 last_1:II=5 update_1_update_2:II=2,,500.61,no
+V208,324093,1795,2046,327947,0.64,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V209,113277,1795,2046,117131,1.83,init_1:II=1 hist_1:II=4 local_1:II=1 sum_1:II=1 last_1:II=1 update_1:II=8,,500.61,no
+V210,326079,1795,2046,329933,0.64,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V211,328141,1795,2046,331995,0.63,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V212,176701,1795,2046,180555,1.17,init_1:II=1 hist_1:II=4 local_1_local_2:II=1 sum_1:II=2 last_1:II=1 update_1_update_2:II=3,,500.61,no
+V213,326093,1795,2046,329947,0.64,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V214,223741,1795,2046,227595,0.93,hist_1_hist_2:II=5 local_1:II=2 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V215,,,,,,hist_1:II=8 local_1:II=23 sum_1:II=3 last_1_last_2:II=2 update_1:II=12,,500.61,
+V216,260527,1795,2046,264381,0.8,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=2 last_1:II=16 update_1_update_2:II=2,,500.61,no
+V217,297407,1795,2046,301261,0.7,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V218,283109,1795,2046,286963,0.73,init_1:II=1 hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V219,236069,1795,2046,239923,0.88,hist_1_hist_2:II=3 local_1:II=1 sum_1:II=2 last_1_last_2:II=1 update_1:II=12 update_1_update_2:II=3,,500.61,no
+V220,328111,1795,2046,331965,0.63,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V221,,,,,,hist_1:II=5 local_1:II=12 sum_1:II=1 last_1_last_2:II=1 update_1:II=8,,500.61,
+V222,307647,1795,2046,311501,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1:II=8 update_1_update_2:II=3,,500.61,no
+V223,287213,1795,2046,291067,0.72,hist_1_hist_2:II=5 local_2:II=2 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V224,143997,1795,2046,147851,1.44,init_1:II=1 hist_1:II=4 local_1:II=1 sum_1:II=1 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V225,270847,1795,2046,274701,0.77,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=2 last_1_last_2:II=2 update_1:II=12,,500.61,no
+V226,307647,1795,2046,311501,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1:II=8 update_1_update_2:II=6,,500.61,no
+V227,266671,1795,2046,270525,0.78,hist_1_hist_2:II=3 local_1:II=16 sum_1:II=2 last_1:II=16 update_1_update_2:II=3,,500.61,no
+V228,215525,1795,2046,219379,0.96,hist_1_hist_2:II=2 hist_1:II=4 local_1_local_2:II=2 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V229,272909,1795,2046,276763,0.76,hist_1_hist_2:II=3 local_2:II=2 sum_1:II=2 last_1:II=2 update_1_update_2:II=3,,500.61,no
+V230,176605,1795,2046,180459,1.17,hist_1_hist_2:II=2 local_2:II=1 sum_1:II=3 last_1:II=1 update_1:II=8,,500.61,no
+V231,291279,1795,2046,295133,0.71,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=1 last_1:II=16 update_1:II=12,,500.61,no
+V232,268829,1795,2046,272683,0.77,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V233,280237,1795,2046,284091,0.74,init_1:II=1 hist_1:II=8 local_1:II=23 sum_1:II=1 last_1_last_2:II=1 update_1:II=12,,500.61,no
+V234,260551,1795,2046,264405,0.8,hist_1:II=8 hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1:II=8 update_1_update_2:II=2,,500.61,no
+V235,297469,1795,2046,301323,0.7,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=6,,500.61,no
+V236,205311,1795,2046,209165,1.01,hist_1_hist_2:II=3 local_1:II=1 sum_1:II=3 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V237,268783,1795,2046,272637,0.77,hist_1_hist_2:II=2 local_2:II=2 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=2,,500.61,no
+V238,330221,1795,2046,334075,0.63,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V239,145903,1795,2046,149757,1.42,hist_1:II=4 local_1:II=6 sum_1:II=1 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V240,229853,1795,2046,233707,0.9,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=2 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V241,237069,1795,2046,240923,0.87,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V242,261693,1795,2046,265547,0.79,hist_1:II=8 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V243,274895,1795,2046,278749,0.75,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V244,355511,1795,2046,359365,0.58,hist_1_hist_2:II=6 local_2:II=6 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V245,,,,,,hist_1:II=5 local_1:II=12 sum_1:II=3 last_1:II=11 update_1:II=8,,500.61,
+V246,309695,1795,2046,313549,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V247,217661,1795,2046,221515,0.95,hist_1_hist_2:II=5 local_1:II=1 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=6,,500.61,no
+V248,158191,1795,2046,162045,1.31,hist_1:II=5 local_1:II=12 sum_1:II=2 last_1:II=11 update_1:II=8,,500.61,no
+V249,276911,1795,2046,280765,0.75,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V250,355549,1795,2046,359403,0.58,hist_1_hist_2:II=6 local_2:II=6 sum_1:II=1 last_1_last_2:II=1 update_1_update_2:II=6,,500.61,no
+V251,218973,1795,2046,222827,0.95,hist_1:II=8 local_1:II=23 sum_1:II=3 last_1:II=16 update_1:II=8,,500.61,no
+V252,311727,1795,2046,315581,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V253,285133,1795,2046,288987,0.73,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=6,,500.61,no
+V254,119359,1795,2046,123213,1.74,hist_1:II=4 local_1:II=1 sum_1:II=1 last_1_last_2:II=1 update_1:II=8,,500.61,no
+V255,250349,1795,2046,254203,0.83,hist_1:II=5 hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V256,340431,1795,2046,344285,0.61,hist_1_hist_2:II=5 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V257,139901,1795,2046,143755,1.48,init_1:II=1 hist_1:II=4 local_1:II=1 sum_1:II=2 last_1:II=1 update_1:II=8,,500.61,no
+V258,172533,1795,2046,176387,1.2,hist_1_hist_2:II=2 local_2:II=1 sum_1:II=1 last_1:II=1 update_1:II=8 update_1_update_2:II=2,,500.61,no
+V259,221679,1795,2046,225533,0.94,hist_1_hist_2:II=5 local_1:II=1 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=6,,500.61,no
+V260,172573,1795,2046,176427,1.2,init_1:II=1 hist_1:II=5 local_1:II=12 sum_1:II=1 last_1:II=11 update_1:II=8,,500.61,no
+V261,279013,1795,2046,282867,0.74,hist_1:II=8 hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=2,,500.61,no
+V262,307693,1795,2046,311547,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1:II=8 update_1_update_2:II=3,,500.61,no
+V263,168461,1795,2046,172315,1.23,init_1:II=1 hist_1:II=4 local_1:II=8 sum_1:II=2 last_1:II=8 update_1:II=8,,500.61,no
+V264,170581,1795,2046,174435,1.22,hist_1_hist_2:II=3 hist_1:II=4 local_1:II=1 sum_1:II=1 last_1:II=1 update_1_update_2:II=3 update_1:II=12,,500.61,no
+V265,217615,1795,2046,221469,0.95,hist_1_hist_2:II=5 local_1:II=1 sum_1:II=1 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V266,190959,1795,2046,194813,1.09,hist_1:II=5 local_1:II=12 sum_1:II=2 last_1:II=11 update_1_update_2:II=3,,500.61,no
+V267,,,,,,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=1 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,
+V268,311757,1795,2046,315611,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V269,274909,1795,2046,278763,0.75,init_1:II=1 hist_1:II=8 local_1_local_2:II=3 sum_1:II=1 last_1:II=16 update_1:II=8,,500.61,no
+V270,209311,1795,2046,213165,0.99,hist_1_hist_2:II=3 local_2:II=1 sum_1:II=2 last_1:II=1 update_1_update_2:II=2,,500.61,no
+V271,324031,1795,2046,327885,0.64,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=1 last_1:II=16 update_1_update_2:II=6,,500.61,no
+V272,331301,1795,2046,335155,0.63,hist_1:II=12 local_1:II=31 sum_1:II=2 last_1_last_2:II=2 update_1:II=12,,500.61,no
+V273,236061,1795,2046,239915,0.88,hist_1_hist_2:II=3 local_1:II=1 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V274,307709,1795,2046,311563,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V275,296477,1795,2046,300331,0.7,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1:II=8,,500.61,no
+V276,276941,1795,2046,280795,0.75,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V277,234015,1795,2046,237869,0.89,hist_1_hist_2:II=3 local_1:II=1 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V278,168461,1795,2046,172315,1.23,init_1:II=1 hist_1:II=4 local_1:II=8 sum_1:II=2 last_1:II=8 update_1:II=8,,500.61,no
+V279,274887,1795,2046,278741,0.75,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=1 last_1_last_2:II=1 update_1_update_2:II=3 update_1:II=12,,500.61,no
+V280,297437,1795,2046,301291,0.7,hist_1_hist_2:II=3 local_1_local_2:II=4 sum_1:II=1 last_1:II=16 update_1_update_2:II=6,,500.61,no
+V281,327229,1795,2046,331083,0.63,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1:II=12,,500.61,no
+V282,256493,1795,2046,260347,0.81,hist_1_hist_2:II=3 local_2:II=1 sum_1:II=1 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V283,303597,1795,2046,307451,0.68,hist_1_hist_2:II=3 local_2:II=6 sum_1:II=1 last_1:II=1 update_1_update_2:II=3,,500.61,no
+V284,205373,1795,2046,209227,1.01,init_1:II=1 hist_1:II=8 local_1:II=2 sum_1:II=2 last_1_last_2:II=2 update_1:II=8,,500.61,no
+V285,,,,,,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,
+V286,360909,1795,2046,364763,0.57,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V287,117357,1795,2046,121211,1.77,hist_1:II=4 local_1:II=4 sum_1:II=1 last_1:II=4 update_1:II=8,,500.61,no
+V288,219567,1795,2046,223421,0.94,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=2 last_1:II=11 update_1_update_2:II=2,,500.61,no
+V289,203263,1795,2046,207117,1.02,hist_1_hist_2:II=3 local_1:II=1 sum_1:II=1 last_1:II=1 update_1_update_2:II=6,,500.61,no
+V290,274869,1795,2046,278723,0.75,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=3 last_1:II=6 update_1:II=8,,500.61,no
+V291,309679,1795,2046,313533,0.67,hist_1_hist_2:II=3 local_1_local_2:II=3 sum_1:II=2 last_1_last_2:II=1 update_1_update_2:II=3,,500.61,no
+V292,219677,1795,2046,223531,0.94,hist_1_hist_2:II=5 local_1:II=2 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=3,,500.61,no
+V293,186925,1795,2046,190779,1.11,init_1:II=1 hist_1:II=8 local_1:II=2 sum_1:II=3 last_1:II=2 update_1:II=12,,500.61,no
+V294,227805,1795,2046,231659,0.91,hist_1_hist_2:II=2 local_1_local_2:II=2 sum_1:II=1 last_1_last_2:II=1 update_1_update_2:II=2,,500.61,no
+V295,236031,1795,2046,239885,0.88,hist_1_hist_2:II=3 local_1:II=2 sum_1:II=1 last_1_last_2:II=2 update_1_update_2:II=6,,500.61,no
+V296,176629,1795,2046,180483,1.17,init_1:II=1 hist_1:II=8 local_1:II=8 sum_1:II=2 last_1:II=8 update_1:II=8,,500.61,no
+V297,233949,1795,2046,237803,0.89,hist_1_hist_2:II=2 local_1_local_2:II=3 sum_1:II=1 last_1:II=4 update_1_update_2:II=2,,500.61,no
+V298,291279,1795,2046,295133,0.71,hist_1_hist_2:II=5 local_1_local_2:II=3 sum_1:II=2 last_1:II=8 update_1_update_2:II=3,,500.61,no
+V299,174637,1795,2046,178491,1.19,hist_1:II=4 local_1_local_2:II=2 sum_1:II=2 last_1:II=5 update_1:II=8,,500.61,no
+V3500,,,,,,,,,
+V3501,,,,,,,,,
+V3502,,,,,,,,,
+V3503,,,,,,,,,
+V3504,,,,,,,,,
+V3505,,,,,,,,,
+V3506,,,,,,,,,
+V3507,,,,,,,,,
+V3508,,,,,,,,,
+V3509,,,,,,,,,
+V3510,,,,,,,,,
+V3511,,,,,,,,,
+V4900,,,,,,,,,
+V4901,,,,,,,,,

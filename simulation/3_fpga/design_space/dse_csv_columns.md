@@ -1,6 +1,18 @@
-# Columns of `data/<benchmark>_dse.csv`
+# Columns of `data/dse/<benchmark>/`
 
-Each row of the file is one design (one set of HLS directives on the same kernel). Every design was run through
+Each benchmark has one folder with six files; every file has one row per design (one set of HLS directives on the same
+kernel), the first column is always `variant`, so rows of different files belong together through it:
+
+| file | columns | use it for |
+|---|---|---|
+| `overview.csv` | variant, result (`dse_check_verdict`), reason (`dse_check_why`), `T_compute`, LUT / FF / BRAM / DSP %, `faster_than_cpu`, `selected` | a quick look at every design |
+| `directives.csv` | variant, `pragma_summary`, `pragmas` | which HLS directives a design has |
+| `checks.csv` | variant, every correctness check, `eligible`, `vivado_rejected` | why a design was rejected |
+| `timing.csv` | variant, cycles, `speedup_compute_vs_V0`, `compute_loops_II`, predicted SoC time vs CPU | how fast a design is |
+| `resources.csv` | variant, LUT / FF / BRAM / DSP / URAM (number and %), `est_slack_ns` | how large a design is |
+| `all_columns.csv` | all of the above in one table, plus `benchmark` and `part` | scripts |
+
+ Every design was run through
 C simulation, HLS synthesis and C/RTL co-simulation, and its AXI ports were recorded in the co-simulation waveform.
 
 The DSE co-simulation uses one outstanding read and one outstanding write and short fixed memory delays (2 cycles per

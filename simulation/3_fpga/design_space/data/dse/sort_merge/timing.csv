@@ -1,0 +1,208 @@
+variant,T_compute,T_read,T_write,cosim_total,speedup_compute_vs_V0,compute_loops_II,soc_end_to_end_us_predicted,cpu_alone_end_to_end_us,faster_than_cpu
+V0,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V100,100650,1795,2046,104504,0.86,,,162.34,no
+V101,63782,1795,2046,67636,1.35,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V102,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V103,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V104,63771,1795,2046,67625,1.35,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V105,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V106,90393,1795,2046,94247,0.95,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V107,83225,1795,2046,87079,1.04,merge_label1:II=2 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V108,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V109,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V110,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V111,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V112,90393,1795,2046,94247,0.95,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V113,86301,1795,2046,90155,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V114,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V115,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V116,81175,1795,2046,85029,1.06,merge_label1:II=2 merge_label2:II=2 merge_label3:II=2,,162.34,no
+V117,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V118,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V119,78616,1795,2046,82470,1.1,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V120,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V121,100650,1795,2046,104504,0.86,,,162.34,no
+V122,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V123,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V124,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V125,57624,1795,2046,61478,1.5,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V126,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V127,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V128,54039,1795,2046,57893,1.6,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V129,106774,1795,2046,110628,0.81,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V130,82199,1795,2046,86053,1.05,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V131,78614,1795,2046,82468,1.1,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V132,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V133,90393,1795,2046,94247,0.95,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V134,74522,1795,2046,78376,1.16,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V135,108827,1795,2046,112681,0.79,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V136,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V137,56602,1795,2046,60456,1.52,merge_label1:II=2 merge_label2:II=2 merge_label3:II=1,,162.34,no
+V138,100650,1795,2046,104504,0.86,,,162.34,no
+V139,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V140,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V141,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V142,82199,1795,2046,86053,1.05,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V143,63782,1795,2046,67636,1.35,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V144,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V145,90393,1795,2046,94247,0.95,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V146,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V147,129319,1795,2046,133173,0.67,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V148,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V149,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V150,110874,1795,2046,114728,0.78,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V151,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V152,76567,1795,2046,80421,1.13,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V153,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V154,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V155,88346,1795,2046,92200,0.98,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V156,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V157,90393,1795,2046,94247,0.95,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V158,78614,1795,2046,82468,1.1,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V159,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V160,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V161,54039,1795,2046,57893,1.6,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V162,110874,1795,2046,114728,0.78,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V163,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V164,74520,1795,2046,78374,1.16,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V165,106791,1795,2046,110645,0.81,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V166,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V167,88346,1795,2046,92200,0.98,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V168,108838,1795,2046,112692,0.79,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V169,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V170,80152,1795,2046,84006,1.08,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V171,129319,1795,2046,133173,0.67,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V172,86293,1795,2046,90147,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V173,74520,1795,2046,78374,1.16,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V174,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V175,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V176,63782,1795,2046,67636,1.35,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V177,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V178,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V179,74522,1795,2046,78376,1.16,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V180,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V181,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V182,74520,1795,2046,78374,1.16,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V183,108838,1795,2046,112692,0.79,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V184,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V185,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V186,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V187,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V188,88346,1795,2046,92200,0.98,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V189,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V190,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V191,78105,1795,2046,81959,1.11,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V192,108827,1795,2046,112681,0.79,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V193,90393,1795,2046,94247,0.95,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V194,76567,1795,2046,80421,1.13,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V195,123178,1795,2046,127032,0.7,,,162.34,no
+V196,78105,1795,2046,81959,1.11,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V197,78614,1795,2046,82468,1.1,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V198,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V199,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V200,78614,1795,2046,82468,1.1,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V201,110885,1795,2046,114739,0.78,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V202,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V203,63782,1795,2046,67636,1.35,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V204,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V205,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V206,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V207,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V208,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V209,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V210,100650,1795,2046,104504,0.86,,,162.34,no
+V211,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V212,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V213,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V214,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V215,80152,1795,2046,84006,1.08,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V216,108827,1795,2046,112681,0.79,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V217,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V218,80152,1795,2046,84006,1.08,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V219,125225,1795,2046,129079,0.69,merge_label3:II=3,,162.34,no
+V220,82199,1795,2046,86053,1.05,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V221,80152,1795,2046,84006,1.08,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V222,106791,1795,2046,110645,0.81,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V223,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V224,55577,1795,2046,59431,1.55,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V225,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V226,86293,1795,2046,90147,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V227,80154,1795,2046,84008,1.08,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V228,100633,1795,2046,104487,0.86,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V229,82199,1795,2046,86053,1.05,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V230,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V231,110885,1795,2046,114739,0.78,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V232,78105,1795,2046,81959,1.11,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V233,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V234,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V235,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V236,63771,1795,2046,67625,1.35,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V237,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V238,78105,1795,2046,81959,1.11,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V239,88346,1795,2046,92200,0.98,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V240,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V241,100650,1795,2046,104504,0.86,,,162.34,no
+V242,83225,1795,2046,87079,1.04,merge_label1:II=2 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V243,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V244,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V245,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V246,123178,1795,2046,127032,0.7,,,162.34,no
+V247,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V248,78107,1795,2046,81961,1.11,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V249,78105,1795,2046,81959,1.11,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V250,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V251,56600,1795,2046,60454,1.52,merge_label1:II=2 merge_label2:II=2 merge_label3:II=1,,162.34,no
+V252,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V253,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V254,79130,1795,2046,82984,1.09,merge_label1:II=2 merge_label2:II=2 merge_label3:II=2,,162.34,no
+V255,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V256,90393,1795,2046,94247,0.95,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V257,80152,1795,2046,84006,1.08,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V258,123178,1795,2046,127032,0.7,,,162.34,no
+V259,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V260,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V261,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V262,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V263,78105,1795,2046,81959,1.11,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V264,108827,1795,2046,112681,0.79,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V265,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V266,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V267,123178,1795,2046,127032,0.7,,,162.34,no
+V268,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V269,88346,1795,2046,92200,0.98,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V270,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V271,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V272,83227,1795,2046,87081,1.04,merge_label1:II=2 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V273,84263,1795,2046,88117,1.02,merge_label1:II=1 merge_label2:II=1,,162.34,no
+V274,82199,1795,2046,86053,1.05,merge_label1:II=1 merge_label2:II=1 merge_label3:II=4,,162.34,no
+V275,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V276,108827,1795,2046,112681,0.79,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V277,78105,1795,2046,81959,1.11,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V278,65820,1795,2046,69674,1.31,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V279,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V280,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V281,59673,1795,2046,63527,1.45,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V282,78105,1795,2046,81959,1.11,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V283,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V284,63782,1795,2046,67636,1.35,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V285,86299,1795,2046,90153,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V286,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V287,80154,1795,2046,84008,1.08,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V288,63771,1795,2046,67625,1.35,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V289,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V290,88346,1795,2046,92200,0.98,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V291,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V292,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V293,86310,1795,2046,90164,1.0,merge_label1:II=1 merge_label2:II=1 merge_label3:II=2,,162.34,no
+V294,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V295,100650,1795,2046,104504,0.86,,,162.34,no
+V296,79130,1795,2046,82984,1.09,merge_label1:II=2 merge_label2:II=2 merge_label3:II=2,,162.34,no
+V297,106774,1795,2046,110628,0.81,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
+V298,65820,1795,2046,69674,1.31,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V299,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
+V4900,,,,,,,,,
+V4901,,,,,,,,,
+V5000,,,,,,,,,
+V5001,,,,,,,,,
+V5100,,,,,,,,,
+V5101,,,,,,,,,

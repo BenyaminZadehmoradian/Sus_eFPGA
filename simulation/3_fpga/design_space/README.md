@@ -17,15 +17,15 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 
 | file | content |
 |---|---|
-| `data/<benchmark>_dse.csv` | every design of the search of one benchmark: its directives, the correctness checks, cycles, HLS resource estimate, and whether it is predicted faster than the CPU and selected. Since 2026-12-06 also every design without an answer: rejected by the checks or by Vivado, not faster than the CPU (`faster_than_cpu` = `no`), and made but not run (`dse_check_verdict` = `NOT_RUN`) |
+| `data/dse/<benchmark>/` | every design of the search of one benchmark, split into six small files (`overview.csv` first; `dse_csv_columns.md`): its directives, the correctness checks, cycles, HLS resource estimate, and whether it is predicted faster than the CPU and selected. Since 2026-12-06 also every design without an answer: rejected by the checks or by Vivado, not faster than the CPU (`faster_than_cpu` = `no`), and made but not run (`dse_check_verdict` = `NOT_RUN`) |
 | `data/selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
-| `dse_csv_columns.md` | what every column of `data/<benchmark>_dse.csv` means |
+| `dse_csv_columns.md` | what every column of `data/dse/<benchmark>/` means |
 | `how_variants_are_selected.md` | the selection rule step by step, and the columns of `data/selected_variants.csv` |
 | `where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (computation or data movement) |
 
 ## Benchmarks with no design faster than the CPU (2026-12-06)
 
-`data/sort_radix_dse.csv`, `sort_merge`, `kmp`, `bfs_bulk`, `bfs_queue`, `spmv_crs` and `md_grid`: seven more MachSuite
+`data/dse/sort_radix/`, `sort_merge`, `kmp`, `bfs_bulk`, `bfs_queue`, `spmv_crs` and `md_grid`: seven more MachSuite
 kernels searched in the same way on xc7k70tfbg676-1 (about 200 designs each). None is faster than the CPU alone even
 without the path to the processor (`faster_than_cpu` = `no` in every row with a result), so none was implemented and they
 have no folder in `../../1_benchmarks/` and no row in `data/selected_variants.csv`. Their directives name the kernel's own
@@ -75,7 +75,7 @@ says `effort high`, and their slack is the one of that second try).
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
   (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
   61.11 µs + 51.632 µs = 112.74 µs). Moving the data through the path now takes 4158 cycles instead of 8263.
-- **Rejected by Vivado with the fixed interface** (column `vivado_rejected` of `data/<benchmark>_dse.csv`):
+- **Rejected by Vivado with the fixed interface** (column `vivado_rejected` of `data/dse/<benchmark>/`):
   - the implementation did not finish (the design does not fit, or could not be placed and routed): stencil2d V1013,
     V1108, V1109, V188, V239, V1501; stencil3d V128, V137, V176, V206, V217, V260, V296, V1012, V1017, V1104, V1105, V1106,
     V1113, V1114, V1115, V1116, V1117, V1118, V1127, V1128, V1129. Where the cause was read in the Vivado log it is the
@@ -97,7 +97,7 @@ says `effort high`, and their slack is the one of that second try).
 
   Each is replaced by the next design of its rules; to save rounds, the next designs were run at the same time.
 - **viterbi:** on this FPGA the reference design V0 did not finish in HLS within the time limit of the search, so the
-  checks "same interface as V0" and "same AXI transactions as V0" failed for every design and `data/viterbi_dse.csv` has
+  checks "same interface as V0" and "same AXI transactions as V0" failed for every design and `data/dse/viterbi/` has
   no eligible design (V0 was later run alone with a 24 h limit: it finished, about 4 h 40 min, and its output is correct;
   the table was not rebuilt against it). The selection rules therefore pick nothing. Four designs with a correct output
   that fit the FPGA and are faster than the CPU in their co-simulation, V1011, V1013, V1016 and V1018, were chosen by
@@ -124,7 +124,7 @@ says `effort high`, and their slack is the one of that second try).
 - **Round `extra_int32_k82`** (added 2026-11-25, nw, spmv_ellpack, knn, viterbi): one-step neighbours of the designs with
   the lowest NCF, a few hand variants (nw: storage of `ptr` and `M`, unroll of `trace`; viterbi: loop `L_backtrack` not
   pipelined), and for viterbi the reference V0 and 29 earlier designs run again in the same round, so in this round the
-  checks against V0 are valid for viterbi too. The table `data/viterbi_dse.csv` keeps only that later run of these 30
+  checks against V0 are valid for viterbi too. The table `data/dse/viterbi/` keeps only that later run of these 30
   designs (same cycles and resources; 2026-11-28: the column `round` was removed from the search tables). The selection rules were not run again on these rows (column `selected`
   empty); the counts in the table above include them. Designs of this round that were implemented: spmv_ellpack V3700 (lowest
   NCF of spmv_ellpack, 0.955 at α = 0.5), V3701, V3703, V3712; nw V3700 met 100 MHz only with the high-effort directives

@@ -1,5 +1,5 @@
 """Slide 11: how we know the output of every design is right (owner 2026-12-01).
-Numbers: DSE tables simulation/3_fpga/design_space/data/*_dse.csv (chk_F_function = C simulation + C/RTL cosim against the golden output,
+Numbers: DSE tables simulation/3_fpga/design_space/data/dse/*/all_columns.csv (chk_F_function = C simulation + C/RTL cosim against the golden output,
 out_axi_check = output rebuilt from the AXI write channel); simulation/3_fpga/implementation/data/implementation_results.csv (status_acp =
 SoC simulation with the output read back from memory, netlist_output_vs_RTL = routed netlist run). Extra data sets and the
 negative controls come from eFPGA-CPU report 15.72 (k71: 217 cosims), 15.80 (k89: 92 whole flows), 15.82 (k92) and
@@ -16,7 +16,7 @@ import make_ab_slides as MS  # noqa: E402
 from slide_shapes import rect, MSO_SHAPE, MSO_ANCHOR, PP_ALIGN, LB, DARK, BLUE, GREY, WHITE, C  # noqa: E402
 
 SUS = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-dse = [r for f in sorted(glob.glob(os.path.join(SUS, 'simulation', '3_fpga', 'design_space', 'data', '*_dse.csv'))) for r in csv.DictReader(open(f))]
+dse = [r for f in sorted(glob.glob(os.path.join(SUS, 'simulation', '3_fpga', 'design_space', 'data', 'dse', '*', 'all_columns.csv'))) for r in csv.DictReader(open(f))]
 imp = list(csv.DictReader(open(os.path.join(SUS, 'simulation', '3_fpga', 'implementation', 'data', 'implementation_results.csv'))))
 F = collections.Counter(r['chk_F_function'] for r in dse)
 n_imp = len(imp); assert all(r['status_acp'] == 'OK' for r in imp)

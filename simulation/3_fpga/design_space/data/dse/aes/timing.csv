@@ -1,0 +1,453 @@
+variant,T_compute,T_read,T_write,cosim_total,speedup_compute_vs_V0,compute_loops_II,soc_end_to_end_us_predicted,cpu_alone_end_to_end_us,faster_than_cpu
+V0,1068,81,3,1165,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.12,5.15,no
+V100,1019,81,3,1116,1.05,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.62,5.15,no
+V101,1054,81,3,1151,1.01,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.97,5.15,no
+V102,391,81,3,487,2.73,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=16,5.34,5.15,no
+V103,1040,81,3,1137,1.03,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.83,5.15,no
+V104,1220,81,3,1317,0.88,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=62,13.63,5.15,no
+V105,523,81,3,620,2.04,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8,6.67,5.15,no
+V106,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V107,1201,81,3,1298,0.89,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,13.45,5.15,no
+V108,436,81,3,533,2.45,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=2,5.79,5.15,no
+V109,1109,81,3,1206,0.96,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.53,5.15,no
+V110,1227,81,3,1324,0.87,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=3 addkey:II=1,13.71,5.15,no
+V111,1003,81,3,1100,1.06,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=43,11.46,5.15,no
+V112,1068,81,3,1165,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.12,5.15,no
+V113,1013,81,3,1110,1.05,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.56,5.15,no
+V114,534,81,3,631,2.0,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=4 sub:II=2 exp1:II=1 exp2:II=1 addkey:II=2,6.77,5.15,no
+V115,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V116,1096,81,3,1193,0.97,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.39,5.15,no
+V117,565,81,3,662,1.89,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.08,5.15,no
+V118,1162,81,3,1259,0.92,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,13.05,5.15,no
+V119,1610,81,3,1707,0.66,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,17.54,5.15,no
+V120,330,81,3,426,3.24,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=12,4.73,5.15,yes
+V121,563,81,3,660,1.9,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.06,5.15,no
+V122,1068,81,3,1165,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.12,5.15,no
+V123,975,81,3,1072,1.1,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,11.19,5.15,no
+V124,1068,81,3,1165,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.12,5.15,no
+V125,1779,81,3,1876,0.6,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=4 addkey:II=2,19.23,5.15,no
+V126,1568,81,3,1665,0.68,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,17.11,5.15,no
+V127,1195,81,3,1292,0.89,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.38,5.15,no
+V128,1584,81,3,1681,0.67,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,17.27,5.15,no
+V129,979,81,3,1076,1.09,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.22,5.15,no
+V130,1090,81,3,1187,0.98,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.33,5.15,no
+V131,1201,81,3,1298,0.89,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,13.45,5.15,no
+V132,317,81,3,414,3.37,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=8,4.60,5.15,yes
+V133,1217,81,3,1314,0.88,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.61,5.15,no
+V134,979,81,3,1076,1.09,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.22,5.15,no
+V135,565,81,3,662,1.89,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.08,5.15,no
+V136,1201,81,3,1298,0.89,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,13.45,5.15,no
+V137,940,81,3,1037,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=41,10.83,5.15,no
+V138,1190,81,3,1287,0.9,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=57,13.33,5.15,no
+V139,1162,81,3,1259,0.92,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.05,5.15,no
+V140,1217,81,3,1314,0.88,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.61,5.15,no
+V141,421,81,3,518,2.54,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=16,5.64,5.15,no
+V142,575,81,3,672,1.86,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.18,5.15,no
+V143,1011,81,3,1108,1.06,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41 sub:II=1 addkey:II=1,11.54,5.15,no
+V144,464,81,3,561,2.3,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=19,6.07,5.15,no
+V145,1136,81,3,1233,0.94,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,12.79,5.15,no
+V146,1013,81,3,1110,1.05,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.56,5.15,no
+V147,1003,81,3,1100,1.06,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=43,11.46,5.15,no
+V148,1051,81,3,1148,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.95,5.15,no
+V149,1345,81,3,1442,0.79,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=3 exp1:II=1 exp2:II=1 addkey:II=1,14.88,5.15,no
+V150,331,81,3,428,3.23,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=12,4.75,5.15,yes
+V151,1181,81,3,1278,0.9,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=59,13.24,5.15,no
+V152,1584,81,3,1681,0.67,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,17.27,5.15,no
+V153,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V154,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V155,1545,81,3,1642,0.69,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,16.89,5.15,no
+V156,338,81,3,435,3.16,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.81,5.15,yes
+V157,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V158,1003,81,3,1100,1.06,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41 sub:II=1 addkey:II=1,11.46,5.15,no
+V159,1551,81,3,1648,0.69,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,16.95,5.15,no
+V160,1084,81,3,1181,0.99,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.28,5.15,no
+V161,1054,81,3,1151,1.01,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.97,5.15,no
+V162,940,81,3,1037,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,10.83,5.15,no
+V163,1162,81,3,1259,0.92,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,13.05,5.15,no
+V164,557,81,3,654,1.92,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.00,5.15,no
+V165,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V166,1181,81,3,1278,0.9,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=59,13.24,5.15,no
+V167,979,81,3,1076,1.09,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.22,5.15,no
+V168,797,81,3,894,1.34,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=43,9.40,5.15,no
+V169,1162,81,3,1259,0.92,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,13.05,5.15,no
+V170,1227,81,3,1324,0.87,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=3 addkey:II=1,13.71,5.15,no
+V171,575,81,3,672,1.86,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.18,5.15,no
+V172,1136,81,3,1233,0.94,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,12.79,5.15,no
+V173,979,81,3,1076,1.09,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.22,5.15,no
+V174,1958,81,3,2055,0.55,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=116,21.02,5.15,no
+V175,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V176,561,81,3,658,1.9,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.04,5.15,no
+V177,968,81,3,1065,1.1,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=43,11.12,5.15,no
+V178,565,81,3,662,1.89,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.08,5.15,no
+V179,1256,81,3,1353,0.85,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=3 addkey:II=1,13.99,5.15,no
+V180,1003,81,3,1100,1.06,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=43,11.46,5.15,no
+V181,1109,81,3,1206,0.96,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.53,5.15,no
+V182,1068,81,3,1165,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.12,5.15,no
+V183,466,81,3,563,2.29,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=22,6.09,5.15,no
+V184,1109,81,3,1206,0.96,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.53,5.15,no
+V185,940,81,3,1037,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,10.83,5.15,no
+V186,508,81,3,605,2.1,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=25,6.51,5.15,no
+V187,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V188,1084,81,3,1181,0.99,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.28,5.15,no
+V189,473,81,3,570,2.26,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=22,6.17,5.15,no
+V190,1109,81,3,1206,0.96,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.53,5.15,no
+V191,1013,81,3,1110,1.05,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.56,5.15,no
+V192,448,81,3,545,2.38,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=3,5.92,5.15,no
+V193,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V194,1136,81,3,1233,0.94,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,12.79,5.15,no
+V195,434,81,3,531,2.46,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=2,5.77,5.15,no
+V196,1051,81,3,1148,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.95,5.15,no
+V197,1345,81,3,1442,0.79,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=3 exp1:II=1 exp2:II=1 addkey:II=1,14.88,5.15,no
+V198,1229,81,3,1326,0.87,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=60,13.72,5.15,no
+V199,1162,81,3,1259,0.92,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,13.05,5.15,no
+V200,1013,81,3,1110,1.05,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.56,5.15,no
+V201,421,81,3,518,2.54,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=16,5.64,5.15,no
+V202,1162,81,3,1259,0.92,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.05,5.15,no
+V203,1090,81,3,1187,0.98,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.33,5.15,no
+V204,610,81,3,707,1.75,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=8 sub:II=2 exp1:II=1 exp2:II=1 addkey:II=2,7.54,5.15,no
+V205,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V206,570,81,3,667,1.87,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.13,5.15,no
+V207,466,81,3,563,2.29,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=22,6.09,5.15,no
+V208,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V209,940,81,3,1037,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,10.83,5.15,no
+V210,516,81,3,613,2.07,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,6.59,5.15,no
+V211,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V212,1013,81,3,1110,1.05,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.56,5.15,no
+V213,975,81,3,1072,1.1,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=41,11.19,5.15,no
+V214,1253,81,3,1350,0.85,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=2 exp1:II=1 exp2:II=1 addkey:II=1,13.96,5.15,no
+V215,998,81,3,1095,1.07,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.41,5.15,no
+V216,310,81,3,407,3.45,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.53,5.15,yes
+V217,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V218,1901,81,3,1998,0.56,ecb1:II=1 ecb2:II=32 cpkey:II=2 sub:II=2 mix:II=4 exp1:II=1 exp2:II=1 addkey:II=2,20.45,5.15,no
+V219,386,81,3,483,2.77,ecb1:II=1 ecb2:II=4 cpkey:II=2 ecb3:II=4 sub:II=2 exp1:II=1 exp2:II=1 addkey:II=2,5.29,5.15,no
+V220,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V221,1096,81,3,1193,0.97,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.39,5.15,no
+V222,310,81,3,407,3.45,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=8,4.53,5.15,yes
+V223,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V224,1077,81,3,1174,0.99,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.21,5.15,no
+V225,975,81,3,1072,1.1,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,11.19,5.15,no
+V226,940,81,3,1037,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,10.83,5.15,no
+V227,1039,81,3,1136,1.03,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=41 sub:II=2 addkey:II=2,11.82,5.15,no
+V228,310,81,3,407,3.45,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=8,4.53,5.15,yes
+V229,1084,81,3,1181,0.99,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.28,5.15,no
+V230,1812,81,3,1909,0.59,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=4 addkey:II=2,19.55,5.15,no
+V231,1220,81,3,1317,0.88,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=62,13.63,5.15,no
+V232,940,81,3,1036,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,10.83,5.15,no
+V233,1253,81,3,1350,0.85,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=2 exp1:II=1 exp2:II=1 addkey:II=1,13.96,5.15,no
+V234,593,81,3,690,1.8,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=8 sub:II=2 exp1:II=1 exp2:II=1 addkey:II=2,7.36,5.15,no
+V235,1142,81,3,1239,0.94,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,12.86,5.15,no
+V236,998,81,3,1095,1.07,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.41,5.15,no
+V237,331,81,3,428,3.23,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=12,4.75,5.15,yes
+V238,1019,81,3,1116,1.05,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.62,5.15,no
+V239,560,81,3,657,1.91,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.04,5.15,no
+V240,563,81,3,660,1.9,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.06,5.15,no
+V241,1090,81,3,1187,0.98,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.33,5.15,no
+V242,1071,81,3,1168,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.14,5.15,no
+V243,1003,81,3,1100,1.06,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=43,11.46,5.15,no
+V244,575,81,3,672,1.86,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.18,5.15,no
+V245,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V246,313,81,3,410,3.41,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.56,5.15,yes
+V247,1067,81,3,1164,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.11,5.15,no
+V248,979,81,3,1076,1.09,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.22,5.15,no
+V249,597,81,3,694,1.79,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=8 sub:II=2 exp1:II=1 exp2:II=1 addkey:II=2,7.40,5.15,no
+V250,1162,81,3,1259,0.92,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.05,5.15,no
+V251,559,81,3,656,1.91,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.02,5.15,no
+V252,940,81,3,1037,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,10.83,5.15,no
+V253,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V254,968,81,3,1065,1.1,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=43,11.12,5.15,no
+V255,1529,81,3,1626,0.7,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=82,16.73,5.15,no
+V256,1253,81,3,1350,0.85,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=2 exp1:II=1 exp2:II=1 addkey:II=1,13.96,5.15,no
+V257,998,81,3,1095,1.07,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.41,5.15,no
+V258,440,81,3,536,2.43,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=20,5.83,5.15,no
+V259,1253,81,3,1350,0.85,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=2 exp1:II=1 exp2:II=1 addkey:II=1,13.96,5.15,no
+V260,1345,81,3,1442,0.79,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=3 exp1:II=1 exp2:II=1 addkey:II=1,14.88,5.15,no
+V261,500,81,3,597,2.14,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,6.43,5.15,no
+V262,1068,81,3,1165,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.12,5.15,no
+V263,1068,81,3,1165,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.12,5.15,no
+V264,310,81,3,407,3.45,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=8,4.53,5.15,yes
+V265,1068,81,3,1165,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.12,5.15,no
+V266,1790,81,3,1887,0.6,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=4 addkey:II=2,19.34,5.15,no
+V267,366,81,3,463,2.92,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=12,5.09,5.15,yes
+V268,1136,81,3,1233,0.94,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,12.79,5.15,no
+V269,561,81,3,658,1.9,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.04,5.15,no
+V270,419,81,3,516,2.55,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=18,5.62,5.15,no
+V271,1109,81,3,1206,0.96,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.53,5.15,no
+V272,940,81,3,1037,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=41,10.83,5.15,no
+V273,408,81,3,505,2.62,ecb1:II=1 ecb2:II=3 cpkey:II=2 ecb3:II=17,5.51,5.15,no
+V274,1067,81,3,1164,1.0,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.11,5.15,no
+V275,979,81,3,1076,1.09,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.22,5.15,no
+V276,1109,81,3,1206,0.96,ecb1:II=1 ecb2:II=32 cpkey:II=1 sub:II=1 mix:II=1 exp1:II=1 exp2:II=1 addkey:II=1,12.53,5.15,no
+V277,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V278,1142,81,3,1239,0.94,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,12.86,5.15,no
+V279,560,81,3,657,1.91,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.04,5.15,no
+V280,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V281,1109,81,3,1206,0.96,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.53,5.15,no
+V282,557,81,3,654,1.92,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.00,5.15,no
+V283,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V284,940,81,3,1037,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,10.83,5.15,no
+V285,316,81,3,412,3.38,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=11,4.59,5.15,yes
+V286,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V287,1067,81,3,1164,1.0,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=41 sub:II=2 addkey:II=2,12.11,5.15,no
+V288,565,81,3,662,1.89,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,7.08,5.15,no
+V289,1084,81,3,1181,0.99,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,12.28,5.15,no
+V290,597,81,3,694,1.79,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=8 sub:II=2 exp1:II=1 exp2:II=1 addkey:II=2,7.40,5.15,no
+V291,940,81,3,1037,1.14,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,10.83,5.15,no
+V292,1188,81,3,1285,0.9,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.31,5.15,no
+V293,1009,81,3,1106,1.06,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41 sub:II=1 addkey:II=1,11.53,5.15,no
+V294,979,81,3,1076,1.09,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.22,5.15,no
+V295,1217,81,3,1314,0.88,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=2 addkey:II=1,13.61,5.15,no
+V296,1013,81,3,1110,1.05,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.56,5.15,no
+V297,968,81,3,1065,1.1,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=43,11.12,5.15,no
+V298,1045,81,3,1142,1.02,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,11.88,5.15,no
+V299,1590,81,3,1687,0.67,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,17.34,5.15,no
+V1200,1623,81,3,1720,0.66,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,17.66,5.15,no
+V1201,1812,81,3,1909,0.59,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=4 addkey:II=2,19.55,5.15,no
+V1202,1941,81,3,2038,0.55,ecb1:II=1 ecb2:II=32 cpkey:II=2 ecb3:II=112,20.84,5.15,no
+V1203,1370,81,3,1467,0.78,ecb1:II=1 exp1:II=10 exp2:II=10 cpkey:II=1 sub:II=1 mix:II=1 addkey:II=1,15.13,5.15,no
+V1204,2111,81,3,2208,0.51,ecb1:II=1 exp1:II=10 exp2:II=10 cpkey:II=2 sub:II=2 mix:II=8 addkey:II=2,22.55,5.15,no
+V1205,1199,81,3,1296,0.89,ecb1:II=1 ecb2:II=64 cpkey:II=2 ecb3:II=123,13.43,5.15,no
+V1206,349,81,3,446,3.06,ecb1:II=1 ecb2:II=4 cpkey:II=2 ecb3:II=4 sub:II=2 exp1:II=1 exp2:II=1 addkey:II=2,4.92,5.15,yes
+V1207,320,81,3,417,3.34,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.63,5.15,yes
+V1208,285,81,3,382,3.75,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.28,5.15,yes
+V1209,273,81,3,370,3.91,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.17,5.15,yes
+V1210,294,81,3,391,3.63,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.38,5.15,yes
+V1211,364,81,3,461,2.93,ecb1:II=1 ecb2:II=4 cpkey:II=2 ecb3:II=4 sub:II=2 exp1:II=1 exp2:II=1 addkey:II=2,5.07,5.15,yes
+V1212,313,81,3,410,3.41,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.56,5.15,yes
+V1213,288,81,3,385,3.71,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.31,5.15,yes
+V1214,276,81,3,373,3.87,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.19,5.15,yes
+V1215,297,81,3,394,3.6,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.40,5.15,yes
+V1216,1607,81,3,1704,0.66,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,17.50,5.15,no
+V1217,1606,81,3,1703,0.67,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,17.50,5.15,no
+V1218,1555,81,3,1652,0.69,ecb1:II=1 exp1:II=1 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,16.98,5.15,no
+V1219,1637,81,3,1734,0.65,ecb1:II=1 exp1:II=3 exp2:II=1 cpkey:II=2 sub:II=2 mix:II=2 addkey:II=2,17.80,5.15,no
+V1600,155,81,3,252,6.89,,2.98,5.15,yes
+V1601,740,81,3,837,1.44,ecb1:II=1 cpkey:II=1 sub:II=1 addkey:II=1,8.83,5.15,no
+V1602,155,81,3,252,6.89,,2.98,5.15,yes
+V1603,155,81,3,252,6.89,,2.98,5.15,yes
+V1604,155,81,3,252,6.89,,2.98,5.15,yes
+V1605,310,81,3,407,3.45,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.53,5.15,yes
+V1606,309,81,3,406,3.46,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.52,5.15,yes
+V1700,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V1701,224,81,3,321,4.77,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=2,3.68,5.15,yes
+V1702,237,81,3,334,4.51,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=2,3.81,5.15,yes
+V1800,,,,,,,,,
+V1801,,,,,,,,,
+V1802,,,,,,,,,
+V1803,,,,,,,,,
+V1804,,,,,,,,,
+V2000,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V2001,381,81,3,478,2.8,ecb1:II=1 ecb2:II=5 cpkey:II=1 ecb3:II=12,5.25,5.15,no
+V2002,232,81,3,329,4.6,ecb1:II=1 ecb2:II=5 cpkey:II=1 ecb3:II=2,3.75,5.15,yes
+V2003,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V2004,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V2100,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V2101,889,81,3,986,1.2,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=32,10.32,5.15,no
+V2102,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V2103,242,81,3,339,4.41,ecb1:II=1 ecb2:II=2 ecb3:II=2,3.85,5.15,yes
+V2104,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V2105,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V2106,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V2107,192,81,3,289,5.56,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.35,5.15,yes
+V2108,889,81,3,986,1.2,ecb1:II=1 ecb2:II=32 ecb3:II=32,10.32,5.15,no
+V2109,,,,,,,,,
+V2110,918,81,3,1015,1.16,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=32 sub:II=1 exp1:II=4 exp2:II=4 addkey:II=1,10.62,5.15,no
+V2111,338,81,3,435,3.16,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.81,5.15,yes
+V2112,388,81,3,485,2.75,ecb1:II=1 ecb2:II=4 ecb3:II=4,5.31,5.15,no
+V2113,344,81,3,441,3.1,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.88,5.15,yes
+V2114,338,81,3,435,3.16,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.81,5.15,yes
+V2115,338,81,3,435,3.16,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.81,5.15,yes
+V2116,,,,,,,,,
+V2117,,,,,,,,,
+V2118,881,81,3,978,1.21,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=32 sub:II=1 exp1:II=4 exp2:II=4 addkey:II=1,10.24,5.15,no
+V2119,297,81,3,394,3.6,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.40,5.15,yes
+V2120,379,81,3,476,2.82,ecb1:II=1 ecb2:II=4 ecb3:II=4,5.22,5.15,no
+V2121,349,81,3,446,3.06,ecb1:II=1 ecb2:II=4 cpkey:II=2 ecb3:II=4 sub:II=3 exp1:II=1 exp2:II=1 addkey:II=2,4.92,5.15,yes
+V2122,297,81,3,394,3.6,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.40,5.15,yes
+V2123,297,81,3,394,3.6,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.40,5.15,yes
+V2124,297,81,3,394,3.6,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.40,5.15,yes
+V2125,,,,,,,,,
+V3000,325,81,3,422,3.29,ecb1:II=1 ecb2:II=8 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.68,5.15,yes
+V3001,353,81,3,450,3.03,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.96,5.15,yes
+V3002,313,81,3,410,3.41,ecb1:II=2 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.56,5.15,yes
+V3003,290,81,3,387,3.68,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.33,5.15,yes
+V3004,297,81,3,394,3.6,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.40,5.15,yes
+V3005,297,81,3,394,3.6,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.40,5.15,yes
+V3006,297,81,3,394,3.6,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.40,5.15,yes
+V3007,289,81,3,386,3.7,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.32,5.15,yes
+V3008,304,81,3,401,3.51,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.47,5.15,yes
+V3009,304,81,3,401,3.51,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.47,5.15,yes
+V3010,366,81,3,463,2.92,ecb1:II=1 ecb2:II=8 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,5.09,5.15,yes
+V3011,392,81,3,489,2.72,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=8 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,5.35,5.15,no
+V3012,370,81,3,467,2.89,ecb1:II=2 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,5.13,5.15,yes
+V3013,338,81,3,435,3.16,ecb1:II=1 ecb2:II=4 cpkey:II=1 ecb3:II=4 sub:II=1 exp1:II=1 exp2:II=1 addkey:II=1,4.81,5.15,yes
+V3014,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3015,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3016,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3017,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3018,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3019,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3020,257,81,3,354,4.16,ecb1:II=2 ecb2:II=2 cpkey:II=1 ecb3:II=2,4.00,5.15,yes
+V3021,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3022,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3023,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3024,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3025,225,81,3,322,4.75,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.69,5.15,yes
+V3200,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3201,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3202,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3203,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3204,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3205,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3206,258,81,3,355,4.14,ecb1:II=2 ecb2:II=2 cpkey:II=1 ecb3:II=2,4.01,5.15,yes
+V3207,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3208,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3209,226,81,3,323,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3300,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,1.81,5.15,yes
+V3301,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,1.81,5.15,yes
+V3302,120,25,17,177,8.9,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,
+V3303,226,81,3,325,4.73,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,3.70,5.15,yes
+V3310,,,,,,,,,
+V3311,,,,,,,,,
+V3312,,,,,,,,,
+V3313,,,,,,,,,
+V3314,,,,,,,,,
+V3315,,,,,,,,,
+V3400,,,,,,,,,
+V3401,,,,,,,,,
+V3402,,,,,,,,,
+V3403,,,,,,,,,
+V3404,,,,,,,,,
+V3405,,,,,,,,,
+V3410,,,,,,,,,
+V3411,,,,,,,,,
+V3420,,,,,,,,,
+V3421,,,,,,,,,
+V3430,,,,,,,,,
+V3431,,,,,,,,,
+V3432,,,,,,,,,
+V3433,,,,,,,,,
+V3434,,,,,,,,,
+V3435,,,,,,,,,
+V3436,,,,,,,,,
+V3437,,,,,,,,,
+V3438,,,,,,,,,
+V3439,,,,,,,,,
+V3440,,,,,,,,,
+V3441,,,,,,,,,
+V3500,,,,,,,,,
+V3501,1254,81,3,1351,0.85,cpkey:II=1 sub:II=1 addkey:II=1,13.97,5.15,no
+V3502,1746,81,3,1843,0.61,cpkey:II=1 sub:II=1 addkey:II=1,18.89,5.15,no
+V3800,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,1.81,5.15,yes
+V3801,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V3802,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,1.81,5.15,yes
+V3803,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V3804,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V3805,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V3806,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V3807,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V3808,116,17,3,149,9.21,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,1.96,5.15,yes
+V3809,101,17,3,134,10.57,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,1.81,5.15,yes
+V3810,102,21,3,139,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V3811,102,11,3,129,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,
+V3812,106,17,3,139,10.08,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.50,5.15,yes
+V3813,102,16,3,134,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,
+V3814,106,17,17,153,10.08,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,
+V3815,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,
+V3816,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V3817,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V3818,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,1.81,5.15,yes
+V3819,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.46,5.15,yes
+V4400,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4401,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4402,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4403,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4404,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4405,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4406,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4407,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4408,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4409,101,17,3,134,10.57,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.44,5.15,yes
+V4410,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4411,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4412,102,21,3,139,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4413,132,11,3,159,8.09,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,yes
+V4414,106,17,3,139,10.08,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.49,5.15,yes
+V4415,102,16,3,134,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,yes
+V4416,106,17,17,153,10.08,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,yes
+V4417,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,yes
+V4418,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4419,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4420,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4421,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4422,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4423,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4424,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4425,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4426,116,17,3,149,9.21,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.59,5.15,yes
+V4427,101,17,3,134,10.57,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.44,5.15,yes
+V4428,102,21,3,139,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4429,102,11,3,129,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,yes
+V4430,106,17,3,139,10.08,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.49,5.15,yes
+V4431,102,16,3,134,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,yes
+V4432,106,17,17,153,10.08,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,yes
+V4433,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,,yes
+V4434,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4435,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4436,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4437,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4450,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4451,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4470,116,17,3,149,9.21,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.59,5.15,yes
+V4471,109,17,3,142,9.8,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.52,5.15,yes
+V4472,115,17,3,148,9.29,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.58,5.15,yes
+V4473,121,17,3,154,8.83,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=3,2.64,5.15,yes
+V4474,138,17,3,171,7.74,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=5,2.81,5.15,yes
+V4475,116,17,3,149,9.21,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.59,5.15,yes
+V4476,109,17,3,142,9.8,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.52,5.15,yes
+V4477,115,17,3,148,9.29,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.58,5.15,yes
+V4478,121,17,3,154,8.83,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=3,2.64,5.15,yes
+V4479,138,17,3,171,7.74,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=5,2.81,5.15,yes
+V4480,116,17,3,149,9.21,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.59,5.15,yes
+V4481,109,17,3,142,9.8,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.52,5.15,yes
+V4482,115,17,3,148,9.29,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.58,5.15,yes
+V4483,121,17,3,154,8.83,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=3,2.64,5.15,yes
+V4484,138,17,3,171,7.74,ecb1:II=1 ecb2:II=3 cpkey:II=1 ecb3:II=5,2.81,5.15,yes
+V4490,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4491,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4492,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4493,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4494,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4495,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V4496,237,17,3,270,4.51,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=11,3.80,5.15,yes
+V4497,237,17,3,270,4.51,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=11,3.80,5.15,yes
+V4600,,,,,,,,,
+V4601,,,,,,,,,
+V4602,,,,,,,,,
+V4603,,,,,,,,,
+V4604,,,,,,,,,
+V4605,,,,,,,,,
+V4606,,,,,,,,,
+V4607,,,,,,,,,
+V4608,,,,,,,,,
+V4609,,,,,,,,,
+V4610,,,,,,,,,
+V4611,,,,,,,,,
+V4700,,,,,,,,,
+V4701,,,,,,,,,
+V4702,,,,,,,,,
+V4703,,,,,,,,,
+V4704,,,,,,,,,
+V4705,,,,,,,,,
+V4706,,,,,,,,,
+V4707,,,,,,,,,
+V4708,,,,,,,,,
+V4709,,,,,,,,,
+V4710,,,,,,,,,
+V4711,,,,,,,,,
+V4900,,,,,,,,,
+V4901,,,,,,,,,
+V4902,,,,,,,,,
+V4903,,,,,,,,,
+V5100,,,,,,,,,
+V5101,,,,,,,,,
+V5102,,,,,,,,,

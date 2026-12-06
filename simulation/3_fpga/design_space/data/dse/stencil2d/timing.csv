@@ -1,0 +1,454 @@
+variant,T_compute,T_read,T_write,cosim_total,speedup_compute_vs_V0,compute_loops_II,soc_end_to_end_us_predicted,cpu_alone_end_to_end_us,faster_than_cpu
+V0,70327,4617,5113,80070,1.0,stencil_label1_stencil_label2_stencil_label3_stencil_label4:II=1,750.17,93.13,no
+V1,,,,,,,,,
+V2,,,,,,,,,
+V3,,,,,,,,,
+V4,,,,,,,,,
+V5,,,,,,,,,
+V6,,,,,,,,,
+V7,,,,,,,,,
+V8,,,,,,,,,
+V9,,,,,,,,,
+V10,,,,,,,,,
+V11,,,,,,,,,
+V12,,,,,,,,,
+V13,,,,,,,,,
+V14,,,,,,,,,
+V15,,,,,,,,,
+V16,,,,,,,,,
+V17,,,,,,,,,
+V18,,,,,,,,,
+V19,,,,,,,,,
+V20,,,,,,,,,
+V21,,,,,,,,,
+V22,,,,,,,,,
+V23,,,,,,,,,
+V24,,,,,,,,,
+V25,,,,,,,,,
+V26,,,,,,,,,
+V27,,,,,,,,,
+V28,,,,,,,,,
+V29,,,,,,,,,
+V30,,,,,,,,,
+V31,,,,,,,,,
+V32,,,,,,,,,
+V33,,,,,,,,,
+V34,,,,,,,,,
+V100,24212,4617,5113,33955,2.9,stencil_label1_stencil_label2:II=48,289.02,93.13,no
+V101,179945,4617,5113,189688,0.39,stencil_label3_stencil_label4:II=2,1846.35,93.13,no
+V102,11740,4617,5113,21483,5.99,stencil_label1_stencil_label2:II=3,164.30,93.13,no
+V103,8084,4617,5113,17827,8.7,stencil_label1_stencil_label2:II=8,127.74,93.13,no (Vivado rejected)
+V104,78389,4617,5113,88132,0.9,stencil_label3:II=1,830.79,93.13,no
+V105,78389,4617,5113,88132,0.9,stencil_label3:II=1,830.79,93.13,no
+V106,36308,4617,5113,46051,1.94,stencil_label1_stencil_label2:II=36,409.98,93.13,no
+V107,117449,4617,5113,127192,0.6,stencil_label3:II=3,1221.39,93.13,no
+V108,140634,4617,5113,150377,0.5,stencil_label1_stencil_label2_stencil_label3_stencil_label4:II=2,1453.24,93.13,no
+V109,8084,4617,5113,17827,8.7,stencil_label1_stencil_label2:II=32,127.74,93.13,no
+V110,1030,4617,5113,10773,68.28,stencil_label1_stencil_label2:II=4,57.20,93.13,yes
+V111,,,,,,,,,
+V112,36308,4617,5113,46051,1.94,stencil_label1_stencil_label2:II=72,409.98,93.13,no
+V113,527,4617,5113,10270,133.45,stencil_label1_stencil_label2:II=2,,,
+V114,527,4617,5113,10270,133.45,stencil_label1_stencil_label2:II=2,,,
+V115,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V116,4556,4617,5113,14299,15.44,stencil_label1_stencil_label2:II=9,92.46,93.13,yes (Vivado rejected)
+V117,2036,4617,5113,11779,34.54,stencil_label1_stencil_label2:II=4,67.26,93.13,yes (Vivado rejected)
+V118,72596,4617,5113,82339,0.97,stencil_label1_stencil_label2:II=144,772.86,93.13,no
+V119,15645,4617,5113,25388,4.5,stencil_label1_stencil_label2:II=2,203.35,93.13,no (Vivado rejected)
+V120,12117,4617,5113,21860,5.8,stencil_label1_stencil_label2:II=6,168.07,93.13,no
+V121,117449,4617,5113,127192,0.6,stencil_label3:II=3,1221.39,93.13,no
+V122,117386,4617,5113,127129,0.6,stencil_label3_stencil_label4:II=1,1220.76,93.13,no
+V123,2037,4617,5113,11780,34.52,stencil_label1_stencil_label2:II=2,,,
+V124,39089,4618,5113,48833,1.8,stencil_label1_stencil_label2:II=10,,,
+V125,94013,4617,5113,103756,0.75,stencil_label3:II=2,987.03,93.13,no
+V126,1029,4617,5113,10772,68.34,stencil_label1_stencil_label2:II=4,57.19,93.13,yes (Vivado rejected)
+V127,35174,4617,5113,44917,2.0,stencil_label1_stencil_label2:II=9,398.64,93.13,no
+V128,15644,4617,5113,25387,4.5,stencil_label1_stencil_label2:II=4,203.34,93.13,no
+V129,94013,4617,5113,103756,0.75,stencil_label3:II=2,987.03,93.13,no
+V130,70577,4617,5113,80320,1.0,stencil_label3:II=1,752.67,93.13,no
+V131,117386,4617,5113,127129,0.6,stencil_label3_stencil_label4:II=1,1220.76,93.13,no
+V132,1049,4617,5113,10792,67.04,stencil_label1_stencil_label2:II=2,,,
+V133,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V134,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V135,31268,4617,5113,41011,2.25,stencil_label1_stencil_label2:II=4,359.58,93.13,no
+V136,117449,4617,5113,127192,0.6,stencil_label3:II=3,1221.39,93.13,no
+V137,140634,4617,5113,150377,0.5,stencil_label1_stencil_label2_stencil_label3_stencil_label4:II=2,1453.24,93.13,no
+V138,7833,4617,5113,17576,8.98,stencil_label1_stencil_label2:II=2,125.23,93.13,no
+V139,35174,4617,5113,44917,2.0,stencil_label1_stencil_label2:II=9,398.64,93.13,no
+V140,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,125.24,93.13,no
+V141,4067,4617,5113,13810,17.29,stencil_label1_stencil_label2:II=2,87.57,93.13,yes
+V142,36308,4617,5113,46051,1.94,stencil_label1_stencil_label2:II=36,409.98,93.13,no
+V143,2036,4617,5113,11779,34.54,stencil_label1_stencil_label2:II=4,67.26,93.13,yes (Vivado rejected)
+V144,526,4617,5113,10269,133.7,stencil_label1_stencil_label2:II=1,,,
+V145,8084,4617,5113,17827,8.7,stencil_label1_stencil_label2:II=8,,,
+V146,8084,4617,5113,17827,8.7,stencil_label1_stencil_label2:II=4,127.74,93.13,no
+V147,70327,4617,5113,80070,1.0,stencil_label1_stencil_label2_stencil_label3:II=3,750.17,93.13,no
+V148,70577,4617,5113,80320,1.0,stencil_label3:II=1,752.67,93.13,no
+V149,2037,4617,5113,11780,34.52,stencil_label1_stencil_label2:II=4,67.27,93.13,yes (Vivado rejected)
+V150,7833,4617,5113,17576,8.98,stencil_label1_stencil_label2:II=2,125.23,93.13,no
+V151,140634,4617,5113,150377,0.5,stencil_label1_stencil_label2_stencil_label3_stencil_label4:II=2,1453.24,93.13,no
+V152,78389,4617,5113,88132,0.9,stencil_label3:II=1,830.79,93.13,no
+V153,31268,4617,5113,41011,2.25,stencil_label1_stencil_label2:II=4,359.58,93.13,no
+V154,31268,4617,5113,41011,2.25,stencil_label1_stencil_label2:II=4,359.58,93.13,no
+V155,7832,4617,5113,17575,8.98,stencil_label1_stencil_label2:II=1,125.22,93.13,no
+V156,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V157,7833,4617,5113,17576,8.98,stencil_label1_stencil_label2:II=2,125.23,93.13,no
+V158,179945,4617,5113,189688,0.39,stencil_label3_stencil_label4:II=2,1846.35,93.13,no
+V159,117386,4617,5113,127129,0.6,stencil_label3_stencil_label4:II=1,1220.76,93.13,no
+V160,31266,4617,5113,41009,2.25,stencil_label1_stencil_label2:II=4,359.56,93.13,no
+V161,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V162,1535,4617,5113,11278,45.82,stencil_label1_stencil_label2:II=3,62.25,93.13,yes
+V163,94013,4617,5113,103756,0.75,stencil_label3:II=2,987.03,93.13,no
+V164,1031,4617,5113,10774,68.21,stencil_label1_stencil_label2:II=4,57.21,93.13,yes (Vivado rejected)
+V165,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,125.24,93.13,no
+V166,72596,4617,5113,82339,0.97,stencil_label1_stencil_label2:II=72,772.86,93.13,no
+V167,7832,4617,5113,17575,8.98,stencil_label1_stencil_label2:II=1,125.22,93.13,no
+V168,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V169,94013,4617,5113,103756,0.75,stencil_label3:II=2,987.03,93.13,no
+V170,8085,4617,5113,17828,8.7,stencil_label1_stencil_label2:II=4,127.75,93.13,no (Vivado rejected)
+V171,117449,4617,5113,127192,0.6,stencil_label3:II=3,1221.39,93.13,no
+V172,36308,4617,5113,46051,1.94,stencil_label1_stencil_label2:II=72,409.98,93.13,no
+V173,9092,4617,5113,18835,7.74,stencil_label1_stencil_label2:II=9,137.82,93.13,no
+V174,,,,,,,,,
+V175,117386,4617,5113,127129,0.6,stencil_label3_stencil_label4:II=1,1220.76,93.13,no
+V176,1280,4617,5113,11023,54.94,stencil_label1_stencil_label2:II=5,59.70,93.13,yes
+V177,179945,4617,5113,189688,0.39,stencil_label3_stencil_label4:II=2,1846.35,93.13,no
+V178,7832,4617,5113,17575,8.98,stencil_label1_stencil_label2:II=1,125.22,93.13,no
+V179,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,125.24,93.13,no
+V180,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V181,15643,4617,5113,25386,4.5,stencil_label1_stencil_label2:II=2,203.33,93.13,no
+V182,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=2,,,
+V183,9092,4617,5113,18835,7.74,stencil_label1_stencil_label2:II=9,137.82,93.13,no
+V184,15643,4617,5113,25386,4.5,stencil_label1_stencil_label2:II=2,203.33,93.13,no
+V185,46891,4617,5113,56634,1.5,stencil_label1_stencil_label2_stencil_label3:II=2,515.81,93.13,no
+V186,23455,4617,5113,33198,3.0,stencil_label1_stencil_label2:II=3,281.45,93.13,no
+V187,36308,4617,5113,46051,1.94,stencil_label1_stencil_label2:II=144,409.98,93.13,no
+V188,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=2,67.28,93.13,yes (Vivado rejected)
+V189,78389,4617,5113,88132,0.9,stencil_label3:II=1,830.79,93.13,no
+V190,24212,4617,5113,33955,2.9,stencil_label1_stencil_label2:II=24,289.02,93.13,no
+V191,179945,4617,5113,189688,0.39,stencil_label3_stencil_label4:II=2,1846.35,93.13,no
+V192,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V193,8084,4617,5113,17827,8.7,stencil_label1_stencil_label2:II=16,127.74,93.13,no
+V194,2288,4617,5113,12031,30.74,stencil_label1_stencil_label2:II=9,69.78,93.13,yes (Vivado rejected)
+V195,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V196,23455,4617,5113,33198,3.0,stencil_label1_stencil_label2:II=3,281.45,93.13,no
+V197,1029,4617,5113,10772,68.34,stencil_label1_stencil_label2:II=2,57.19,93.13,yes
+V198,11740,4617,5113,21483,5.99,stencil_label1_stencil_label2:II=3,164.30,93.13,no
+V199,36308,4617,5113,46051,1.94,stencil_label1_stencil_label2:II=72,409.98,93.13,no
+V200,1029,4617,5113,10772,68.34,stencil_label1_stencil_label2:II=4,57.19,93.13,yes (Vivado rejected)
+V201,23457,4617,5113,33200,3.0,stencil_label1_stencil_label2:II=3,281.47,93.13,no
+V202,36308,4617,5113,46051,1.94,stencil_label1_stencil_label2:II=18,409.98,93.13,no
+V203,1533,4617,5113,11276,45.88,stencil_label1_stencil_label2:II=6,62.23,93.13,yes (Vivado rejected)
+V204,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V205,15644,4617,5113,25387,4.5,stencil_label1_stencil_label2:II=4,203.34,93.13,no
+V206,15645,4617,5113,25388,4.5,stencil_label1_stencil_label2:II=4,203.35,93.13,no
+V207,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V208,72596,4617,5113,82339,0.97,stencil_label1_stencil_label2:II=36,772.86,93.13,no
+V209,2288,4617,5113,12031,30.74,stencil_label1_stencil_label2:II=9,69.78,93.13,yes (Vivado rejected)
+V210,4054,4617,5113,13797,17.35,stencil_label1_stencil_label2:II=4,87.44,93.13,yes
+V211,35174,4617,5113,44917,2.0,stencil_label1_stencil_label2:II=9,398.64,93.13,no
+V212,1532,4617,5113,11275,45.91,stencil_label1_stencil_label2:II=6,62.22,93.13,yes (Vivado rejected)
+V213,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,125.24,93.13,no
+V214,24212,4617,5113,33955,2.9,stencil_label1_stencil_label2:II=96,289.02,93.13,no
+V215,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V216,18164,4617,5113,27907,3.87,stencil_label1_stencil_label2:II=9,228.54,93.13,no
+V217,15643,4617,5113,25386,4.5,stencil_label1_stencil_label2:II=2,203.33,93.13,no
+V218,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V219,1540,4617,5113,11283,45.67,stencil_label1_stencil_label2:II=6,62.30,93.13,yes
+V220,5060,4617,5113,14803,13.9,stencil_label1_stencil_label2:II=5,,,
+V221,15643,4617,5113,25386,4.5,stencil_label1_stencil_label2:II=2,203.33,93.13,no
+V222,7077,4617,5113,16820,9.94,stencil_label1_stencil_label2:II=7,117.67,93.13,no
+V223,117386,4617,5113,127129,0.6,stencil_label3_stencil_label4:II=1,1220.76,93.13,no
+V224,1281,4617,5113,11024,54.9,stencil_label1_stencil_label2:II=5,59.71,93.13,yes (Vivado rejected)
+V225,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,125.24,93.13,no
+V226,117449,4617,5113,127192,0.6,stencil_label3:II=3,1221.39,93.13,no
+V227,7833,4617,5113,17576,8.98,stencil_label1_stencil_label2:II=2,125.23,93.13,no
+V228,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V229,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V230,15646,4617,5113,25389,4.49,stencil_label1_stencil_label2:II=2,203.36,93.13,no
+V231,1031,4617,5113,10774,68.21,stencil_label1_stencil_label2:II=2,,,
+V232,31266,4617,5113,41009,2.25,stencil_label1_stencil_label2:II=4,359.56,93.13,no
+V233,1028,4617,5113,10771,68.41,stencil_label1_stencil_label2:II=4,57.18,93.13,yes (Vivado rejected)
+V234,6082,4618,5113,15826,11.56,stencil_label1_stencil_label2:II=6,,,
+V235,5060,4617,5113,14803,13.9,stencil_label1_stencil_label2:II=5,,,
+V236,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,125.24,93.13,no
+V237,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,,,
+V238,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V239,3928,4617,5113,13671,17.9,stencil_label1_stencil_label2:II=1,86.18,93.13,yes (Vivado rejected)
+V240,3044,4617,5113,12787,23.1,stencil_label1_stencil_label2:II=6,77.34,93.13,yes
+V241,72596,4617,5113,82339,0.97,stencil_label1_stencil_label2:II=144,772.86,93.13,no
+V242,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,125.24,93.13,no
+V243,2540,4617,5113,12283,27.69,stencil_label1_stencil_label2:II=5,72.30,93.13,yes
+V244,24212,4617,5113,33955,2.9,stencil_label1_stencil_label2:II=48,289.02,93.13,no
+V245,179945,4617,5113,189688,0.39,stencil_label3_stencil_label4:II=2,1846.35,93.13,no
+V246,1286,4617,5113,11029,54.69,stencil_label1_stencil_label2:II=5,59.76,93.13,yes
+V247,72596,4617,5113,82339,0.97,stencil_label1_stencil_label2:II=72,772.86,93.13,no
+V248,2036,4617,5113,11779,34.54,stencil_label1_stencil_label2:II=4,67.26,93.13,yes
+V249,23455,4617,5113,33198,3.0,stencil_label1_stencil_label2:II=3,281.45,93.13,no
+V250,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V251,11740,4617,5113,21483,5.99,stencil_label1_stencil_label2:II=3,164.30,93.13,no
+V252,526,4617,5113,10269,133.7,stencil_label1_stencil_label2:II=2,,,
+V253,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V254,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,125.24,93.13,no
+V255,2037,4617,5113,11780,34.52,stencil_label1_stencil_label2:II=4,67.27,93.13,yes
+V256,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=8,,,
+V257,1048,4617,5113,10791,67.11,stencil_label1_stencil_label2:II=2,,,
+V258,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V259,24212,4617,5113,33955,2.9,stencil_label1_stencil_label2:II=96,289.02,93.13,no
+V260,526,4617,5113,10269,133.7,stencil_label1_stencil_label2:II=2,,,
+V261,179945,4617,5113,189688,0.39,stencil_label3_stencil_label4:II=2,1846.35,93.13,no
+V262,15645,4617,5113,25388,4.5,stencil_label1_stencil_label2:II=2,203.35,93.13,no
+V263,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V264,4557,4617,5113,14300,15.43,stencil_label1_stencil_label2:II=18,92.47,93.13,yes (Vivado rejected)
+V265,31265,4617,5113,41008,2.25,stencil_label1_stencil_label2:II=4,359.55,93.13,no
+V266,15645,4617,5113,25388,4.5,stencil_label1_stencil_label2:II=2,203.35,93.13,no (Vivado rejected)
+V267,2290,4617,5113,12033,30.71,stencil_label1_stencil_label2:II=9,69.80,93.13,yes
+V268,8084,4617,5113,17827,8.7,stencil_label1_stencil_label2:II=8,127.74,93.13,no
+V269,9092,4617,5113,18835,7.74,stencil_label1_stencil_label2:II=9,137.82,93.13,no
+V270,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=2,67.28,93.13,yes
+V271,23456,4617,5113,33199,3.0,stencil_label1_stencil_label2:II=6,281.46,93.13,no
+V272,5060,4617,5113,14803,13.9,stencil_label1_stencil_label2:II=5,97.50,93.13,no
+V273,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V274,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=16,87.43,93.13,yes
+V275,1028,4617,5113,10771,68.41,stencil_label1_stencil_label2:II=4,57.18,93.13,yes (Vivado rejected)
+V276,2289,4617,5113,12032,30.72,stencil_label1_stencil_label2:II=9,69.79,93.13,yes
+V277,15643,4617,5113,25386,4.5,stencil_label1_stencil_label2:II=2,203.33,93.13,no
+V278,7847,4618,5113,17591,8.96,stencil_label1_stencil_label2:II=1,,,
+V279,31266,4617,5113,41009,2.25,stencil_label1_stencil_label2:II=4,359.56,93.13,no
+V280,179945,4617,5113,189688,0.39,stencil_label3_stencil_label4:II=2,1846.35,93.13,no
+V281,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=1,,,
+V282,1039,4617,5113,10782,67.69,stencil_label1_stencil_label2:II=4,,,
+V283,23457,4617,5113,33200,3.0,stencil_label1_stencil_label2:II=3,281.47,93.13,no
+V284,15644,4617,5113,25387,4.5,stencil_label1_stencil_label2:II=4,203.34,93.13,no
+V285,11740,4617,5113,21483,5.99,stencil_label1_stencil_label2:II=3,164.30,93.13,no
+V286,179945,4617,5113,189688,0.39,stencil_label3_stencil_label4:II=2,1846.35,93.13,no
+V287,94013,4617,5113,103756,0.75,stencil_label3:II=2,987.03,93.13,no
+V288,7834,4617,5113,17577,8.98,stencil_label1_stencil_label2:II=2,125.24,93.13,no
+V289,101825,4617,5113,111568,0.69,stencil_label3:II=2,1065.15,93.13,no
+V290,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V291,526,4617,5113,10269,133.7,stencil_label1_stencil_label2:II=2,,,
+V292,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V293,7833,4617,5113,17576,8.98,stencil_label1_stencil_label2:II=2,125.23,93.13,no
+V294,117449,4617,5113,127192,0.6,stencil_label3_stencil_label4:II=1,1221.39,93.13,no
+V295,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes
+V296,3047,4617,5113,12790,23.08,stencil_label1_stencil_label2:II=3,77.37,93.13,yes (Vivado rejected)
+V297,11739,4617,5113,21482,5.99,stencil_label1_stencil_label2:II=3,164.29,93.13,no
+V298,72596,4617,5113,82339,0.97,stencil_label1_stencil_label2:II=144,772.86,93.13,no
+V299,179945,4617,5113,189688,0.39,stencil_label3_stencil_label4:II=2,1846.35,93.13,no
+V800,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=4,67.28,93.13,yes (Vivado rejected)
+V801,1032,4617,5113,10775,68.15,stencil_label1_stencil_label2:II=2,57.22,93.13,yes
+V802,1032,4617,5113,10775,68.15,stencil_label1_stencil_label2:II=4,57.22,93.13,yes
+V1000,1028,4617,5113,10771,68.41,stencil_label1_stencil_label2:II=4,57.18,93.13,yes (Vivado rejected)
+V1001,1031,4617,5113,10774,68.21,stencil_label1_stencil_label2:II=4,57.21,93.13,yes
+V1002,1029,4617,5113,10772,68.34,stencil_label1_stencil_label2:II=2,57.19,93.13,yes
+V1003,1032,4617,5113,10775,68.15,stencil_label1_stencil_label2:II=2,57.22,93.13,yes
+V1004,2036,4617,5113,11779,34.54,stencil_label1_stencil_label2:II=4,67.26,93.13,yes (Vivado rejected)
+V1005,2039,4617,5113,11782,34.49,stencil_label1_stencil_label2:II=4,67.29,93.13,yes
+V1006,8085,4617,5113,17828,8.7,stencil_label1_stencil_label2:II=4,127.75,93.13,no
+V1007,8087,4617,5113,17830,8.7,stencil_label1_stencil_label2:II=4,127.77,93.13,no (Vivado rejected)
+V1008,8088,4617,5113,17831,8.7,stencil_label1_stencil_label2:II=4,127.78,93.13,no
+V1009,15645,4617,5113,25388,4.5,stencil_label1_stencil_label2:II=2,203.35,93.13,no
+V1010,1029,4617,5113,10772,68.34,stencil_label1_stencil_label2:II=4,57.19,93.13,yes (Vivado rejected)
+V1011,1032,4617,5113,10775,68.15,stencil_label1_stencil_label2:II=4,57.22,93.13,yes
+V1012,1030,4617,5113,10773,68.28,stencil_label1_stencil_label2:II=1,57.20,93.13,yes
+V1013,1032,4617,5113,10775,68.15,stencil_label1_stencil_label2:II=1,57.22,93.13,yes (Vivado rejected)
+V1014,1538,4617,5113,11281,45.73,stencil_label1_stencil_label2:II=3,62.28,93.13,yes
+V1015,2037,4617,5113,11780,34.52,stencil_label1_stencil_label2:II=4,67.27,93.13,yes
+V1016,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=4,67.28,93.13,yes
+V1017,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=4,67.28,93.13,yes
+V1018,2039,4617,5113,11782,34.49,stencil_label1_stencil_label2:II=4,67.29,93.13,yes
+V1019,2288,4617,5113,12031,30.74,stencil_label1_stencil_label2:II=9,69.78,93.13,yes (Vivado rejected)
+V1100,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=8,67.28,93.13,yes
+V1101,4054,4617,5113,13797,17.35,stencil_label1_stencil_label2:II=16,87.44,93.13,yes
+V1102,1532,4617,5113,11275,45.91,stencil_label1_stencil_label2:II=6,62.22,93.13,yes
+V1103,1032,4617,5113,10775,68.15,stencil_label1_stencil_label2:II=4,57.22,93.13,yes
+V1104,2039,4617,5113,11782,34.49,stencil_label1_stencil_label2:II=8,67.29,93.13,yes
+V1105,4055,4617,5113,13798,17.34,stencil_label1_stencil_label2:II=16,87.45,93.13,yes
+V1106,2039,4617,5113,11782,34.49,stencil_label1_stencil_label2:II=4,67.29,93.13,yes
+V1107,4055,4617,5113,13798,17.34,stencil_label1_stencil_label2:II=8,87.45,93.13,yes
+V1108,1033,4617,5113,10776,68.08,stencil_label1_stencil_label2:II=1,57.23,93.13,yes (Vivado rejected)
+V1109,2040,4617,5113,11783,34.47,stencil_label1_stencil_label2:II=2,67.30,93.13,yes (Vivado rejected)
+V1110,4054,4617,5113,13797,17.35,stencil_label1_stencil_label2:II=4,87.44,93.13,yes
+V1111,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes (Vivado rejected)
+V1112,1537,4617,5113,11280,45.76,stencil_label1_stencil_label2:II=3,62.27,93.13,yes
+V1113,3047,4617,5113,12790,23.08,stencil_label1_stencil_label2:II=6,77.37,93.13,yes
+V1114,6071,4617,5113,15814,11.58,stencil_label1_stencil_label2:II=12,107.61,93.13,no
+V1115,4054,4617,5113,13797,17.35,stencil_label1_stencil_label2:II=8,87.44,93.13,yes (Vivado rejected)
+V1116,8086,4617,5113,17829,8.7,stencil_label1_stencil_label2:II=16,127.76,93.13,no (Vivado rejected)
+V1117,3044,4617,5113,12787,23.1,stencil_label1_stencil_label2:II=6,77.34,93.13,yes (Vivado rejected)
+V1118,2039,4617,5113,11782,34.49,stencil_label1_stencil_label2:II=4,67.29,93.13,yes
+V1119,4054,4617,5113,13797,17.35,stencil_label1_stencil_label2:II=8,87.44,93.13,yes
+V1120,8086,4617,5113,17829,8.7,stencil_label1_stencil_label2:II=16,127.76,93.13,no
+V1121,2541,4617,5113,12284,27.68,stencil_label1_stencil_label2:II=5,72.31,93.13,yes
+V1122,2300,4617,5113,12043,30.58,stencil_label1_stencil_label2:II=9,69.90,93.13,yes
+V1123,4558,4617,5113,14301,15.43,stencil_label1_stencil_label2:II=18,92.48,93.13,yes
+V1124,9094,4617,5113,18837,7.73,stencil_label1_stencil_label2:II=36,137.84,93.13,no
+V1125,2301,4617,5113,12044,30.56,stencil_label1_stencil_label2:II=9,69.91,93.13,yes
+V1126,4560,4617,5113,14303,15.42,stencil_label1_stencil_label2:II=18,92.50,93.13,yes
+V1127,9095,4617,5113,18838,7.73,stencil_label1_stencil_label2:II=36,137.85,93.13,no
+V1128,3050,4617,5113,12793,23.06,stencil_label1_stencil_label2:II=3,77.40,93.13,yes (Vivado rejected)
+V1129,6071,4617,5113,15814,11.58,stencil_label1_stencil_label2:II=6,107.61,93.13,no (Vivado rejected)
+V1500,1028,4617,5113,10771,68.41,stencil_label1:II=8,57.18,93.13,yes (Vivado rejected)
+V1501,1029,4617,5113,10772,68.34,stencil_label1:II=8,57.19,93.13,yes (Vivado rejected)
+V1502,1154,4617,5113,10897,60.94,stencil_label1:II=9,58.44,93.13,yes
+V1503,1154,4617,5113,10897,60.94,stencil_label1:II=9,58.44,93.13,yes
+V1800,,,,,,,,,
+V1801,,,,,,,,,
+V1802,,,,,,,,,
+V1803,,,,,,,,,
+V2100,2541,4617,5113,12284,27.68,stencil_label1_stencil_label2:II=5,72.31,93.13,yes
+V2101,2540,4617,5113,12283,27.69,stencil_label1_stencil_label2:II=5,72.30,93.13,yes
+V2102,2540,4617,5113,12283,27.69,stencil_label1_stencil_label2:II=5,72.30,93.13,yes
+V2103,2540,4617,5113,12283,27.69,stencil_label1_stencil_label2:II=5,72.30,93.13,yes
+V2104,2542,4617,5113,12285,27.67,stencil_label1_stencil_label2:II=5,72.32,93.13,yes (Vivado rejected)
+V2105,2541,4617,5113,12284,27.68,stencil_label1_stencil_label2:II=5,72.31,93.13,yes
+V2106,2541,4617,5113,12284,27.68,stencil_label1_stencil_label2:II=5,72.31,93.13,yes
+V2107,2541,4617,5113,12284,27.68,stencil_label1_stencil_label2:II=5,72.31,93.13,yes
+V2108,2541,4617,5113,12284,27.68,stencil_label1_stencil_label2:II=5,72.31,93.13,yes
+V2109,2541,4617,5113,12284,27.68,stencil_label1_stencil_label2:II=5,72.31,93.13,yes
+V2110,3046,4617,5113,12789,23.09,stencil_label1_stencil_label2:II=6,77.36,93.13,yes (Vivado rejected)
+V2111,4557,4617,5113,14300,15.43,stencil_label1_stencil_label2:II=9,92.47,93.13,yes
+V2112,2541,4617,5113,12284,27.68,stencil_label1_stencil_label2:II=5,72.31,93.13,yes
+V3000,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes (Vivado rejected)
+V3001,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V3002,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=8,87.42,93.13,yes
+V3003,5060,4617,5113,14803,13.9,stencil_label1_stencil_label2:II=5,97.50,93.13,no
+V3004,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes
+V3005,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes
+V3006,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V3007,5060,4617,5113,14803,13.9,stencil_label1_stencil_label2:II=5,97.50,93.13,no
+V3008,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes
+V3009,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes
+V3010,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes (Vivado rejected)
+V3011,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes (Vivado rejected)
+V3012,4055,4617,5113,13798,17.34,stencil_label1_stencil_label2:II=4,87.45,93.13,yes
+V3013,8085,4617,5113,17828,8.7,stencil_label1_stencil_label2:II=4,127.75,93.13,no
+V3014,7833,4617,5113,17576,8.98,stencil_label1_stencil_label2:II=2,125.23,93.13,no
+V3015,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=2,67.28,93.13,yes
+V3016,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V3017,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V3018,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V3019,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V3020,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V3021,4056,4617,5113,13799,17.34,stencil_label1_stencil_label2:II=2,87.46,93.13,yes
+V3200,4556,4617,5113,14299,15.44,stencil_label1_stencil_label2:II=9,92.46,93.13,yes
+V3201,4556,4617,5113,14299,15.44,stencil_label1_stencil_label2:II=9,92.46,93.13,yes
+V3202,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V3203,4431,4617,5113,14174,15.87,stencil_label1_stencil_label2:II=5,91.21,93.13,yes (Vivado rejected)
+V3204,4431,4617,5113,14174,15.87,stencil_label1_stencil_label2:II=5,91.21,93.13,yes
+V3205,4557,4617,5113,14300,15.43,stencil_label1_stencil_label2:II=4,92.47,93.13,yes
+V3400,,,,,,,,,
+V3401,,,,,,,,,
+V3402,,,,,,,,,
+V3403,,,,,,,,,
+V3404,,,,,,,,,
+V3405,,,,,,,,,
+V3406,,,,,,,,,
+V3410,,,,,,,,,
+V3411,,,,,,,,,
+V3420,,,,,,,,,
+V3421,,,,,,,,,
+V3422,,,,,,,,,
+V3430,,,,,,,,,
+V3431,,,,,,,,,
+V3432,,,,,,,,,
+V3433,,,,,,,,,
+V3434,,,,,,,,,
+V3435,,,,,,,,,
+V3436,,,,,,,,,
+V3437,,,,,,,,,
+V3438,,,,,,,,,
+V3439,,,,,,,,,
+V3440,,,,,,,,,
+V3441,,,,,,,,,
+V3442,,,,,,,,,
+V3443,,,,,,,,,
+V3500,1032,4617,5113,10775,68.15,stencil_label1:II=16,57.22,93.13,yes
+V3501,119248,6156,5113,130530,0.59,,,,
+V3502,12492,4617,5113,22235,5.63,,171.82,93.13,no
+V3503,26759,8208,5113,40093,2.63,,,,
+V3504,1032,4617,5113,10775,68.15,stencil_label1:II=16,57.22,93.13,yes
+V3505,5568,4617,5113,15311,12.63,stencil_label2:II=5,,,
+V3506,4025,5130,5113,14281,17.47,stencil_label1:II=125,,,
+V3507,6697,4617,5113,16440,10.5,stencil_label2:II=6,,,
+V3508,10604,4617,5113,20347,6.63,stencil_label2:II=5,152.94,93.13,no
+V3509,10602,4617,5113,20345,6.63,stencil_label2:II=5,152.92,93.13,no
+V3510,,,,,,,,,
+V3511,,,,,,,,,
+V3800,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V3801,5063,4617,5113,14806,13.89,stencil_label1_stencil_label2:II=5,97.53,93.13,no
+V3802,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=18,92.49,93.13,yes
+V3803,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V3804,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V3805,4558,4617,5113,14301,15.43,stencil_label1_stencil_label2:II=9,92.48,93.13,yes
+V3806,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V3807,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V3808,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V3809,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V3810,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V3811,4559,4617,5113,14302,15.43,stencil_label1_stencil_label2:II=9,92.49,93.13,yes
+V4400,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V4401,10100,4617,5113,19843,6.96,stencil_label1_stencil_label2:II=5,147.90,93.13,no
+V4402,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=8,87.42,93.13,yes
+V4403,5060,4617,5113,14803,13.9,stencil_label1_stencil_label2:II=5,97.50,93.13,no
+V4404,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V4405,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V4406,4054,4617,5113,13797,17.35,stencil_label1_stencil_label2:II=4,,,yes
+V4407,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V4408,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V4409,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V4410,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V4411,4056,4617,5113,13799,17.34,stencil_label1_stencil_label2:II=4,87.46,93.13,yes
+V4412,8085,4617,5113,17828,8.7,stencil_label1_stencil_label2:II=4,127.75,93.13,no
+V4413,7833,4617,5113,17576,8.98,stencil_label1_stencil_label2:II=2,125.23,93.13,no
+V4414,2038,4617,5113,11781,34.51,stencil_label1_stencil_label2:II=2,67.28,93.13,yes
+V4415,4053,5130,5113,14309,17.35,stencil_label1_stencil_label2:II=2,,,yes
+V4416,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V4417,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V4418,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V4419,4056,4617,5113,13799,17.34,stencil_label1_stencil_label2:II=2,87.46,93.13,yes
+V4450,7076,4617,5113,16819,9.94,stencil_label1_stencil_label2:II=7,117.66,93.13,no
+V4451,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes
+V4452,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes
+V4453,4052,4617,5113,13795,17.36,stencil_label1_stencil_label2:II=4,87.42,93.13,yes
+V4454,7077,4617,5113,16820,9.94,stencil_label1_stencil_label2:II=7,117.67,93.13,no
+V4455,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,,,yes
+V4456,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V4457,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=4,87.43,93.13,yes
+V4458,18164,4617,5113,27907,3.87,stencil_label1_stencil_label2:II=9,228.54,93.13,no
+V4459,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,,,yes
+V4460,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V4470,4053,4617,5113,13796,17.35,stencil_label1_stencil_label2:II=2,87.43,93.13,yes
+V4600,,,,,,,,,
+V4601,,,,,,,,,
+V4602,,,,,,,,,
+V4603,,,,,,,,,
+V4604,,,,,,,,,
+V4605,,,,,,,,,
+V4606,,,,,,,,,
+V4607,,,,,,,,,
+V4608,,,,,,,,,
+V4609,,,,,,,,,
+V4610,,,,,,,,,
+V4611,,,,,,,,,
+V4612,,,,,,,,,
+V4613,,,,,,,,,
+V4700,,,,,,,,,
+V4701,,,,,,,,,
+V4702,,,,,,,,,
+V4703,,,,,,,,,
+V4704,,,,,,,,,
+V4705,,,,,,,,,
+V4706,,,,,,,,,
+V4707,,,,,,,,,
+V4708,,,,,,,,,
+V4709,,,,,,,,,
+V4710,,,,,,,,,
+V4711,,,,,,,,,
+V4712,,,,,,,,,
+V4713,,,,,,,,,
+V4714,,,,,,,,,
+V4900,,,,,,,,,
+V4901,,,,,,,,,
+V4902,,,,,,,,,
+V4903,,,,,,,,,
+V5100,,,,,,,,,

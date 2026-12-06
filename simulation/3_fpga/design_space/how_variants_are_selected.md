@@ -5,7 +5,7 @@ Vivado timing at 100 MHz, power from a simulation of the routed design). They ar
 
 ## 1. Eligible
 
-The design passes every correctness check (`eligible = yes` in `data/<benchmark>_dse.csv`, see `dse_csv_columns.md`)
+The design passes every correctness check (`eligible = yes` in `data/dse/<benchmark>/`, see `dse_csv_columns.md`)
 and was not rejected by Vivado on this FPGA (`vivado_rejected` empty). A design that Vivado rejects is removed and
 the selection is done again, so the rules take their next choice.
 
@@ -53,7 +53,7 @@ One row per selected design. The column "example" is the row of gemm, design V10
 |---|---|---|
 | `benchmark` | benchmark name | `gemm` |
 | `part` | FPGA part | `xc7k70tfbg676-1` |
-| `variant` | design name (the same row is in `data/<benchmark>_dse.csv`) | `V1000` |
+| `variant` | design name (the same row is in `data/dse/<benchmark>/`) | `V1000` |
 | `round` | group of designs it comes from (`dse_csv_columns.md`) | `extra_int32_guided` |
 | `n_rules` | how many of the 25 rules (R01–R24, R25) pick this design | `6` |
 | `rules` | which rules, each with its priority order | `R01 (speed > BRAM > DSP > LUT); R02 (...); ...` |

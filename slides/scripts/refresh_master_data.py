@@ -65,7 +65,7 @@ for r in csv.DictReader(open(AB.SD + '/data/single_design_ncf.csv')):
     if float(r['alpha']) == 0.5 and r['faster_than_cpu_e2e'] == 'yes' and (
             r['benchmark'] not in best or float(r['NCF_fw_A']) < float(best[r['benchmark']]['NCF_fw_A'])):
         best[r['benchmark']] = r
-NDSE = {b: sum(1 for _ in csv.DictReader(open(AB.SUS + '/simulation/3_fpga/design_space/data/%s_dse.csv' % b))) for b in best}
+NDSE = {b: sum(1 for _ in csv.DictReader(open(AB.SUS + '/simulation/3_fpga/design_space/data/dse/%s/all_columns.csv' % b))) for b in best}
 fast = sorted(((b, r['variant'], float(r['T_cpu_e2e_us']), float(r['T_soc_e2e_us'])) for b, r in best.items()),
               key=lambda x: -x[2] / x[3])
 assert len(fast) == 9
@@ -110,7 +110,7 @@ for r in rr[1:]:
 
 # slide 30 (deck 16): output-check counts, same rules as make_slide_output_check.py; knn box (fixed point now)
 import glob  # noqa: E402
-dse = [r for f in sorted(glob.glob(AB.SUS + '/simulation/3_fpga/design_space/data/*_dse.csv')) for r in csv.DictReader(open(f))]
+dse = [r for f in sorted(glob.glob(AB.SUS + '/simulation/3_fpga/design_space/data/dse/*/all_columns.csv')) for r in csv.DictReader(open(f))]
 imp = AB.rows(AB.SUS + '/simulation/3_fpga/implementation/data/implementation_results.csv'); assert all(r['status_acp'] == 'OK' for r in imp)
 pw = [r for r in imp if r['status_power'] == 'OK']; assert all(r['netlist_output_vs_RTL'] == 'PASS' for r in pw)
 put(30, 'Rectangle 2005562360', 'every design of the DSE (%s); a design that fails is dropped' % format(len(dse), ','))
