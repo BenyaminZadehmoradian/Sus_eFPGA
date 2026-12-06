@@ -76,6 +76,7 @@ section { background: #FFFFFF; padding: 0; }
 .nw { animation: odoin 550ms ease-in-out 300ms both; }
 .old { position: absolute; left: 0; top: 0; opacity: 0; animation: odoout 550ms ease-in-out 300ms both; }
 
+/* moving dots: the animation sits on each painted dot, not on the unpainted .rest row, so Slides keeps it */
 /* first page of a section (HTML anw): dot ignites, two waves and a white halo, label skews in, later dots pushed */
 @keyframes ig1 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } 45% { transform: scale(1.7); background-color: #2E7D32; box-shadow: 0 0 28px 10px #43A047AA; } 70% { transform: scale(.9); background-color: #2E7D32; box-shadow: 0 0 18px 4px #43A04799; } 100% { transform: scale(1); background-color: #2E7D32; box-shadow: 0 0 14px 2px #43A04788; } }
 @keyframes ig2 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #A779D900; } 45% { transform: scale(1.7); background-color: #7B3FB5; box-shadow: 0 0 28px 10px #A779D9AA; } 70% { transform: scale(.9); background-color: #7B3FB5; box-shadow: 0 0 18px 4px #A779D999; } 100% { transform: scale(1); background-color: #7B3FB5; box-shadow: 0 0 14px 2px #A779D988; } }
@@ -102,9 +103,9 @@ section { background: #FFFFFF; padding: 0; }
 @keyframes pu1 { 0% { transform: translateX(-633px); } 70% { transform: translateX(24px); } 85% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
 @keyframes pu2 { 0% { transform: translateX(-713px); } 70% { transform: translateX(24px); } 85% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
 @keyframes pu3 { 0% { transform: translateX(-667px); } 70% { transform: translateX(24px); } 85% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
-.first .rest.k1 { animation: pu1 1000ms ease-out 720ms both; }
-.first .rest.k2 { animation: pu2 1000ms ease-out 720ms both; }
-.first .rest.k3 { animation: pu3 1000ms ease-out 720ms both; }
+.first .rest.k1 .dt { animation: pu1 1000ms ease-out 720ms both; }
+.first .rest.k2 .dt { animation: pu2 1000ms ease-out 720ms both; }
+.first .rest.k3 .dt { animation: pu3 1000ms ease-out 720ms both; }
 
 /* divider after a section (HTML exit01): label drawn into its dot, rings implode, dot goes out, later dots close up */
 @keyframes suck { 0% { opacity: 1; transform: translateX(0) scale(1) skewX(0deg); filter: blur(0px); } 100% { opacity: 0; transform: translateX(-240px) scale(.1) skewX(25deg); filter: blur(10px); } }
@@ -124,8 +125,8 @@ section { background: #FFFFFF; padding: 0; }
 .dt.on.xd.k4 { animation: xd4 900ms ease-in-out 600ms both; }
 @keyframes xs1 { 0% { transform: translateX(0); } 70% { transform: translateX(-657px); } 85% { transform: translateX(-625px); } 100% { transform: translateX(-633px); } }
 @keyframes xs3 { 0% { transform: translateX(0); } 70% { transform: translateX(-691px); } 85% { transform: translateX(-659px); } 100% { transform: translateX(-667px); } }
-.rest.xs1 { transform: translateX(-633px); animation: xs1 900ms ease-out 900ms both; }
-.rest.xs3 { transform: translateX(-667px); animation: xs3 900ms ease-out 900ms both; }
+.rest.xs1 .dt { transform: translateX(-633px); animation: xs1 900ms ease-out 900ms both; }
+.rest.xs3 .dt { transform: translateX(-667px); animation: xs3 900ms ease-out 900ms both; }
 @keyframes sdin { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 .dv .sdn { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 0ms both; }
 .dv .sdt { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 150ms both; }
