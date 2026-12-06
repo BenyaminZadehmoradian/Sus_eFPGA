@@ -1,0 +1,438 @@
+IEEE/ACM ICCAD 2026 Paper #1536 Reviews and Comments
+===========================================================================
+Paper #1536 Sustainable Hardware Specialization using eFPGA
+
+
+Review #1536A
+===========================================================================
+
+Paper summary (3-4 sentences)
+-----------------------------
+The paper presents an overview of sustainable eFPGA for future carbon footprint-aware applications. The authors consider a mixture of workloads and application scenarios to come to the conclusion that a CPU+eFPGA architecture is the most suitable. In addition, eFPGA is found to be sustainable only for some particularly constrained areas and power consumption conditions.
+
+Overall merit
+-------------
+3. Borderline
+
+Reviewer expertise
+------------------
+3. Knowledgeable
+
+Novelty
+-------
+2. Incremental improvement
+
+Quality of Results
+------------------
+3. Average
+
+Scalability of Solution (if applicable)
+---------------------------------------
+3. Average
+
+Writing quality
+---------------
+3. Adequate
+
+Strengths
+---------
+Sustainability is an interesting topic for the semiconductor community and is nicely addressed with a dedicated modeling framework (FOCAL-based) that confers solidity to the work. A good set of benchmarks is provided, considering both a stand-alone scenario and a reconfigurable one.
+
+Weaknesses
+----------
+The feeling in reading this paper is that it can be considered far from the ICCAD community, since the authors are not developing a system-level solution, but rather, they are performing a limited Design Space Exploration with little of a "summary" flavour. The first section of the paper is quite overlong, and some sentences can be shortened to tighten the prose. Further, only a single eFPGA technology is considered in the benchmark, which can be perceived as a limitation in the generalizability of the results. The eFPGA ( Virtex-7 XC7VX330T) results are also derived since much data is missing from the literature and needs to be scaled.
+
+Comments for authors
+--------------------
+I have mixed feelings reading this work. On the one hand, I consider it valuable since it deals with the sustainability topic, which is always good for the semiconductor community. On the other hand, I perceived this work as an incremental step on top of the pre-existing modeling framework and with limited generalizability of the results
+
+Rebuttal questions for authors
+------------------------------
+- What about the generalizability of your results? Are there any other eFPGA vendors or platforms that can be used for benchmarking?
+- The introductory part of the work is overlong. Can you tighten the prose a litte bit?
+- I have difficulties in understanding what additions or modifications you applied to the FOCAL modelling framework. Better elaboration of this is required.
+
+
+
+Review #1536B
+===========================================================================
+
+Paper summary (3-4 sentences)
+-----------------------------
+The authors examine hardware specialization - concretely realized through embedded FPGAs (eFPGAs) alongside a CPU - from a sustainability-driven perspective. Several metrics are used to define a boundary/characteristic curve indicating whether an eFPGA is justified on sustainability grounds. The paper concludes with an evaluation across a range of workloads.
+
+Overall merit
+-------------
+3. Borderline
+
+Reviewer expertise
+------------------
+3. Knowledgeable
+
+Novelty
+-------
+3. Novel
+
+Quality of Results
+------------------
+3. Average
+
+Scalability of Solution (if applicable)
+---------------------------------------
+2. Poor
+
+Writing quality
+---------------
+2. Needs improvement
+
+Strengths
+---------
+- The work builds sensibly on prior art while contributing a distinct angle: it frames the sustainability question specifically around embedded FPGAs.
+- The sustainability-centric framing of hardware specialization is timely and relevant.
+
+Weaknesses
+----------
+- Strong spezialization sometimes results in relatively small volume of production. Thus, a different technology must be used for commercial reasons (you cannot afford 10000 chips in 7nm resolution). In this case a more generalized chip produced in much larger quantity could actually result in a smaller footprint. This discussion is completely missing in the paper.
+- The narrative flow is occasionally hard to follow. Results are sometimes introduced abruptly (e.g., page 2, right column) without making clear at that point whether they represent the authors' own contribution or where the underlying conclusions originate; this only becomes apparent later in the text.
+- HLS probably is not the right choice to evaluate this. At least a thorough reasoning must be given.
+
+Comments for authors
+--------------------
+- Some passages are redundant and do not add to the core contribution - they re-explain the approach or restate prior work. Tightening these would improve readability.
+- Long recurring terms such as "normalized iso-performance eFPGA chip area" and "normalized iso-performance eFPGA power consumption" should be abbreviated.
+- Reference [6] appears to be mistitled; the correct title is "Understanding the Implications of Uncertainty in Embodied Carbon Models for Sustainable Computing."
+- Reference [11]: the first two authors should be Y. Son and U. Gupta.
+- The calculation for the area estimation of the XC7VX330T is a bit sketchy and besides the actual calculations are wrong.
+- Reference [29]: Why do you use a bit.ly URL instead of the original URL?
+
+Rebuttal questions for authors
+------------------------------
+- What is the source of the data shown in Figure 1? The numbers are interesting, but their origin is not stated.
+- Regarding the statement: "In case the embodied footprint dominates, dark silicon is (highly) unlikely to be sustainable. In contrast, if the operational footprint dominates, hardware specialization may make sense from a sustainability perspective if the reduction in operational footprint outweighs the increase in embodied footprint. However, given current hardware trends towards an increasingly dominant embodied footprint, dark silicon already is, or will soon be, unsustainable.". Could you clarify whether this argument risks being circular? The embodied footprint is projected to dominate over the operational one in part because application-specific specialization is assumed to keep the operational footprint low.
+
+
+
+Review #1536C
+===========================================================================
+
+Paper summary (3-4 sentences)
+-----------------------------
+This paper investigates whether embedded FPGAs (eFPGAs) can provide a sustainable alternative to traditional dark-silicon hardware specialization. The authors frame sustainability as a trade-off between embodied carbon (approximated by chip area) and operational carbon (approximated by energy/power consumption). Using the FOCAL model, the paper compares a baseline CPU against a CPU+eFPGA system under iso-performance constraints. Eight MachSuite benchmarks are synthesized onto FPGA hardware, while CPU performance, area, and power are estimated using Sniper and McPAT. The study concludes that eFPGAs can reduce total carbon footprint for some workloads. Furthermore, area efficiency is more important than power efficiency for sustainability and finaly eFPGAs must be utilized sufficiently often to amortize their embodied footprint. In conclusion sustainability strongly depends on workload characteristics and embodied-versus-operational carbon assumptions.
+
+Overall merit
+-------------
+4. Weak Accept
+
+Reviewer expertise
+------------------
+1. No familiarity
+
+Novelty
+-------
+3. Novel
+
+Quality of Results
+------------------
+4. Good
+
+Scalability of Solution (if applicable)
+---------------------------------------
+3. Average
+
+Writing quality
+---------------
+4. Well-written
+
+Strengths
+---------
+- importance of Problem
+- reasonable motivation
+- analytical Framework
+- reasonable metrics for assessment of carbon footprints
+- insightful key result
+- benchmark diversity
+
+Weaknesses
+----------
+- missing justification of eFPGA area
+- modulation of eFPGA by using a standalone FPGA,i.e.  a Virtex-7 FPGA, is kind of misleading
+- unrealistic assumptions for Iso-Performance test
+- missing inclusion of practical limitations like Memory bandwidth, interconnect congestion, Placement constraints and share resources
+- variance analysis for applied metrics are missing
+- reconfiguration costs need more discussion
+
+Comments for authors
+--------------------
+Overall assesment
+
+The paper addresses an important question of our time at the intersection of hardware specialization and sustainability. The central insight that embodied carbon fundamentally changes the optimization objective and elevates area efficiency above power efficiency is interesting and potentially impactful. However, several methodological simplifications and assumptions limit the strength of the conclusions. The paper would benefit from stronger validation of the area model, more realistic eFPGA modeling, and deeper sensitivity analysis.
+
+Rebuttal questions for authors
+------------------------------
+Open quastions 
+
+
+- How important are practical limitations like memory bandwidth, interconnect congestion, placement constraints and shared resources
+- How deterministic can the workload be in order to ensure a more sustainable eFPGA design?
+
+
+
+Review #1536D
+===========================================================================
+
+Paper summary (3-4 sentences)
+-----------------------------
+This paper investigates whether embedded FPGAs (eFPGAs) can provide a more sustainable alternative to conventional hardware specialization by balancing the trade-off between embodied carbon (chip area) and operational carbon (energy consumption). The authors develop an analytical framework based on the FOCAL carbon model and evaluate a CPU+eFPGA architecture across eight hardware-accelerable workloads under iso-performance constraints.
+
+Their results show that eFPGAs are sustainable only when workloads can be implemented with small area and low power overheads, and when they execute frequently enough to amortize the embodied carbon cost of the reconfigurable fabric. A key finding is that minimizing eFPGA area is more important than minimizing power consumption, highlighting area efficiency as the primary design objective for sustainable hardware acceleration.
+
+Overall merit
+-------------
+2. Weak reject
+
+Reviewer expertise
+------------------
+2. Some familiarity
+
+Novelty
+-------
+3. Novel
+
+Quality of Results
+------------------
+2. Poor
+
+Scalability of Solution (if applicable)
+---------------------------------------
+2. Poor
+
+Writing quality
+---------------
+4. Well-written
+
+Strengths
+---------
+- Addresses a timely and increasingly important topic: the sustainability of hardware specialization and reconfigurable computing.
+- Combines analytical carbon modeling with architectural simulation and synthesis-based evaluation.
+- Provides a clear high-level insight: for sustainable eFPGA-based specialization, area efficiency and utilization can matter more than power efficiency alone.
+
+Weaknesses
+----------
+- The quantitative conclusions rely on several first-order assumptions that are not sufficiently validated, including eFPGA area scaling, power estimation, and iso-performance matching through replicated eFPGA instances.
+- The model does not fully account for CPU-eFPGA communication and integration overheads, such as interconnect, DMA, memory hierarchy effects, runtime support, reconfiguration, and residual CPU power.
+- The evaluation is limited to eight MachSuite kernels, which may not be sufficient to support broad conclusions about sustainable hardware specialization.
+
+Comments for authors
+--------------------
+A key concern is that the proposed model may oversimplify the comparison between CPU and eFPGA by not fully capturing differences in computational efficiency and execution models. In particular, eFPGAs can implement custom datapaths and non-von-Neumann computation structures that may achieve better latency, throughput, and energy efficiency than a general-purpose CPU even at much lower clock frequencies, and this aspect seems only partially reflected in the proposed iso-performance framework.
+
+Prior work has shown that the performance advantage of FPGA-based accelerators over general-purpose processors primarily stems from custom datapaths, deep pipelining, and spatial parallelism rather than clock frequency alone. Therefore, an iso-performance model based on replicated FPGA instances may not fully capture the architectural advantages of reconfigurable computing [Guo2004].
+
+The eFPGA area estimation methodology is another major source of uncertainty. The paper derives eFPGA area through several scaling steps across different FPGA families, technology nodes, transistor counts, logic cells, and resource utilization. Since FPGA/eFPGA area is often dominated by routing, configuration memory, clocking, hard blocks, and architectural overheads, it is unclear whether linear scaling based on these proxies is sufficiently accurate. A sensitivity analysis over eFPGA area scaling factors would be necessary to establish whether the main conclusions are robust.
+
+The model also does not appear to include several CPU-eFPGA integration costs, such as interconnect area, DMA engines, cache-coherence support, memory hierarchy effects, runtime/driver overheads, bitstream storage, reconfiguration energy/time, and residual CPU power while the eFPGA executes. These overheads may be non-negligible and could particularly affect small kernels.
+
+The embodied-carbon model appears to rely primarily on chip area as a proxy for manufacturing impact, while largely ignoring fixed costs such as design effort, verification, mask generation, and other NRE activities. Since these costs are amortized over the production volume, deployment scale can have a significant impact on the embodied footprint per device. The paper does not discuss how manufacturing volume and amortization effects influence the sustainability analysis, which may limit the validity of the conclusions in real-world deployment scenarios.
+
+Finally, the evaluation uses only eight MachSuite kernels. While these are useful accelerator benchmarks, they may not be sufficient to support broad conclusions about sustainable hardware specialization. The paper would be stronger with a wider workload set, larger input sizes, and application-level workload mixes or utilization traces.
+
+Ref.
+[Guo2004] Guo, Zhi, et al. "A quantitative analysis of the speedup factors of FPGAs over processors." Proceedings of the 2004 ACM/SIGDA 12th international symposium on Field programmable gate arrays. 2004.
+
+Rebuttal questions for authors
+------------------------------
+- How would the conclusions change if the comparison accounted for the fundamentally different execution models of CPUs and eFPGAs, rather than relying on an iso-performance assumption based on replicated eFPGA instances?
+- Can the authors provide additional justification for using chip area as the primary proxy for embodied carbon, and discuss the potential impact of fixed development and manufacturing costs (e.g., NRE, verification, mask generation) as well as production volume on the sustainability analysis?
+- Can the authors quantify the sensitivity of their results to the assumptions used in estimating eFPGA area and power, and discuss whether the main conclusions remain valid under alternative eFPGA implementations or technology scaling scenarios?
+- How would CPU-eFPGA communication, reconfiguration, memory-system effects, and residual CPU/static power affect the reported sustainability trends, especially for small kernels?
+
+
+
+Review #1536E
+===========================================================================
+
+Paper summary (3-4 sentences)
+-----------------------------
+This is a solid and timely paper that addresses the critical challenges of dark silicon and GHG accounting in hardware specialization. The authors present a comprehensive set of experiments evaluating various eFPGA implementations across a wide range of embodied-to-operational footprint ratios. The application of first-order models to the eFPGA domain provides valuable quantitative insights for the sustainable computing community.
+
+Overall merit
+-------------
+3. Borderline
+
+Reviewer expertise
+------------------
+4. Expert
+
+Novelty
+-------
+2. Incremental improvement
+
+Quality of Results
+------------------
+4. Good
+
+Scalability of Solution (if applicable)
+---------------------------------------
+3. Average
+
+Writing quality
+---------------
+3. Adequate
+
+Strengths
+---------
+1.	The application of first-order carbon models to hardware specialization is a timely and necessary contribution to the sustainable computing community. The paper presents a highly relevant case study on integrating embedded FPGAs (eFPGAs) into processor dies, systematically evaluating their lifecycle carbon footprint.
+2.	The paper provides a comprehensive analysis of the embodied carbon footprint associated with eFPGAs. The experimental methodology is thorough, exploring a wide range of embodied-to-operational carbon footprint ratios and incorporating realistic resource scaling factors for modern eFPGA architectures.
+
+Weaknesses
+----------
+1) The motivation contains redundant contents and can be made more concisely. 
+2)  The evaluation lacks a critical comparison against dedicated accelerators to support the core claim of eFPGA sustainability
+
+Comments for authors
+--------------------
+Major comments:
+1.	The static projection regarding the 2050 net-zero target and the inclusion of country by country carbon emissions (Table 1) in the introduction are redundant for motivating a computer architecture paper. Citing the 2020 baseline percentages and the general increasing emission trends is sufficient. The extensive comparisons do not add technical value and distract from the core focus.
+2.	The core premise of the paper relies on the claim that eFPGA is a more sustainable alternative to integrating dedicated hardware accelerators. However, the evaluation solely compares the CPU plus eFPGA architecture against a standalone CPU. The paper does not clearly demonstrate why eFPGA is superior to other accelerators. To substantiate this claim, the authors must include a quantitative baseline experiment comparing the area and carbon footprint of the proposed eFPGA against dedicated accelerators.
+3.	The current evaluation isolates the carbon footprint under a strict iso performance (throughput) assumption. Evaluating hardware sustainability requires a holistic balance between carbon footprint and performance trade-offs. Achieving equal throughput by running multiple parallel instances on the eFPGA ignores the latency degradation of individual tasks. The authors should supplement the evaluation with a brief experiment or discussion addressing this trade-off, potentially utilizing comprehensive metrics like the total Carbon Delay Product (tCDP) to demonstrate practical viability.
+
+Minor comments:
+1) Introduction, Page 2: "optimizing for eFPGA chip area area is more important" contains a duplicate word.
+2) Experimental Setup, Page 5: The FPGA model is inconsistently named. "while the XC7V2000F offers 1,945,560 logic cells" should correctly refer to "XC7V2000T".
+
+Rebuttal questions for authors
+------------------------------
+1.	What is the quantitative sustainability advantage of eFPGA compared to dedicated hardware accelerators? Could the authors provide a baseline comparing the total carbon footprint of the CPU+eFPGA architecture against integrating other accelerators, specifically identifying the break-even point to justify the eFPGA's area penalty?
+2.	The current evaluation isolates the carbon footprint under a strict iso-throughput assumption by duplicating instances on the eFPGA. This approach obscures the potential latency degradation of individual tasks. How does the eFPGA implementation affect the actual execution latency of these benchmarks compared to the CPU? Furthermore, how should system designers balance the trade-off between carbon footprint reduction and single-task performance degradation? Please provide additional latency data or utilize comprehensive metrics (such as tCDP) to clarify this trade-off in the rebuttal.
+
+
+
+Round1 Response by Author [Lieven Eeckhout <lieven.eeckhout@ugent.be>] (1838 words)
+---------------------------------------------------------------------------
+We thank the reviewers for their thoughtful comments. Please find below our responses. We first address common concerns followed by reviewer-specific comments.
+
+**C1-eFPGA-chip-area-estimate-Reviewers-A-B-C-D**
+
+A major challenge when conducting research in semiconductor and computer system sustainability is the lack of reliable data sources and tools to determine some of the key input metrics. In the context of this paper, eFPGA chip area is particularly hard (if not impossible) to obtain accurate numbers for, due to industry secrecy. Validation is hence difficult, if not impossible. This is why we had to revert to the area estimates as described in Section-5.
+Having said this, the specific area numbers considered in the paper do not affect the overall conclusions reached in the paper. Different area numbers for different eFPGAs (from possibly different vendors/platforms) would not fundamentally alter the trade-offs exposed in this work – e.g., in Figure-3, smaller eFPGA area would essentially shift the bars down, while larger eFPGA area would shift the bars up, but the trade-off remains unaffected. The main contribution of this work is to expose and analyze the sustainability trade-off by an eFPGA accelerator next to a CPU. Fundamentally, through this paper, we find that an eFPGA is a sustainable accelerator if its chip area is small (to limit its increase on the embodied footprint), if its incurred energy savings are large (to reduce the operational footprint of the overall system), and if it is used for a significantly large fraction of time. The break-even point, i.e., whether the eFPGA is a sustainable accelerator or not, hence depends on the workload, whether the system is embodied vs operational footprint dominated, and the degree of use. Regardless, the overarching and fundamental conclusion is that optimizing for eFPGA chip area is more important than optimizing for power/energy – this conclusion is a novel, useful and actionable insight and generalizes beyond the specific eFPGA considered in this work.
+
+**C2-iso-performance-comparison-Reviewers-B-D-E**
+
+We conduct an iso-performance comparison to _fairly_ compare the CPU+eFPGA against the CPU. HLS pragmas, including loop pipelining, loop unrolling, and resource-allocation pragmas, are used to exploit parallelism and pipelining in the eFPGA. This leads to a conservative comparison. As mentioned in some of the reviews, it is true that eFPGA implementations can follow a non-von-Neumann execution model which may lead to smaller eFPGA area implementations yielding higher performance and lower power. More efficient eFPGA implementations (smaller area, higher performance, lower power) make the eFPGA even more sustainable. To address this comment, we recomputed Figure-3 assuming non-iso-performance, and we conclude that CPU+eFPGA is more sustainable than CPU for all cases except FFT ($\alpha=0.8$), VITERBI ($\alpha=0.8,0.5$) and STENCIL3D ($\alpha=0.8$). We will be happy to include these results in the paper.
+
+**C3-writing-issues-Reviewers-A-B-E**
+
+We will fix the writing issues as pointed out.
+
+---
+
+**Reviewer-A**
+
+_Generalizability-and-other-eFPGAs_
+
+See-C1.
+
+_Additions-and-modifications-to-FOCAL_
+
+While FOCAL provides a high-level, first-order model for investigating the environmental footprint of a computing device in general, it cannot be readily applied to evaluating the sustainability impact of eFPGA acceleration. In this paper we extend FOCAL to the CPU+eFPGA context to evaluate whether eFPGA is a sustainable accelerator or not. This requires extending and analyzing the FOCAL model to CPU+eFPGA under iso-performance constraints as described in Section-4 – this leads to the introduction of the eFPGA’s _critical normalized power consumption_ based on which we find that optimizing eFPGA chip area is more important that optimizing for power/energy to improve sustainability. Furthermore, as argued above, determining eFPGA chip area and power consumption requires non-trivial analysis as described in Section-5. Put together, this leads to an enhanced first-order methodology to investigate the sustainability trade-off imposed by eFPGA as described and analyzed in Section-6.
+ 
+---
+
+**Reviewer-B**
+
+_Data-sources-for-Figure-1_
+
+The data sources are the products’ respective environmental reports:
+
+Apple-Watch-Series-10: https://www.apple.com/environment/pdf/products/watch/Apple_Watch_Series_10_PER_Sept2024.pdf 
+
+Apple-iPhone-16-pro-Max: https://www.apple.com/environment/pdf/products/iphone/iPhone_16_Pro_and_iPhone_16_Pro_Max_PER_Sept2024.pdf 
+
+Apple-Mac-Mini-M4: https://www.apple.com/environment/pdf/products/desktops/Mac_mini_PER_Oct2024.pdf 
+
+Apple-MacBook-Air-15-inch-M4-512-GB-SSD: https://www.apple.com/environment/pdf/products/notebooks/M4_MacBook_Air_PER_March2025.pdf 
+
+Apple-MacBook-Pro-16-inch-512-GB-SSD: https://www.apple.com/environment/pdf/products/notebooks/MacBook_Pro_16-inch_PER_Oct2024.pdf 
+
+Dell-OptiPlex-AIO-7420:
+https://www.delltechnologies.com/asset/en-us/products/desktops-and-all-in-ones/technical-support/optiplex-aio-7420-65w-pcf-datasheet.pdf 
+
+Dell-Inspiron-27-7730-All-in-One-Desktop:
+https://www.dell.com/en-us/dt/corporate/social-impact/advancing-sustainability/climate-action/product-carbon-footprints.htm#tab0=0&#pcfs&pdf-overlay=//www.delltechnologies.com/asset/en-us/products/desktops-and-all-in-ones/technical-support/inspiron-27-7730-all-in-one-pcf-datasheet.pdf 
+
+Dell-Tower-ECT1250:
+https://www.delltechnologies.com/asset/en-us/products/desktops-and-all-in-ones/technical-support/dell-tower-ect1250-desktop-pcf-report.pdf
+
+Dell-Precision-7960-Tower:
+https://www.dell.com/en-us/dt/corporate/social-impact/advancing-sustainability/climate-action/product-carbon-footprints.htm#tab0=0&#pcfs&pdf-overlay=//www.delltechnologies.com/asset/en-us/products/desktops-and-all-in-ones/technical-support/dell-precision-7960-tower-pcf-datasheet.pdf 
+
+Microsoft-Xbox-Series-S:
+https://download.microsoft.com/download/4/8/D/48D50344-33CD-4D9A-BA11-0C7DCA1A3948/EcoProfile_XboxSeries_S.pdf
+ 
+_Circular-argument_
+
+This is not a circular argument. Whether a device is embodied versus operational footprint dominated is determined by a multitude of factors including device type, expected lifetime, anticipated use case, energy mix during manufacturing versus deployment, etc. As reported in Figure-1, handheld mobile devices are mostly embodied footprint dominated, while servers and gaming consoles are operational footprint dominated; desktop computers and laptops are somewhere in the middle. While it is true that application-specific specialization keeps the operational footprint low, this does not imply that dark silicon is implemented only in mobile SoCs. Server processors also include significant degrees of dark silicon with heterogeneous CPU cores, GPU accelerator cores, NPU cores and other accelerators for encryption, compression etc., see for example AMD’s EPYC and IBM’s Telum-series server processors. The statement quoted in the review suggests that dark silicon may make sense from a sustainability context in a server environment where the operational footprint dominates. If soon servers would be empowered by green energy, dark silicon may no longer be sustainable, as is already the case for handheld mobile devices.
+ 
+_Area-estimation-of-eFPGA_
+
+See-C1.
+
+ _HLS_
+
+We use HLS to enable a fair comparison between the CPU versus CPU+eFPGA. In particular, our benchmarks are written in C/C++, allowing the same high-level functionality and computational workload to be preserved across the CPU and eFPGA implementations. HLS is widely used for algorithm-heavy tasks (AI, image processing, DSP) and rapid prototyping. Having said that, eFPGA implementations can be made more efficient (smaller chip area, higher performance, lower power) if hand-optimized through hand-written RTL. This will render the eFPGA implementation more sustainable. The numbers reported in the paper are thus to be considered conservative. See-C2.
+
+---
+
+**Reviewer-C**
+ 
+_Area-model-validation-and-modeling_
+
+See-C1.
+ 
+_Impact-of-limitations_
+
+It is true that in practice, limitations such as memory bandwidth, interconnect congestion, placement constraints and shared resources, will impact performance, chip area and power consumption, and thus the overall carbon footprint. However, this work focuses on first-order effects to evaluate the high-level impact of eFPGA accelerators on sustainability. We expect second-order effects due to shared resource contention (e.g., interconnect, memory bandwidth, shared caches, etc.) to incur a less significant impact. At least, if the first-order analysis is conclusive across a range of parameters (e.g., different $\alpha$ values), one can be confident about the overall conclusion. If, on the other hand, the outcome of the first-order analysis is less conclusive, one may need to be more careful and consider second-order effects. The high-level analyses conducted in this paper are arguably conclusive.
+ 
+_Deterministic-workloads_
+
+The results in the paper show that whether an eFPGA is a sustainable accelerator depends on the workload and its degree of use. The bottom-line is that an eFPGA is a sustainable accelerator for workloads that execute frequently while incurring a small eFPGA chip area for an efficient (high performance and low power) implementation. This is the case for workloads such as KNN, GEMM, CONV2D and AES. For workloads that incur a relatively large eFPGA chip area, such as FIR, FFT, VITERBI and STENCIL3D, the eFPGA is not a sustainable accelerator substrate, especially when the embodied footprint is substantial, even if those workloads execute frequently – the reason is the high embodied footprint incurred by the large eFPGA. See also Section-6.2.
+ 
+---
+
+**Reviewer-D**
+
+_Iso-performance-comparison_
+
+See-C2.
+
+_Chip-area-as-a-proxy_
+
+It is true that fixed development and manufacturing costs as well as production volume have an impact on the overall embodied carbon footprint, however, the impact is small. The ECO-CHIP paper [32] quantifies exactly this. Using the ECO-CHIP methodology, we find that when development is done using renewable energy sources, development carbon is in the couple percent range relative to the total embodied carbon footprint at 100K volume. At higher production volumes, the contribution of design-time development is even less.
+ 
+_Sensitivity-to-assumptions_
+
+We acknowledge that the specific numbers reported in the paper are subject to the assumptions made regarding eFPGA chip area and power, however, the overall conclusions remain valid. See-C1.
+ 
+_Effect-on-small-kernels_
+
+The answer to this question depends on what constitutes a ‘small’ kernel. If ‘small’ refers to small eFPGA chip area, then the eFPGA is (highly) likely to be a sustainable accelerator fabric as described in the paper, i.e., optimizing eFPGA chip area is more important than optimizing power consumption from a sustainability perspective.
+If ‘small’ refers to a short-running kernel, the answer is different. Short-running kernels indeed incur higher communication, reconfiguration, and static power overheads, relatively speaking. This does not affect the embodied footprint though – the eFPGA chip area incurred is unaffected – but it is likely to impact the operational footprint because of increased power consumption. This impacts the power efficiency parameter $P_n$ in our model, i.e., higher overhead implies higher $P_n$, which does impact overall sustainability. Overall, as argued in the paper, area efficiency is more important than power efficiency.
+
+---
+ 
+**Reviewer-E**
+ 
+_eFPGA-versus-dedicated-accelerators_
+
+Prior work [7][13] reports that dark silicon is unsustainable. More specifically, these papers conclude that adding a sea of dedicated accelerators next to a CPU, as is commonly done in modern-day SoCs [29], is not sustainable. The goal of this paper is to evaluate whether and under what circumstances an eFPGA is a sustainable acceleration fabric. We find that the criteria for an eFPGA to be sustainable are, primarily, small chip area and, secondarily, low power consumption; moreover, the eFPGA needs to be used frequently enough such that the incurred embodied footprint can be amortized by its lower operational footprint.
+Comparing eFPGA against a sea of dedicated accelerators falls beyond the scope of this paper. An isolated dedicated accelerator possibly/likely incurs a smaller embodied and operational footprint because it is more specialized compared to a reconfigurable eFPGA. However, an eFPGA can support many different applications thanks to its reconfigurability, which most likely leads to a reduced overall carbon footprint because of its smaller embodied footprint (i.e., an eFPGA’s chip area is much smaller than tens of dedicated accelerators [29]) which compensates for its higher operational footprint. The question then is how many dedicated accelerators should the eFPGA replace for it to be more sustainable. 
+Having said this, we believe there is a middle ground in which few dedicated accelerators are deployed next to a reconfigurable eFPGA fabric. Dedicated accelerators make sense from a sustainability perspective if they are frequently used, if their chip area is (very) small, and if their energy consumption is (very) low compared to a CPU implementation. The eFPGA fabric can then be used by less frequently executed workloads that collectively amortize the added embodied footprint through operational carbon savings. 
+The design space exploration of dedicated accelerators versus eFPGA is an interesting investigation – this is subject to future work.
+ 
+_Iso-throughput-assumption_
+
+See-C1.
+
+_tCDP-metric_
+
+tCDP [15] is a useful carbon-efficiency metric but it conflates carbon footprint with performance, which complicates the analysis. A design with a lower tCDP could mean it incurs lower carbon at the cost of lower performance, but it could also imply higher performance at the cost of higher carbon, so it is unclear whether the design is more sustainable, i.e., incurs lower carbon. We did compare NCF versus tCDP (under non-iso-performance conditions as suggested), and find disagreement in the following cases: FIR ($\alpha=0.2,0.5,0.8$), KNN ($\alpha=0.5,0.8$), FFT ($\alpha=0.2,0.5$), VITERBI ($\alpha=0.2$) and STENCIL3D ($\alpha=0.2,0.5$), i.e., tCDP suggests that the eFPGA is sustainable while NCF says it is not.
