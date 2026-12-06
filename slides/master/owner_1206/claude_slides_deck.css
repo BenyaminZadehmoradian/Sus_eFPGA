@@ -82,10 +82,10 @@ section { background: #FFFFFF; padding: 0; }
 @keyframes ig2 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #A779D900; } 45% { transform: scale(1.7); background-color: #7B3FB5; box-shadow: 0 0 28px 10px #A779D9AA; } 70% { transform: scale(.9); background-color: #7B3FB5; box-shadow: 0 0 18px 4px #A779D999; } 100% { transform: scale(1); background-color: #7B3FB5; box-shadow: 0 0 14px 2px #A779D988; } }
 @keyframes ig3 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } 45% { transform: scale(1.7); background-color: #E8743B; box-shadow: 0 0 28px 10px #E8743BAA; } 70% { transform: scale(.9); background-color: #E8743B; box-shadow: 0 0 18px 4px #E8743B99; } 100% { transform: scale(1); background-color: #E8743B; box-shadow: 0 0 14px 2px #E8743B88; } }
 @keyframes ig4 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } 45% { transform: scale(1.7); background-color: #C62828; box-shadow: 0 0 28px 10px #EF5350AA; } 70% { transform: scale(.9); background-color: #C62828; box-shadow: 0 0 18px 4px #EF535099; } 100% { transform: scale(1); background-color: #C62828; box-shadow: 0 0 14px 2px #EF535088; } }
-.first .dt.on.k1 { animation: ig1 900ms ease-out 300ms both; }
-.first .dt.on.k2 { animation: ig2 900ms ease-out 300ms both; }
-.first .dt.on.k3 { animation: ig3 900ms ease-out 300ms both; }
-.first .dt.on.k4 { animation: ig4 900ms ease-out 300ms both; }
+.dt.on.ig.k1 { animation: ig1 900ms ease-out 300ms both; }
+.dt.on.ig.k2 { animation: ig2 900ms ease-out 300ms both; }
+.dt.on.ig.k3 { animation: ig3 900ms ease-out 300ms both; }
+.dt.on.ig.k4 { animation: ig4 900ms ease-out 300ms both; }
 @keyframes wave { 0% { opacity: .8; transform: scale(.8); } 100% { opacity: 0; transform: scale(9); } }
 @keyframes halo { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: .9; } 100% { opacity: 0; transform: scale(5); } }
 .rp { position: absolute; left: 0; top: 0; width: 40px; height: 40px; box-sizing: border-box; border: 3px solid #E8743B; border-radius: 20px; opacity: 0; }
@@ -97,23 +97,23 @@ section { background: #FFFFFF; padding: 0; }
 .rp.r2 { animation: wave 1600ms ease-out 800ms both; }
 .rp.r3 { border-color: #F7F9FC; animation: halo 700ms ease-out 520ms both; }
 @keyframes skin { from { opacity: 0; transform: translateX(-80px) skewX(-25deg); } to { opacity: 1; transform: translateX(0) skewX(0deg); } }
-.first .lab .num { animation: skin 700ms cubic-bezier(.2,.8,.2,1) 780ms both; }
-.first .lab .bar { animation: skin 700ms cubic-bezier(.2,.8,.2,1) 900ms both; }
-.first .lab .word { animation: skin 700ms cubic-bezier(.2,.8,.2,1) 1000ms both; }
+.num.sk { animation: skin 700ms cubic-bezier(.2,.8,.2,1) 780ms both; }
+.bar.sk { animation: skin 700ms cubic-bezier(.2,.8,.2,1) 900ms both; }
+.word.sk { animation: skin 700ms cubic-bezier(.2,.8,.2,1) 1000ms both; }
 @keyframes pu1 { 0% { transform: translateX(-633px); } 70% { transform: translateX(24px); } 85% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
 @keyframes pu2 { 0% { transform: translateX(-713px); } 70% { transform: translateX(24px); } 85% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
 @keyframes pu3 { 0% { transform: translateX(-667px); } 70% { transform: translateX(24px); } 85% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
-.first .rest.k1 .dt { animation: pu1 1000ms ease-out 720ms both; }
-.first .rest.k2 .dt { animation: pu2 1000ms ease-out 720ms both; }
-.first .rest.k3 .dt { animation: pu3 1000ms ease-out 720ms both; }
+.dt.pu1 { animation: pu1 1000ms ease-out 720ms both; }
+.dt.pu2 { animation: pu2 1000ms ease-out 720ms both; }
+.dt.pu3 { animation: pu3 1000ms ease-out 720ms both; }
 
 /* divider after a section (HTML exit01): label drawn into its dot, rings implode, dot goes out, later dots close up */
 @keyframes suck { 0% { opacity: 1; transform: translateX(0) scale(1) skewX(0deg); filter: blur(0px); } 100% { opacity: 0; transform: translateX(-240px) scale(.1) skewX(25deg); filter: blur(10px); } }
 @keyframes sucks { 0% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0px); } 100% { opacity: 0; transform: translateX(-90px) scale(.1); filter: blur(8px); } }
 @keyframes implode { 0% { opacity: 0; transform: scale(5); } 40% { opacity: .9; } 100% { opacity: 0; transform: scale(.5); } }
-.xl .word { opacity: 0; animation: suck 520ms cubic-bezier(.55,0,.8,.4) 100ms both; }
-.xl .bar { opacity: 0; animation: sucks 380ms cubic-bezier(.55,0,.8,.4) 300ms both; }
-.xl .num { opacity: 0; animation: sucks 420ms cubic-bezier(.55,0,.8,.4) 400ms both; }
+.word.xl { opacity: 0; animation: suck 520ms cubic-bezier(.55,0,.8,.4) 100ms both; }
+.bar.xl { opacity: 0; animation: sucks 380ms cubic-bezier(.55,0,.8,.4) 300ms both; }
+.num.xl { opacity: 0; animation: sucks 420ms cubic-bezier(.55,0,.8,.4) 400ms both; }
 .rp.xr { animation: implode 600ms ease-in 560ms both; }
 .rp.xr2 { border-color: #F7F9FC; animation: implode 600ms ease-in 700ms both; }
 @keyframes xd1 { 0% { transform: scale(1); background-color: #2E7D32; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #43A04788; } 45% { transform: scale(1.55); background-color: #43A047; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #43A047CC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } }
@@ -125,14 +125,14 @@ section { background: #FFFFFF; padding: 0; }
 .dt.on.xd.k4 { animation: xd4 900ms ease-in-out 600ms both; }
 @keyframes xs1 { 0% { transform: translateX(0); } 70% { transform: translateX(-657px); } 85% { transform: translateX(-625px); } 100% { transform: translateX(-633px); } }
 @keyframes xs3 { 0% { transform: translateX(0); } 70% { transform: translateX(-691px); } 85% { transform: translateX(-659px); } 100% { transform: translateX(-667px); } }
-.rest.xs1 .dt { transform: translateX(-633px); animation: xs1 900ms ease-out 900ms both; }
-.rest.xs3 .dt { transform: translateX(-667px); animation: xs3 900ms ease-out 900ms both; }
+.dt.xs1 { transform: translateX(-633px); animation: xs1 900ms ease-out 900ms both; }
+.dt.xs3 { transform: translateX(-667px); animation: xs3 900ms ease-out 900ms both; }
 @keyframes sdin { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-.dv .sdn { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 0ms both; }
-.dv .sdt { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 150ms both; }
-.dv .sdb { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 300ms both; }
-.dv .sdq { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 450ms both; }
-.dv.ex .sdn { animation-delay: 1300ms; }
-.dv.ex .sdt { animation-delay: 1450ms; }
-.dv.ex .sdb { animation-delay: 1600ms; }
-.dv.ex .sdq { animation-delay: 1750ms; }
+.sdn.in { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 0ms both; }
+.sdt.in { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 150ms both; }
+.sdb.in { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 300ms both; }
+.sdq.in { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 450ms both; }
+.sdn.in.ex { animation-delay: 1300ms; }
+.sdt.in.ex { animation-delay: 1450ms; }
+.sdb.in.ex { animation-delay: 1600ms; }
+.sdq.in.ex { animation-delay: 1750ms; }
