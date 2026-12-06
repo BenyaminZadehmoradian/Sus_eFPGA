@@ -131,13 +131,13 @@ section { background: #FFFFFF; padding: 0; }
 
 /* Claude Slides plays only transform/opacity reliably on the section dot (owner 12:47: rings moved, dot did not):
    the dot's colour change and glow are split into layers that each animate opacity and transform only.
-   .dt = the coloured dot (scale), .dc = the grey dot over it (fades), .gl = glow layers (fade). */
+   .dt = the coloured dot (scale), .dc = the grey dot under it (the coloured dot fades in over it, same size), .gl = glow layers (fade). */
 .gl, .dc { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 20px; box-sizing: border-box; }
 .dc { background: #A9C4F5; }
 .dt.on.ig { box-shadow: none; animation: igs 900ms ease-out 300ms both; }
-@keyframes igs { 0% { transform: scale(.65); } 45% { transform: scale(1.7); } 70% { transform: scale(.9); } 100% { transform: scale(1); } }
-.dc.ig { left: 4px; top: 4px; width: 32px; height: 32px; border-radius: 16px; opacity: 0; animation: igc 900ms ease-out 300ms both; }
-@keyframes igc { 0% { opacity: 1; transform: scale(.65); } 45% { opacity: 0; transform: scale(1.7); } 70% { opacity: 0; transform: scale(.9); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes igs { 0% { opacity: 0; transform: scale(.65); } 45% { opacity: 1; transform: scale(1.7); } 70% { opacity: 1; transform: scale(.9); } 100% { opacity: 1; transform: scale(1); } }
+.dc.ig { border: 4px solid #F7F9FC; opacity: 0; animation: igc 900ms ease-out 300ms both; }
+@keyframes igc { 0% { opacity: 1; transform: scale(.65); } 45% { opacity: 1; transform: scale(1.7); } 70% { opacity: 0; transform: scale(.9); } 100% { opacity: 0; transform: scale(1); } }
 .gl.igf { opacity: 0; animation: igf 900ms ease-out 300ms both; }
 @keyframes igf { 0% { opacity: 0; transform: scale(.65); } 45% { opacity: 1; transform: scale(1.7); } 70% { opacity: .35; transform: scale(.9); } 100% { opacity: 0; transform: scale(1); } }
 .gl.igs { animation: igg 900ms ease-out 300ms both; }
