@@ -1,0 +1,887 @@
+\documentclass[sigconf]{acmart}
+%\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+%\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+%\usepackage[hyphens]{url}
+\usepackage{multirow}
+\usepackage{xspace}
+
+%\usepackage[numbers, sort]{natbib}
+%\usepackage{subcaption}
+%\usepackage{epstopdf}
+\usepackage{listings}
+\usepackage[normalem]{ulem}
+\usepackage{balance}
+\usepackage{subfig}
+\usepackage{float}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\newcommand{\efpga}{\mbox{eFPGA}\xspace}
+
+
+\newif\ifremark
+\long\def\remark#1{
+\ifremark%
+        \begingroup%
+        \dimen0=\columnwidth
+        \advance\dimen0 by -1in%
+        \setbox0=\hbox{\parbox[b]{\dimen0}{\protect\em #1}}
+        \dimen1=\ht0\advance\dimen1 by 2pt%
+        \dimen2=\dp0\advance\dimen2 by 2pt%
+        \vskip 0.25pt%
+        \hbox to \columnwidth{%
+                \vrule height\dimen1 width 3pt depth\dimen2%
+                \hss\copy0\hss%
+                \vrule height\dimen1 width 3pt depth\dimen2%
+        }%
+        \endgroup%
+\fi}
+
+\remarktrue
+%\remarkfalse
+
+\newcommand{\ignore}[1]{}
+
+    
+\begin{document}
+
+\title{Sustainable Hardware Specialization using eFPGA}
+
+\author{ICCAD 2026 submission \# 1536 -- Do Not Distribute}
+
+
+\begin{abstract}
+Sustainability is a grand challenge for our generation in general and the hardware design community in particular because computing is substantially contributing to global warming as electronic devices become increasingly ubiquitous and powerful. Recent work has argued that the response from industry to tackle dark silicon through dedicated hardware acceleration is not sustainable.
+
+In this paper, we evaluate embedded FPGA (eFPGA) as a viable paradigm for sustainable hardware specialization. We consider a comprehensive set of workloads amenable to acceleration and evaluate through hardware synthesis on eFPGA whether and if so under what circumstances eFPGA specialization is sustainable. Integrating an eFPGA next to a CPU is sustainable only if the reduction in operational footprint through reduced energy and power consumption offsets the increase in embodied footprint due to larger chip area for integrating the eFPGA next to the CPU.
+
+We conclude that the sustainability of CPU+eFPGA is highly dependent on eFPGA chip area, more so than eFPGA power consumption. In addition, eFPGA is sustainable only if the eFPGA implementation is highly efficient (small chip area and low power consumption) and if there are sufficient workloads that run for a sufficient fraction of time to benefit from eFPGA acceleration.
+
+
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+
+\section{Introduction}
+
+Information and Communication Technology (ICT) is responsible for 2.1\% to 3.9\% of the worldwide greenhouse gas (GHG) emissions~\cite{Freitag}. Although this may seem a small contribution, it is not. If ICT were a country, it would be ranked among the top-8 countries in terms of their carbon emissions~\cite{emissions-per-country}, see Table~\ref{tbl:countries}. ICT is in fact surpassing the international shipping and aviation industries --- two industry sectors that are not particularly green. Moreover, if all other sectors were to adhere to the Paris agreement and reach the net-zero target (i.e., be climate neutral) by 2050, ICT would account for 35.1\% of global GHG emissions if it were to stay at its GHG emission level of 2020~\cite{Freitag}. Unfortunately, ICT follows a trend of increasing GHG emissions that runs counter to the Paris agreement~\cite{eeckhout-cacm}.
+
+There are two major contributors to the total carbon footprint of a computing device, namely its embodied footprint and its operational footprint. {\it Embodied} carbon refers to GHG emissions as a result of raw material extraction, manufacturing, assembly, and packaging, i.e., the upstream carbon footprint before a device is ready to use. {\it Operational} carbon refers to GHG emissions due to device usage throughout its lifetime, and is affected by the carbon intensity of the electricity grid where the device is used (i.e., the mix of brown versus green energy sources), intensity of use, and lifetime. Gupta et al.~\cite{gupta-hpca2021} report that the embodied footprint mostly dominates for battery-operated devices, such as smartwatches, smartphones, tablets, laptops, etc., while the operational footprint mostly dominates for always-connected devices, such as desktop computers, gaming consoles, servers, etc. Current technology trends suggest that the embodied footprint will dominate in the future across all device types~\cite{kaya-micro}, primarily because of continued semiconductor technology scaling which increases the carbon footprint per cm$^2$ of silicon~\cite{imec} (pushing up the embodied footprint) combined with continued device energy efficiency improvements and green energy usage (pushing down the operational footprint).
+
+\begin{table}[t]
+\centering
+\vspace{5mm}
+\begin{tabular}{|r|l|rr|}
+\hline
+ &Location &\% of total &GHG emissions \\ 
+ & & &(million tons)\\ \hline \hline
+ &World &100\% &52,962.9\\ \hline
+1 &China &30.1\% &15,944.0 \\
+2 &United States &11.3\% &5,960.8\\
+3 &India &7.8\% &4,133.6\\
+4 &European Union &6.1\% &3,221.8\\
+5 &Russia &5.0\% &2,672.0\\
+6 &Brazil &2.5\% &1,300.2\\
+7 &Indonesia &2.3\% &1,200.2\\
+8 &Japan &2.0\% &1,041.0\\
+9 &Iran &1.9\% &996.8\\
+10 &Saudi Arabia &1.5\% &805.2\\
+11 &Canada &1.4\% &747.7\\
+... & & &\\
+ &{\it International shipping} &1.4\% &746.9\\
+ &{\it International aviation} &0.9\% &498.2 \\ \hline
+\end{tabular}%
+\caption{List of countries by carbon emissions in 2023~\cite{emissions-per-country}.}
+\label{tbl:countries}
+\vspace{-5mm}
+\end{table}
+
+Processor chips are at the heart of a computing device and, as a result, they are also responsible for a significant fraction of a computing device's overall carbon footprint on both the consumer and server side of the computing spectrum. In particular, Apple reports that about a third of the company's total carbon emissions originate from manufacturing integrated circuits including processors, memory chips, and NAND flash~\cite{apple-2019}. Microsoft Azure reports that replacing a high-performance processor with a low-power processor reduces a cloud server's total carbon footprint by approximately a quarter, primarily due to reduced operational emissions~\cite{greenSKU}. These examples illustrate that processors contribute substantially to a computing device's overall carbon footprint.
+
+Modern-day processors heavily rely on hardware specialization to scale performance in a power- and energy-efficient manner. Indeed, the end of Dennard scaling in combination with a continued trend following Moore's Law, forced processor designers towards dark silicon~\cite{dark-silicon} to combat the utilization wall~\cite{utilization-wall}, which implies that specialized hardware circuits, a.k.a.\ domain-specific accelerators, are powered on only when needed. In fact, modern-day processors feature tens of accelerators~\cite{Shao-ISCAat50} that are optimized for specific tasks or kernels. Dark silicon enables performance scaling while keeping processor power consumption within the available power envelope. 
+
+While dark silicon has opened up a golden era for processor design~\cite{golden-age}, it also incurs a major environmental concern. Dark silicon fundamentally trades off chip area for power efficiency: hardware accelerators are integrated on the processor die, i.e., they occupy chip area and thus increase the processor's embodied footprint; on the flip side, accelerators are highly efficient when used, i.e., they consume little power and energy while offering high performance because they are highly optimized for a specific kernel or task, and hence their operational footprint is low. In other words, hardware specialization trades off (high) embodied footprint for (low) operational footprint. Depending on the relative importance of the embodied versus operational footprint, hardware specialization may or may not be sustainable. In case the embodied footprint dominates, dark silicon is (highly) unlikely to be sustainable. In contrast, if the operational footprint dominates, hardware specialization may make sense from a sustainability perspective if the reduction in operational footprint outweighs the increase in embodied footprint. However, given current hardware trends towards an increasingly dominant embodied footprint, dark silicon already is, or will soon be, unsustainable~\cite{dark-silicon-harmful,focal}.
+
+In this paper, we evaluate whether embedded FPGA, or \efpga for short, is a sustainable solution to the dark silicon problem. The key benefit of eFPGA over dedicated accelerators is that the eFPGA can be reused across applications, and as a result, the incurred embodied footprint is (much) smaller than if one were to integrate tens of dedicated accelerators, which could lead to an overall more sustainable system design. In particular, we evaluate whether integrating an eFPGA next to a CPU core is a sustainable design choice compared to a standalone CPU and, if so, under what conditions. The eFPGA-enhanced core incurs a higher embodied footprint because of the extra eFPGA that needs to be integrated on the die next to the CPU, but it also incurs a smaller operational footprint because the eFPGA is more power- and energy-efficient than the CPU core for the specific task or kernel at hand. 
+
+To comprehensively evaluate this trade-off, we consider a variety of benchmarks from MachSuite~\cite{machsuite} and evaluate the area footprint and power/energy consumption on a CPU+eFPGA versus CPU under iso-performance constraints. We therefore rely on (1) detailed cycle-level architectural simulation and analytical modeling to determine performance, chip area, power and energy consumption of a CPU core dimensioned after the superscalar out-of-order ARM Cortex-A77 core, and (2) hardware synthesis and mapping to a Virtex-7 FPGA while scaling FPGA resources to determine eFPGA area, power and energy consumption. Using the area, performance, power and energy estimates, we rely on first-order carbon modeling~\cite{focal} to evaluate the CPU+eFPGA versus CPU sustainability trade-off while considering various scenarios given the inherent uncertainty regarding sustainability. 
+
+Our analysis shows that whether the CPU+eFPGA is more sustainable depends on the workload(s) at hand and the embodied-to-operational footprint ratio. In general, the CPU+eFPGA is more sustainable if the workload maps efficiently on the eFPGA, i.e., the workload incurs small eFPGA chip area and low power/energy consumption. Concretely, for our suite consisting of eight benchmarks, we find that the CPU+eFPGA is more sustainable than the CPU for half the benchmarks across a broad range of operating conditions from highly embodied dominated to highly operational footprint dominated. The reason is that these workloads map favorably on the eFPGA in terms of chip area while consuming little power, i.e., they incur a small embodied footprint and operational footprint savings on the eFPGA are high. For the other half of the benchmarks, whether the CPU+eFPGA is more sustainable depends on specific conditions, i.e., the CPU+eFPGA is increasingly more sustainable as the overall system's footprint is increasingly dominated by its operational emissions. If so, the reduction in operational footprint outweighs the increase in embodied footprint, which leads to a net reduction in overall carbon footprint. The reason is the relatively high embodied footprint incurred by the eFPGA in combination with a relatively low reduction in operational footprint.
+
+We further find that whether the CPU+eFPGA is more sustainable also strongly depends on the time spent on the eFPGA. Intuitively speaking, for the eFPGA to be sustainable, it needs to reduce the system's operational footprint to a degree that more than compensates for its incurred embodied footprint. Even for workloads that map favorably on the eFPGA, we find that they need to spend a significant fraction of time on the eFPGA for the CPU+eFPGA to be more sustainable, especially when the embodied footprint dominates. For example, for the two benchmarks that are most amenable to eFPGA execution, they need to execute on the eFPGA for 2.5\% to 3.6\% of the time if the operational footprint dominates, for 10.0\% to 14.6\% of the time if the embodied and operational footprint are equally significant, and for 39.9\% to 58.4\% of the time if the embodied footprint dominates.
+
+This work leads to several (meta-)conclusions. First, optimizing for eFPGA chip area area is more important than optimizing for power/energy. While prior work in hardware specialization mostly focuses on optimizing for power- and energy-efficiency, the analysis in this paper suggests that from a sustainability perspective, minimizing chip area is more critical. This is particularly true for computing devices for which the embodied carbon footprint dominates. With manufacturing emissions overtaking operational footprint as the primary environmental concern for computing devices, prioritizing smaller, space-efficient eFPGA implementations will become even more essential in the near future. Second, if one were to decide to add eFPGA as a sustainable hardware acceleration fabric besides a CPU, it is critical that the eFPGA is used for a significant fraction of time and/or as many tasks or kernels can run and be mapped efficiently on the eFPGA to amortize the eFPGA's embodied carbon footprint and achieve operational carbon savings. Third, eFPGA indeed has the potential to drastically reduce overall carbon footprint, ranging from 2\% to 12\% when the embodied footprint dominates, and from 6\% to 77\% when the operational footprint dominates. 
+
+\section{Background}
+
+Before diving into the analysis, we first provide some additional background in carbon footprint analysis and modeling.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.9\columnwidth]{emb-vs-op-ratio.pdf}
+%\includegraphics[width=0.9\columnwidth]{env_footprint_phases.png}
+\vspace{-4mm}
+\caption{Carbon footprint breakdown for a variety of computing devices.} %{\it The embodied footprint dominates for handheld mobile devices, while the operational footprint dominates for high-end always-connected devices. Medium always-connected devices have roughly equal embodied and operational carbon contributions.}}
+\label{fig:emb-vs-op-ratio}
+\vspace{-5mm}
+\end{figure}
+
+\subsection{Carbon Breakdown}
+
+The carbon footprint of a computing device consists of four parts due to production (i.e., raw material extraction, manufacturing, assembly, packaging), transportation, product use, and end-of-life processing. Carbon emissions due to product use during its entire lifetime is commonly referred to as {\it operational} carbon, while the rest is referred to as {\it embodied carbon}, i.e., upstream embodied carbon refers to production and transportation, while downstream embodied carbon refers to end-of-life handling. Figure~\ref{fig:emb-vs-op-ratio} reports the breakdown of the carbon footprint for a variety of computing devices ranging from a smartwatch, smartphone, tablet, laptop, desktop computers, a gaming console and a server from different vendors including Apple, Dell and Microsoft. These numbers were obtained from their respective product environmental reports. 
+
+Clearly, transportation and end-of-life processing are minor contributors to a computing device's overall carbon footprint. Production and usage are the dominant contributors. Interestingly, in line with prior work by Gupta et al.~\cite{gupta-hpca2021}, the carbon footprint of mobile handheld devices is mostly dominated by the embodied footprint, i.e., 80 to 85\% for smartwatches and smartphones to 70--75\% for tablets and laptops. The opposite is true for servers and gaming consoles for which the embodied footprint accounts for only a small fraction ranging from 20 to 25\%. Desktop computers are somewhere in the middle with an embodied footprint accounting for 50 to 55\% of the total. 
+
+\subsection{Carbon Modeling}
+
+The growing awareness of the environmental impact of computing has urged researchers to develop methodologies and tools to model the carbon footprint of computing devices at design time, i.e., prior to production. Some models such as GreenChip~\cite{greenchip} and ACT~\cite{ACT} are bottom-up, i.e., they quantify the carbon footprint of a computing device in absolute terms based on available data sources from semiconductor fabs, such as technology node and yield, industrial sustainability reports, expected lifetime, anticipated use cases, carbon intensity, etc. Top-down models, such as FOCAL~\cite{focal}, on the other hand, recognize that there is inherent data uncertainty regarding sustainability due to industry secrecy, partially undocumented supply chains, hard-to-predict lifetimes and usage, etc., and instead rely on proxies and confidence intervals to deal with data uncertainty.
+
+In particular, the FOCAL model, which we build upon in this paper, uses proxies to model the embodied and operational footprint. These proxies are derived from first principles, i.e., the proxy for embodied footprint is chip area, while the proxy for operational footprint is energy consumption assuming that the amount of work done is fixed. These proxies, on the one hand, are metrics hardware designers and processor architects are familiar with, while on the other hand, they also strongly correlate with the actual carbon impact, which enables hardware designers to optimize for carbon despite the unknowns. To deal with uncertainty, FOCAL further parameterizes the ratio of the embodied versus operational carbon footprint while also considering confidence intervals. Robust conclusions are reached when the design outcome holds true across a (sufficiently wide) range of parameter values. 
+
+In particular, FOCAL computes the so-called {\it normalized carbon footprint (NCF)} when comparing two design alternatives $X$ and $Y$:
+\begin{equation}
+\mathit{NCF} = \alpha\frac{A_X}{A_Y} + (1-\alpha)\frac{E_X}{E_Y}.
+\label{eq:NCF}
+\end{equation}
+The first term represents a proxy for the embodied footprint by computing the ratio of chip areas $A_X$ and $A_Y$, weighed with parameter $\alpha$ that denotes the embodied versus operational footprint ratio. The second term represents a proxy for the operational footprint by computing the ratio of energy consumption $E_X$ versus $E_Y$ weighed by $(1-\alpha)$. NCF is a smaller-is-better metric, i.e., a small NCF value indicates that design $X$ is more sustainable than $Y$. The parameter $\alpha$ varies across computing devices from 0.7--0.85 for battery-operated devices (watches, smartphones, laptops) to 0.5--0.55 for desktop computers, to 0.2--0.25 for always-connected high-end devices (gaming consoles, servers). The larger the value of $\alpha$, the more the embodied footprint dominates; the smaller $\alpha$, the larger the operational footprint. By considering confidence intervals for $\alpha$, one can easily investigate whether a design decision is robust, e.g., if the same conclusion is reached across a range $\alpha=0.8 \pm 0.1$, one can be confident that the conclusion is valid for a design that is primarily dominated by its embodied footprint.
+
+
+\section{eFPGA: A Sustainable Hardware Accelerator?}
+
+Hardware specialization is currently the only viable way for industry to continue to push performance in an era where Dennard scaling has ended and Moore's Law is slowing down~\cite{golden-age}. Dark silicon incurs embodied carbon due to the dedicated domain-specific accelerators (DSAs) integrated on chip that are powered on only when needed. When used, DSAs (dramatically) reduce operational carbon because of their high efficiency. Unfortunately, dark silicon is unsustainable as many computing devices are dominated by their embodied footprint~\cite{dark-silicon-harmful,focal}. 
+
+In this paper, we investigate whether an alternative reconfigurable fabric, namely embedded FPGA (eFPGA), is a viable alternative to dark silicon. eFPGA has the advantage of fine-grained bit-level reconfigurability, which enables potentially many applications to benefit. Moreover, eFPGA is commonly available in commercial systems. Processor manufacturers such as AMD and Intel offer CPU processors with integrated eFPGA, as is the case for Intel's Agilex SoC FPGAs and AMD's Versal AI Edge Series. In addition, a variety of companies offer eFPGA IP blocks for integration with CPU cores, including Flex Logix (now Analog Devices), QuickLogic, Menta, and Achronix. In general, eFPGA has emerged as a viable solution for a variety of applications including high-performance computing, automotive applications, edge AI, and others. The flexibility of eFPGA turns out to be invaluable, especially for applications that require frequent updates.
+
+\section{Analysis Methodology}
+\label{sec:methodology}
+
+To evaluate whether eFPGA is a sustainable hardware acceleration fabric for integration with a CPU, we adopt the following methodology. Our overall goal is to determine which system is more sustainable: the eFPGA-enhanced system (i.e., CPU+eFPGA) or the standalone CPU? If the CPU+eFPGA is more sustainable, we conclude that the eFPGA is indeed a sustainable hardware acceleration fabric. 
+
+To enable a fair comparison, we consider iso-performance configurations, i.e., performance on the CPU+eFPGA is the same as on the CPU. The eFPGA implementations and optimizations were selected to reach (close to) identical execution time on the eFPGA compared to the CPU. However, for some benchmarks, this was not possible, i.e., execution time on the eFPGA ($T_{\textit{eFPGA}}$) differs from execution time on the CPU ($T_{\textit{CPU}}$). (Typically, for the workloads and systems considered in this work, execution time on the eFPGA takes longer than on the CPU, primarily because of the big difference in clock frequency, see later.) To enforce iso-performance, we consider $r=T_{\textit{eFPGA}}/T_{\textit{CPU}}$ parallel instances on the eFPGA, meaning that $r$ identical copies of the same circuitry execute concurrently on the eFPGA to achieve the same compute throughput as the CPU.\footnote{We assume $r$ is the integer value closest to the $T_{\textit{eFPGA}}/T_{\textit{CPU}}$ ratio.} 
+
+This implies that chip area for the iso-performance eFPGA equals
+\begin{equation}
+A_{\textit{eFPGA}}^{\textit{iso}} = r \cdot A_{\textit{eFPGA}}
+\end{equation}
+with $A_{\textit{eFPGA}}$ the eFPGA chip area to implement one instance of the workload.
+Likewise, power consumption of the iso-performance eFPGA equals
+\begin{equation}
+P_{\textit{eFPGA}}^{\textit{iso}} = r \cdot P_{\textit{eFPGA}}
+\end{equation}
+with $P_{\textit{eFPGA}}$ power consumption for one instance of the workload. 
+
+Assuming that chip area of the CPU equals $A_{\textit{CPU}}$ and power consumption equals $P_{\textit{CPU}}$ for executing the same workload, we can now derive the normalized NCF of the CPU+eFPGA compared to the CPU, i.e.,
+\begin{equation}
+\textit{NCF} = \alpha  \frac{A_{\textit{CPU}}+A_{\textit{eFPGA}}^{\textit{iso}}}{A_{\textit{CPU}}} + (1-\alpha)\frac{P_{\textit{eFPGA}}^{\textit{iso}}}{P_{CPU}}.
+\label{eq:NCF-CPU-eFPGA}
+\end{equation}
+The first term quantifies the embodied footprint of the CPU+eFPGA relative to the CPU, i.e., the ratio of the chip area of the CPU plus the eFPGA under iso-performance constraints versus the CPU. The second term quantifies the operational footprint. Under iso-performance constraints, the eFPGA and CPU perform the same amount of work in the same amount of time. Because time is fixed, energy consumption is proportional to power consumption, hence we can replace the energy ratio in Equation~\ref{eq:NCF} with the power ratio in Equation~\ref{eq:NCF-CPU-eFPGA}. For the CPU+eFPGA, the workload is assumed to run on the eFPGA while power-gating the CPU, i.e., the CPU consumes zero leakage power, and because we assume iso-performance, the eFPGA consumes $P_{\textit{eFPGA}}^{\textit{iso}}$ power. 
+
+Note that based on Equation~\ref{eq:NCF-CPU-eFPGA}, it is evident that the CPU+eFPGA can only be more sustainable if power consumption of the eFPGA is less than the CPU. Indeed, chip area of the CPU+eFPGA is larger than the CPU (i.e., the embodied footprint is higher), hence this needs to be compensated for by lower power consumption on the eFPGA (i.e., the operational footprint needs to be (much) less relatively speaking) for the CPU+eFPGA to be more sustainable.
+
+We formalize this as follows. We first define the normalized iso-performance eFPGA chip area as $A_n = A_{\textit{eFPGA}}^{\textit{iso}}\big/ A_{\textit{CPU}}$; likewise, we define the normalized iso-performance eFPGA power consumption as $P_n = P_{\textit{eFPGA}}^{\textit{iso}}\big/ P_{\textit{CPU}}$. Based on Equation~\ref{eq:NCF-CPU-eFPGA}, the CPU+eFPGA is more sustainable than the CPU if and only if
+\begin{equation}
+    \alpha(1+A_n) + (1-\alpha)P_n < 1,
+\end{equation}
+or, in other words, if and only if
+\begin{equation}
+    P_n < \frac{1-\alpha(1+A_n)}{1-\alpha} = P_c
+\end{equation}
+with $P_c$ the eFPGA's {\it critical normalized power consumption} as defined on the right-hand side of the above inequality. The meaning of $P_c$ is as follows: the CPU+eFPGA is more sustainable than the CPU only if the normalized power consumption of the iso-performance eFPGA is less than the critical power consumption $P_c$.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.9\columnwidth]{pc.pdf}
+\vspace{-4mm}
+\caption{Critical normalized power consumption $P_c$ as a function of $\alpha$ (horizontal axis) and normalized chip area $A_n$ in the legend.}
+\label{fig:pc}
+\vspace{-5mm}
+\end{figure}
+
+Figure~\ref{fig:pc} reports the critical normalized power consumption $P_c$ as a function of $\alpha$ on the horizontal axis and normalized chip area $A_n$ in the legend. If chip area of the eFPGA is small compared to the CPU, the CPU+eFPGA is more sustainable even if power consumption of the eFPGA is relatively high compared to the CPU. For example, for $A_n=0.02$, the CPU+eFPGA is more sustainable as long as normalized power consumption $P_n$ is less than 0.8; and this is true across the entire spectrum of $\alpha$ values. In contrast, if normalized chip area is modest, power consumption of the eFPGA needs to be sufficiently small as well to lead to an overall net reduction in NCF, especially when the embodied emissions are dominant. For example, for $A_n=0.2$, the CPU+eFPGA is more sustainable only if $P_n<0.8$ at $\alpha = 0.5$ and only if $P_n<0.2$ at $\alpha=0.8$. Note that $P_c$ quickly drops as $\alpha$ increases. If normalized chip area is relatively high, e.g., $A_n=0.5$, the CPU+eFPGA is only sustainable if the operational emissions are dominant (i.e., $\alpha < 2/3$) {\it and} if normalized power is sufficiently low; note that for $A_n=0.5$, the CPU+eFPGA cannot be sustainable (even if power consumption would be infinitely small) in case $\alpha \geq 2/3$. If normalized chip area of the eFPGA is really high and larger than the CPU, i.e., $A_n \geq 1$, the CPU+eFPGA is only more sustainable if power consumption is low {\it and} if the operational footprint heavily dominates.
+
+This analysis reveals the important finding that sustainability of the CPU+eFPGA is much more sensitive to chip area of the eFPGA relative to its power consumption. In other words, minimizing chip area of the eFPGA is key from a sustainability perspective, more so than minimizing power consumption. In fact, if embodied carbon dominates, minimal chip area is critical without which it is even impossible to achieve an overall lower carbon footprint. If chip area of the eFPGA is small, then even a modest reduction in power consumption of the eFPGA is sufficient to lead to overall carbon savings especially when total carbon is not (too) heavily dominated by embodied carbon. 
+
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+To evaluate the sustainability of eFPGA using concrete data points, we use the following experimental setup. For evaluating the CPU side, we consider detailed cycle-level architectural simulation using Sniper~\cite{963_sniper}. The CPU processor we simulate is configured after the superscalar Cortex-A77 ARM core. We assume that the core runs at 2\,GHz, while featuring a 3-wide superscalar out-of-order pipeline with a reorder buffer of 32 entries, and 64\,KB L1 I- and D-caches and a 512\,KB L2 cache. We estimate chip area and power consumption using McPAT~\cite{mcpat} assuming that the processor is implemented in a 28\,nm chip technology node --- the activity factors that serve as input to the power model are obtained during performance simulation. According to McPAT, the CPU core's chip area amounts to 8.5\,mm$^2$ and consumes between 0.72--1.32\,Watt of power depending on the workload.
+
+Evaluating the eFPGA side is more involved and requires several intermediate steps to obtain area numbers that can be compared against the CPU for the same technology node. We consider a Xilinx Virtex-7 XC7VX330T FPGA to collect our experimental FPGA results. High-level synthesis is performed using AMD Vitis HLS with a target clock frequency of 100\,MHz. Post-implementation timing results are obtained using Vivado, and power consumption is estimated using Vivado’s power analysis tools. Chip area for this FPGA is not publicly available --- it is only scarcely available for any FPGA --- and we therefore had to take the following three-step approach. (1) We know chip area for the Stratix 10 GX 10M FPGA, namely 1,400\,mm$^2$ at 14\,nm with 43.3 billion transistors~\cite{Stratix-10}. Using GreenFPGA's scaling factor~\cite{GreenFPGA}, i.e., area scales by a factor $8.454/3.710=2.279\times$ between 14 and 28\,nm, this corresponds to 3,190\,mm$^2$ in 28\,nm. (2) The Xilinx XC7V2000T FPGA is implemented in 28\,nm and contains 6.8 billion transistors~\cite{Xilinx-XC7V2000T}. Proportionally scaling by transistor count, we estimate chip area of the XC7V2000T FPGA to be 6.8/43.3 $\times$ 3,190 = 501\,mm$^2$. (3) The XC7VX330T contains 326,400 logic cells~\cite{Xilinx-XC7VX330T} while the XC7V2000F offers 1,945,560 logic cells. Proportionally scaling chip area by the ratio of logic cells yields an area estimate of 83.7\,mm$^2$ for the XC7V330T FPGA.
+
+Since we consider eFPGA in this work rather than a standalone FPGA, we need to include an additional scaling factor to estimate eFPGA chip area. This is because the standalone FPGA features many more resources than are actually needed for the workloads at hand. We therefore focus on four FPGA resources, namely the number of lookup tables (LUT), flipflops (FF), DSP units, and block RAM (BRAM). Our testbed FPGA features 204,000 LUTs, 408,000 FFs, 1,120 DSPs and 750 BRAMs. If the fraction of resources to implement a given kernel on the FPGA equals $s_{\textit{LUT}}$, $s_{\textit{FF}}$, $s_{\textit{DSP}}$ and $s_{\textit{BRAM}}$, respectively, then we compute the eFPGA area scaling factor $s_{\textit{eFPGA}}$ as follows:
+\begin{equation}
+    s_{\textit{eFPGA}} = \max (s_{\textit{LUT}}, s_{\textit{FF}}, s_{\textit{DSP}}, s_{\textit{BRAM}}).
+\end{equation}
+This scaling factor allows us to compute the area of the eFPGA as a function of the testbed FPGA:
+\begin{equation}
+    A_{\textit{eFPGA}} = s_{\textit{eFPGA}} \cdot A_{\textit{FPGA}}
+\end{equation}
+with $A_{\textit{FPGA}} = 83.7$\,mm$^2$ the chip area of the standalone FPGA as determined above.
+
+\begin{table}[tb]
+\caption{Benchmarks used in the evaluation.}
+\label{tbl:benchmarks}\vspace{-3mm}
+\centering
+%\small
+\begin{tabular}{llrrrr}
+\toprule
+Benchmark &Input &$r$ & $A_n$ & $P_n$ &$s_{\textit{eFPGA}}$ \\
+\midrule
+    {\sf FIR}          &32$\times$32 &24 &1.263 &0.599 &0.0054\\
+    {\sf KNN}          &256$\times$256$\times$256$\times$4096 &3 &0.216 &0.047 &0.0073 \\
+    {\sf GEMM}         &32$\times$32 &1 &0.143 &0.039 &0.0143 \\
+    {\sf FFT}          &128$\times$128$\times$64$\times$64 &5 &2.105 &0.250 &0.0429 \\
+    {\sf CONV2D}       &81$\times$9 &1 &0.158 &0.046 &0.0161 \\
+    {\sf VITERBI}      &140$\times$64$\times$4096$\times$4096 &2 &1.572 &0.448 &0.0800 \\
+    {\sf STENCIL3D}    &16384$\times$2 &2 &0.994 &0.329 &0.0507 \\
+    {\sf AES}          &32$\times$16 &1 &0.098 &0.015 &0.0100 \\
+\bottomrule
+\end{tabular}
+\vspace{-3mm}
+\end{table}
+
+
+In terms of the workloads, we use eight benchmarks from MachSuite~\cite{machsuite} which are representative for low-level kernels suitable for hardware acceleration. The benchmarks and their inputs (same inputs were used for the CPU as for the eFPGA) are listed in Table~\ref{tbl:benchmarks} alongside the number of instances $r$ on the eFPGA to achieve iso-performance, normalized iso-perfor\-mance eFPGA area ($A_n$) and power consumption ($P_n$), and the eFPGA scaling factor $s_{\textit{eFPGA}}$ with respect to the standalone testbed FPGA.
+
+\section{Evaluation}
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=0.9\textwidth]{bench_all_footprint.pdf}
+\vspace{-4mm}
+\caption{NCF for the CPU+eFPGA compared to the CPU for all benchmarks as a function of $\alpha$. Stacked bars represent the embodied (dark, bottom) and operational (light, top) footprints.}
+\label{fig:per-benchmark}
+\vspace{-3mm}
+\end{figure*}
+
+We now evaluate whether the CPU+eFPGA is more sustainable than the CPU. In these experiments, the workloads are always run on the eFPGA as it minimizes power/energy consumption, and thus the operational footprint. We first consider the case where a workload runs continuously, followed by considering intermittent workload execution. 
+
+\subsection{Continuous Execution}
+
+We perform the evaluation assuming continuous workload execution in three steps. 
+
+\vspace{1mm}
+\noindent{\bf (1) Single workload.}
+In the first step, we assume that a single workload runs on the system continuously. Figure~\ref{fig:per-benchmark} reports NCF for the CPU+eFPGA versus the CPU for the various benchmarks under iso-performance constraints for three values of $\alpha$ equal to 0.8 (embodied dominated), 0.5 (balanced embodied/operational) and 0.2 (operational dominated). Recall that NCF smaller than one means that the CPU+eFPGA is more sustainable compared to the CPU. A couple conclusions can be reached from this result. 
+
+%(i) For some benchmarks, the CPU+eFPGA is never sustainable, see for example {\sf FIR} and {\sf VITERBI}. The reason is that the iso-performance eFPGA implementation incurs larger chip area {\it and} higher power consumption than the CPU, see also Table~\ref{tbl:benchmarks}. 
+
+First, for half the benchmarks, the CPU+eFPGA is always more sustainable than the CPU, irrespective of the embodied versus operational footprint ratio $\alpha$, see {\sf KNN}, {\sf GEMM}, {\sf CONV2D} and {\sf AES}. This is because of the small chip area footprint and power consumption on the eFPGA compared to the CPU. These benchmarks greatly benefit from the bit-level parallelism available in the workload which maps well on the fine-grained bit-level reconfigurability of the eFPGA fabric. Moreover, the carbon savings are substantial: for example for {\sf AES}, carbon savings range from 12\% ($\alpha=0.8$) to 44\% ($\alpha=0.5$) and 77\% ($\alpha=0.2$); for {\sf GEMM}, carbon savings range from 8\% ($\alpha=0.8$) to 41\% ($\alpha=0.5$) and 74\% ($\alpha=0.2$).
+
+Second, for the other half of the benchmarks, the relative ratio $\alpha$ between the embodied and operational footprint determines whether the CPU+eFPGA is more sustainable than the CPU. The CPU+eFPGA becomes increasingly more sustainable with an increasingly larger weight of the operational footprint. In particular, for $\alpha=0.8$ and $\alpha=0.5$, the CPU+eFPGA is not sustainable for {\sf FIR}, {\sf VITERBI}, {\sf FFT} and {\sf STENCIL3D}, however the CPU+eFPGA is sustainable for $\alpha=0.2$, reducing NCF by 6\%, 10\%, 19\% and 34\%, respectively. The reason is that, as the operational footprint dominates, the eFPGA has the ability to compensate for the increase in embodied footprint (because of integrating the eFPGA next to the CPU) with a reduction in operational footprint (because the eFPGA is more power-efficient). 
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{sustainability_incremental_fw_stacked.pdf}
+\vspace{-8mm}
+\caption{Number of workloads and resulting NCF for the CPU+eFPGA to be sustainable assuming alternate execution {\it with} reconfiguration in-between.}
+\label{fig:multiple-with-reconfig}
+\vspace{-5mm}
+\end{figure}
+
+\vspace{1mm}
+\noindent{\bf (2) Multiple workloads, alternate execution w/ reconfiguration in-between.}
+The analysis so far assumed that a single workload executes continuously. We now consider the case where multiple workloads execute on the system while alternating. In other words, if these workloads execute on the eFPGA, this implies that the eFPGA needs to be reconfigured whenever the workloads alternate.\footnote{The reconfiguration overhead depends on how frequently the workloads alternate. We assume that the reconfiguration overhead is negligible to not be overly biased by the reconfiguration overhead.} As a result, the size of the eFPGA is determined by the workload that incurs the largest eFPGA area among all the benchmarks that are supported; unused parts of the eFPGA are power-gated during run time. %For example, if {\sf GEMM} and {\sf AES} both run on the system, the eFPGA incurs a normalized chip area $A_n=\textit{max} (0.21,0.09) = 0.21$, see also Table~\ref{tbl:benchmarks}. 
+%Power consumption of the eFPGA equals the average power consumption across the workloads. %of the two workloads, e.g., for {\sf GEMM} and {\sf AES}, this equals $P_n = \textit{avg} (0.05,0.02)=0.035$. 
+Figure~\ref{fig:multiple-with-reconfig} reports the maximum number of workloads the CPU+eFPGA can support while being more sustainable than the CPU as a function of $\alpha$, alongside the resulting per-workload NCF. The order in which benchmarks are selected is determined by the respective NCF values (from smallest to largest) under isolated execution for the respective $\alpha$ value as in (1). We note an increasing trend in the number of workloads that can be accelerated on the eFPGA with decreasing $\alpha$. In particular, for $\alpha=0.8$ and $\alpha=0.5$, the CPU+eFPGA can support up to 4 workloads and be more sustainable, which increases to 7 workloads at $\alpha=0.2$. We further note two opposing trends that impact the achievable carbon savings. A decreasing $\alpha$ leads to an increased opportunity to reduce the operational footprint by running on the eFPGA --- this explains why carbon savings are higher for $\alpha=0.5$ and $\alpha=0.2$ compared to $\alpha=0.8$. Conversely, increasingly more benchmarks with lower power efficiency can benefit from eFPGA acceleration --- this explains why carbon savings are somewhat less for $\alpha=0.2$ compared to $\alpha=0.5$.
+
+
+%Note further that the carbon savings are higher with decreasing $\alpha$, around 37\% to 38\% for $\alpha=0.5$ and around 2\% to 37\% for $\alpha=0.2$. The reason is as that the operational footprint increases in importance, the significance of the reduction in operational footprint achieved by running on the eFPGA increases.
+
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{sustainability_combo_fw_stacked.pdf}
+\vspace{-8mm}
+\caption{Number of workloads and resulting NCF for the CPU+eFPGA to be sustainable assuming alternate execution w/o reconfiguration in-between.}
+\label{fig:multiple-no-reconfig}
+\vspace{-5mm}
+\end{figure}
+
+\vspace{1mm}
+\noindent{\bf (3) Multiple workloads, alternate execution w/o reconfiguration in-between.}
+Assuming now that multiple workloads can alternate without reconfiguration overhead, the chip area of the eFPGA is determined by the sum of the respective eFPGA areas to enable (almost) zero-overhead switching between workloads running on the eFPGA. %For example, for {\sf GEMM} and {\sf AES}, the normalized chip area for the eFPGA equals $A_n = 0.21+0.09 = 0.30$. 
+Unused parts of the eFPGA are power-gated. %Power consumption is identical to (2) assuming that unused hardware is power-gated. 
+Figure~\ref{fig:multiple-no-reconfig} reports how this affects the number of workloads that can be supported by the CPU+eFPGA while being more sustainable than the CPU, alongside the achieved NCF. Fewer workloads can be supported compared to (2): two versus four at $\alpha=0.8$ and five versus seven at $\alpha=0.2$. The reason is larger chip area and thus higher embodied footprint. Carbon savings are still significant around 21\% to 23\% ($\alpha=0.5$) and 23\% to 48\% ($\alpha=0.2$). 
+
+
+\ignore{ %% maybe we should remove this part because we're considering workloads running one at a time throughout the paper, excpet for here in this one paragraph. -- Lieven
+
+\vspace{1mm}
+\noindent{\bf (4) Multiple workloads, parallel execution.}
+As a final step, we consider the case where multiple workloads run concurrently on the eFPGA. The eFPGA chip area is the sum of the workloads' respective chip areas, as in (3), but the eFPGA power consumption equals the sum of the workloads' respective power consumption, e.g., for {\sf GEMM} and {\sf AES}, $P_n =0.05+0.02=0.07$. Figure~\ref{fig:} reports that the number of workloads that can be supported on the CPU+eFPGA while being more sustainable than the CPU, is reduced compared to (3) as a result of the higher operational footprint due to the higher operational footprint incurred by parallel workload execution.
+
+}
+
+
+\subsection{Intermittent Execution}
+
+We now consider the case where a workload does not run continuously but intermittently. More specifically, we assume that a workload executes for only a fraction of the time on the eFPGA, meaning that the CPU executes other workloads for the rest of the time. The question then is what fraction of time do we need to run the workload on the eFPGA for the CPU+eFPGA to be more sustainable than the CPU? As argued before, the CPU+eFPGA incurs a higher embodied footprint, which can only lead to a more sustainable system if its incurred embodied footprint is offset by a reduction in operational footprint. For that to happen, we need to run the eFPGA-amenable workload for a sufficient fraction of time.
+
+We model this execution scenario as follows, assuming that the system's total lifetime can accommodate $N$ runs of the workload at hand. Say we now run the workload $n$ times ($n\leq N$). The CPU+eFPGA is more sustainable if its NCF is smaller than 1:
+\begin{equation}
+    NCF = \alpha \frac{A_{\textit{CPU}} + A_{\textit{eFPGA}}^{\textit{iso}}}{A_{\textit{CPU}}} + (1-\alpha)\frac{n\cdot P_{\textit{eFPGA}}^{\textit{iso}}+(N-n) \cdot P_{\textit{CPU}}}{N\cdot P_{\textit{CPU}}} < 1 
+\end{equation}
+Next to the embodied footprint for the CPU+eFPGA, the above formula adds the operational footprint that consists of $n$ times the power consumption of the eFPGA (assuming that the CPU is idle and power-gated) plus $(N-n)$ times the power consumption of the CPU (while the CPU is executing other workloads).
+Rearranging this formula, while denoting $f=n/N$, the CPU+eFPGA is sustainable if and only if
+\begin{equation}
+    f > \frac{\alpha A_n}{(1-\alpha)(1-P_n)} = f_c
+\end{equation}
+with $f_c$ defined as the eFPGA's {\it critical execution time fraction}. The meaning is that the workload needs to run on the eFPGA for at least a fraction $f_c$ of the time for the CPU+eFPGA to be more sustainable.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=1\columnwidth]{offload_ratio.pdf}
+\vspace{-8mm}
+\caption{Critical execution time fraction $f_c$ on the eFPGA for the CPU+eFPGA to be sustainable compared to the CPU.}
+\label{fig:intermittent}
+\vspace{-5mm}
+\end{figure}
+
+
+We make three observations based on Figure~\ref{fig:intermittent} which reports $f_c$. First, the fraction of time a workload needs to run on the eFPGA decreases with decreasing $\alpha$. The less the embodied footprint dominates, the less longer workloads need to run on the eFPGA to offset the incurred embodied footprint of the eFPGA. Conversely, the more the embodied footprint dominates, the larger the fraction of time spent on the eFPGA needs to be for the CPU+eFPGA to be more sustainable. Second, for some workloads, this implies that the operational footprint needs to dominate, e.g., $\alpha=0.2$, as is the case for {\sf FIR}, {\sf FFT}, {\sf VITERBI} and {\sf STENCIL3D}. When the embodied footprint dominates or is significant, e.g., $\alpha = 0.8$ or $\alpha = 0.5$, it turns out to be impossible for the CPU+eFPGA to be more sustainable because the reduced operational footprint can never offset the increased embodied footprint. Third, the eFPGA needs to be used for a substantial fraction of time for the CPU+eFPGA to be sustainable, even if the area and power consumption footprint of the eFPGA implementation is small. In particular, for {\sf AES} which incurs the smallest normalized area and power on the eFPGA, see Table~\ref{tbl:benchmarks}, one needs to execute the workload on the eFPGA for at least 2.5\% ($\alpha=0.2$), 10.0\% ($\alpha=0.5$) and 39.9\% ($\alpha=0.8$) of the time for the CPU+eFPGA to be sustainable. For the next most eFPGA-efficient workload {\sf GEMM}, one needs to execute on the eFPGA for at least 3.6\% ($\alpha=0.2$), 14.6\% ($\alpha=0.5$) and 58.4\% ($\alpha=0.8$) of the time.
+
+
+\subsection{Discussion}
+
+The above analyses reveal several conclusions worthy of discussion. First, the CPU+eFPGA is more sustainable than the CPU if the chip area and power consumption incurred by the eFPGA implementation of the workloads at hand is small compared to the CPU. The smaller the normalized area and power consumption on the eFPGA, the more likely the CPU+eFPGA will be more sustainable, and the more substantial the carbon savings will be. Workloads with a small area and power consumption on the eFPGA lead to potential carbon savings across a broad range of embodied-versus-operational ratios. For example, {\sf AES} is area and power-efficient, which leads to carbon savings ranging from 12\% ($\alpha=0.8$) to 77\% ($\alpha=0.2$). 
+
+Second, for the CPU+eFPGA to save carbon, a workload needs to run on the eFPGA for a sufficiently large fraction of time, especially when embodied carbon dominates. The reason is that the embodied carbon incurred by the eFPGA needs to be offset by decreased operational carbon through eFPGA execution. For example, {\sf AES} needs to execute on the eFPGA for at least 2.5\% ($\alpha=0.2$) to 39.9\% ($\alpha=0.8$) of the time. In other words, workloads need to incur sufficient run time during the lifetime of the system for the CPU+eFPGA to be more sustainable --- this applies even to workloads that can be efficiently implemented on the eFPGA (such as {\sf AES}).
+
+Third, the CPU+eFPGA is more sustainable only under (very) specific conditions for workloads for which the eFPGA implementation is less area- and power-efficient. In particular, if the operational footprint is dominant {\it and} if the workload can run on the eFPGA for a sufficiently large fraction of the time, only then can the CPU+eFPGA save carbon through power-efficient execution on the eFPGA. For example, the CPU+eFPGA is found to be sustainable for {\sf FFT} ($A_n=2.105$ and $P_n=0.25$) for $\alpha=0.2$ but not $\alpha = 0.5$ and $\alpha=0.8$; and the workload needs to execute for at least 70.2\% of the time ($\alpha=0.2$). As another example, the CPU+eFPGA is sustainable for {\sf STENCIL3D} ($A_n=0.994$ and $P_n=0.329$) for $\alpha=0.2$ but not $\alpha=0.5$ not $\alpha=0.8$; and the workload needs to execute for at least 37.1\% of the time ($\alpha=0.2$). If a workload cannot be efficiently implemented on the eFPGA, the CPU+eFPGA is never sustainable.
+
+Fourth, in general, optimizing for chip area efficiency is substantially more important than optimizing for power/energy efficiency. As discussed in Section~\ref{sec:methodology}, the CPU+eFPGA is more sustainable than the CPU across a (very) broad range of $\alpha$ values, if the incurred eFPGA chip area (primarily) and power consumption (secondary) is small. More specifically, higher area efficiency  is more critical than power efficiency for sustainability. This implies that instead of focusing on power/energy-efficiency hardware designers should primarily focus on area efficiency. 
+
+
+\section{Related Work}
+
+The most closely related work is GreenFPGA~\cite{GreenFPGA} which compares standalone FPGAs as a green alternative to application-specific integrated circuits (ASICs). This prior work does not evaluate eFPGA next to a CPU. Instead, it shows that FPGAs incur a lower total carbon footprint than ASICs for several multiple low-volume applications and/or for applications with a short lifespan. In contrast to considering off-the-shelf standalone FPGAs, in this paper we focus on eFPGA, tightly integrated with a main CPU and sized for the workload at hand, which leads to a different trade-off: the CPU+eFPGA incurs a higher embodied footprint while reducing the operational footprint compared to the CPU, which implies that the operational footprint savings on the eFPGA need to compensate for the increased embodied footprint for the eFPGA to be sustainable.
+
+Another closely related work is the work by Dangi et al.~\cite{CGRA-ICCAD} which explores to what extent coarse-grain reconfigurable arrays (CGRAs) can provide a more sustainable pathway towards hardware specialization. In this prior work, CGRAs are shown to be more sustainable than tens of domain-specific accelerators because of their flexibility and efficiency to map a diverse set of applications while incurring a small embodied carbon footprint of the CGRA which compensates for the relatively higher operational footprint. In contrast, in this paper we focus on eFPGA as it is more common than CGRA in commercial products. Moreover, eFPGA provides fine-grained bit-level parallelism as opposed to CGRA which is coarse-grained with 16-bit or 32-bit data paths. Finally, we study reconfigurable logic in combination with a CPU, whereas Dangi et al.~\cite{CGRA-ICCAD} focused on just the accelerator part in isolation.
+
+Green computing on or through reconfigurable hardware has received broad attention, see for example~\cite{FPGA-efficiency-datacenter, FPGA-power}. However, this body of work only focuses on the operational side while leaving the embodied carbon out of scope. As argued in this paper, embodied carbon has a significant impact on overall carbon, and hence it should be taken into account as a decisive factor. %For example, GREEN~\cite{GREEN} explores how to optimize CGRA for energy-efficient execution through approximate computing.
+
+Performance-power-area (PPA) analysis is a widely used methodology, both in industry and academia, to assess digital hardware designs in terms of performance versus chip area and power consumption. Bardon et al.~\cite{imec} argue for incorporating a design's environmental impact score while taking into account the contribution of chip manufacturing. Sheikhpour et al.~\cite{PPA-carbon} demonstrate how to leverage PPA analysis towards sustainable hardware design that seeks to achieve the optimal balance in chip area (as a proxy for embodied carbon) and power/energy consumption (as a proxy for operational carbon). ECO-CHIP~\cite{eco-chip} explores how (heterogeneous) chiplet-based design has the potential to lead to more sustainable hardware compared to monolithic designs. Various metrics have been proposed to optimize carbon efficiency including total carbon delay product (tCDP)~\cite{CORDOBA}, computational carbon intensity (CCI)~\cite{junkyard-computing}, goodput (useful work) per unit of carbon~\cite{goodput}, and the architectural sustainability indicator (ASI)~\cite{ASI}.
+
+Sustainability has received recent attention from the systems and computer architecture community. Gupta et al.~\cite{gupta-hpca2021} provide a survey on the carbon footprint of computing. Several bottom-up carbon models have been proposed to evaluate carbon footprint at design time, see for example GreenChip~\cite{greenchip}, ACT~\cite{ACT}, and Evergreen~\cite{evergreen}. To overcome data uncertainty, one can revert to top-down carbon models such as FOCAL~\cite{focal}, which we build upon in the paper, or one can model data uncertainty as done in CarbonClarity~\cite{uncertainty}. Other prior work focuses on designing low-carbon servers~\cite{exergy,greenSKU}, data centers~\cite{carbon-explorer,fair-co2}, and carbon-aware scheduling across edge-cloud infrastructure~\cite{greenscale}.
+
+AI is pushing the computing industry forward, while incurring a non-negligible impact on the environment~\cite{sustainable-AI}. Google has published a life cycle assessment (LCA) of their tensor processing unit (TPU) designs~\cite{LCA-google}. CarbonSpot~\cite{CarbonSpot} proposes an analytical model to explore the design space of edge AI accelerators.
+
+ 
+\section{Conclusion}
+
+ICT is responsible for a significant and increasing fraction of the world's global carbon emissions. This paper investigated whether sustainable hardware acceleration can be achieved by attaching an eFPGA next to a CPU. An eFPGA-enhanced CPU incurs an increased embodied footprint because of the larger chip area for integrating the eFPGA, while having the potential to reduce the operational footprint because the eFPGA is more power/energy-efficient compared to the CPU for certain workloads. Through the evaluation using a variety of kernels amenable to hardware specialization, while focusing on first-order carbon principles, we find that (1) optimizing eFPGA chip area is critical from a sustainability perspective, more so than optimizing power/energy efficiency, (2) eFPGA indeed has the potential to be sustainable for workloads that can be implemented efficiently on an eFPGA fabric (small area and power footprint), (3) the eFPGA fabric needs to be used for a substantial fraction of time for the CPU+eFPGA to be sustainable (even for workloads that map efficiently on eFPGA), and (4) the eFPGA is only sustainable under specific conditions (e.g., operational footprint dominates and workload runs on the eFPGA for a large fraction of time) for workloads that are not highly efficiently implemented on eFPGA. This work should encourage researchers and developers to focus on optimizing eFPGA area (primarily) and power efficiency (secondarily) towards sustainable hardware specialization.
+
+\ignore{ %% hide old text -- Lieven
+
+\section{Methodology}
+\label{sec:focal}
+
+FOCAL~\cite{b1} is a first-order analytical carbon model built on the
+Principles of sustainability of the processor. FOCAL uses the chip area as a
+proxy for the embodied footprint and energy or power consumption as proxies
+for the operational footprint under fixed-work and fixed-time scenarios,
+respectively.
+
+\subsection{Normalized Carbon Footprint (NCF)}
+
+FOCAL defines the normalized carbon footprint (NCF) when comparing the
+design $X$ versus baseline $Y$ as~\cite{b1}:
+
+\textit{Fixed-work}:
+\begin{equation}
+\mathit{NCF}_{fw,\alpha}(X,Y) = \alpha\frac{A_X}{A_Y} + (1-\alpha)\frac{E_X}{E_Y}
+\label{eq:fw}
+\end{equation}
+
+\textit{Fixed-time}:
+\begin{equation}
+\mathit{NCF}_{ft,\alpha}(X,Y) = \alpha\frac{A_X}{A_Y} + (1-\alpha)\frac{P_X}{P_Y}
+\label{eq:ft}
+\end{equation}
+
+where $A$ is the die area [mm$^2$], $E$ is the energy [J], $P$ is
+power [W], and $\alpha \in [0,1]$ is the embodied-to-operational (E2O) weight.
+An NCF value below 1 implies $X$ has a lower carbon impact than baseline $Y$.
+
+I consider two regimes:
+embodied-dominant ($\alpha{=}0.8$) and operational-dominant ($\alpha{=}0.2$).
+
+\subsection{Strong vs.\ Weak Sustainability}
+
+As defined in FOCAL~\cite{b1}, design $X$ is:
+\begin{itemize}
+\item \textit{Strongly sustainable} vs.\ $Y$ if
+      $\mathit{NCF}_{fw} < 1$ \textbf{and} $\mathit{NCF}_{ft} < 1$.
+\item \textit{Weakly sustainable} vs.\ $Y$ if only one of the two
+      conditions holds.
+\item \textit{Less sustainable} vs.\ $Y$ if both $> 1$.
+\end{itemize}
+
+\subsection{Iso-Performance Scaling}
+
+When throughput $T_X \neq T_Y$, I recommend scaling device $X$ by
+$n = T_Y/T_X$ parallel instances to match baseline throughput~\cite{b1}:
+\begin{align}
+A_X^{\text{iso}} &= n \cdot A_X \label{eq:iso}
+\end{align}
+Both static and dynamic power scale with the number of instances, since
+each replicated unit independently dissipates its full power:
+\begin{align}
+P_X^{\text{iso}} &= n \cdot \bigl(P_{\text{static},X} + P_{\text{dynamic},X}\bigr)
+                  = n \cdot P_X
+\label{eq:iso_p}
+\end{align}
+where $n = T_Y/T_X$ is the replication factor.
+
+Since $n$ represents a physical replication count, it must be an integer.
+I round $n_{\text{exact}} = T_\text{CPU}/T_\text{eFPGA}$ to the nearest
+integer: $n = \lfloor n_{\text{exact}} + 0.5 \rfloor$.
+The throughput percentage error introduced by rounding is:
+\begin{equation}
+\varepsilon_T = \frac{\bigl|n \cdot T_{\text{eFPGA}} - T_{\text{CPU}}\bigr|}{T_{\text{CPU}}} \times 100\,\%
+\label{eq:thr_err}
+\end{equation}
+Table~\ref{tab:thr_err} reports $\varepsilon_T$ for each benchmark.
+The maximum is $5.93\%$ (FFT).
+
+\begin{table}[ht]
+\renewcommand{\arraystretch}{1.2}
+\caption{Throughput rounding error $\varepsilon_T$ per benchmark\label{tab:thr_err}}
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Benchmark} & $\varepsilon_T$ [\%] \\
+\midrule
+    FIR          & 0.6576 \\
+    KNN          & 2.7628 \\
+    GEMM         & 1.9434 \\
+    FFT          & 5.9340 \\
+    CONV2D       & 1.1404 \\
+    VITERBI      & 4.8946 \\
+    STENCIL3D    & 4.4022 \\
+    AES          & 1.0746 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Platform Metrics}
+
+I extract the following metrics for each platform.
+
+\subsubsection{FPGA and eFPGA}
+
+Power is extracted from the Vivado implementation reports, and the number of Clock Cycels is extracted from a testbench that I wrote.
+\begin{equation}
+E = \frac{P_{\text{avg}} \cdot N_{\text{clk}}}{f_{\text{clk}}} \quad [\text{J}]
+\label{eq:fpga_e}
+\end{equation}
+
+The eFPGA is modelled as the FPGA scaled by the resource utilisation
+fraction $s$ (area and static power):
+\begin{equation}
+A_{\text{eFPGA}} = s \cdot A_{\text{FPGA}}, \quad
+P_{\text{static,eFPGA}} = s \cdot P_{\text{static,FPGA}}
+\label{eq:efpga_scale}
+\end{equation}
+where $s$ is determined by the \emph{bottleneck} resource, it means the most
+heavily utilised fabric primitive (LUT, FF, DSP, or BRAM):
+\begin{equation}
+s = \frac{\max\!\bigl(\text{LUT\%},\,\text{FF\%},\,\text{DSP\%},\,\text{BRAM\%}\bigr)}{100}
+\label{eq:s_def}
+\end{equation}
+This ensures the eFPGA is large enough to fit the benchmark's
+most-constrained resource while avoiding over-provisioning.
+
+\paragraph{Iso-Performance Scaling of the eFPGA}
+
+Under iso-performance, $n$ eFPGA instances are replicated to match the
+CPU throughput (Eq.~\eqref{eq:iso}).  Area and power scale as:
+\begin{align}
+A_{\text{eFPGA}}^{\text{iso}}              &= n \cdot A_{\text{eFPGA}}
+                                            = n \cdot s \cdot A_{\text{FPGA}}
+\label{eq:efpga_area_iso} \\
+P_{\text{static,eFPGA}}^{\text{iso}}       &= n \cdot s \cdot P_{\text{static,FPGA}}
+\label{eq:efpga_pstatic_iso} \\
+P_{\text{dynamic,eFPGA}}^{\text{iso}}      &= n \cdot P_{\text{dynamic,eFPGA}}
+\label{eq:efpga_pdynamic_iso} \\
+P_{\text{eFPGA}}^{\text{iso}}              &= P_{\text{static,eFPGA}}^{\text{iso}}
+                                            + P_{\text{dynamic,eFPGA}}^{\text{iso}}
+\label{eq:efpga_p_iso}
+\end{align}
+Energy is then computed as:
+\begin{equation}
+E_{\text{eFPGA}}^{\text{iso}} =
+  \frac{P_{\text{eFPGA}}^{\text{iso}} \cdot N_{\text{clk}}}{f_{\text{clk}}}
+\label{eq:efpga_e_iso}
+\end{equation}
+
+Table~\ref{tab:efpga_scaling_ex} illustrates the scaling chain for the
+first benchmark as a numerical example.
+
+\begin{table}[ht]
+\renewcommand{\arraystretch}{1.2}
+\caption{FPGA $\to$ eFPGA $\to$ eFPGA$_{\text{iso}}$ scaling example (FIR, $s=0.00536$, $n=24$)\label{tab:efpga_scaling_ex}}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+    Metric                 & FPGA & eFPGA & eFPGA$_{\text{iso}}$ \\
+    \midrule
+    $A$ [mm$^2$]           & 83.67 & 0.448232 & 10.7576 \\
+    $P_{{\text{{dynamic}}}}$ [W] & 0.015 & 0.014 & 0.336 \\
+    $P_{{\text{{static}}}}$ [W] & 0.175 & 9.3750e-04 & 0.0225 \\
+    $P_{{\text{{avg}}}}$ [W] & 0.189 & 0.0149375 & 0.3585 \\
+    $E$ [J]                & 9.7713e-07 & 7.7227e-08 & 1.8534e-06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{CPU}
+
+Power and area are extracted from McPAT~\cite{b3} using the Sniper
+simulation output~\cite{b2}.  McPAT reports total chip area $A_\text{cpu}$
+[mm$^2$] and average total power.
+
+\subsubsection{CPU+eFPGA}
+
+I extend the model to include a heterogeneous CPU+eFPGA chip.
+Area is the sum of both components:
+\begin{equation}
+A_{\text{het}} = A_{\text{cpu}} + A_{\text{eFPGA}} \label{eq:het_a}
+\end{equation}
+Each task is run on the unit that minimizes the relevant metric:
+the energy-cheaper unit for fixed-work scenarios, and the power-cheaper
+unit for fixed-time scenarios.
+
+\subsection{Optimal Workload Runs Fraction}
+
+For a workload of $N$ runs, $n$ is the number of runs on the eFPGA.
+Setting NCF$=1$ for the fixed-work scenario gives:
+\begin{equation}
+\alpha \frac{A_{\mathrm{het}}}{A_{\mathrm{cpu}}}
++ (1-\alpha)\frac{n \cdot E_{\mathrm{eFPGA}} + (N-n) \cdot E_{\mathrm{cpu}}}{N \cdot E_{\mathrm{cpu}}}
+= 1
+\label{eq:ncf_set1}
+\end{equation}
+
+If $r = n/N$, $R_A = A_{\mathrm{het}}/A_{\mathrm{cpu}}$, and
+$R_E = E_{\mathrm{eFPGA,iso}}/E_{\mathrm{cpu}}$, and then $r$ will be:
+\begin{equation}
+\frac{n}{N} = \frac{\alpha\,(1 - R_A)}{(1-\alpha)\,(R_E - 1)}
+\label{eq:quad}
+\end{equation}
+
+If $n/N \leq 0$ or $n/N > 1$ the system is never sustainable: in the first
+case the eFPGA consumes more energy than the CPU ($R_E \geq 1$); in the second
+case the eFPGA is more efficient but not enough to outweigh the added embodied.
+Table~\ref{tab:offload_ratio} reports $n/N$ for each benchmark.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{FPGA Platform}
+
+I target a Xilinx Virtex-7 \textbf{XC7VX330T}. HLS synthesis is performed
+with Vitis HLS at 100\,MHz.
+The XC7VX330T was selected for two reasons: (i)~the transistor counts for Stratix~10 GX~10M and XC7V2000T are
+publicly documented~\cite{b5,b7}, which is required for the area-derivation
+chain described in Section~\ref{sec:fpga_area}; and (ii)~it is the smallest
+device in the Virtex-7 family by logic-cell count, making it the most
+smallest target for a minimal eFPGA.
+
+\subsubsection{Die Area Estimation}
+\label{sec:fpga_area}
+
+No public die-area figure exists for the XC7VX330T; I estimated it via a
+two-step scaling chain:
+
+\begin{enumerate}
+\item \textbf{Stratix~10 GX~10M $\to$ 28\,nm equivalent.}
+      The Intel Stratix~10 GX~10M occupies $1\,400\,\text{mm}^2$ at 14\,nm
+      and contains 43.3\,billion transistors~\cite{b5}.
+      I scale to the 28\,nm node using the GreenFPGA logic-area
+      factors~\cite{b6}: $k_{14\to28} = 8.454/3.710 = 2.279$, giving
+      $A_{S10}^{28\text{nm}} = 1\,400 \times 2.279 = 3\,190\,\text{mm}^2$.
+
+\item \textbf{XC7V\-2000T area via transistor ratio.}
+      The XC7V\-2000T contains 6.8\,billion transistors at 28\,nm~\cite{b7}
+      and 1{,}954{,}560 logic cells~\cite{b8}.
+      Scaling by the transistor ratio:
+      \begin{equation}
+        A_{\text{V2000T}} = A_{S10}^{28\text{nm}}
+          \times \frac{6.8 \times 10^9}{43.3 \times 10^9}
+          = 501\,\text{mm}^2
+        \label{eq:v2000t_area}
+      \end{equation}
+
+\item \textbf{XC7V\-X330T area via logic-cell ratio.}
+      The XC7V\-X330T has 326{,}400 logic cells~\cite{b8}; scaling
+      proportionally from the XC7V\-2000T:
+      \begin{equation}
+        A_{\text{VX330T}} = A_{\text{V2000T}}
+          \times \frac{326\,400}{1\,954\,560}
+          \approx 83.7\,\text{mm}^2
+        \label{eq:vx330t_area}
+      \end{equation}
+\end{enumerate}
+
+Following FOCAL's embodied proxy~\cite{b1}, eFPGA area is modelled as
+$A_{\text{eFPGA}} = s \cdot 83.7\,\text{mm}^2$, where $s$ is the
+bottleneck resource utilisation fraction (Eq.~\eqref{eq:s_def}).
+
+\subsection{CPU Platform}
+
+I simulate a Cortex-A77-class out-of-order core in the Sniper simulator at 2\,GHz (28\,nm) and extract
+power and area from McPAT.
+
+\subsection{Benchmarks}
+
+Eight benchmarks from the MachSuite benchmark suite are evaluated:
+FIR, KNN, GEMM, FFT, CONV2D, VITERBI, STENCIL3D, and AES.
+Table~\ref{tab:setup} summarizes the platform parameters.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.2}
+\caption{Platform Parameters\label{tab:setup}}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Parameter} & \textbf{FPGA} & \textbf{CPU} \\
+\midrule
+Device      & Virtex-7 XC7VX330T & Cortex-A77 \\
+Technology  & 28\,nm             & 28\,nm      \\
+Frequency   & 100\,MHz           & 2\,GHz      \\
+Area        & $83.7\,\text{mm}^2$ & $8.5\,\text{mm}^2$ \\
+LUT         & 204\,000           & --          \\
+FF          & 408\,000           & --          \\
+DSP48E1     & 1\,120             & --          \\
+BRAM        & 750                & --          \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+% ── Part 1: Simple per-benchmark footprint ───────────────────────────────────
+\subsection{Case 1}
+\label{sec:results:simple}
+
+I first evaluate the carbon footprint of a heterogeneous CPU+eFPGA system
+compared to a standalone CPU baseline on a \emph{per-benchmark} basis under iso-performance conditions.
+Table~\ref{tab:simple_hetero_fp} reports the NCF for all benchmarks under
+the four scenarios ($\alpha \in \{0.8, 0.2\}$, fixed-time/fixed-work).
+\colorbox{green!20}{Green} cells (NCF~$<1$) indicate that the heterogeneous
+system is more sustainable than the CPU alone.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.3}
+\caption{NCF of CPU+eFPGA\textsubscript{iso} vs.\ CPU for all benchmarks. \colorbox{green!20}{Green}: NCF~$<1$ (sustainable); \colorbox{red!15}{Red}: NCF~$\geq1$.}
+\label{tab:simple_hetero_fp}
+\centering
+\begin{tabular}{lcccc}
+\hline
+ & \multicolumn{2}{c}{$\alpha=0.8$} & \multicolumn{2}{c}{$\alpha=0.2$} \\
+\textbf{Bench} & FT & FW & FT & FW \\
+\hline
+    FIR & \cellcolor{red!15}1.883 & \cellcolor{red!15}2.010 & \cellcolor{green!20}\textbf{0.746} & \cellcolor{red!15}1.253 \\
+    KNN & \cellcolor{red!15}1.068 & \cellcolor{red!15}1.085 & \cellcolor{green!20}\textbf{0.326} & \cellcolor{green!20}\textbf{0.393} \\
+    GEMM & \cellcolor{green!20}\textbf{0.979} & \cellcolor{green!20}\textbf{0.979} & \cellcolor{green!20}\textbf{0.285} & \cellcolor{green!20}\textbf{0.286} \\
+    FFT & \cellcolor{red!15}2.314 & \cellcolor{red!15}2.464 & \cellcolor{green!20}\textbf{0.730} & \cellcolor{red!15}1.330 \\
+    CONV2D & \cellcolor{red!15}1.000 & \cellcolor{red!15}1.000 & \cellcolor{green!20}\textbf{0.291} & \cellcolor{green!20}\textbf{0.291} \\
+    VITERBI & \cellcolor{red!15}1.859 & \cellcolor{red!15}1.859 & \cellcolor{red!15}1.215 & \cellcolor{red!15}1.215 \\
+    STENCIL3D & \cellcolor{red!15}1.779 & \cellcolor{red!15}1.821 & \cellcolor{green!20}\textbf{0.619} & \cellcolor{green!20}\textbf{0.789} \\
+    AES & \cellcolor{green!20}\textbf{0.883} & \cellcolor{green!20}\textbf{0.883} & \cellcolor{green!20}\textbf{0.236} & \cellcolor{green!20}\textbf{0.236} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=\textwidth]{bench_all_footprint.png}
+\caption{NCF of CPU+eFPGA vs.\ CPU (iso-performance) for all benchmarks.
+Each group shows four scenarios ($\alpha{=}0.8$/$0.2$, FT/FW).
+Stacked bars: embodied (dark, bottom) and operational (light, top).
+Dashed line: NCF~$=1$.}
+\label{fig:all_footprint}
+\end{figure*}
+
+
+
+All conclusions below are under ISO-performance conditions:
+\begin{itemize}
+  \item \textbf{FIR}: CPU+eFPGA is a winner for $\alpha{=}0.2$ for the FT scenario.
+  \item \textbf{KNN}: CPU+eFPGA is a winner for $\alpha{=}0.2$ for both scenarios.
+  \item \textbf{GEMM}: CPU+eFPGA is a winner for both $\alpha$ for both scenarios.
+  \item \textbf{FFT}: CPU+eFPGA is a winner for $\alpha{=}0.2$ for the FT scenario.
+  \item \textbf{CONV2D}: CPU+eFPGA is a winner for $\alpha{=}0.2$ for both scenarios.
+  \item \textbf{VITERBI}: CPU+eFPGA is not a winner.
+  \item \textbf{STENCIL3D}: CPU+eFPGA is a winner for $\alpha{=}0.2$ for both scenarios.
+  \item \textbf{AES}: CPU+eFPGA is a winner for both $\alpha$ for both scenarios.
+\end{itemize}
+
+% ── Part 2: Incremental deployment ───────────────────────────────────────────
+\subsection{Case 2}
+\label{sec:results:incremental}
+
+In this case, the eFPGA is reprogrammed whenever the active benchmark changes.
+Benchmarks are added one at a time in four orderings derived from the Case~1
+sustainability rankings ($\alpha{=}0.2$, $\alpha{=}0.8$, fixed-time, and
+fixed-work scenarios).  After each benchmark is added, we check whether the
+required resources exceed the current eFPGA die area; if so, the die area is
+increased to accommodate the new benchmark, otherwise it remains unchanged.
+The NCF is then computed across all benchmarks added so far.  If the system
+remains sustainable, the next benchmark is introduced and the process repeats.
+Fig.~\ref{fig:sustainability_incremental} summarises, for all 16 combinations
+of ordering scenario and footprint evaluation scenario, the maximum number of
+benchmarks for which the heterogeneous system remains sustainable.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{sustainability_incremental.png}
+\caption{Sustainability heatmap for Case~2.}
+\label{fig:sustainability_incremental}
+\end{figure}
+
+% ── Part 3: Combo deployment ─────────────────────────────────────────────────
+\subsection{Case 3}
+\label{sec:results:combo}
+
+In this case, all active benchmarks are implemented simultaneously on the
+eFPGA fabric, requiring no reprogramming when switching between applications, or the eFPGA can execute all accelerators concurrently.
+Consequently, the eFPGA is sized to the sum of resources required by all
+active benchmarks.  After each benchmark is added, the NCF is recomputed
+across all benchmarks accumulated so far.  If the system remains sustainable
+for all of them, the next benchmark is introduced and the analysis repeats.
+Fig.~\ref{fig:sustainability_combo} summarises, for all 16 combinations of
+ordering scenario and footprint evaluation scenario, the maximum number of
+benchmarks for which the heterogeneous system remains sustainable.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{sustainability_combo.png}
+\caption{Sustainability heatmap for Case~3 .}
+\label{fig:sustainability_combo}
+\end{figure}
+
+% ── Part 4: Optimal workload offload fraction ─────────────────────────────────
+\subsection{Optimal Workload Offload Fraction}
+\label{sec:results:offload}
+
+Using Eq.~\eqref{eq:quad}, I derive the minimum fraction $r = n/N$ of
+workload runs that must be executed on the eFPGA to achieve NCF${}=1$.
+Table~\ref{tab:offload_ratio} reports $R_A$, $R_E$, and the resulting
+$r$ for both $\alpha$ regimes.
+
+Based on Eq.~\eqref{eq:quad}, Table~\ref{tab:offload_ratio} indicates the following results:
+\begin{itemize}
+\item \textbf{FIR} ($\alpha=0.8$): no fraction achieves sustainability
+\item \textbf{FIR} ($\alpha=0.2$): no fraction achieves sustainability
+\item \textbf{KNN} ($\alpha=0.8$): no fraction achieves sustainability
+\item \textbf{KNN} ($\alpha=0.2$): at least $\mathbf{9.4\%}$ of the total benchmark runs must be run on the eFPGA to achieve sustainability
+\item \textbf{GEMM} ($\alpha=0.8$): at least $\mathbf{89.1\%}$ of the total benchmark runs must be run on the eFPGA to achieve sustainability
+\item \textbf{GEMM} ($\alpha=0.2$): at least $\mathbf{5.6\%}$ of the total benchmark runs must be run on the eFPGA to achieve sustainability
+\item \textbf{FFT} ($\alpha=0.8$): no fraction achieves sustainability
+\item \textbf{FFT} ($\alpha=0.2$): no fraction achieves sustainability
+\item \textbf{CONV2D} ($\alpha=0.8$): no fraction achieves sustainability
+\item \textbf{CONV2D} ($\alpha=0.2$): at least $\mathbf{6.3\%}$ of the total benchmark runs must be run on the eFPGA to achieve sustainability
+\item \textbf{VITERBI} ($\alpha=0.8$): no fraction achieves sustainability
+\item \textbf{VITERBI} ($\alpha=0.2$): no fraction achieves sustainability
+\item \textbf{STENCIL3D} ($\alpha=0.8$): no fraction achieves sustainability
+\item \textbf{STENCIL3D} ($\alpha=0.2$): at least $\mathbf{52.5\%}$ of the total benchmark runs must be run on the eFPGA to achieve sustainability
+\item \textbf{AES} ($\alpha=0.8$): at least $\mathbf{40.1\%}$ of the total benchmark runs must be run on the eFPGA to achieve sustainability
+\item \textbf{AES} ($\alpha=0.2$): at least $\mathbf{2.5\%}$ of the total benchmark runs must be run on the eFPGA to achieve sustainability
+\end{itemize}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.3}
+\caption{Optimal eFPGA Runs Fraction $n/N$ such that NCF$=1$. $\times$: never sustainable.}
+\label{tab:offload_ratio}
+\centering
+\begin{tabular}{lccp{1.3cm}p{1.3cm}}
+\hline
+\textbf{Bench} & $R_A$ & $R_E$ & \shortstack[c]{$n/N$\\$\alpha{=}0.8$} & \shortstack[c]{$n/N$\\$\alpha{=}0.2$} \\
+\hline
+    FIR & 2.263 & 8.858 & \cellcolor{red!20}$^{\times}$ & \cellcolor{red!20}$^{\times}$ \\
+    KNN & 1.316 & 0.163 & \cellcolor{red!20}$^{\times}$ & \cellcolor{green!20}0.0943 \\
+    GEMM & 1.210 & 0.055 & \cellcolor{green!20}0.8907 & \cellcolor{green!20}0.0557 \\
+    FFT & 2.842 & 0.952 & \cellcolor{red!20}$^{\times}$ & \cellcolor{red!20}$^{\times}$ \\
+    CONV2D & 1.237 & 0.054 & \cellcolor{red!20}$^{\times}$ & \cellcolor{green!20}0.0626 \\
+    VITERBI & 2.074 & 2.523 & \cellcolor{red!20}$^{\times}$ & \cellcolor{red!20}$^{\times}$ \\
+    STENCIL3D & 2.166 & 0.445 & \cellcolor{red!20}$^{\times}$ & \cellcolor{green!20}0.5247 \\
+    AES & 1.098 & 0.020 & \cellcolor{green!20}0.4010 & \cellcolor{green!20}0.0251 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+
+
+\ignore{
+
+\begin{thebibliography}{00}
+
+\bibitem{b1}
+L. Eeckhout,
+``FOCAL: A first-order carbon model to assess processor sustainability,''
+in \textit{Proc. 29th ACM Int. Conf. Architectural Support for Programming
+Languages and Operating Systems (ASPLOS)}, vol.~2, La Jolla, CA, USA,
+Apr.--May 2024, pp.~1--15.
+
+
+\bibitem{b2}
+T. E. Carlson, W. Heirman, S. Eyerman, I. Hur, and L. Eeckhout,
+“An evaluation of high-level mechanistic core models,” ACM
+Trans. Archit. Code Optim., 2014.
+
+\bibitem{b3}
+ S. Li, J. H. Ahn, R. D. Strong, J. B. Brockman, D. M. Tullsen,
+and N. P. Jouppi, “McPAT: an integrated power, area, and timing
+modeling framework for multicore and manycore architectures,”
+in MICRO 42, 2009.
+
+\bibitem{b4}
+B. Reagen, R. Adolf, Y. S. Shao, G-Y Wei, and D. Brooks. 2014. MachSuite: Benchmarks for Accelerator Design and Customized Architectures. In IISWC’14.
+
+\bibitem{b5}
+Intel Corporation, ``Intel Stratix 10 GX 10M: the largest FPGA integrating
+43.3 billion transistors,’’ fpgakey.com, 2019.
+
+\bibitem{b6}
+S. Dubey \textit{et al.}, ``GreenFPGA: Evaluating FPGAs for their
+Carbon Footprint,’’ in \textit{Proc. FCCM}, 2023.
+[Online]. Available: \url{https://github.com/ASU-VDA-Lab/GreenFPGA}
+
+\bibitem{b7}
+``Xilinx FPGA shatters industry record for number of transistors,’’
+\textit{Military Embedded Systems}, 2012.
+
+\bibitem{b8}
+Xilinx Inc., ``Virtex-7 FPGA Family: Product Table,’’ DS180, 2015.
+
+\end{thebibliography}
+
+}
+
+} %% end of old text
+
+\balance
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Bibliography %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{abbrvnat}
+{\footnotesize
+\bibliography{references}
+}
+
+\end{document}
