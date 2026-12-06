@@ -83,7 +83,7 @@ section { background: #FFFFFF; padding: 0; }
 @keyframes ig3 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } 45% { transform: scale(1.7); background-color: #E8743B; box-shadow: 0 0 28px 10px #E8743BAA; } 70% { transform: scale(.9); background-color: #E8743B; box-shadow: 0 0 18px 4px #E8743B99; } 100% { transform: scale(1); background-color: #E8743B; box-shadow: 0 0 14px 2px #E8743B88; } }
 @keyframes ig4 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } 45% { transform: scale(1.7); background-color: #C62828; box-shadow: 0 0 28px 10px #EF5350AA; } 70% { transform: scale(.9); background-color: #C62828; box-shadow: 0 0 18px 4px #EF535099; } 100% { transform: scale(1); background-color: #C62828; box-shadow: 0 0 14px 2px #EF535088; } }
 @keyframes wave { 0% { opacity: .8; transform: scale(.8); } 100% { opacity: 0; transform: scale(9); } }
-@keyframes halo { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: .9; } 100% { opacity: 0; transform: scale(5); } }
+@keyframes halo { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: .9; transform: scale(2.6); } 100% { opacity: 0; transform: scale(5); } }
 .rp { position: absolute; left: 0; top: 0; width: 40px; height: 40px; box-sizing: border-box; border: 3px solid #E8743B; border-radius: 20px; opacity: 0; }
 .rp.k1 { border-color: #43A047; }
 .rp.k2 { border-color: #A779D9; }
@@ -106,7 +106,7 @@ section { background: #FFFFFF; padding: 0; }
 /* divider after a section (HTML exit01): label drawn into its dot, rings implode, dot goes out, later dots close up */
 @keyframes suck { 0% { opacity: 1; transform: translateX(0) scale(1) skewX(0deg); filter: blur(0px); } 100% { opacity: 0; transform: translateX(-240px) scale(.1) skewX(25deg); filter: blur(10px); } }
 @keyframes sucks { 0% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0px); } 100% { opacity: 0; transform: translateX(-90px) scale(.1); filter: blur(8px); } }
-@keyframes implode { 0% { opacity: 0; transform: scale(5); } 40% { opacity: .9; } 100% { opacity: 0; transform: scale(.5); } }
+@keyframes implode { 0% { opacity: 0; transform: scale(5); } 40% { opacity: .9; transform: scale(4.1); } 100% { opacity: 0; transform: scale(.5); } }
 .word.xl { opacity: 0; animation: suck 520ms cubic-bezier(.55,0,.8,.4) 100ms both; }
 .bar.xl { opacity: 0; animation: sucks 380ms cubic-bezier(.55,0,.8,.4) 300ms both; }
 .num.xl { opacity: 0; animation: sucks 420ms cubic-bezier(.55,0,.8,.4) 400ms both; }
