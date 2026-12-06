@@ -34,6 +34,11 @@ paper/, slides/; the 'parts of a folder' example is 5_sustainability/) and Refer
 + [10] the AMBA AXI specification cited on the Top code slide). Citations as [n]; page numbers recomputed (53 numbered
 slides, 99 pages). Then the PDF.
 
+**2026-12-06 11:42: 'Choosing a Design' as one slide.** After `splice_owner_1206.py` run
+`python3 scripts/splice_owner_1206b.py`: slide 2 of `master/owner_1206/choosing_design.pptx` (five hexagons + the list,
+'Vivado misses 100 MHz -> take the next design') replaces the 11 build pages of the card version; 53 numbered slides,
+89 pages. The card rules below stay for the record (the card slides are no longer in the deck).
+
 **Numbered card slides (design rule, slide 16; output check, the build after slide 17) — fixed rules (owner 2026-12-02):**
 - each digit picture sits exactly **2 px (at 1920 px slide width) right of its cut-out** (`DIGIT_PIC_DX` in
   `rework_1202.py`). The shift is applied ONCE, there. Any copy made from `all_slides.pptx` (e.g. the Claude Slides copy)
