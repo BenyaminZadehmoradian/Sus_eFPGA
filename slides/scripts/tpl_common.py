@@ -20,7 +20,7 @@ def is_frame(sh):
     n, t = sh.name, text(sh)
     if n.endswith('!!num') or 'section_nav' in n:
         return True
-    if re.fullmatch(r'\d\d/\d\d', t) and sh.top > 4.3 * EMU:
+    if re.fullmatch(r'\d\d/\d\d|B\d+', t) and sh.top > 4.3 * EMU:
         return True
     if t.startswith('01 Introduction') and '02 Related' in t:
         return True
@@ -44,7 +44,7 @@ def offslide(sh):
 def page_num(s):
     for sh in s.shapes:
         t = text(sh)
-        if sh.name.endswith('!!num') or (re.fullmatch(r'\d\d/\d\d', t) and sh.top > 4.3 * EMU):
+        if sh.name.endswith('!!num') or (re.fullmatch(r'\d\d/\d\d|B\d+', t) and sh.top > 4.3 * EMU):
             m = re.fullmatch(r'(\d+)/(\d+)', t)
             return (int(m.group(1)), int(m.group(2))) if m else (t, None)
     return (None, None)

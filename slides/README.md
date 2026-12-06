@@ -39,12 +39,17 @@ slides, 99 pages). Then the PDF.
 'Vivado misses 100 MHz -> take the next design') replaces the 11 build pages of the card version; 53 numbered slides,
 89 pages. The card rules below stay for the record (the card slides are no longer in the deck).
 
-**2026-12-06: template of `Methodology_slides_with_animations.html`.** Last step, after `splice_owner_1206b.py`:
-`python3 scripts/template_1206.py all_slides.pptx <out.pptx> <out_for_pdf.pptx>` (stops if the deck already has it).
+**2026-12-06 11:55: slides 10, 15, 31 to the backup.** After `splice_owner_1206b.py`:
+`python3 scripts/move_backup_1206.py <in.pptx> <out.pptx> 10,15,31` = 'One run of a benchmark: CPU alone vs SoC',
+'accel_top read all -> compute -> write all', 'aes, best design V3301 CPU alone vs SoC' become B3, B4, B5 (after B2);
+50 numbered slides, 89 pages.
+
+**2026-12-06: template of `Methodology_slides_with_animations.html`.** Last step, after `move_backup_1206.py`:
+`python3 scripts/template_1206.py <in.pptx> <out.pptx> <out_for_pdf.pptx>` (stops if the deck already has it).
 Old frame removed (left bar, rotated title, logos, section footer, number badge; rules in `scripts/tpl_common.py`); two
 blue bands #1E64C8 (120 / 1080 px), white logos `master/owner_1206/tpl_logo_{fac,ug}.png` (from the HTML), paper #F7F9FC;
 bottom band = four section dots + 'NN | Section' (colours 01 #2E7D32, 02 #7B3FB5, 03 #E8743B, 04 #C62828) + big page
-number 'N / 53'. Content moved into the area between the bands (one transform per numbered slide, scaled with its fonts
+number 'N / 50'. Content moved into the area between the bands (one transform per numbered slide, scaled with its fonts
 only where it does not fit). Dividers rebuilt as in the HTML (big number, title, bar). Animations (PowerPoint, start by
 themselves): fade between pages; page number: only the changed digit rolls (Peek Out up / Peek In from below); first page
 of a section: dot ignites + two waves, label slides in, later dots pushed right; first page of each numbered slide:
