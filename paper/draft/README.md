@@ -13,3 +13,4 @@ blue). New figures: `../figures/bench_ncf.pdf` (`../figures/make_bench_ncf.py` f
 `simulation/5_sustainability/data/single_design_ncf.csv`), and the multi-workload figures of the slides copied from
 `simulation/5_sustainability/multi_workload/figures/` (`reprogram_ncf_vs_k_B.png`, `coresident_ncf_vs_k_B.png`,
 `fc_range_B.png`). Build from this folder: pdflatex, bibtex, pdflatex, pdflatex on `main_rev`.
+The four figures of the first draft that were not among its files are removed from `main_rev.tex`.

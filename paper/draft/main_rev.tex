@@ -309,15 +309,6 @@ Kernel & $s_{\textit{eFPGA}}$ & limit & $A_n$ & speedup & $E_n$ B & $E_n$ A\\
 
 \section{Evaluation}
 
-\begin{figure*}[tb]
-\centering
-\includegraphics[width=0.9\textwidth]{bench_all_footprint.pdf}
-\vspace{-4mm}
-\caption{\color{red}[REMOVE] NCF for the CPU+eFPGA compared to the CPU for all benchmarks as a function of $\alpha$. Stacked bars represent the embodied (dark, bottom) and operational (light, top) footprints.}
-\label{fig:per-benchmark}
-\vspace{-3mm}
-\end{figure*}
-
 \begin{figure}[tb]
 \centering
 \includegraphics[width=\columnwidth]{../figures/bench_ncf.pdf}
@@ -353,15 +344,6 @@ We perform the evaluation assuming continuous workload execution in three steps.
 
 \begin{figure}[tb]
 \centering
-\includegraphics[width=\columnwidth]{sustainability_incremental_fw_stacked.pdf}
-\vspace{-8mm}
-\caption{\color{red}[REMOVE] Number of workloads and resulting NCF for the CPU+eFPGA to be sustainable assuming alternate execution {\it with} reconfiguration in-between.}
-\label{fig:multiple-with-reconfig}
-\vspace{-5mm}
-\end{figure}
-
-\begin{figure}[tb]
-\centering
 \includegraphics[width=0.85\columnwidth]{../figures/reprogram_ncf_vs_k_B.png}
 \vspace{-3mm}
 \caption{\color{blue}Alternate execution {\it with} reconfiguration: NCF of the best set of $k$ kernels (exact search over all 511 sets and all designs), accounting B.}
@@ -380,15 +362,6 @@ Figure~\ref{fig:multiple-with-reconfig} reports the maximum number of workloads 
 
 %Note further that the carbon savings are higher with decreasing $\alpha$, around 37\% to 38\% for $\alpha=0.5$ and around 2\% to 37\% for $\alpha=0.2$. The reason is as that the operational footprint increases in importance, the significance of the reduction in operational footprint achieved by running on the eFPGA increases.
 
-
-\begin{figure}[tb]
-\centering
-\includegraphics[width=\columnwidth]{sustainability_combo_fw_stacked.pdf}
-\vspace{-8mm}
-\caption{\color{red}[REMOVE] Number of workloads and resulting NCF for the CPU+eFPGA to be sustainable assuming alternate execution w/o reconfiguration in-between.}
-\label{fig:multiple-no-reconfig}
-\vspace{-5mm}
-\end{figure}
 
 \begin{figure}[tb]
 \centering
@@ -431,15 +404,6 @@ Rearranging this formula, while denoting $f=n/N$, the CPU+eFPGA is sustainable i
     f > \frac{\alpha A_n}{(1-\alpha)(1-E_n)} = f_c
 \end{equation}
 with $f_c$ defined as the eFPGA's {\it critical execution time fraction}. The meaning is that the workload needs to run on the eFPGA for at least a fraction $f_c$ of the time for the CPU+eFPGA to be more sustainable.
-
-\begin{figure}[tb]
-\centering
-\includegraphics[width=1\columnwidth]{offload_ratio.pdf}
-\vspace{-8mm}
-\caption{\color{red}[REMOVE] Critical execution time fraction $f_c$ on the eFPGA for the CPU+eFPGA to be sustainable compared to the CPU.}
-\label{fig:intermittent}
-\vspace{-5mm}
-\end{figure}
 
 \begin{figure}[tb]
 \centering
