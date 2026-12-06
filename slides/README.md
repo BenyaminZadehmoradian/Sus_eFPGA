@@ -26,6 +26,14 @@ builds, co-resident table) replace the old pages, scaled from 13.33 to 10 in; th
 the A / alpha legend on the large scenario pages; every citation is [n] of the References slide ([9] = the CPU configuration
 file, new); page numbers recomputed (42 numbered slides, 89 pages). Then the PDF.
 
+**2026-12-06: the owner's improved slides, second set.** After `splice_owner_1205.py` run
+`python3 scripts/splice_owner_1206.py` (in place on `all_slides.pptx`): the owner's slides of `master/owner_1206/` replace
+Benchmarks (2 slides; the knn panel shows the fixed-point kernel of the tables, not the old integer one), Top code (3),
+Pragmas (6), FPGA Area (1), GIT Repository (4; the tree is the real layout: simulation/1_benchmarks .. 5_sustainability,
+paper/, slides/; the 'parts of a folder' example is 5_sustainability/) and References (2; + [9] the CPU configuration file,
++ [10] the AMBA AXI specification cited on the Top code slide). Citations as [n]; page numbers recomputed (53 numbered
+slides, 99 pages). Then the PDF.
+
 **Numbered card slides (design rule, slide 16; output check, the build after slide 17) — fixed rules (owner 2026-12-02):**
 - each digit picture sits exactly **2 px (at 1920 px slide width) right of its cut-out** (`DIGIT_PIC_DX` in
   `rework_1202.py`). The shift is applied ONCE, there. Any copy made from `all_slides.pptx` (e.g. the Claude Slides copy)
