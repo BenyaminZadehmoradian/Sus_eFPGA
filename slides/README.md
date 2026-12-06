@@ -39,6 +39,19 @@ slides, 99 pages). Then the PDF.
 'Vivado misses 100 MHz -> take the next design') replaces the 11 build pages of the card version; 53 numbered slides,
 89 pages. The card rules below stay for the record (the card slides are no longer in the deck).
 
+**2026-12-06: template of `Methodology_slides_with_animations.html`.** Last step, after `splice_owner_1206b.py`:
+`python3 scripts/template_1206.py all_slides.pptx <out.pptx> <out_for_pdf.pptx>` (stops if the deck already has it).
+Old frame removed (left bar, rotated title, logos, section footer, number badge; rules in `scripts/tpl_common.py`); two
+blue bands #1E64C8 (120 / 1080 px), white logos `master/owner_1206/tpl_logo_{fac,ug}.png` (from the HTML), paper #F7F9FC;
+bottom band = four section dots + 'NN | Section' (colours 01 #2E7D32, 02 #7B3FB5, 03 #E8743B, 04 #C62828) + big page
+number 'N / 53'. Content moved into the area between the bands (one transform per numbered slide, scaled with its fonts
+only where it does not fit). Dividers rebuilt as in the HTML (big number, title, bar). Animations (PowerPoint, start by
+themselves): fade between pages; page number: only the changed digit rolls (Peek Out up / Peek In from below); first page
+of a section: dot ignites + two waves, label slides in, later dots pushed right; first page of each numbered slide:
+content rises by rows; divider: old label drawn into its dot, dots close up, then the divider rises. Animation-only shapes
+are named `!!anim:*`; the PDF is made from `<out_for_pdf.pptx>` (without them). Font: Arial (Fira Sans of the HTML is
+not a PowerPoint standard font).
+
 **Numbered card slides (design rule, slide 16; output check, the build after slide 17) — fixed rules (owner 2026-12-02):**
 - each digit picture sits exactly **2 px (at 1920 px slide width) right of its cut-out** (`DIGIT_PIC_DX` in
   `rework_1202.py`). The shift is applied ONCE, there. Any copy made from `all_slides.pptx` (e.g. the Claude Slides copy)
