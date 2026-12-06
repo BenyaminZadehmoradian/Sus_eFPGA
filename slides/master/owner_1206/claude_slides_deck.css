@@ -106,12 +106,12 @@ section { background: #FFFFFF; padding: 0; }
 /* divider after a section (HTML exit01): label drawn into its dot, rings implode, dot goes out, later dots close up */
 @keyframes suck { 0% { opacity: 1; transform: translateX(0) scale(1) skewX(0deg); filter: blur(0px); } 100% { opacity: 0; transform: translateX(-240px) scale(.1) skewX(25deg); filter: blur(10px); } }
 @keyframes sucks { 0% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0px); } 100% { opacity: 0; transform: translateX(-90px) scale(.1); filter: blur(8px); } }
-@keyframes implode { 0% { opacity: 0; transform: scale(5); } 40% { opacity: .9; transform: scale(4.1); } 100% { opacity: 0; transform: scale(.5); } }
+@keyframes implode { 0% { opacity: .02; transform: scale(5); } 40% { opacity: .9; transform: scale(4.1); } 100% { opacity: 0; transform: scale(.5); } }
 .word.xl { opacity: 0; animation: suck 520ms cubic-bezier(.55,0,.8,.4) 100ms both; }
 .bar.xl { opacity: 0; animation: sucks 380ms cubic-bezier(.55,0,.8,.4) 300ms both; }
 .num.xl { opacity: 0; animation: sucks 420ms cubic-bezier(.55,0,.8,.4) 400ms both; }
-.rp.xr { animation: implode 600ms ease-in 560ms both; }
-.rp.xr2 { border-color: #F7F9FC; animation: implode 600ms ease-in 700ms both; }
+.rp.xr { opacity: 0; transform: scale(.5); animation: implode 600ms ease-in 560ms both; }
+.rp.xr2 { border-color: #F7F9FC; opacity: 0; transform: scale(.5); animation: implode 600ms ease-in 700ms both; }
 @keyframes xd1 { 0% { transform: scale(1); background-color: #2E7D32; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #43A04788; } 45% { transform: scale(1.55); background-color: #43A047; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #43A047CC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } }
 @keyframes xd3 { 0% { transform: scale(1); background-color: #E8743B; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #E8743B88; } 45% { transform: scale(1.55); background-color: #F09A6B; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #E8743BCC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } }
 @keyframes xd4 { 0% { transform: scale(1); background-color: #C62828; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #EF535088; } 45% { transform: scale(1.55); background-color: #EF5350; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #EF5350CC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } }
