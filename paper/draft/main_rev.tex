@@ -317,9 +317,9 @@ Kernel & $s_{\textit{eFPGA}}$ & limit & $A_n$ & speedup & $E_n$ B & $E_n$ A\\
 
 \begin{figure*}[tb]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/slide31_single_ncf.png}
+\includegraphics[width=\textwidth]{../figures/fig_single_ncf.pdf}
 \vspace{-4mm}
-\caption{\color{blue}NCF of the CPU+eFPGA compared to the CPU, lowest-NCF design of each kernel ($s$ = its share of the FPGA), accountings A (left) and B (right), $\alpha=0.2$, $0.5$, $0.8$.}
+\caption{\color{blue}NCF of the CPU+eFPGA compared to the CPU, lowest-NCF design of each kernel, accountings A (left) and B (right), $\alpha=0.2$, $0.5$, $0.8$.}
 \label{fig:per-benchmark-new}
 \vspace{-3mm}
 \end{figure*}
@@ -350,7 +350,7 @@ We perform the evaluation assuming continuous workload execution in three steps.
 
 \begin{figure*}[tb]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/slide37_reprogram.png}
+\includegraphics[width=\textwidth]{../figures/fig_reprogram.pdf}
 \vspace{-3mm}
 \caption{\color{blue}Alternate execution {\it with} reconfiguration: NCF of the best set of $k$ kernels (exact search over all 511 sets and all designs), accountings A (left) and B (right); hatched: embodied part.}
 \label{fig:multiple-with-reconfig-new}
@@ -371,7 +371,7 @@ Figure~\ref{fig:multiple-with-reconfig} reports the maximum number of workloads 
 
 \begin{figure*}[tb]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/slide41_coresident.png}
+\includegraphics[width=\textwidth]{../figures/fig_coresident.pdf}
 \vspace{-3mm}
 \caption{\color{blue}Alternate execution {\it without} reconfiguration (all $k$ kernels resident, one shared interface): NCF of the best set of each size, accountings A (left) and B (right); hatched: embodied part.}
 \label{fig:multiple-no-reconfig-new}
@@ -413,7 +413,7 @@ with $f_c$ defined as the eFPGA's {\it critical execution time fraction}. The me
 
 \begin{figure*}[tb]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/slide35_fc.png}
+\includegraphics[width=\textwidth]{../figures/fig_fc.pdf}
 \vspace{-6mm}
 \caption{\color{blue}Smallest fraction $f_c$ (\%) of the runs that must execute on the eFPGA, best design of each kernel, $\alpha=0.2$ and $0.5$, accountings A (left) and B (right); hatched: no fraction is enough.}
 \label{fig:intermittent-new}

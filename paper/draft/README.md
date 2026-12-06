@@ -11,7 +11,7 @@ files (`bench_all_footprint.pdf`, `sustainability_incremental_fw_stacked.pdf`, `
 written from the results of this repository, is blue (figures and table: captions marked `[REMOVE]` in red, new ones in
 `simulation/5_sustainability/data/single_design_ncf.csv`), and the multi-workload figures of the slides copied from
 The four figures of the first draft that were not among its files are removed from `main_rev.tex`.
-Figures of the revision = slides 31, 35, 37 and 41 (the numbers printed on the slides; pages 46, 53, 60, 71 of slides/all_slides.pdf), cropped only: ../figures/slide31_single_ncf.png, slide35_fc.png, slide37_reprogram.png, slide41_coresident.png.
+Figures of the revision = the charts of slides 31, 35, 37, 41 redrawn for the paper with larger fonts from the same Sus data: ../figures/make_paper_figs.py -> fig_single_ncf.pdf, fig_fc.pdf, fig_reprogram.pdf, fig_coresident.pdf (full text width).
 ICCAD_2026_reviews.pdf = the rebuttal of the first submission (reviewer points). The revision takes these points into account in the text itself (blue), not as answers.
 ICCAD_2026_reviews.txt = the full reviews (A-E) and the authors' response. Used for the revision's writing: intro shortened
 (2050 projection marked red; Table 1 kept, owner), "area area" fixed, results stated as this paper's own, Figure 1 sources
