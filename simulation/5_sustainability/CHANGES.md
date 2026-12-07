@@ -3,6 +3,14 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-07 (later): CPU energy of nw and spmv_ellpack.** The rebuild of the morning took the CPU energy of these two
+> benchmarks (they have no coverage-set CPU run) from the older result folder, before the correction of the CPU dynamic
+> energy. Now corrected everywhere: CPU alone end to end nw 261.413 -> 261.335 µJ, spmv_ellpack 44.583 -> 44.516 µJ, and
+> the CPU reading the result from DRAM (SoC side) nw 0.7316 -> 0.7412 µJ. The CPU tables of `../2_cpu_alone/data/` and
+> `../4_soc/data/cpu_reads_result*.csv` now hold the corrected CPU energies of every benchmark (they still had the old
+> ones). NCF of the nw and spmv_ellpack designs changes by at most 0.08 %; no count, best design or optimum set changes
+> (sets recomputed, `multi_workload/data/`).
+
 > **2026-12-07: 115 more designs (328 with power, 279 faster than the CPU; 445 implementation rows).** Every design
 > implemented since 2026-12-05 with the same flow (fixed interface, generic names, memory case R-U__W-full-U-dw, CPU
 > control path, default Vivado settings): rounds k109b, k111, k112b, k113b, k114b (neighbours and combinations of the best

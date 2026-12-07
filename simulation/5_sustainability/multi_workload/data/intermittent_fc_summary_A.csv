@@ -3,8 +3,8 @@ alpha,benchmark,designs,energy_ideal_min,energy_ideal_max,energy_never,leaky_min
 0.2,gemm,39,0.36513,0.738871,4,0.37259,0.476972,16
 0.2,gemm_blocked,57,0.322264,0.917438,6,0.329263,0.430484,16
 0.2,knn,13,0.611603,0.998527,7,0.621377,never,13
-0.2,nw,12,0.64896,0.961341,1,0.65561,0.808374,3
-0.2,spmv_ellpack,46,0.610177,0.991628,17,0.619276,never,46
+0.2,nw,12,0.649217,0.961737,1,0.655866,0.808849,3
+0.2,spmv_ellpack,46,0.61179,0.994495,17,0.620888,never,46
 0.2,stencil2d,22,never,never,22,never,never,22
 0.2,stencil3d,41,never,never,41,never,never,41
 0.2,viterbi,21,never,never,21,never,never,21

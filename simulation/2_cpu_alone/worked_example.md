@@ -92,9 +92,13 @@ components:
 
 | | power (W) | × time (µs) | energy (µJ) | column |
 |---|---:|---:|---:|---|
-| dynamic | 0.594290 | 811.579 | 0.594290 × 811.579 = **482.31** | `P_cpu_dyn_W`, `E_cpu_dyn_uJ` |
+| dynamic | 0.594232 | 811.579 | 0.594232 × 811.579 = **482.27** | `P_cpu_dyn_W`, `E_cpu_dyn_uJ` |
 | static | 0.859709 | 811.579 | 0.859709 × 811.579 = **697.72** | `P_cpu_static_W`, `E_cpu_static_uJ` |
-| total | 1.453999 | 811.579 | **1180.03** | `P_cpu_total_W`, `E_cpu_total_uJ` |
+| total | 1.453941 | 811.579 | **1179.99** | `P_cpu_total_W`, `E_cpu_total_uJ` |
+
+The dynamic energy is McPAT's own energy of the region (since 2026-12-07; the tables before scaled it by the core
+time over the simulator time: every kernel total changes by less than 0.1 %); the power in the table is that energy over
+the core time.
 
 Inside these totals, DRAM (the simulator's own model, `time_power_energy_method.md`): dynamic 775 reads × 4.096 nJ ≈
 3.17 µJ (`E_dram_dyn_uJ`), static 0.5 W × 811.579 µs = 405.79 µJ (`E_dram_static_uJ`). The energy of every
@@ -111,8 +115,8 @@ setarch x86_64 -R $SNIPER/run-sniper -n 1 -c $SUS/simulation/2_cpu_alone/scripts
 ```
 
 The program computes the result before the region (so the result is in the cache), and the region only reads every
-result word once. Steps 5 and 6 on `out_read` give 6.2145 µs and 9.538 µJ (gemm, -O3). **CPU alone end to end** =
-811.579 + 6.2145 = 817.793 µs and 1180.035 + 9.538 ≈ 1189.573 µJ (`data/cpu_dram_case_end_to_end.csv`).
+result word once. Steps 5 and 6 on `out_read` give 6.2145 µs and 9.528 µJ (gemm, -O3). **CPU alone end to end** =
+811.579 + 6.2145 = 817.793 µs and 1179.988 + 9.528 ≈ 1189.516 µJ (`data/cpu_dram_case_end_to_end.csv`).
 
 ## 8. Another benchmark: what changes
 

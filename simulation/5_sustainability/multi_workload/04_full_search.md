@@ -119,9 +119,9 @@ The search was run with `ACCT=B` and `ACCT=A`:
 Example (aes + nw, α = 0.5, all on the FPGA):
 
 ```
-B: gap = 100 × (1.52202/1.35758 − 1)
+B: gap = 100 × (1.52208/1.35764 − 1)
        = 12.11 %
-A: gap = 100 × (1.61637/1.44607 − 1)
+A: gap = 100 × (1.61647/1.44616 − 1)
        = 11.78 %
 ```
 
@@ -252,12 +252,12 @@ R10: aes V1700, nw V3102
 s_set = max(LUT 10.26 + 9.06 − ifc,
             BRAM 0.37 + 20.74)
       = 21.11 %   (BRAM)
-NCF = 1.37365
-gap = 100 × (1.37365/1.35758 − 1)
+NCF = 1.37372
+gap = 100 × (1.37372/1.35764 − 1)
     = 1.18 %
 ```
 
-(A: the best rule is R07, aes V1701 and nw V3102, NCF 1.46443, gap 1.27 %.)
+(A: the best rule is R07, aes V1701 and nw V3102, NCF 1.46452, gap 1.27 %.)
 
 | Common rule, every α | within 1 %, B | largest gap, B | within 1 %, A | largest gap, A |
 |---|---|---|---|---|

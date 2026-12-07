@@ -140,7 +140,7 @@ E_L2_DRAM_dyn_uJ
 E_soc_total_uJ  (accelerator, total)
   aes 0.0681    nw 14.4503
 E_soc_e2e_total_uJ  (the same + reading the result)
-  aes 0.2000    nw 15.1819
+  aes 0.2000    nw 15.1915
 P_fpga_static_W
   aes 0.07961   nw 0.08060
 ```
@@ -168,7 +168,7 @@ The full list of columns is in `../csv_columns.md`.
 - Column `E_soc_e2e_total_uJ`:
   the same, plus the energy of the whole CPU while it reads the result from DRAM
   (`../../4_soc/cpu_reads_result.md`). The difference of these two columns, `E_read`, is the energy of that read:
-  aes 0.1319 and nw 0.7316 µJ. This column has no DRAM or CPU static power for the time the FPGA runs; the mode adds
+  aes 0.1319 and nw 0.7412 µJ. This column has no DRAM or CPU static power for the time the FPGA runs; the mode adds
   it (next item).
 - Columns `E_dram_static_fpga_run_uJ` and `E_cpu_static_fpga_run_uJ` of `../data/single_design_ncf.csv`:
   the static energy of the DRAM (0.5 W) and of the CPU without DRAM (0.3597 W) during `T_soc_us`
@@ -198,11 +198,11 @@ the energy of the CPU reading the result (`E_read`) and the static energy of the
 ```
 B: aes: 0.0375 + 0.0123 + 0.1319 + 1.1915
       = 1.3732 µJ
-   nw:  12.2343 + 0.0492 + 0.7316 + 64.8115
-      = 77.8266 µJ
-   sum = 79.1998 µJ
+   nw:  12.2343 + 0.0492 + 0.7412 + 64.8115
+      = 77.8362 µJ
+   sum = 79.2094 µJ
 A: + 0.8572 (aes) + 46.6266 (nw)
-   sum = 126.6836 µJ
+   sum = 126.6932 µJ
 ```
 
 **Step 3: the leakage power of the device.**
@@ -230,10 +230,10 @@ even the parts that are idle at the moment:
 ```
 leak = 0.2074 × 0.08060 × 132.812
      = 2.2201 µJ
-E_soc B = 79.1998 + 2.2201
-        = 81.4199 µJ
-E_soc A = 126.6836 + 2.2201
-        = 128.9037 µJ
+E_soc B = 79.2094 + 2.2201
+        = 81.4295 µJ
+E_soc A = 126.6932 + 2.2201
+        = 128.9133 µJ
 ```
 
 (While the CPU reads the result, the FPGA is on and leaking; this is included in `T_set`.)
@@ -267,8 +267,8 @@ Example, from the columns `E_cpu_e2e_total_uJ` and `T_cpu_e2e_us` of `../data/si
 (the CPU runs the kernel and then reads the result from its own cache):
 
 ```
-E_cpu = 6.8838 + 261.4130
-      = 268.2968 µJ
+E_cpu = 6.8838 + 261.3350
+      = 268.2188 µJ
 T_cpu = 5.150 + 164.217
       = 169.367 µs
 ```
@@ -282,12 +282,12 @@ Example:
 ```
 NCF B = 0.2 × (8.5187 + 12.026)
         / 8.5187
-      + 0.8 × 81.4199 / 268.2968
-      = 0.4823 + 0.2428
-      = 0.7251
-NCF A = 0.4823 + 0.8 × 128.9037 / 268.2968
-      = 0.4823 + 0.3844
-      = 0.8667
+      + 0.8 × 81.4295 / 268.2188
+      = 0.4823 + 0.2429
+      = 0.7252
+NCF A = 0.4823 + 0.8 × 128.9133 / 268.2188
+      = 0.4823 + 0.3845
+      = 0.8668
 ```
 
 The same numbers are in `data/sets_full_B.csv` and `data/sets_full_A.csv`:
@@ -308,19 +308,19 @@ With the simplification of the [guide file](README.md):
 Example:
 
 ```
-B: op = 81.4199 / 268.2968
-      = 0.3035
-   s_set < 0.8 × (1 − 0.3035)
+B: op = 81.4295 / 268.2188
+      = 0.3036
+   s_set < 0.8 × (1 − 0.3036)
            / (6.807 × 0.2)
          = 0.4093   (40.9 %)
-A: op = 128.9037 / 268.2968 = 0.4805
-   s_set < 0.3053   (30.5 %)
+A: op = 128.9133 / 268.2188 = 0.4806
+   s_set < 0.3052   (30.5 %)
 ```
 
 The s_set of this pair is 20.74 %, below both ceilings,
 so this pair is sustainable at α = 0.2 in both modes.
-This is the same result as the NCF, which came out below 1 (0.7251 and 0.8667).
-At α = 0.5 the ceiling becomes 10.2 % (B) / 7.6 % (A) and the same pair is not sustainable (NCF 1.3576 / 1.4461).
+This is the same result as the NCF, which came out below 1 (0.7252 and 0.8668).
+At α = 0.5 the ceiling becomes 10.2 % (B) / 7.6 % (A) and the same pair is not sustainable (NCF 1.3576 / 1.4462).
 
 s_set grows with every added benchmark.
 So there is a ceiling, and α sets where it is.
@@ -390,8 +390,8 @@ Example: aes and nw with α = 0.2.
 
 | Choice | aes design | nw design | s of the set | NCF of the set, B | NCF of the set, A |
 |---|---|---|---|---|---|
-| best of each on its own | V3301 | V4600 | 25.19 % (BRAM) | 0.8047 | 0.9548 |
-| best for the set | **V4409** | **V4401** | 20.74 % (BRAM) | **0.7251** | **0.8667** |
+| best of each on its own | V3301 | V4600 | 25.19 % (BRAM) | 0.8048 | 0.9549 |
+| best for the set | **V4409** | **V4401** | 20.74 % (BRAM) | **0.7252** | **0.8668** |
 
 Data: `data/coresident_k1to3_all_designs_B.csv` (and `_A`), the rows of these two:
 
@@ -469,7 +469,7 @@ aes V3301  LUT 7.67  FF 4.53
 nw  V4600  LUT 18.43  FF 7.09
            BRAM 17.78  DSP 10.83
            T 138.234 µs
-           E_work 83.5436 µJ (A 133.0299)
+           E_work 83.5532 µJ (A 133.0395)
 aes V4409  LUT 9.68  FF 4.77
            BRAM 0  DSP 0
            T 2.528 µs
@@ -477,7 +477,7 @@ aes V4409  LUT 9.68  FF 4.77
 nw  V4401  LUT 9.01  FF 6.67
            BRAM 20.74  DSP 0
            T 130.284 µs
-           E_work 77.8266 µJ (A 124.4532)
+           E_work 77.8362 µJ (A 124.4628)
 ```
 
 Each benchmark on its own picks V3301 and V4600
@@ -527,19 +527,19 @@ embodied
  = 0.4823
 
 E_soc B
- = 1.3732 + 77.8266
+ = 1.3732 + 77.8362
    + 0.2074 × 0.08060 W × 132.812 µs
- = 79.1998 + 2.2201
- = 81.4199 µJ   (A 128.9037)
+ = 79.2094 + 2.2201
+ = 81.4295 µJ   (A 128.9133)
 
-E_cpu = 6.8838 + 261.4130
-      = 268.2968 µJ
+E_cpu = 6.8838 + 261.3350
+      = 268.2188 µJ
 
 operational
- = 0.8 × 81.4199 / 268.2968
- = 0.2428       (A 0.3844)
+ = 0.8 × 81.4295 / 268.2188
+ = 0.2429       (A 0.3845)
 
-NCF = 0.4823 + 0.2428 = 0.7251   (A 0.8667)
+NCF = 0.4823 + 0.2429 = 0.7252   (A 0.8668)
 ```
 
 With V3301 + V4600 the same calculation gives:
@@ -548,15 +548,15 @@ With V3301 + V4600 the same calculation gives:
 A_fpga       0.2519 × 57.983 = 14.606 mm²
 T_set        2.538 + 138.234 = 140.772 µs
 leak         0.2519 × 0.08061 × 140.772 = 2.8585 µJ
-E_soc B      1.3758 + 83.5436 + 2.8585 = 87.7779 µJ   (A 138.1250)
+E_soc B      1.3758 + 83.5532 + 2.8585 = 87.7875 µJ   (A 138.1346)
 embodied     0.5429
-operational  0.2617   (A 0.4119)
-NCF          0.8047   (A 0.9548)
+operational  0.2618   (A 0.4120)
+NCF          0.8048   (A 0.9549)
 ```
 
 So in this set the single bests are **11.0 % (B) / 10.2 % (A) worse**.
-At α = 0.5 the gap is 12.1 % (B): 1.5220 (V3301 + V4602) against 1.3576,
-and 11.8 % (A): 1.6164 against 1.4461.
+At α = 0.5 the gap is 12.1 % (B): 1.5221 (V3301 + V4602) against 1.3576,
+and 11.8 % (A): 1.6165 against 1.4462.
 Both designs that were worse on their own are better together.
 The reason is the bottleneck: the set is limited by BRAM, so the aes design without BRAM
 and the nw design with few LUTs and no DSP fit into the same 20.74 %.

@@ -106,8 +106,8 @@ Example (every line: work energy + leakage):
 ```
 aes:  1.3757 + 0.0332
 gemm: 238.0282 + 4.6854
-spmv: 19.7429 + 0.3547
-e1 = 264.220 µJ   (A 398.215)
+spmv: 19.7397 + 0.3547
+e1 = 264.217 µJ   (A 398.212)
 ```
 
 The CPU side from column `E_cpu_e2e_total_uJ` of `../data/single_design_ncf.csv`
@@ -115,8 +115,8 @@ The CPU side from column `E_cpu_e2e_total_uJ` of `../data/single_design_ncf.csv`
 
 ```
 ec1 = 6.8838 + 1189.5164
-    + 44.5830
-    = 1240.983 µJ
+    + 44.5159
+    = 1240.916 µJ
 ```
 
 (The CPU-alone energy is the same in both modes: its DRAM and its own static power are on during its whole run.)
@@ -133,9 +133,9 @@ A_fpga = 0.1625 × 57.983
 
 NCF = 0.2 × (8.5187 + 9.422)
       / 8.5187
-    + 0.8 × 264.220 / 1240.983
+    + 0.8 × 264.217 / 1240.916
     = 0.4212 + 0.1703
-    = 0.5915   (A 0.4212 + 0.2567 = 0.6779)
+    = 0.5916   (A 0.4212 + 0.2567 = 0.6779)
 ```
 
 Because reprogramming costs nothing,
@@ -297,10 +297,10 @@ emb = 0.2 × (8.5187 + 9.422)
 ```
 e1  = (1.3757 + 0.0332)
     + (238.0282 + 4.6854)
-    + (19.7429 + 0.3547)
-    = 264.220 µJ   (A 398.215)
-ec1 = 6.8838 + 1189.5164 + 44.5830
-    = 1240.983 µJ
+    + (19.7397 + 0.3547)
+    = 264.217 µJ   (A 398.212)
+ec1 = 6.8838 + 1189.5164 + 44.5159
+    = 1240.916 µJ
 ```
 
 In every bracket: the work energy (with reading the result and the static energy of the mode), plus the leakage of
@@ -309,11 +309,11 @@ s_set during the end-to-end time of that design. The times are end to end (`T_so
 **The operational term and NCF:**
 
 ```
-op  = 264.220 / 1240.983
-    = 0.21291      (A 0.32089)
-NCF = 0.4212 + 0.8 × 0.21291
+op  = 264.217 / 1240.916
+    = 0.21292      (A 0.32090)
+NCF = 0.4212 + 0.8 × 0.21292
     = 0.4212 + 0.1703
-    = 0.5915       (A 0.6779)
+    = 0.5916       (A 0.6779)
 ```
 
 So this set is sustainable at α = 0.2 in both modes, because NCF is below 1.

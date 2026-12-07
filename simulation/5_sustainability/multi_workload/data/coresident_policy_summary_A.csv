@@ -1,6 +1,6 @@
 alpha,policy,sets,variant_differs,within_1pct,gap_max_pct,gap_median_pct,sustainable,sustainable_optimum
-0.2,naive (own NCF),120,116,13,27.1849,9.14311,19,31
-0.2,naive (own area),120,120,10,36.5662,11.6376,14,31
+0.2,naive (own NCF),120,116,13,27.1846,9.1429,19,31
+0.2,naive (own area),120,120,10,36.5662,11.6377,14,31
 0.2,min_fabric,120,99,42,26.1088,5.08123,21,31
 0.5,naive (own NCF),120,117,17,21.8658,8.27956,0,0
 0.5,naive (own area),120,119,17,21.8683,8.30663,0,0

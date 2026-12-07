@@ -35,24 +35,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 1,knn,0.8,naive (own NCF),V231,0.2334,2.12104,46.4869,185.559
 1,knn,0.8,naive (own area),V231,0.2334,2.12104,46.4869,185.559
 1,knn,0.8,min_ncf,V231,0.2334,2.12104,46.4869,185.559
-1,nw,0.2,naive (own NCF),V4600,0.1843,0.712843,85.597,261.413
-1,nw,0.2,naive (own area),V4602,0.1832,0.713168,86.1925,261.413
-1,nw,0.2,min_ncf,V4600,0.1843,0.712843,85.597,261.413
-1,nw,0.5,naive (own NCF),V4602,0.1832,1.28834,86.1925,261.413
-1,nw,0.5,naive (own area),V4602,0.1832,1.28834,86.1925,261.413
-1,nw,0.5,min_ncf,V4602,0.1832,1.28834,86.1925,261.413
-1,nw,0.8,naive (own NCF),V4602,0.1832,1.86352,86.1925,261.413
-1,nw,0.8,naive (own area),V4602,0.1832,1.86352,86.1925,261.413
-1,nw,0.8,min_ncf,V4602,0.1832,1.86352,86.1925,261.413
-1,spmv_ellpack,0.2,naive (own NCF),V4414,0.1242,0.728209,20.014,44.583
-1,spmv_ellpack,0.2,naive (own area),V4414,0.1242,0.728209,20.014,44.583
-1,spmv_ellpack,0.2,min_ncf,V4414,0.1242,0.728209,20.014,44.583
-1,spmv_ellpack,0.5,naive (own NCF),V4414,0.1242,1.14715,20.014,44.583
-1,spmv_ellpack,0.5,naive (own area),V4414,0.1242,1.14715,20.014,44.583
-1,spmv_ellpack,0.5,min_ncf,V4414,0.1242,1.14715,20.014,44.583
-1,spmv_ellpack,0.8,naive (own NCF),V4414,0.1242,1.56609,20.014,44.583
-1,spmv_ellpack,0.8,naive (own area),V4414,0.1242,1.56609,20.014,44.583
-1,spmv_ellpack,0.8,min_ncf,V4414,0.1242,1.56609,20.014,44.583
+1,nw,0.2,naive (own NCF),V4600,0.1843,0.712951,85.6066,261.335
+1,nw,0.2,naive (own area),V4602,0.1832,0.713277,86.2021,261.335
+1,nw,0.2,min_ncf,V4600,0.1843,0.712951,85.6066,261.335
+1,nw,0.5,naive (own NCF),V4602,0.1832,1.28841,86.2021,261.335
+1,nw,0.5,naive (own area),V4602,0.1832,1.28841,86.2021,261.335
+1,nw,0.5,min_ncf,V4602,0.1832,1.28841,86.2021,261.335
+1,nw,0.8,naive (own NCF),V4602,0.1832,1.86355,86.2021,261.335
+1,nw,0.8,naive (own area),V4602,0.1832,1.86355,86.2021,261.335
+1,nw,0.8,min_ncf,V4602,0.1832,1.86355,86.2021,261.335
+1,spmv_ellpack,0.2,naive (own NCF),V4414,0.1242,0.728692,20.0108,44.5159
+1,spmv_ellpack,0.2,naive (own area),V4414,0.1242,0.728692,20.0108,44.5159
+1,spmv_ellpack,0.2,min_ncf,V4414,0.1242,0.728692,20.0108,44.5159
+1,spmv_ellpack,0.5,naive (own NCF),V4414,0.1242,1.14745,20.0108,44.5159
+1,spmv_ellpack,0.5,naive (own area),V4414,0.1242,1.14745,20.0108,44.5159
+1,spmv_ellpack,0.5,min_ncf,V4414,0.1242,1.14745,20.0108,44.5159
+1,spmv_ellpack,0.8,naive (own NCF),V4414,0.1242,1.56621,20.0108,44.5159
+1,spmv_ellpack,0.8,naive (own area),V4414,0.1242,1.56621,20.0108,44.5159
+1,spmv_ellpack,0.8,min_ncf,V4414,0.1242,1.56621,20.0108,44.5159
 1,stencil2d,0.2,naive (own NCF),V3010,0.225,0.982594,81.6145,137.082
 1,stencil2d,0.2,naive (own area),V295,0.225,0.983189,81.7164,137.082
 1,stencil2d,0.2,min_ncf,V3010,0.225,0.982594,81.6145,137.082
@@ -107,24 +107,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 2,aes knn,0.8,naive (own NCF),V4472 V231,0.2334,2.1208,47.9818,192.443
 2,aes knn,0.8,naive (own area),V4472 V231,0.2334,2.1208,47.9818,192.443
 2,aes knn,0.8,min_ncf,V4476 V231,0.2334,2.1207,47.8933,192.443
-2,aes nw,0.2,naive (own NCF),V3301 V4600,0.1843,0.710337,87.0104,268.297
-2,aes nw,0.2,naive (own area),V4472 V4602,0.1832,0.710826,87.6766,268.297
-2,aes nw,0.2,min_ncf,V4476 V4600,0.1843,0.710287,86.9936,268.297
-2,aes nw,0.5,naive (own NCF),V3301 V4602,0.1832,1.28675,87.6057,268.297
-2,aes nw,0.5,naive (own area),V4472 V4602,0.1832,1.28688,87.6766,268.297
-2,aes nw,0.5,min_ncf,V4476 V4602,0.1832,1.28672,87.5889,268.297
-2,aes nw,0.8,naive (own NCF),V4472 V4602,0.1832,1.86293,87.6766,268.297
-2,aes nw,0.8,naive (own area),V4472 V4602,0.1832,1.86293,87.6766,268.297
-2,aes nw,0.8,min_ncf,V4476 V4602,0.1832,1.86287,87.5889,268.297
-2,aes spmv_ellpack,0.2,naive (own NCF),V3301 V4414,0.1242,0.701953,21.4151,51.4668
-2,aes spmv_ellpack,0.2,naive (own area),V4472 V4414,0.1242,0.703045,21.4854,51.4668
-2,aes spmv_ellpack,0.2,min_ncf,V4476 V4414,0.1242,0.701695,21.3986,51.4668
-2,aes spmv_ellpack,0.5,naive (own NCF),V3301 V4414,0.1242,1.13074,21.4151,51.4668
-2,aes spmv_ellpack,0.5,naive (own area),V4472 V4414,0.1242,1.13142,21.4854,51.4668
-2,aes spmv_ellpack,0.5,min_ncf,V4476 V4414,0.1242,1.13058,21.3986,51.4668
-2,aes spmv_ellpack,0.8,naive (own NCF),V4472 V4414,0.1242,1.5598,21.4854,51.4668
-2,aes spmv_ellpack,0.8,naive (own area),V4472 V4414,0.1242,1.5598,21.4854,51.4668
-2,aes spmv_ellpack,0.8,min_ncf,V4476 V4414,0.1242,1.55946,21.3986,51.4668
+2,aes nw,0.2,naive (own NCF),V3301 V4600,0.1843,0.710441,87.02,268.219
+2,aes nw,0.2,naive (own area),V4472 V4602,0.1832,0.71093,87.6862,268.219
+2,aes nw,0.2,min_ncf,V4476 V4600,0.1843,0.710391,87.0032,268.219
+2,aes nw,0.5,naive (own NCF),V3301 V4602,0.1832,1.28681,87.6153,268.219
+2,aes nw,0.5,naive (own area),V4472 V4602,0.1832,1.28695,87.6862,268.219
+2,aes nw,0.5,min_ncf,V4476 V4602,0.1832,1.28678,87.5985,268.219
+2,aes nw,0.8,naive (own NCF),V4472 V4602,0.1832,1.86296,87.6862,268.219
+2,aes nw,0.8,naive (own area),V4472 V4602,0.1832,1.86296,87.6862,268.219
+2,aes nw,0.8,min_ncf,V4476 V4602,0.1832,1.8629,87.5985,268.219
+2,aes spmv_ellpack,0.2,naive (own NCF),V3301 V4414,0.1242,0.702338,21.4119,51.3997
+2,aes spmv_ellpack,0.2,naive (own area),V4472 V4414,0.1242,0.703431,21.4822,51.3997
+2,aes spmv_ellpack,0.2,min_ncf,V4476 V4414,0.1242,0.70208,21.3954,51.3997
+2,aes spmv_ellpack,0.5,naive (own NCF),V3301 V4414,0.1242,1.13098,21.4119,51.3997
+2,aes spmv_ellpack,0.5,naive (own area),V4472 V4414,0.1242,1.13166,21.4822,51.3997
+2,aes spmv_ellpack,0.5,min_ncf,V4476 V4414,0.1242,1.13082,21.3954,51.3997
+2,aes spmv_ellpack,0.8,naive (own NCF),V4472 V4414,0.1242,1.55989,21.4822,51.3997
+2,aes spmv_ellpack,0.8,naive (own area),V4472 V4414,0.1242,1.55989,21.4822,51.3997
+2,aes spmv_ellpack,0.8,min_ncf,V4476 V4414,0.1242,1.55956,21.3954,51.3997
 2,aes stencil2d,0.2,naive (own NCF),V3301 V3010,0.225,0.96772,83.0362,143.966
 2,aes stencil2d,0.2,naive (own area),V4472 V295,0.225,0.968683,83.2095,143.966
 2,aes stencil2d,0.2,min_ncf,V4476 V3010,0.225,0.967626,83.0193,143.966
@@ -170,24 +170,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 2,gemm knn,0.8,naive (own NCF),V3001 V231,0.2334,2.13898,467.853,1375.08
 2,gemm knn,0.8,naive (own area),V3001 V231,0.2334,2.13898,467.853,1375.08
 2,gemm knn,0.8,min_ncf,V2108 V231,0.2334,2.11273,287.381,1375.08
-2,gemm nw,0.2,naive (own NCF),V1018 V4600,0.1843,0.632259,328.939,1450.93
-2,gemm nw,0.2,naive (own area),V3001 V4602,0.1832,0.727718,504.786,1450.93
-2,gemm nw,0.2,min_ncf,V2108 V4602,0.1832,0.628942,325.639,1450.93
-2,gemm nw,0.5,naive (own NCF),V3001 V4602,0.1832,1.29744,504.786,1450.93
-2,gemm nw,0.5,naive (own area),V3001 V4602,0.1832,1.29744,504.786,1450.93
-2,gemm nw,0.5,min_ncf,V2108 V4602,0.1832,1.2357,325.639,1450.93
-2,gemm nw,0.8,naive (own NCF),V3001 V4602,0.1832,1.86716,504.786,1450.93
-2,gemm nw,0.8,naive (own area),V3001 V4602,0.1832,1.86716,504.786,1450.93
-2,gemm nw,0.8,min_ncf,V2108 V4602,0.1832,1.84246,325.639,1450.93
-2,gemm spmv_ellpack,0.2,naive (own NCF),V1018 V4414,0.1625,0.591581,262.811,1234.1
-2,gemm spmv_ellpack,0.2,naive (own area),V3001 V4414,0.1242,0.651289,435.348,1234.1
-2,gemm spmv_ellpack,0.2,min_ncf,V1018 V4471,0.1625,0.59147,262.639,1234.1
-2,gemm spmv_ellpack,0.5,naive (own NCF),V3001 V4414,0.1242,1.09907,435.348,1234.1
-2,gemm spmv_ellpack,0.5,naive (own area),V3001 V4414,0.1242,1.09907,435.348,1234.1
-2,gemm spmv_ellpack,0.5,min_ncf,V4415 V4414,0.1242,1.099,435.164,1234.1
-2,gemm spmv_ellpack,0.8,naive (own NCF),V3001 V4414,0.1242,1.54686,435.348,1234.1
-2,gemm spmv_ellpack,0.8,naive (own area),V3001 V4414,0.1242,1.54686,435.348,1234.1
-2,gemm spmv_ellpack,0.8,min_ncf,V4415 V4414,0.1242,1.54683,435.164,1234.1
+2,gemm nw,0.2,naive (own NCF),V1018 V4600,0.1843,0.632274,328.949,1450.85
+2,gemm nw,0.2,naive (own area),V3001 V4602,0.1832,0.727738,504.795,1450.85
+2,gemm nw,0.2,min_ncf,V2108 V4602,0.1832,0.628957,325.649,1450.85
+2,gemm nw,0.5,naive (own NCF),V3001 V4602,0.1832,1.29745,504.795,1450.85
+2,gemm nw,0.5,naive (own area),V3001 V4602,0.1832,1.29745,504.795,1450.85
+2,gemm nw,0.5,min_ncf,V2108 V4602,0.1832,1.23571,325.649,1450.85
+2,gemm nw,0.8,naive (own NCF),V3001 V4602,0.1832,1.86716,504.795,1450.85
+2,gemm nw,0.8,naive (own area),V3001 V4602,0.1832,1.86716,504.795,1450.85
+2,gemm nw,0.8,min_ncf,V2108 V4602,0.1832,1.84247,325.649,1450.85
+2,gemm spmv_ellpack,0.2,naive (own NCF),V1018 V4414,0.1625,0.591588,262.808,1234.03
+2,gemm spmv_ellpack,0.2,naive (own area),V3001 V4414,0.1242,0.651302,435.344,1234.03
+2,gemm spmv_ellpack,0.2,min_ncf,V1018 V4471,0.1625,0.591477,262.636,1234.03
+2,gemm spmv_ellpack,0.5,naive (own NCF),V3001 V4414,0.1242,1.09908,435.344,1234.03
+2,gemm spmv_ellpack,0.5,naive (own area),V3001 V4414,0.1242,1.09908,435.344,1234.03
+2,gemm spmv_ellpack,0.5,min_ncf,V4415 V4414,0.1242,1.09901,435.16,1234.03
+2,gemm spmv_ellpack,0.8,naive (own NCF),V3001 V4414,0.1242,1.54686,435.344,1234.03
+2,gemm spmv_ellpack,0.8,naive (own area),V3001 V4414,0.1242,1.54686,435.344,1234.03
+2,gemm spmv_ellpack,0.8,min_ncf,V4415 V4414,0.1242,1.54683,435.16,1234.03
 2,gemm stencil2d,0.2,naive (own NCF),V1018 V3010,0.225,0.702969,326.13,1326.6
 2,gemm stencil2d,0.2,naive (own area),V3001 V295,0.225,0.8094,502.619,1326.6
 2,gemm stencil2d,0.2,min_ncf,V2108 V3010,0.225,0.700639,322.266,1326.6
@@ -224,24 +224,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 2,gemm_blocked knn,0.8,naive (own NCF),V4473 V231,0.2334,2.13654,465.578,1419.17
 2,gemm_blocked knn,0.8,naive (own area),V3201 V231,0.2334,2.13685,467.722,1419.17
 2,gemm_blocked knn,0.8,min_ncf,V255 V231,0.2334,2.0986,196.339,1419.17
-2,gemm_blocked nw,0.2,naive (own NCF),V1004 V4600,0.1843,0.625195,325.734,1495.02
-2,gemm_blocked nw,0.2,naive (own area),V3201 V4602,0.1832,0.71943,504.636,1495.02
-2,gemm_blocked nw,0.2,min_ncf,V255 V4401,0.2074,0.605117,229.446,1495.02
-2,gemm_blocked nw,0.5,naive (own NCF),V4473 V4602,0.1832,1.29154,502.492,1495.02
-2,gemm_blocked nw,0.5,naive (own area),V3201 V4602,0.1832,1.29226,504.636,1495.02
-2,gemm_blocked nw,0.5,min_ncf,V1004 V4602,0.1832,1.23261,326.297,1495.02
-2,gemm_blocked nw,0.8,naive (own NCF),V4473 V4602,0.1832,1.8648,502.492,1495.02
-2,gemm_blocked nw,0.8,naive (own area),V3201 V4602,0.1832,1.86509,504.636,1495.02
-2,gemm_blocked nw,0.8,min_ncf,V1004 V4602,0.1832,1.84123,326.297,1495.02
-2,gemm_blocked spmv_ellpack,0.2,naive (own NCF),V1004 V4414,0.1481,0.563808,259.147,1278.19
-2,gemm_blocked spmv_ellpack,0.2,naive (own area),V3201 V4414,0.1242,0.641447,435.177,1278.19
-2,gemm_blocked spmv_ellpack,0.2,min_ncf,V1004 V4471,0.1481,0.5637,258.975,1278.19
-2,gemm_blocked spmv_ellpack,0.5,naive (own NCF),V4473 V4414,0.1242,1.09208,433.033,1278.19
-2,gemm_blocked spmv_ellpack,0.5,naive (own area),V3201 V4414,0.1242,1.09292,435.177,1278.19
-2,gemm_blocked spmv_ellpack,0.5,min_ncf,V4457 V4414,0.1242,1.09098,430.215,1278.19
-2,gemm_blocked spmv_ellpack,0.8,naive (own NCF),V4473 V4414,0.1242,1.54406,433.033,1278.19
-2,gemm_blocked spmv_ellpack,0.8,naive (own area),V3201 V4414,0.1242,1.5444,435.177,1278.19
-2,gemm_blocked spmv_ellpack,0.8,min_ncf,V4457 V4414,0.1242,1.54362,430.215,1278.19
+2,gemm_blocked nw,0.2,naive (own NCF),V1004 V4600,0.1843,0.625209,325.743,1494.94
+2,gemm_blocked nw,0.2,naive (own area),V3201 V4602,0.1832,0.719449,504.646,1494.94
+2,gemm_blocked nw,0.2,min_ncf,V255 V4401,0.2074,0.605128,229.455,1494.94
+2,gemm_blocked nw,0.5,naive (own NCF),V4473 V4602,0.1832,1.29155,502.502,1494.94
+2,gemm_blocked nw,0.5,naive (own area),V3201 V4602,0.1832,1.29227,504.646,1494.94
+2,gemm_blocked nw,0.5,min_ncf,V1004 V4602,0.1832,1.23262,326.307,1494.94
+2,gemm_blocked nw,0.8,naive (own NCF),V4473 V4602,0.1832,1.8648,502.502,1494.94
+2,gemm_blocked nw,0.8,naive (own area),V3201 V4602,0.1832,1.86509,504.646,1494.94
+2,gemm_blocked nw,0.8,min_ncf,V1004 V4602,0.1832,1.84123,326.307,1494.94
+2,gemm_blocked spmv_ellpack,0.2,naive (own NCF),V1004 V4414,0.1481,0.563814,259.143,1278.12
+2,gemm_blocked spmv_ellpack,0.2,naive (own area),V3201 V4414,0.1242,0.641459,435.174,1278.12
+2,gemm_blocked spmv_ellpack,0.2,min_ncf,V1004 V4471,0.1481,0.563707,258.972,1278.12
+2,gemm_blocked spmv_ellpack,0.5,naive (own NCF),V4473 V4414,0.1242,1.09209,433.03,1278.12
+2,gemm_blocked spmv_ellpack,0.5,naive (own area),V3201 V4414,0.1242,1.09293,435.174,1278.12
+2,gemm_blocked spmv_ellpack,0.5,min_ncf,V4457 V4414,0.1242,1.09099,430.212,1278.12
+2,gemm_blocked spmv_ellpack,0.8,naive (own NCF),V4473 V4414,0.1242,1.54406,433.03,1278.12
+2,gemm_blocked spmv_ellpack,0.8,naive (own area),V3201 V4414,0.1242,1.5444,435.174,1278.12
+2,gemm_blocked spmv_ellpack,0.8,min_ncf,V4457 V4414,0.1242,1.54362,430.212,1278.12
 2,gemm_blocked stencil2d,0.2,naive (own NCF),V1004 V3010,0.225,0.69478,322.939,1370.69
 2,gemm_blocked stencil2d,0.2,naive (own area),V3201 V295,0.225,0.799571,502.484,1370.69
 2,gemm_blocked stencil2d,0.2,min_ncf,V255 V3010,0.225,0.641315,231.334,1370.69
@@ -269,24 +269,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 2,gemm_blocked viterbi,0.8,naive (own NCF),V4473 V4470,0.2704,2.35697,1789.48,4232.31
 2,gemm_blocked viterbi,0.8,naive (own area),V3201 V4470,0.2704,2.35707,1791.62,4232.31
 2,gemm_blocked viterbi,0.8,min_ncf,V255 V4470,0.2704,2.34418,1518.77,4232.31
-2,knn nw,0.2,naive (own NCF),V0 V4600,0.234,0.755437,132.353,446.972
-2,knn nw,0.2,naive (own area),V231 V4602,0.2334,0.756212,133.242,446.972
-2,knn nw,0.2,min_ncf,V231 V4401,0.2334,0.744618,126.764,446.972
-2,knn nw,0.5,naive (own NCF),V231 V4602,0.2334,1.44338,133.242,446.972
-2,knn nw,0.5,naive (own area),V231 V4602,0.2334,1.44338,133.242,446.972
-2,knn nw,0.5,min_ncf,V231 V4401,0.2334,1.43613,126.764,446.972
-2,knn nw,0.8,naive (own NCF),V231 V4602,0.2334,2.13055,133.242,446.972
-2,knn nw,0.8,naive (own area),V231 V4602,0.2334,2.13055,133.242,446.972
-2,knn nw,0.8,min_ncf,V231 V4401,0.2334,2.12765,126.764,446.972
-2,knn spmv_ellpack,0.2,naive (own NCF),V0 V4414,0.234,0.749556,66.4555,230.142
-2,knn spmv_ellpack,0.2,naive (own area),V231 V4414,0.2334,0.749726,66.7393,230.142
-2,knn spmv_ellpack,0.2,min_ncf,V0 V3738,0.234,0.739289,63.5018,230.142
-2,knn spmv_ellpack,0.5,naive (own NCF),V231 V4414,0.2334,1.43933,66.7393,230.142
-2,knn spmv_ellpack,0.5,naive (own area),V231 V4414,0.2334,1.43933,66.7393,230.142
-2,knn spmv_ellpack,0.5,min_ncf,V231 V3738,0.2334,1.43291,63.7858,230.142
-2,knn spmv_ellpack,0.8,naive (own NCF),V231 V4414,0.2334,2.12893,66.7393,230.142
-2,knn spmv_ellpack,0.8,naive (own area),V231 V4414,0.2334,2.12893,66.7393,230.142
-2,knn spmv_ellpack,0.8,min_ncf,V231 V3738,0.2334,2.12636,63.7858,230.142
+2,knn nw,0.2,naive (own NCF),V0 V4600,0.234,0.755495,132.362,446.894
+2,knn nw,0.2,naive (own area),V231 V4602,0.2334,0.756271,133.252,446.894
+2,knn nw,0.2,min_ncf,V231 V4401,0.2334,0.744675,126.774,446.894
+2,knn nw,0.5,naive (own NCF),V231 V4602,0.2334,1.44342,133.252,446.894
+2,knn nw,0.5,naive (own area),V231 V4602,0.2334,1.44342,133.252,446.894
+2,knn nw,0.5,min_ncf,V231 V4401,0.2334,1.43617,126.774,446.894
+2,knn nw,0.8,naive (own NCF),V231 V4602,0.2334,2.13056,133.252,446.894
+2,knn nw,0.8,naive (own area),V231 V4602,0.2334,2.13056,133.252,446.894
+2,knn nw,0.8,min_ncf,V231 V4401,0.2334,2.12767,126.774,446.894
+2,knn spmv_ellpack,0.2,naive (own NCF),V0 V4414,0.234,0.749613,66.4523,230.075
+2,knn spmv_ellpack,0.2,naive (own area),V231 V4414,0.2334,0.749783,66.7361,230.075
+2,knn spmv_ellpack,0.2,min_ncf,V0 V3738,0.234,0.739342,63.4986,230.075
+2,knn spmv_ellpack,0.5,naive (own NCF),V231 V4414,0.2334,1.43936,66.7361,230.075
+2,knn spmv_ellpack,0.5,naive (own area),V231 V4414,0.2334,1.43936,66.7361,230.075
+2,knn spmv_ellpack,0.5,min_ncf,V231 V3738,0.2334,1.43294,63.7826,230.075
+2,knn spmv_ellpack,0.8,naive (own NCF),V231 V4414,0.2334,2.12894,66.7361,230.075
+2,knn spmv_ellpack,0.8,naive (own area),V231 V4414,0.2334,2.12894,66.7361,230.075
+2,knn spmv_ellpack,0.8,min_ncf,V231 V3738,0.2334,2.12638,63.7826,230.075
 2,knn stencil2d,0.2,naive (own NCF),V0 V3010,0.234,0.835635,127.881,322.641
 2,knn stencil2d,0.2,naive (own area),V231 V295,0.2334,0.835767,128.264,322.641
 2,knn stencil2d,0.2,min_ncf,V231 V3010,0.2334,0.835515,128.162,322.641
@@ -314,69 +314,69 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 2,knn viterbi,0.8,naive (own NCF),V231 V4470,0.2704,2.36128,1414.98,3184.26
 2,knn viterbi,0.8,naive (own area),V231 V4470,0.2704,2.36128,1414.98,3184.26
 2,knn viterbi,0.8,min_ncf,V266 V4470,0.2704,2.36119,1413.49,3184.26
-2,nw spmv_ellpack,0.2,naive (own NCF),V4600 V4414,0.1843,0.727345,105.742,305.996
-2,nw spmv_ellpack,0.2,naive (own area),V4602 V4414,0.1832,0.727399,106.335,305.996
-2,nw spmv_ellpack,0.2,min_ncf,V4600 V3738,0.1843,0.719675,102.808,305.996
-2,nw spmv_ellpack,0.5,naive (own NCF),V4602 V4414,0.1832,1.29724,106.335,305.996
-2,nw spmv_ellpack,0.5,naive (own area),V4602 V4414,0.1832,1.29724,106.335,305.996
-2,nw spmv_ellpack,0.5,min_ncf,V4602 V3738,0.1832,1.29244,103.402,305.996
-2,nw spmv_ellpack,0.8,naive (own NCF),V4602 V4414,0.1832,1.86708,106.335,305.996
-2,nw spmv_ellpack,0.8,naive (own area),V4602 V4414,0.1832,1.86708,106.335,305.996
-2,nw spmv_ellpack,0.8,min_ncf,V4602 V3738,0.1832,1.86516,103.402,305.996
-2,nw stencil2d,0.2,naive (own NCF),V4600 V3010,0.225,0.842894,167.665,398.495
-2,nw stencil2d,0.2,naive (own area),V4602 V295,0.225,0.844324,168.377,398.495
-2,nw stencil2d,0.2,min_ncf,V4401 V3010,0.225,0.831127,161.804,398.495
-2,nw stencil2d,0.5,naive (own NCF),V4602 V3010,0.225,1.47688,168.275,398.495
-2,nw stencil2d,0.5,naive (own area),V4602 V295,0.225,1.47701,168.377,398.495
-2,nw stencil2d,0.5,min_ncf,V4401 V3010,0.225,1.46876,161.804,398.495
-2,nw stencil2d,0.8,naive (own NCF),V4602 V3010,0.225,2.10965,168.275,398.495
-2,nw stencil2d,0.8,naive (own area),V4602 V295,0.225,2.1097,168.377,398.495
-2,nw stencil2d,0.8,min_ncf,V4401 V3010,0.225,2.1064,161.804,398.495
-2,nw stencil3d,0.2,naive (own NCF),V4600 V1110,0.237,0.884148,207.026,458.131
-2,nw stencil3d,0.2,naive (own area),V4602 V4470,0.2259,0.881017,213.887,458.131
-2,nw stencil3d,0.2,min_ncf,V4401 V4470,0.2259,0.869715,207.415,458.131
-2,nw stencil3d,0.5,naive (own NCF),V4602 V4470,0.2259,1.50224,213.887,458.131
-2,nw stencil3d,0.5,naive (own area),V4602 V4470,0.2259,1.50224,213.887,458.131
-2,nw stencil3d,0.5,min_ncf,V4401 V4470,0.2259,1.49518,207.415,458.131
-2,nw stencil3d,0.8,naive (own NCF),V4602 V4470,0.2259,2.12346,213.887,458.131
-2,nw stencil3d,0.8,naive (own area),V4602 V4470,0.2259,2.12346,213.887,458.131
-2,nw stencil3d,0.8,min_ncf,V4401 V4470,0.2259,2.12064,207.415,458.131
-2,nw viterbi,0.2,naive (own NCF),V4600 V1015,0.3333,0.893539,977.262,3260.11
-2,nw viterbi,0.2,naive (own area),V4602 V4470,0.2704,0.925267,1455.5,3260.11
-2,nw viterbi,0.2,min_ncf,V4401 V1017,0.2884,0.891045,1216.18,3260.11
-2,nw viterbi,0.5,naive (own NCF),V4602 V4470,0.2704,1.64348,1455.5,3260.11
-2,nw viterbi,0.5,naive (own area),V4602 V4470,0.2704,1.64348,1455.5,3260.11
-2,nw viterbi,0.5,min_ncf,V4401 V4470,0.2704,1.64248,1449,3260.11
-2,nw viterbi,0.8,naive (own NCF),V4602 V4470,0.2704,2.3617,1455.5,3260.11
-2,nw viterbi,0.8,naive (own area),V4602 V4470,0.2704,2.3617,1455.5,3260.11
-2,nw viterbi,0.8,min_ncf,V4401 V4470,0.2704,2.3613,1449,3260.11
-2,spmv_ellpack stencil2d,0.2,naive (own NCF),V4414 V3010,0.225,0.954809,101.849,181.665
-2,spmv_ellpack stencil2d,0.2,naive (own area),V4414 V295,0.225,0.955258,101.95,181.665
-2,spmv_ellpack stencil2d,0.2,min_ncf,V3738 V3010,0.225,0.941818,98.8984,181.665
-2,spmv_ellpack stencil2d,0.5,naive (own NCF),V4414 V3010,0.225,1.54606,101.849,181.665
-2,spmv_ellpack stencil2d,0.5,naive (own area),V4414 V295,0.225,1.54634,101.95,181.665
-2,spmv_ellpack stencil2d,0.5,min_ncf,V3738 V3010,0.225,1.53794,98.8984,181.665
-2,spmv_ellpack stencil2d,0.8,naive (own NCF),V4414 V3010,0.225,2.13732,101.849,181.665
-2,spmv_ellpack stencil2d,0.8,naive (own area),V4414 V295,0.225,2.13743,101.95,181.665
-2,spmv_ellpack stencil2d,0.8,min_ncf,V3738 V3010,0.225,2.13407,98.8984,181.665
-2,spmv_ellpack stencil3d,0.2,naive (own NCF),V4414 V1110,0.237,0.990438,141.102,241.301
-2,spmv_ellpack stencil3d,0.2,naive (own area),V4414 V4470,0.2259,0.996379,147.452,241.301
-2,spmv_ellpack stencil3d,0.2,min_ncf,V3738 V1110,0.237,0.980641,138.147,241.301
-2,spmv_ellpack stencil3d,0.5,naive (own NCF),V4414 V4470,0.2259,1.57434,147.452,241.301
-2,spmv_ellpack stencil3d,0.5,naive (own area),V4414 V4470,0.2259,1.57434,147.452,241.301
-2,spmv_ellpack stencil3d,0.5,min_ncf,V3738 V4470,0.2259,1.56823,144.502,241.301
-2,spmv_ellpack stencil3d,0.8,naive (own NCF),V4414 V4470,0.2259,2.1523,147.452,241.301
-2,spmv_ellpack stencil3d,0.8,naive (own area),V4414 V4470,0.2259,2.1523,147.452,241.301
-2,spmv_ellpack stencil3d,0.8,min_ncf,V3738 V4470,0.2259,2.14986,144.502,241.301
-2,spmv_ellpack viterbi,0.2,naive (own NCF),V4414 V1015,0.3333,0.893069,910.475,3043.28
-2,spmv_ellpack viterbi,0.2,naive (own area),V4414 V4470,0.2704,0.933145,1388.66,3043.28
-2,spmv_ellpack viterbi,0.2,min_ncf,V3726 V1015,0.3333,0.89221,907.206,3043.28
-2,spmv_ellpack viterbi,0.5,naive (own NCF),V4414 V4470,0.2704,1.64841,1388.66,3043.28
-2,spmv_ellpack viterbi,0.5,naive (own area),V4414 V4470,0.2704,1.64841,1388.66,3043.28
-2,spmv_ellpack viterbi,0.5,min_ncf,V3738 V4470,0.2704,1.64792,1385.7,3043.28
-2,spmv_ellpack viterbi,0.8,naive (own NCF),V4414 V4470,0.2704,2.36367,1388.66,3043.28
-2,spmv_ellpack viterbi,0.8,naive (own area),V4414 V4470,0.2704,2.36367,1388.66,3043.28
-2,spmv_ellpack viterbi,0.8,min_ncf,V3738 V4470,0.2704,2.36347,1385.7,3043.28
+2,nw spmv_ellpack,0.2,naive (own NCF),V4600 V4414,0.1843,0.727493,105.749,305.851
+2,nw spmv_ellpack,0.2,naive (own area),V4602 V4414,0.1832,0.727547,106.342,305.851
+2,nw spmv_ellpack,0.2,min_ncf,V4600 V3738,0.1843,0.719819,102.815,305.851
+2,nw spmv_ellpack,0.5,naive (own NCF),V4602 V4414,0.1832,1.29733,106.342,305.851
+2,nw spmv_ellpack,0.5,naive (own area),V4602 V4414,0.1832,1.29733,106.342,305.851
+2,nw spmv_ellpack,0.5,min_ncf,V4602 V3738,0.1832,1.29254,103.408,305.851
+2,nw spmv_ellpack,0.8,naive (own NCF),V4602 V4414,0.1832,1.86712,106.342,305.851
+2,nw spmv_ellpack,0.8,naive (own area),V4602 V4414,0.1832,1.86712,106.342,305.851
+2,nw spmv_ellpack,0.8,min_ncf,V4602 V3738,0.1832,1.8652,103.408,305.851
+2,nw stencil2d,0.2,naive (own NCF),V4600 V3010,0.225,0.842979,167.675,398.417
+2,nw stencil2d,0.2,naive (own area),V4602 V295,0.225,0.844409,168.387,398.417
+2,nw stencil2d,0.2,min_ncf,V4401 V3010,0.225,0.83121,161.813,398.417
+2,nw stencil2d,0.5,naive (own NCF),V4602 V3010,0.225,1.47694,168.285,398.417
+2,nw stencil2d,0.5,naive (own area),V4602 V295,0.225,1.47706,168.387,398.417
+2,nw stencil2d,0.5,min_ncf,V4401 V3010,0.225,1.46881,161.813,398.417
+2,nw stencil2d,0.8,naive (own NCF),V4602 V3010,0.225,2.10967,168.285,398.417
+2,nw stencil2d,0.8,naive (own area),V4602 V295,0.225,2.10972,168.387,398.417
+2,nw stencil2d,0.8,min_ncf,V4401 V3010,0.225,2.10642,161.813,398.417
+2,nw stencil3d,0.2,naive (own NCF),V4600 V1110,0.237,0.884226,207.036,458.053
+2,nw stencil3d,0.2,naive (own area),V4602 V4470,0.2259,0.881098,213.897,458.053
+2,nw stencil3d,0.2,min_ncf,V4401 V4470,0.2259,0.869794,207.424,458.053
+2,nw stencil3d,0.5,naive (own NCF),V4602 V4470,0.2259,1.50229,213.897,458.053
+2,nw stencil3d,0.5,naive (own area),V4602 V4470,0.2259,1.50229,213.897,458.053
+2,nw stencil3d,0.5,min_ncf,V4401 V4470,0.2259,1.49523,207.424,458.053
+2,nw stencil3d,0.8,naive (own NCF),V4602 V4470,0.2259,2.12348,213.897,458.053
+2,nw stencil3d,0.8,naive (own area),V4602 V4470,0.2259,2.12348,213.897,458.053
+2,nw stencil3d,0.8,min_ncf,V4401 V4470,0.2259,2.12066,207.424,458.053
+2,nw viterbi,0.2,naive (own NCF),V4600 V1015,0.3333,0.893547,977.271,3260.03
+2,nw viterbi,0.2,naive (own area),V4602 V4470,0.2704,0.925278,1455.51,3260.03
+2,nw viterbi,0.2,min_ncf,V4401 V1017,0.2884,0.891054,1216.19,3260.03
+2,nw viterbi,0.5,naive (own NCF),V4602 V4470,0.2704,1.64349,1455.51,3260.03
+2,nw viterbi,0.5,naive (own area),V4602 V4470,0.2704,1.64349,1455.51,3260.03
+2,nw viterbi,0.5,min_ncf,V4401 V4470,0.2704,1.64249,1449.01,3260.03
+2,nw viterbi,0.8,naive (own NCF),V4602 V4470,0.2704,2.3617,1455.51,3260.03
+2,nw viterbi,0.8,naive (own area),V4602 V4470,0.2704,2.3617,1455.51,3260.03
+2,nw viterbi,0.8,min_ncf,V4401 V4470,0.2704,2.3613,1449.01,3260.03
+2,spmv_ellpack stencil2d,0.2,naive (own NCF),V4414 V3010,0.225,0.954961,101.845,181.598
+2,spmv_ellpack stencil2d,0.2,naive (own area),V4414 V295,0.225,0.95541,101.947,181.598
+2,spmv_ellpack stencil2d,0.2,min_ncf,V3738 V3010,0.225,0.941965,98.8952,181.598
+2,spmv_ellpack stencil2d,0.5,naive (own NCF),V4414 V3010,0.225,1.54616,101.845,181.598
+2,spmv_ellpack stencil2d,0.5,naive (own area),V4414 V295,0.225,1.54644,101.947,181.598
+2,spmv_ellpack stencil2d,0.5,min_ncf,V3738 V3010,0.225,1.53804,98.8952,181.598
+2,spmv_ellpack stencil2d,0.8,naive (own NCF),V4414 V3010,0.225,2.13736,101.845,181.598
+2,spmv_ellpack stencil2d,0.8,naive (own area),V4414 V295,0.225,2.13747,101.947,181.598
+2,spmv_ellpack stencil2d,0.8,min_ncf,V3738 V3010,0.225,2.13411,98.8952,181.598
+2,spmv_ellpack stencil3d,0.2,naive (own NCF),V4414 V1110,0.237,0.990557,141.099,241.234
+2,spmv_ellpack stencil3d,0.2,naive (own area),V4414 V4470,0.2259,0.996504,147.449,241.234
+2,spmv_ellpack stencil3d,0.2,min_ncf,V3738 V1110,0.237,0.980758,138.144,241.234
+2,spmv_ellpack stencil3d,0.5,naive (own NCF),V4414 V4470,0.2259,1.57442,147.449,241.234
+2,spmv_ellpack stencil3d,0.5,naive (own area),V4414 V4470,0.2259,1.57442,147.449,241.234
+2,spmv_ellpack stencil3d,0.5,min_ncf,V3738 V4470,0.2259,1.5683,144.498,241.234
+2,spmv_ellpack stencil3d,0.8,naive (own NCF),V4414 V4470,0.2259,2.15234,147.449,241.234
+2,spmv_ellpack stencil3d,0.8,naive (own area),V4414 V4470,0.2259,2.15234,147.449,241.234
+2,spmv_ellpack stencil3d,0.8,min_ncf,V3738 V4470,0.2259,2.14989,144.498,241.234
+2,spmv_ellpack viterbi,0.2,naive (own NCF),V4414 V1015,0.3333,0.893073,910.472,3043.22
+2,spmv_ellpack viterbi,0.2,naive (own area),V4414 V4470,0.2704,0.933152,1388.66,3043.22
+2,spmv_ellpack viterbi,0.2,min_ncf,V3726 V1015,0.3333,0.892214,907.203,3043.22
+2,spmv_ellpack viterbi,0.5,naive (own NCF),V4414 V4470,0.2704,1.64841,1388.66,3043.22
+2,spmv_ellpack viterbi,0.5,naive (own area),V4414 V4470,0.2704,1.64841,1388.66,3043.22
+2,spmv_ellpack viterbi,0.5,min_ncf,V3738 V4470,0.2704,1.64792,1385.69,3043.22
+2,spmv_ellpack viterbi,0.8,naive (own NCF),V4414 V4470,0.2704,2.36367,1388.66,3043.22
+2,spmv_ellpack viterbi,0.8,naive (own area),V4414 V4470,0.2704,2.36367,1388.66,3043.22
+2,spmv_ellpack viterbi,0.8,min_ncf,V3738 V4470,0.2704,2.36347,1385.69,3043.22
 2,stencil2d stencil3d,0.2,naive (own NCF),V3010 V1110,0.237,1.00806,202.543,333.8
 2,stencil2d stencil3d,0.2,naive (own area),V295 V4470,0.2259,1.00827,208.939,333.8
 2,stencil2d stencil3d,0.2,min_ncf,V3016 V1110,0.237,1.00722,202.193,333.8
@@ -422,24 +422,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,aes gemm knn,0.8,naive (own NCF),V4472 V3001 V231,0.2334,2.13886,469.348,1381.96
 3,aes gemm knn,0.8,naive (own area),V4472 V3001 V231,0.2334,2.13886,469.348,1381.96
 3,aes gemm knn,0.8,min_ncf,V4476 V2108 V231,0.2334,2.11272,288.787,1381.96
-3,aes gemm nw,0.2,naive (own NCF),V3301 V1018 V4600,0.1843,0.632178,330.353,1457.81
-3,aes gemm nw,0.2,naive (own area),V4472 V3001 V4602,0.1832,0.727218,506.27,1457.81
-3,aes gemm nw,0.2,min_ncf,V4476 V2108 V4602,0.1832,0.628861,327.036,1457.81
-3,aes gemm nw,0.5,naive (own NCF),V3301 V3001 V4602,0.1832,1.2971,506.199,1457.81
-3,aes gemm nw,0.5,naive (own area),V4472 V3001 V4602,0.1832,1.29713,506.27,1457.81
-3,aes gemm nw,0.5,min_ncf,V4476 V2108 V4602,0.1832,1.23565,327.036,1457.81
-3,aes gemm nw,0.8,naive (own NCF),V4472 V3001 V4602,0.1832,1.86703,506.27,1457.81
-3,aes gemm nw,0.8,naive (own area),V4472 V3001 V4602,0.1832,1.86703,506.27,1457.81
-3,aes gemm nw,0.8,min_ncf,V4476 V2108 V4602,0.1832,1.84244,327.036,1457.81
-3,aes gemm spmv_ellpack,0.2,naive (own NCF),V3301 V1018 V4414,0.1625,0.591544,264.22,1240.98
-3,aes gemm spmv_ellpack,0.2,naive (own area),V4472 V3001 V4414,0.1242,0.650672,436.819,1240.98
-3,aes gemm spmv_ellpack,0.2,min_ncf,V4476 V1018 V4471,0.1625,0.591423,264.032,1240.98
-3,aes gemm spmv_ellpack,0.5,naive (own NCF),V3301 V3001 V4414,0.1242,1.09866,436.749,1240.98
-3,aes gemm spmv_ellpack,0.5,naive (own area),V4472 V3001 V4414,0.1242,1.09869,436.819,1240.98
-3,aes gemm spmv_ellpack,0.5,min_ncf,V4476 V4415 V4414,0.1242,1.09858,436.548,1240.98
-3,aes gemm spmv_ellpack,0.8,naive (own NCF),V4472 V3001 V4414,0.1242,1.5467,436.819,1240.98
-3,aes gemm spmv_ellpack,0.8,naive (own area),V4472 V3001 V4414,0.1242,1.5467,436.819,1240.98
-3,aes gemm spmv_ellpack,0.8,min_ncf,V4476 V4415 V4414,0.1242,1.54666,436.548,1240.98
+3,aes gemm nw,0.2,naive (own NCF),V3301 V1018 V4600,0.1843,0.632193,330.362,1457.74
+3,aes gemm nw,0.2,naive (own area),V4472 V3001 V4602,0.1832,0.727238,506.279,1457.74
+3,aes gemm nw,0.2,min_ncf,V4476 V2108 V4602,0.1832,0.628876,327.045,1457.74
+3,aes gemm nw,0.5,naive (own NCF),V3301 V3001 V4602,0.1832,1.29711,506.208,1457.74
+3,aes gemm nw,0.5,naive (own area),V4472 V3001 V4602,0.1832,1.29714,506.279,1457.74
+3,aes gemm nw,0.5,min_ncf,V4476 V2108 V4602,0.1832,1.23566,327.045,1457.74
+3,aes gemm nw,0.8,naive (own NCF),V4472 V3001 V4602,0.1832,1.86704,506.279,1457.74
+3,aes gemm nw,0.8,naive (own area),V4472 V3001 V4602,0.1832,1.86704,506.279,1457.74
+3,aes gemm nw,0.8,min_ncf,V4476 V2108 V4602,0.1832,1.84245,327.045,1457.74
+3,aes gemm spmv_ellpack,0.2,naive (own NCF),V3301 V1018 V4414,0.1625,0.591552,264.217,1240.92
+3,aes gemm spmv_ellpack,0.2,naive (own area),V4472 V3001 V4414,0.1242,0.650685,436.816,1240.92
+3,aes gemm spmv_ellpack,0.2,min_ncf,V4476 V1018 V4471,0.1625,0.59143,264.028,1240.92
+3,aes gemm spmv_ellpack,0.5,naive (own NCF),V3301 V3001 V4414,0.1242,1.09867,436.746,1240.92
+3,aes gemm spmv_ellpack,0.5,naive (own area),V4472 V3001 V4414,0.1242,1.0987,436.816,1240.92
+3,aes gemm spmv_ellpack,0.5,min_ncf,V4476 V4415 V4414,0.1242,1.09859,436.545,1240.92
+3,aes gemm spmv_ellpack,0.8,naive (own NCF),V4472 V3001 V4414,0.1242,1.54671,436.816,1240.92
+3,aes gemm spmv_ellpack,0.8,naive (own area),V4472 V3001 V4414,0.1242,1.54671,436.816,1240.92
+3,aes gemm spmv_ellpack,0.8,min_ncf,V4476 V4415 V4414,0.1242,1.54666,436.545,1240.92
 3,aes gemm stencil2d,0.2,naive (own NCF),V3301 V1018 V3010,0.225,0.702807,327.552,1333.48
 3,aes gemm stencil2d,0.2,naive (own area),V4472 V3001 V295,0.225,0.808731,504.112,1333.48
 3,aes gemm stencil2d,0.2,min_ncf,V4476 V2108 V3010,0.225,0.700479,323.671,1333.48
@@ -476,24 +476,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,aes gemm_blocked knn,0.8,naive (own NCF),V4472 V4473 V231,0.2334,2.13644,467.073,1426.05
 3,aes gemm_blocked knn,0.8,naive (own area),V4472 V3201 V231,0.2334,2.13674,469.217,1426.05
 3,aes gemm_blocked knn,0.8,min_ncf,V4476 V255 V231,0.2334,2.09866,197.745,1426.05
-3,aes gemm_blocked nw,0.2,naive (own NCF),V3301 V1004 V4600,0.1843,0.625149,327.147,1501.91
-3,aes gemm_blocked nw,0.2,naive (own area),V4472 V3201 V4602,0.1832,0.718983,506.12,1501.91
-3,aes gemm_blocked nw,0.2,min_ncf,V4476 V255 V4401,0.2074,0.6053,230.847,1501.91
-3,aes gemm_blocked nw,0.5,naive (own NCF),V3301 V4473 V4602,0.1832,1.29124,503.905,1501.91
-3,aes gemm_blocked nw,0.5,naive (own area),V4472 V3201 V4602,0.1832,1.29198,506.12,1501.91
-3,aes gemm_blocked nw,0.5,min_ncf,V4476 V1004 V4602,0.1832,1.23258,327.694,1501.91
-3,aes gemm_blocked nw,0.8,naive (own NCF),V4472 V4473 V4602,0.1832,1.86469,503.976,1501.91
-3,aes gemm_blocked nw,0.8,naive (own area),V4472 V3201 V4602,0.1832,1.86497,506.12,1501.91
-3,aes gemm_blocked nw,0.8,min_ncf,V4476 V1004 V4602,0.1832,1.84121,327.694,1501.91
-3,aes gemm_blocked spmv_ellpack,0.2,naive (own NCF),V3301 V1004 V4414,0.1481,0.563814,260.553,1285.08
-3,aes gemm_blocked spmv_ellpack,0.2,naive (own area),V4472 V3201 V4414,0.1242,0.640904,436.649,1285.08
-3,aes gemm_blocked spmv_ellpack,0.2,min_ncf,V4476 V1004 V4471,0.1481,0.563697,260.364,1285.08
-3,aes gemm_blocked spmv_ellpack,0.5,naive (own NCF),V3301 V4473 V4414,0.1242,1.09172,434.434,1285.08
-3,aes gemm_blocked spmv_ellpack,0.5,naive (own area),V4472 V3201 V4414,0.1242,1.09258,436.649,1285.08
-3,aes gemm_blocked spmv_ellpack,0.5,min_ncf,V4476 V4457 V4414,0.1242,1.09062,431.6,1285.08
-3,aes gemm_blocked spmv_ellpack,0.8,naive (own NCF),V4472 V4473 V4414,0.1242,1.54393,434.504,1285.08
-3,aes gemm_blocked spmv_ellpack,0.8,naive (own area),V4472 V3201 V4414,0.1242,1.54426,436.649,1285.08
-3,aes gemm_blocked spmv_ellpack,0.8,min_ncf,V4476 V4457 V4414,0.1242,1.54348,431.6,1285.08
+3,aes gemm_blocked nw,0.2,naive (own NCF),V3301 V1004 V4600,0.1843,0.625163,327.157,1501.83
+3,aes gemm_blocked nw,0.2,naive (own area),V4472 V3201 V4602,0.1832,0.719002,506.13,1501.83
+3,aes gemm_blocked nw,0.2,min_ncf,V4476 V255 V4401,0.2074,0.605312,230.856,1501.83
+3,aes gemm_blocked nw,0.5,naive (own NCF),V3301 V4473 V4602,0.1832,1.29125,503.915,1501.83
+3,aes gemm_blocked nw,0.5,naive (own area),V4472 V3201 V4602,0.1832,1.29199,506.13,1501.83
+3,aes gemm_blocked nw,0.5,min_ncf,V4476 V1004 V4602,0.1832,1.23259,327.703,1501.83
+3,aes gemm_blocked nw,0.8,naive (own NCF),V4472 V4473 V4602,0.1832,1.86469,503.986,1501.83
+3,aes gemm_blocked nw,0.8,naive (own area),V4472 V3201 V4602,0.1832,1.86498,506.13,1501.83
+3,aes gemm_blocked nw,0.8,min_ncf,V4476 V1004 V4602,0.1832,1.84122,327.703,1501.83
+3,aes gemm_blocked spmv_ellpack,0.2,naive (own NCF),V3301 V1004 V4414,0.1481,0.56382,260.549,1285.01
+3,aes gemm_blocked spmv_ellpack,0.2,naive (own area),V4472 V3201 V4414,0.1242,0.640916,436.646,1285.01
+3,aes gemm_blocked spmv_ellpack,0.2,min_ncf,V4476 V1004 V4471,0.1481,0.563703,260.361,1285.01
+3,aes gemm_blocked spmv_ellpack,0.5,naive (own NCF),V3301 V4473 V4414,0.1242,1.09173,434.431,1285.01
+3,aes gemm_blocked spmv_ellpack,0.5,naive (own area),V4472 V3201 V4414,0.1242,1.09259,436.646,1285.01
+3,aes gemm_blocked spmv_ellpack,0.5,min_ncf,V4476 V4457 V4414,0.1242,1.09063,431.596,1285.01
+3,aes gemm_blocked spmv_ellpack,0.8,naive (own NCF),V4472 V4473 V4414,0.1242,1.54393,434.501,1285.01
+3,aes gemm_blocked spmv_ellpack,0.8,naive (own area),V4472 V3201 V4414,0.1242,1.54426,436.646,1285.01
+3,aes gemm_blocked spmv_ellpack,0.8,min_ncf,V4476 V4457 V4414,0.1242,1.54348,431.596,1285.01
 3,aes gemm_blocked stencil2d,0.2,naive (own NCF),V3301 V1004 V3010,0.225,0.694664,324.361,1377.57
 3,aes gemm_blocked stencil2d,0.2,naive (own area),V4472 V3201 V295,0.225,0.798973,503.977,1377.57
 3,aes gemm_blocked stencil2d,0.2,min_ncf,V4476 V255 V3010,0.225,0.641456,232.739,1377.57
@@ -521,24 +521,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,aes gemm_blocked viterbi,0.8,naive (own NCF),V4472 V4473 V4470,0.2704,2.3569,1790.98,4239.19
 3,aes gemm_blocked viterbi,0.8,naive (own area),V4472 V3201 V4470,0.2704,2.357,1793.13,4239.19
 3,aes gemm_blocked viterbi,0.8,min_ncf,V4476 V255 V4470,0.2704,2.34413,1520.18,4239.19
-3,aes knn nw,0.2,naive (own NCF),V3301 V0 V4600,0.234,0.754353,133.776,453.856
-3,aes knn nw,0.2,naive (own area),V4472 V231 V4602,0.2334,0.75523,134.737,453.856
-3,aes knn nw,0.2,min_ncf,V4476 V231 V4401,0.2334,0.743656,128.171,453.856
-3,aes knn nw,0.5,naive (own NCF),V3301 V231 V4602,0.2334,1.44269,134.665,453.856
-3,aes knn nw,0.5,naive (own area),V4472 V231 V4602,0.2334,1.44277,134.737,453.856
-3,aes knn nw,0.5,min_ncf,V4476 V231 V4401,0.2334,1.43553,128.171,453.856
-3,aes knn nw,0.8,naive (own NCF),V4472 V231 V4602,0.2334,2.1303,134.737,453.856
-3,aes knn nw,0.8,naive (own area),V4472 V231 V4602,0.2334,2.1303,134.737,453.856
-3,aes knn nw,0.8,min_ncf,V4476 V231 V4401,0.2334,2.12741,128.171,453.856
-3,aes knn spmv_ellpack,0.2,naive (own NCF),V3301 V0 V4414,0.234,0.747652,67.8791,237.026
-3,aes knn spmv_ellpack,0.2,naive (own area),V4472 V231 V4414,0.2334,0.748034,68.2341,237.026
-3,aes knn spmv_ellpack,0.2,min_ncf,V4476 V0 V3738,0.234,0.737626,64.9084,237.026
-3,aes knn spmv_ellpack,0.5,naive (own NCF),V3301 V231 V4414,0.2334,1.43812,68.1627,237.026
-3,aes knn spmv_ellpack,0.5,naive (own area),V4472 V231 V4414,0.2334,1.43827,68.2341,237.026
-3,aes knn spmv_ellpack,0.5,min_ncf,V4476 V231 V3738,0.2334,1.43185,65.1923,237.026
-3,aes knn spmv_ellpack,0.8,naive (own NCF),V4472 V231 V4414,0.2334,2.12851,68.2341,237.026
-3,aes knn spmv_ellpack,0.8,naive (own area),V4472 V231 V4414,0.2334,2.12851,68.2341,237.026
-3,aes knn spmv_ellpack,0.8,min_ncf,V4476 V231 V3738,0.2334,2.12594,65.1923,237.026
+3,aes knn nw,0.2,naive (own NCF),V3301 V0 V4600,0.234,0.754411,133.786,453.778
+3,aes knn nw,0.2,naive (own area),V4472 V231 V4602,0.2334,0.755288,134.746,453.778
+3,aes knn nw,0.2,min_ncf,V4476 V231 V4401,0.2334,0.743712,128.18,453.778
+3,aes knn nw,0.5,naive (own NCF),V3301 V231 V4602,0.2334,1.44272,134.675,453.778
+3,aes knn nw,0.5,naive (own area),V4472 V231 V4602,0.2334,1.4428,134.746,453.778
+3,aes knn nw,0.5,min_ncf,V4476 V231 V4401,0.2334,1.43557,128.18,453.778
+3,aes knn nw,0.8,naive (own NCF),V4472 V231 V4602,0.2334,2.13032,134.746,453.778
+3,aes knn nw,0.8,naive (own area),V4472 V231 V4602,0.2334,2.13032,134.746,453.778
+3,aes knn nw,0.8,min_ncf,V4476 V231 V4401,0.2334,2.12743,128.18,453.778
+3,aes knn spmv_ellpack,0.2,naive (own NCF),V3301 V0 V4414,0.234,0.747706,67.8759,236.958
+3,aes knn spmv_ellpack,0.2,naive (own area),V4472 V231 V4414,0.2334,0.748088,68.2309,236.958
+3,aes knn spmv_ellpack,0.2,min_ncf,V4476 V0 V3738,0.234,0.737677,64.9052,236.958
+3,aes knn spmv_ellpack,0.5,naive (own NCF),V3301 V231 V4414,0.2334,1.43815,68.1595,236.958
+3,aes knn spmv_ellpack,0.5,naive (own area),V4472 V231 V4414,0.2334,1.4383,68.2309,236.958
+3,aes knn spmv_ellpack,0.5,min_ncf,V4476 V231 V3738,0.2334,1.43189,65.1891,236.958
+3,aes knn spmv_ellpack,0.8,naive (own NCF),V4472 V231 V4414,0.2334,2.12852,68.2309,236.958
+3,aes knn spmv_ellpack,0.8,naive (own area),V4472 V231 V4414,0.2334,2.12852,68.2309,236.958
+3,aes knn spmv_ellpack,0.8,min_ncf,V4476 V231 V3738,0.2334,2.12595,65.1891,236.958
 3,aes knn stencil2d,0.2,naive (own NCF),V3301 V0 V3010,0.234,0.832468,129.305,329.524
 3,aes knn stencil2d,0.2,naive (own area),V4472 V231 V295,0.2334,0.832753,129.759,329.524
 3,aes knn stencil2d,0.2,min_ncf,V4476 V231 V3010,0.2334,0.832291,129.568,329.524
@@ -566,69 +566,69 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,aes knn viterbi,0.8,naive (own NCF),V4472 V231 V4470,0.2704,2.36118,1416.49,3191.14
 3,aes knn viterbi,0.8,naive (own area),V4472 V231 V4470,0.2704,2.36118,1416.49,3191.14
 3,aes knn viterbi,0.8,min_ncf,V4476 V266 V4470,0.2704,2.36108,1414.91,3191.14
-3,aes nw spmv_ellpack,0.2,naive (own NCF),V3301 V4600 V4414,0.1843,0.724877,107.156,312.88
-3,aes nw spmv_ellpack,0.2,naive (own area),V4472 V4602 V4414,0.1832,0.725077,107.819,312.88
-3,aes nw spmv_ellpack,0.2,min_ncf,V4476 V4600 V3738,0.1843,0.717332,104.205,312.88
-3,aes nw spmv_ellpack,0.5,naive (own NCF),V3301 V4602 V4414,0.1832,1.29567,107.748,312.88
-3,aes nw spmv_ellpack,0.5,naive (own area),V4472 V4602 V4414,0.1832,1.29579,107.819,312.88
-3,aes nw spmv_ellpack,0.5,min_ncf,V4476 V4602 V3738,0.1832,1.29096,104.798,312.88
-3,aes nw spmv_ellpack,0.8,naive (own NCF),V4472 V4602 V4414,0.1832,1.8665,107.819,312.88
-3,aes nw spmv_ellpack,0.8,naive (own area),V4472 V4602 V4414,0.1832,1.8665,107.819,312.88
-3,aes nw spmv_ellpack,0.8,min_ncf,V4476 V4602 V3738,0.1832,1.86457,104.798,312.88
-3,aes nw stencil2d,0.2,naive (own NCF),V3301 V4600 V3010,0.225,0.839984,169.087,405.379
-3,aes nw stencil2d,0.2,naive (own area),V4472 V4602 V295,0.225,0.84153,169.87,405.379
-3,aes nw stencil2d,0.2,min_ncf,V4476 V4401 V3010,0.225,0.828384,163.208,405.379
-3,aes nw stencil2d,0.5,naive (own NCF),V3301 V4602 V3010,0.225,1.47505,169.697,405.379
-3,aes nw stencil2d,0.5,naive (own area),V4472 V4602 V295,0.225,1.47526,169.87,405.379
-3,aes nw stencil2d,0.5,min_ncf,V4476 V4401 V3010,0.225,1.46705,163.208,405.379
-3,aes nw stencil2d,0.8,naive (own NCF),V4472 V4602 V3010,0.225,2.10895,169.768,405.379
-3,aes nw stencil2d,0.8,naive (own area),V4472 V4602 V295,0.225,2.109,169.87,405.379
-3,aes nw stencil2d,0.8,min_ncf,V4476 V4401 V3010,0.225,2.10571,163.208,405.379
-3,aes nw stencil3d,0.2,naive (own NCF),V3301 V4600 V1110,0.237,0.881246,208.45,465.015
-3,aes nw stencil3d,0.2,naive (own area),V4472 V4602 V4470,0.2259,0.878057,215.38,465.015
-3,aes nw stencil3d,0.2,min_ncf,V4476 V4401 V4470,0.2259,0.866771,208.82,465.015
-3,aes nw stencil3d,0.5,naive (own NCF),V3301 V4602 V4470,0.2259,1.50031,215.309,465.015
-3,aes nw stencil3d,0.5,naive (own area),V4472 V4602 V4470,0.2259,1.50039,215.38,465.015
-3,aes nw stencil3d,0.5,min_ncf,V4476 V4401 V4470,0.2259,1.49334,208.82,465.015
-3,aes nw stencil3d,0.8,naive (own NCF),V4472 V4602 V4470,0.2259,2.12272,215.38,465.015
-3,aes nw stencil3d,0.8,naive (own area),V4472 V4602 V4470,0.2259,2.12272,215.38,465.015
-3,aes nw stencil3d,0.8,min_ncf,V4476 V4401 V4470,0.2259,2.1199,208.82,465.015
-3,aes nw viterbi,0.2,naive (own NCF),V3301 V4600 V1015,0.3333,0.893388,978.706,3267
-3,aes nw viterbi,0.2,naive (own area),V4472 V4602 V4470,0.2704,0.924883,1457,3267
-3,aes nw viterbi,0.2,min_ncf,V4476 V4401 V1017,0.2884,0.890763,1217.6,3267
-3,aes nw viterbi,0.5,naive (own NCF),V3301 V4602 V4470,0.2704,1.64323,1456.93,3267
-3,aes nw viterbi,0.5,naive (own area),V4472 V4602 V4470,0.2704,1.64324,1457,3267
-3,aes nw viterbi,0.5,min_ncf,V4476 V4401 V4470,0.2704,1.64223,1450.41,3267
-3,aes nw viterbi,0.8,naive (own NCF),V4472 V4602 V4470,0.2704,2.3616,1457,3267
-3,aes nw viterbi,0.8,naive (own area),V4472 V4602 V4470,0.2704,2.3616,1457,3267
-3,aes nw viterbi,0.8,min_ncf,V4476 V4401 V4470,0.2704,2.3612,1450.41,3267
-3,aes spmv_ellpack stencil2d,0.2,naive (own NCF),V3301 V4414 V3010,0.225,0.944467,103.27,188.549
-3,aes spmv_ellpack stencil2d,0.2,naive (own area),V4472 V4414 V295,0.225,0.945202,103.444,188.549
-3,aes spmv_ellpack stencil2d,0.2,min_ncf,V4476 V3738 V3010,0.225,0.931878,100.303,188.549
-3,aes spmv_ellpack stencil2d,0.5,naive (own NCF),V3301 V4414 V3010,0.225,1.5396,103.27,188.549
-3,aes spmv_ellpack stencil2d,0.5,naive (own area),V4472 V4414 V295,0.225,1.54006,103.444,188.549
-3,aes spmv_ellpack stencil2d,0.5,min_ncf,V4476 V3738 V3010,0.225,1.53173,100.303,188.549
-3,aes spmv_ellpack stencil2d,0.8,naive (own NCF),V4472 V4414 V3010,0.225,2.13481,103.342,188.549
-3,aes spmv_ellpack stencil2d,0.8,naive (own area),V4472 V4414 V295,0.225,2.13492,103.444,188.549
-3,aes spmv_ellpack stencil2d,0.8,min_ncf,V4476 V3738 V3010,0.225,2.13158,100.303,188.549
-3,aes spmv_ellpack stencil3d,0.2,naive (own NCF),V3301 V4414 V1110,0.237,0.982053,142.527,248.185
-3,aes spmv_ellpack stencil3d,0.2,naive (own area),V4472 V4414 V4470,0.2259,0.987633,148.945,248.185
-3,aes spmv_ellpack stencil3d,0.2,min_ncf,V4476 V3738 V1110,0.237,0.972474,139.555,248.185
-3,aes spmv_ellpack stencil3d,0.5,naive (own NCF),V3301 V4414 V4470,0.2259,1.56873,148.874,248.185
-3,aes spmv_ellpack stencil3d,0.5,naive (own area),V4472 V4414 V4470,0.2259,1.56888,148.945,248.185
-3,aes spmv_ellpack stencil3d,0.5,min_ncf,V4476 V3738 V4470,0.2259,1.56275,145.907,248.185
-3,aes spmv_ellpack stencil3d,0.8,naive (own NCF),V4472 V4414 V4470,0.2259,2.15012,148.945,248.185
-3,aes spmv_ellpack stencil3d,0.8,naive (own area),V4472 V4414 V4470,0.2259,2.15012,148.945,248.185
-3,aes spmv_ellpack stencil3d,0.8,min_ncf,V4476 V3738 V4470,0.2259,2.14767,145.907,248.185
-3,aes spmv_ellpack viterbi,0.2,naive (own NCF),V3301 V4414 V1015,0.3333,0.892908,911.919,3050.17
-3,aes spmv_ellpack viterbi,0.2,naive (own area),V4472 V4414 V4470,0.2704,0.932715,1390.17,3050.17
-3,aes spmv_ellpack viterbi,0.2,min_ncf,V4476 V3726 V1015,0.3333,0.892045,908.632,3050.17
-3,aes spmv_ellpack viterbi,0.5,naive (own NCF),V3301 V4414 V4470,0.2704,1.64813,1390.09,3050.17
-3,aes spmv_ellpack viterbi,0.5,naive (own area),V4472 V4414 V4470,0.2704,1.64814,1390.17,3050.17
-3,aes spmv_ellpack viterbi,0.5,min_ncf,V4476 V3738 V4470,0.2704,1.64764,1387.11,3050.17
-3,aes spmv_ellpack viterbi,0.8,naive (own NCF),V4472 V4414 V4470,0.2704,2.36356,1390.17,3050.17
-3,aes spmv_ellpack viterbi,0.8,naive (own area),V4472 V4414 V4470,0.2704,2.36356,1390.17,3050.17
-3,aes spmv_ellpack viterbi,0.8,min_ncf,V4476 V3738 V4470,0.2704,2.36336,1387.11,3050.17
+3,aes nw spmv_ellpack,0.2,naive (own NCF),V3301 V4600 V4414,0.1843,0.725021,107.162,312.735
+3,aes nw spmv_ellpack,0.2,naive (own area),V4472 V4602 V4414,0.1832,0.725221,107.826,312.735
+3,aes nw spmv_ellpack,0.2,min_ncf,V4476 V4600 V3738,0.1843,0.717472,104.211,312.735
+3,aes nw spmv_ellpack,0.5,naive (own NCF),V3301 V4602 V4414,0.1832,1.29576,107.755,312.735
+3,aes nw spmv_ellpack,0.5,naive (own area),V4472 V4602 V4414,0.1832,1.29588,107.826,312.735
+3,aes nw spmv_ellpack,0.5,min_ncf,V4476 V4602 V3738,0.1832,1.29105,104.805,312.735
+3,aes nw spmv_ellpack,0.8,naive (own NCF),V4472 V4602 V4414,0.1832,1.86653,107.826,312.735
+3,aes nw spmv_ellpack,0.8,naive (own area),V4472 V4602 V4414,0.1832,1.86653,107.826,312.735
+3,aes nw spmv_ellpack,0.8,min_ncf,V4476 V4602 V3738,0.1832,1.8646,104.805,312.735
+3,aes nw stencil2d,0.2,naive (own NCF),V3301 V4600 V3010,0.225,0.840067,169.096,405.301
+3,aes nw stencil2d,0.2,naive (own area),V4472 V4602 V295,0.225,0.841614,169.88,405.301
+3,aes nw stencil2d,0.2,min_ncf,V4476 V4401 V3010,0.225,0.828464,163.218,405.301
+3,aes nw stencil2d,0.5,naive (own NCF),V3301 V4602 V3010,0.225,1.4751,169.707,405.301
+3,aes nw stencil2d,0.5,naive (own area),V4472 V4602 V295,0.225,1.47532,169.88,405.301
+3,aes nw stencil2d,0.5,min_ncf,V4476 V4401 V3010,0.225,1.4671,163.218,405.301
+3,aes nw stencil2d,0.8,naive (own NCF),V4472 V4602 V3010,0.225,2.10897,169.778,405.301
+3,aes nw stencil2d,0.8,naive (own area),V4472 V4602 V295,0.225,2.10902,169.88,405.301
+3,aes nw stencil2d,0.8,min_ncf,V4476 V4401 V3010,0.225,2.10573,163.218,405.301
+3,aes nw stencil3d,0.2,naive (own NCF),V3301 V4600 V1110,0.237,0.881323,208.46,464.937
+3,aes nw stencil3d,0.2,naive (own area),V4472 V4602 V4470,0.2259,0.878136,215.39,464.937
+3,aes nw stencil3d,0.2,min_ncf,V4476 V4401 V4470,0.2259,0.866847,208.829,464.937
+3,aes nw stencil3d,0.5,naive (own NCF),V3301 V4602 V4470,0.2259,1.50036,215.319,464.937
+3,aes nw stencil3d,0.5,naive (own area),V4472 V4602 V4470,0.2259,1.50044,215.39,464.937
+3,aes nw stencil3d,0.5,min_ncf,V4476 V4401 V4470,0.2259,1.49338,208.829,464.937
+3,aes nw stencil3d,0.8,naive (own NCF),V4472 V4602 V4470,0.2259,2.12274,215.39,464.937
+3,aes nw stencil3d,0.8,naive (own area),V4472 V4602 V4470,0.2259,2.12274,215.39,464.937
+3,aes nw stencil3d,0.8,min_ncf,V4476 V4401 V4470,0.2259,2.11992,208.829,464.937
+3,aes nw viterbi,0.2,naive (own NCF),V3301 V4600 V1015,0.3333,0.893396,978.715,3266.92
+3,aes nw viterbi,0.2,naive (own area),V4472 V4602 V4470,0.2704,0.924893,1457.01,3266.92
+3,aes nw viterbi,0.2,min_ncf,V4476 V4401 V1017,0.2884,0.890773,1217.61,3266.92
+3,aes nw viterbi,0.5,naive (own NCF),V3301 V4602 V4470,0.2704,1.64324,1456.94,3266.92
+3,aes nw viterbi,0.5,naive (own area),V4472 V4602 V4470,0.2704,1.64325,1457.01,3266.92
+3,aes nw viterbi,0.5,min_ncf,V4476 V4401 V4470,0.2704,1.64224,1450.42,3266.92
+3,aes nw viterbi,0.8,naive (own NCF),V4472 V4602 V4470,0.2704,2.3616,1457.01,3266.92
+3,aes nw viterbi,0.8,naive (own area),V4472 V4602 V4470,0.2704,2.3616,1457.01,3266.92
+3,aes nw viterbi,0.8,min_ncf,V4476 V4401 V4470,0.2704,2.3612,1450.42,3266.92
+3,aes spmv_ellpack stencil2d,0.2,naive (own NCF),V3301 V4414 V3010,0.225,0.944609,103.267,188.481
+3,aes spmv_ellpack stencil2d,0.2,naive (own area),V4472 V4414 V295,0.225,0.945344,103.44,188.481
+3,aes spmv_ellpack stencil2d,0.2,min_ncf,V4476 V3738 V3010,0.225,0.932016,100.3,188.481
+3,aes spmv_ellpack stencil2d,0.5,naive (own NCF),V3301 V4414 V3010,0.225,1.53969,103.267,188.481
+3,aes spmv_ellpack stencil2d,0.5,naive (own area),V4472 V4414 V295,0.225,1.54015,103.44,188.481
+3,aes spmv_ellpack stencil2d,0.5,min_ncf,V4476 V3738 V3010,0.225,1.53182,100.3,188.481
+3,aes spmv_ellpack stencil2d,0.8,naive (own NCF),V4472 V4414 V3010,0.225,2.13484,103.338,188.481
+3,aes spmv_ellpack stencil2d,0.8,naive (own area),V4472 V4414 V295,0.225,2.13495,103.44,188.481
+3,aes spmv_ellpack stencil2d,0.8,min_ncf,V4476 V3738 V3010,0.225,2.13162,100.3,188.481
+3,aes spmv_ellpack stencil3d,0.2,naive (own NCF),V3301 V4414 V1110,0.237,0.982167,142.523,248.118
+3,aes spmv_ellpack stencil3d,0.2,naive (own area),V4472 V4414 V4470,0.2259,0.987753,148.942,248.118
+3,aes spmv_ellpack stencil3d,0.2,min_ncf,V4476 V3738 V1110,0.237,0.972585,139.551,248.118
+3,aes spmv_ellpack stencil3d,0.5,naive (own NCF),V3301 V4414 V4470,0.2259,1.56881,148.871,248.118
+3,aes spmv_ellpack stencil3d,0.5,naive (own area),V4472 V4414 V4470,0.2259,1.56895,148.942,248.118
+3,aes spmv_ellpack stencil3d,0.5,min_ncf,V4476 V3738 V4470,0.2259,1.56283,145.903,248.118
+3,aes spmv_ellpack stencil3d,0.8,naive (own NCF),V4472 V4414 V4470,0.2259,2.15015,148.942,248.118
+3,aes spmv_ellpack stencil3d,0.8,naive (own area),V4472 V4414 V4470,0.2259,2.15015,148.942,248.118
+3,aes spmv_ellpack stencil3d,0.8,min_ncf,V4476 V3738 V4470,0.2259,2.1477,145.903,248.118
+3,aes spmv_ellpack viterbi,0.2,naive (own NCF),V3301 V4414 V1015,0.3333,0.892912,911.916,3050.1
+3,aes spmv_ellpack viterbi,0.2,naive (own area),V4472 V4414 V4470,0.2704,0.932723,1390.16,3050.1
+3,aes spmv_ellpack viterbi,0.2,min_ncf,V4476 V3726 V1015,0.3333,0.89205,908.629,3050.1
+3,aes spmv_ellpack viterbi,0.5,naive (own NCF),V3301 V4414 V4470,0.2704,1.64813,1390.09,3050.1
+3,aes spmv_ellpack viterbi,0.5,naive (own area),V4472 V4414 V4470,0.2704,1.64814,1390.16,3050.1
+3,aes spmv_ellpack viterbi,0.5,min_ncf,V4476 V3738 V4470,0.2704,1.64764,1387.11,3050.1
+3,aes spmv_ellpack viterbi,0.8,naive (own NCF),V4472 V4414 V4470,0.2704,2.36356,1390.16,3050.1
+3,aes spmv_ellpack viterbi,0.8,naive (own area),V4472 V4414 V4470,0.2704,2.36356,1390.16,3050.1
+3,aes spmv_ellpack viterbi,0.8,min_ncf,V4476 V3738 V4470,0.2704,2.36336,1387.11,3050.1
 3,aes stencil2d stencil3d,0.2,naive (own NCF),V3301 V3010 V1110,0.237,1.00159,203.967,340.684
 3,aes stencil2d stencil3d,0.2,naive (own area),V4472 V295 V4470,0.2259,1.00166,210.432,340.684
 3,aes stencil2d stencil3d,0.2,min_ncf,V4476 V3016 V1110,0.237,1.00073,203.601,340.684
@@ -665,24 +665,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,gemm gemm_blocked knn,0.8,naive (own NCF),V3001 V4473 V231,0.2334,2.13893,886.944,2608.68
 3,gemm gemm_blocked knn,0.8,naive (own area),V3001 V3201 V231,0.2334,2.13909,889.088,2608.68
 3,gemm gemm_blocked knn,0.8,min_ncf,V2108 V255 V231,0.2334,2.10445,437.233,2608.68
-3,gemm gemm_blocked nw,0.2,naive (own NCF),V1018 V1004 V4600,0.1843,0.620478,569.076,2684.54
-3,gemm gemm_blocked nw,0.2,naive (own area),V3001 V3201 V4602,0.1832,0.724519,923.229,2684.54
-3,gemm gemm_blocked nw,0.2,min_ncf,V2108 V1004 V4602,0.1832,0.617988,565.744,2684.54
-3,gemm gemm_blocked nw,0.5,naive (own NCF),V3001 V4473 V4602,0.1832,1.29504,921.085,2684.54
-3,gemm gemm_blocked nw,0.5,naive (own area),V3001 V3201 V4602,0.1832,1.29544,923.229,2684.54
-3,gemm gemm_blocked nw,0.5,min_ncf,V2108 V1004 V4602,0.1832,1.22886,565.744,2684.54
-3,gemm gemm_blocked nw,0.8,naive (own NCF),V3001 V4473 V4602,0.1832,1.8662,921.085,2684.54
-3,gemm gemm_blocked nw,0.8,naive (own area),V3001 V3201 V4602,0.1832,1.86636,923.229,2684.54
-3,gemm gemm_blocked nw,0.8,min_ncf,V2108 V1004 V4602,0.1832,1.83973,565.744,2684.54
-3,gemm gemm_blocked spmv_ellpack,0.2,naive (own NCF),V1018 V1004 V4414,0.1625,0.584058,502.312,2467.71
-3,gemm gemm_blocked spmv_ellpack,0.2,naive (own area),V3001 V3201 V4414,0.1242,0.644801,850.511,2467.71
-3,gemm gemm_blocked spmv_ellpack,0.2,min_ncf,V1018 V1004 V4471,0.1625,0.584002,502.14,2467.71
-3,gemm gemm_blocked spmv_ellpack,0.5,naive (own NCF),V3001 V4473 V4414,0.1242,1.09458,848.367,2467.71
-3,gemm gemm_blocked spmv_ellpack,0.5,naive (own area),V3001 V3201 V4414,0.1242,1.09502,850.511,2467.71
-3,gemm gemm_blocked spmv_ellpack,0.5,min_ncf,V4415 V4457 V4414,0.1242,1.09398,845.365,2467.71
-3,gemm gemm_blocked spmv_ellpack,0.8,naive (own NCF),V3001 V4473 V4414,0.1242,1.54506,848.367,2467.71
-3,gemm gemm_blocked spmv_ellpack,0.8,naive (own area),V3001 V3201 V4414,0.1242,1.54524,850.511,2467.71
-3,gemm gemm_blocked spmv_ellpack,0.8,min_ncf,V4415 V4457 V4414,0.1242,1.54482,845.365,2467.71
+3,gemm gemm_blocked nw,0.2,naive (own NCF),V1018 V1004 V4600,0.1843,0.620486,569.085,2684.46
+3,gemm gemm_blocked nw,0.2,naive (own area),V3001 V3201 V4602,0.1832,0.72453,923.239,2684.46
+3,gemm gemm_blocked nw,0.2,min_ncf,V2108 V1004 V4602,0.1832,0.617995,565.754,2684.46
+3,gemm gemm_blocked nw,0.5,naive (own NCF),V3001 V4473 V4602,0.1832,1.29505,921.095,2684.46
+3,gemm gemm_blocked nw,0.5,naive (own area),V3001 V3201 V4602,0.1832,1.29545,923.239,2684.46
+3,gemm gemm_blocked nw,0.5,min_ncf,V2108 V1004 V4602,0.1832,1.22886,565.754,2684.46
+3,gemm gemm_blocked nw,0.8,naive (own NCF),V3001 V4473 V4602,0.1832,1.8662,921.095,2684.46
+3,gemm gemm_blocked nw,0.8,naive (own area),V3001 V3201 V4602,0.1832,1.86636,923.239,2684.46
+3,gemm gemm_blocked nw,0.8,min_ncf,V2108 V1004 V4602,0.1832,1.83973,565.754,2684.46
+3,gemm gemm_blocked spmv_ellpack,0.2,naive (own NCF),V1018 V1004 V4414,0.1625,0.584061,502.309,2467.64
+3,gemm gemm_blocked spmv_ellpack,0.2,naive (own area),V3001 V3201 V4414,0.1242,0.644808,850.508,2467.64
+3,gemm gemm_blocked spmv_ellpack,0.2,min_ncf,V1018 V1004 V4471,0.1625,0.584006,502.137,2467.64
+3,gemm gemm_blocked spmv_ellpack,0.5,naive (own NCF),V3001 V4473 V4414,0.1242,1.09459,848.364,2467.64
+3,gemm gemm_blocked spmv_ellpack,0.5,naive (own area),V3001 V3201 V4414,0.1242,1.09502,850.508,2467.64
+3,gemm gemm_blocked spmv_ellpack,0.5,min_ncf,V4415 V4457 V4414,0.1242,1.09398,845.361,2467.64
+3,gemm gemm_blocked spmv_ellpack,0.8,naive (own NCF),V3001 V4473 V4414,0.1242,1.54506,848.364,2467.64
+3,gemm gemm_blocked spmv_ellpack,0.8,naive (own area),V3001 V3201 V4414,0.1242,1.54524,850.508,2467.64
+3,gemm gemm_blocked spmv_ellpack,0.8,min_ncf,V4415 V4457 V4414,0.1242,1.54482,845.361,2467.64
 3,gemm gemm_blocked stencil2d,0.2,naive (own NCF),V1018 V1004 V3010,0.225,0.683613,567.454,2560.21
 3,gemm gemm_blocked stencil2d,0.2,naive (own area),V3001 V3201 V295,0.225,0.794832,923.387,2560.21
 3,gemm gemm_blocked stencil2d,0.2,min_ncf,V2108 V255 V3010,0.225,0.653781,471.986,2560.21
@@ -710,24 +710,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,gemm gemm_blocked viterbi,0.8,naive (own NCF),V3001 V4473 V4470,0.2704,2.35403,2212.89,5421.82
 3,gemm gemm_blocked viterbi,0.8,naive (own area),V3001 V3201 V4470,0.2704,2.35411,2215.03,5421.82
 3,gemm gemm_blocked viterbi,0.8,min_ncf,V2108 V255 V4470,0.2704,2.33736,1760.73,5421.82
-3,gemm knn nw,0.2,naive (own NCF),V1018 V0 V4600,0.234,0.702909,377.128,1636.49
-3,gemm knn nw,0.2,naive (own area),V3001 V231 V4602,0.2334,0.788854,554.608,1636.49
-3,gemm knn nw,0.2,min_ncf,V2108 V231 V4401,0.2334,0.697463,367.658,1636.49
-3,gemm knn nw,0.5,naive (own NCF),V3001 V231 V4602,0.2334,1.46378,554.608,1636.49
-3,gemm knn nw,0.5,naive (own area),V3001 V231 V4602,0.2334,1.46378,554.608,1636.49
-3,gemm knn nw,0.5,min_ncf,V2108 V231 V4401,0.2334,1.40666,367.658,1636.49
-3,gemm knn nw,0.8,naive (own NCF),V3001 V231 V4602,0.2334,2.13871,554.608,1636.49
-3,gemm knn nw,0.8,naive (own area),V3001 V231 V4602,0.2334,2.13871,554.608,1636.49
-3,gemm knn nw,0.8,min_ncf,V2108 V231 V4401,0.2334,2.11586,367.658,1636.49
-3,gemm knn spmv_ellpack,0.2,naive (own NCF),V1018 V0 V4414,0.234,0.693933,311.231,1419.66
-3,gemm knn spmv_ellpack,0.2,naive (own area),V3001 V231 V4414,0.2334,0.792788,488.106,1419.66
-3,gemm knn spmv_ellpack,0.2,min_ncf,V2108 V231 V3738,0.2334,0.689425,304.68,1419.66
-3,gemm knn spmv_ellpack,0.5,naive (own NCF),V3001 V231 V4414,0.2334,1.46624,488.106,1419.66
-3,gemm knn spmv_ellpack,0.5,naive (own area),V3001 V231 V4414,0.2334,1.46624,488.106,1419.66
-3,gemm knn spmv_ellpack,0.5,min_ncf,V2108 V231 V3738,0.2334,1.40164,304.68,1419.66
-3,gemm knn spmv_ellpack,0.8,naive (own NCF),V3001 V231 V4414,0.2334,2.13969,488.106,1419.66
-3,gemm knn spmv_ellpack,0.8,naive (own area),V3001 V231 V4414,0.2334,2.13969,488.106,1419.66
-3,gemm knn spmv_ellpack,0.8,min_ncf,V2108 V231 V3738,0.2334,2.11385,304.68,1419.66
+3,gemm knn nw,0.2,naive (own NCF),V1018 V0 V4600,0.234,0.702922,377.137,1636.41
+3,gemm knn nw,0.2,naive (own area),V3001 V231 V4602,0.2334,0.788871,554.618,1636.41
+3,gemm knn nw,0.2,min_ncf,V2108 V231 V4401,0.2334,0.697476,367.668,1636.41
+3,gemm knn nw,0.5,naive (own NCF),V3001 V231 V4602,0.2334,1.46379,554.618,1636.41
+3,gemm knn nw,0.5,naive (own area),V3001 V231 V4602,0.2334,1.46379,554.618,1636.41
+3,gemm knn nw,0.5,min_ncf,V2108 V231 V4401,0.2334,1.40667,367.668,1636.41
+3,gemm knn nw,0.8,naive (own NCF),V3001 V231 V4602,0.2334,2.13871,554.618,1636.41
+3,gemm knn nw,0.8,naive (own area),V3001 V231 V4602,0.2334,2.13871,554.618,1636.41
+3,gemm knn nw,0.8,min_ncf,V2108 V231 V4401,0.2334,2.11587,367.668,1636.41
+3,gemm knn spmv_ellpack,0.2,naive (own NCF),V1018 V0 V4414,0.234,0.693939,311.227,1419.59
+3,gemm knn spmv_ellpack,0.2,naive (own area),V3001 V231 V4414,0.2334,0.792799,488.102,1419.59
+3,gemm knn spmv_ellpack,0.2,min_ncf,V2108 V231 V3738,0.2334,0.689431,304.677,1419.59
+3,gemm knn spmv_ellpack,0.5,naive (own NCF),V3001 V231 V4414,0.2334,1.46625,488.102,1419.59
+3,gemm knn spmv_ellpack,0.5,naive (own area),V3001 V231 V4414,0.2334,1.46625,488.102,1419.59
+3,gemm knn spmv_ellpack,0.5,min_ncf,V2108 V231 V3738,0.2334,1.40164,304.677,1419.59
+3,gemm knn spmv_ellpack,0.8,naive (own NCF),V3001 V231 V4414,0.2334,2.1397,488.102,1419.59
+3,gemm knn spmv_ellpack,0.8,naive (own area),V3001 V231 V4414,0.2334,2.1397,488.102,1419.59
+3,gemm knn spmv_ellpack,0.8,min_ncf,V2108 V231 V3738,0.2334,2.11385,304.677,1419.59
 3,gemm knn stencil2d,0.2,naive (own NCF),V1018 V0 V3010,0.234,0.715701,372.656,1512.16
 3,gemm knn stencil2d,0.2,naive (own area),V3001 V231 V295,0.2334,0.808512,549.63,1512.16
 3,gemm knn stencil2d,0.2,min_ncf,V2108 V231 V3010,0.2334,0.71298,369.056,1512.16
@@ -755,69 +755,69 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,gemm knn viterbi,0.8,naive (own NCF),V3001 V231 V4470,0.2704,2.35647,1838.39,4373.77
 3,gemm knn viterbi,0.8,naive (own area),V3001 V231 V4470,0.2704,2.35647,1838.39,4373.77
 3,gemm knn viterbi,0.8,min_ncf,V2108 V266 V4470,0.2704,2.34811,1655.45,4373.77
-3,gemm nw spmv_ellpack,0.2,naive (own NCF),V1018 V4600 V4414,0.1843,0.637629,349.084,1495.51
-3,gemm nw spmv_ellpack,0.2,naive (own area),V3001 V4602 V4414,0.1832,0.730196,524.928,1495.51
-3,gemm nw spmv_ellpack,0.2,min_ncf,V2108 V4602 V3738,0.1832,0.632796,342.849,1495.51
-3,gemm nw spmv_ellpack,0.5,naive (own NCF),V3001 V4602 V4414,0.1832,1.29899,524.928,1495.51
-3,gemm nw spmv_ellpack,0.5,naive (own area),V3001 V4602 V4414,0.1832,1.29899,524.928,1495.51
-3,gemm nw spmv_ellpack,0.5,min_ncf,V2108 V4602 V3738,0.1832,1.23811,342.849,1495.51
-3,gemm nw spmv_ellpack,0.8,naive (own NCF),V3001 V4602 V4414,0.1832,1.86778,524.928,1495.51
-3,gemm nw spmv_ellpack,0.8,naive (own area),V3001 V4602 V4414,0.1832,1.86778,524.928,1495.51
-3,gemm nw spmv_ellpack,0.8,min_ncf,V2108 V4602 V3738,0.1832,1.84343,342.849,1495.51
-3,gemm nw stencil2d,0.2,naive (own NCF),V1018 V4600 V3010,0.225,0.713944,412.181,1588.01
-3,gemm nw stencil2d,0.2,naive (own area),V3001 V4602 V295,0.225,0.803162,589.279,1588.01
-3,gemm nw stencil2d,0.2,min_ncf,V2108 V4401 V3010,0.225,0.709044,402.456,1588.01
-3,gemm nw stencil2d,0.5,naive (own NCF),V3001 V4602 V3010,0.225,1.45125,589.178,1588.01
-3,gemm nw stencil2d,0.5,naive (own area),V3001 V4602 V295,0.225,1.45128,589.279,1588.01
-3,gemm nw stencil2d,0.5,min_ncf,V2108 V4401 V3010,0.225,1.39246,402.456,1588.01
-3,gemm nw stencil2d,0.8,naive (own NCF),V3001 V4602 V3010,0.225,2.09939,589.178,1588.01
-3,gemm nw stencil2d,0.8,naive (own area),V3001 V4602 V295,0.225,2.09941,589.279,1588.01
-3,gemm nw stencil2d,0.8,min_ncf,V2108 V4401 V3010,0.225,2.07588,402.456,1588.01
-3,gemm nw stencil3d,0.2,naive (own NCF),V1018 V4600 V1110,0.237,0.742043,451.888,1647.65
-3,gemm nw stencil3d,0.2,naive (own area),V3001 V4602 V4470,0.2259,0.815763,634.839,1647.65
-3,gemm nw stencil3d,0.2,min_ncf,V2108 V4401 V4470,0.2259,0.72509,448.093,1647.65
-3,gemm nw stencil3d,0.5,naive (own NCF),V3001 V4602 V4470,0.2259,1.46146,634.839,1647.65
-3,gemm nw stencil3d,0.5,naive (own area),V3001 V4602 V4470,0.2259,1.46146,634.839,1647.65
-3,gemm nw stencil3d,0.5,min_ncf,V2108 V4401 V4470,0.2259,1.40479,448.093,1647.65
-3,gemm nw stencil3d,0.8,naive (own NCF),V3001 V4602 V4470,0.2259,2.10715,634.839,1647.65
-3,gemm nw stencil3d,0.8,naive (own area),V3001 V4602 V4470,0.2259,2.10715,634.839,1647.65
-3,gemm nw stencil3d,0.8,min_ncf,V2108 V4401 V4470,0.2259,2.08448,448.093,1647.65
-3,gemm nw viterbi,0.2,naive (own NCF),V1018 V4600 V1015,0.3333,0.873954,1224.9,4449.63
-3,gemm nw viterbi,0.2,naive (own area),V3001 V4602 V4470,0.2704,0.905911,1878.91,4449.63
-3,gemm nw viterbi,0.2,min_ncf,V2108 V4401 V1017,0.2884,0.854859,1458.66,4449.63
-3,gemm nw viterbi,0.5,naive (own NCF),V3001 V4602 V4470,0.2704,1.63138,1878.91,4449.63
-3,gemm nw viterbi,0.5,naive (own area),V3001 V4602 V4470,0.2704,1.63138,1878.91,4449.63
-3,gemm nw viterbi,0.5,min_ncf,V2108 V4401 V4470,0.2704,1.61026,1690.96,4449.63
-3,gemm nw viterbi,0.8,naive (own NCF),V3001 V4602 V4470,0.2704,2.35686,1878.91,4449.63
-3,gemm nw viterbi,0.8,naive (own area),V3001 V4602 V4470,0.2704,2.35686,1878.91,4449.63
-3,gemm nw viterbi,0.8,min_ncf,V2108 V4401 V4470,0.2704,2.34841,1690.96,4449.63
-3,gemm spmv_ellpack stencil2d,0.2,naive (own NCF),V1018 V4414 V3010,0.225,0.70838,346.364,1371.18
-3,gemm spmv_ellpack stencil2d,0.2,naive (own area),V3001 V4414 V295,0.225,0.81135,522.853,1371.18
-3,gemm spmv_ellpack stencil2d,0.2,min_ncf,V2108 V3738 V3010,0.225,0.704404,339.55,1371.18
-3,gemm spmv_ellpack stencil2d,0.5,naive (own NCF),V3001 V4414 V3010,0.225,1.45636,522.751,1371.18
-3,gemm spmv_ellpack stencil2d,0.5,naive (own area),V3001 V4414 V295,0.225,1.4564,522.853,1371.18
-3,gemm spmv_ellpack stencil2d,0.5,min_ncf,V2108 V3738 V3010,0.225,1.38956,339.55,1371.18
-3,gemm spmv_ellpack stencil2d,0.8,naive (own NCF),V3001 V4414 V3010,0.225,2.10144,522.751,1371.18
-3,gemm spmv_ellpack stencil2d,0.8,naive (own area),V3001 V4414 V295,0.225,2.10145,522.853,1371.18
-3,gemm spmv_ellpack stencil2d,0.8,min_ncf,V2108 V3738 V3010,0.225,2.07472,339.55,1371.18
-3,gemm spmv_ellpack stencil3d,0.2,naive (own NCF),V1018 V4414 V1110,0.237,0.738434,385.964,1430.82
-3,gemm spmv_ellpack stencil3d,0.2,naive (own area),V3001 V4414 V4470,0.2259,0.825329,568.404,1430.82
-3,gemm spmv_ellpack stencil3d,0.2,min_ncf,V2108 V3738 V4470,0.2259,0.722885,385.179,1430.82
-3,gemm spmv_ellpack stencil3d,0.5,naive (own NCF),V3001 V4414 V4470,0.2259,1.46744,568.404,1430.82
-3,gemm spmv_ellpack stencil3d,0.5,naive (own area),V3001 V4414 V4470,0.2259,1.46744,568.404,1430.82
-3,gemm spmv_ellpack stencil3d,0.5,min_ncf,V2108 V3738 V4470,0.2259,1.40341,385.179,1430.82
-3,gemm spmv_ellpack stencil3d,0.8,naive (own NCF),V3001 V4414 V4470,0.2259,2.10954,568.404,1430.82
-3,gemm spmv_ellpack stencil3d,0.8,naive (own area),V3001 V4414 V4470,0.2259,2.10954,568.404,1430.82
-3,gemm spmv_ellpack stencil3d,0.8,min_ncf,V2108 V3738 V4470,0.2259,2.08393,385.179,1430.82
-3,gemm spmv_ellpack viterbi,0.2,naive (own NCF),V1018 V4414 V1015,0.3333,0.872612,1158.11,4232.8
-3,gemm spmv_ellpack viterbi,0.2,naive (own area),V3001 V4414 V4470,0.2704,0.910584,1812.07,4232.8
-3,gemm spmv_ellpack viterbi,0.2,min_ncf,V1013 V3726 V1015,0.3333,0.855171,1065.83,4232.8
-3,gemm spmv_ellpack viterbi,0.5,naive (own NCF),V3001 V4414 V4470,0.2704,1.63431,1812.07,4232.8
-3,gemm spmv_ellpack viterbi,0.5,naive (own area),V3001 V4414 V4470,0.2704,1.63431,1812.07,4232.8
-3,gemm spmv_ellpack viterbi,0.5,min_ncf,V2108 V3738 V4470,0.2704,1.61252,1627.66,4232.8
-3,gemm spmv_ellpack viterbi,0.8,naive (own NCF),V3001 V4414 V4470,0.2704,2.35803,1812.07,4232.8
-3,gemm spmv_ellpack viterbi,0.8,naive (own area),V3001 V4414 V4470,0.2704,2.35803,1812.07,4232.8
-3,gemm spmv_ellpack viterbi,0.8,min_ncf,V2108 V3738 V4470,0.2704,2.34931,1627.66,4232.8
+3,gemm nw spmv_ellpack,0.2,naive (own NCF),V1018 V4600 V4414,0.1843,0.63765,349.091,1495.37
+3,gemm nw spmv_ellpack,0.2,naive (own area),V3001 V4602 V4414,0.1832,0.730227,524.935,1495.37
+3,gemm nw spmv_ellpack,0.2,min_ncf,V2108 V4602 V3738,0.1832,0.632817,342.855,1495.37
+3,gemm nw spmv_ellpack,0.5,naive (own NCF),V3001 V4602 V4414,0.1832,1.29901,524.935,1495.37
+3,gemm nw spmv_ellpack,0.5,naive (own area),V3001 V4602 V4414,0.1832,1.29901,524.935,1495.37
+3,gemm nw spmv_ellpack,0.5,min_ncf,V2108 V4602 V3738,0.1832,1.23812,342.855,1495.37
+3,gemm nw spmv_ellpack,0.8,naive (own NCF),V3001 V4602 V4414,0.1832,1.86778,524.935,1495.37
+3,gemm nw spmv_ellpack,0.8,naive (own area),V3001 V4602 V4414,0.1832,1.86778,524.935,1495.37
+3,gemm nw spmv_ellpack,0.8,min_ncf,V2108 V4602 V3738,0.1832,1.84343,342.855,1495.37
+3,gemm nw stencil2d,0.2,naive (own NCF),V1018 V4600 V3010,0.225,0.713959,412.19,1587.93
+3,gemm nw stencil2d,0.2,naive (own area),V3001 V4602 V295,0.225,0.803181,589.289,1587.93
+3,gemm nw stencil2d,0.2,min_ncf,V2108 V4401 V3010,0.225,0.709059,402.465,1587.93
+3,gemm nw stencil2d,0.5,naive (own NCF),V3001 V4602 V3010,0.225,1.45126,589.187,1587.93
+3,gemm nw stencil2d,0.5,naive (own area),V3001 V4602 V295,0.225,1.4513,589.289,1587.93
+3,gemm nw stencil2d,0.5,min_ncf,V2108 V4401 V3010,0.225,1.39247,402.465,1587.93
+3,gemm nw stencil2d,0.8,naive (own NCF),V3001 V4602 V3010,0.225,2.0994,589.187,1587.93
+3,gemm nw stencil2d,0.8,naive (own area),V3001 V4602 V295,0.225,2.09941,589.289,1587.93
+3,gemm nw stencil2d,0.8,min_ncf,V2108 V4401 V3010,0.225,2.07588,402.465,1587.93
+3,gemm nw stencil3d,0.2,naive (own NCF),V1018 V4600 V1110,0.237,0.742058,451.898,1647.57
+3,gemm nw stencil3d,0.2,naive (own area),V3001 V4602 V4470,0.2259,0.815782,634.849,1647.57
+3,gemm nw stencil3d,0.2,min_ncf,V2108 V4401 V4470,0.2259,0.725105,448.102,1647.57
+3,gemm nw stencil3d,0.5,naive (own NCF),V3001 V4602 V4470,0.2259,1.46147,634.849,1647.57
+3,gemm nw stencil3d,0.5,naive (own area),V3001 V4602 V4470,0.2259,1.46147,634.849,1647.57
+3,gemm nw stencil3d,0.5,min_ncf,V2108 V4401 V4470,0.2259,1.4048,448.102,1647.57
+3,gemm nw stencil3d,0.8,naive (own NCF),V3001 V4602 V4470,0.2259,2.10716,634.849,1647.57
+3,gemm nw stencil3d,0.8,naive (own area),V3001 V4602 V4470,0.2259,2.10716,634.849,1647.57
+3,gemm nw stencil3d,0.8,min_ncf,V2108 V4401 V4470,0.2259,2.08449,448.102,1647.57
+3,gemm nw viterbi,0.2,naive (own NCF),V1018 V4600 V1015,0.3333,0.873959,1224.91,4449.55
+3,gemm nw viterbi,0.2,naive (own area),V3001 V4602 V4470,0.2704,0.905919,1878.92,4449.55
+3,gemm nw viterbi,0.2,min_ncf,V2108 V4401 V1017,0.2884,0.854865,1458.67,4449.55
+3,gemm nw viterbi,0.5,naive (own NCF),V3001 V4602 V4470,0.2704,1.63139,1878.92,4449.55
+3,gemm nw viterbi,0.5,naive (own area),V3001 V4602 V4470,0.2704,1.63139,1878.92,4449.55
+3,gemm nw viterbi,0.5,min_ncf,V2108 V4401 V4470,0.2704,1.61027,1690.97,4449.55
+3,gemm nw viterbi,0.8,naive (own NCF),V3001 V4602 V4470,0.2704,2.35686,1878.92,4449.55
+3,gemm nw viterbi,0.8,naive (own area),V3001 V4602 V4470,0.2704,2.35686,1878.92,4449.55
+3,gemm nw viterbi,0.8,min_ncf,V2108 V4401 V4470,0.2704,2.34841,1690.97,4449.55
+3,gemm spmv_ellpack stencil2d,0.2,naive (own NCF),V1018 V4414 V3010,0.225,0.708388,346.361,1371.11
+3,gemm spmv_ellpack stencil2d,0.2,naive (own area),V3001 V4414 V295,0.225,0.811363,522.849,1371.11
+3,gemm spmv_ellpack stencil2d,0.2,min_ncf,V2108 V3738 V3010,0.225,0.704412,339.547,1371.11
+3,gemm spmv_ellpack stencil2d,0.5,naive (own NCF),V3001 V4414 V3010,0.225,1.45637,522.748,1371.11
+3,gemm spmv_ellpack stencil2d,0.5,naive (own area),V3001 V4414 V295,0.225,1.45641,522.849,1371.11
+3,gemm spmv_ellpack stencil2d,0.5,min_ncf,V2108 V3738 V3010,0.225,1.38957,339.547,1371.11
+3,gemm spmv_ellpack stencil2d,0.8,naive (own NCF),V3001 V4414 V3010,0.225,2.10144,522.748,1371.11
+3,gemm spmv_ellpack stencil2d,0.8,naive (own area),V3001 V4414 V295,0.225,2.10146,522.849,1371.11
+3,gemm spmv_ellpack stencil2d,0.8,min_ncf,V2108 V3738 V3010,0.225,2.07472,339.547,1371.11
+3,gemm spmv_ellpack stencil3d,0.2,naive (own NCF),V1018 V4414 V1110,0.237,0.738442,385.961,1430.75
+3,gemm spmv_ellpack stencil3d,0.2,naive (own area),V3001 V4414 V4470,0.2259,0.825342,568.401,1430.75
+3,gemm spmv_ellpack stencil3d,0.2,min_ncf,V2108 V3738 V4470,0.2259,0.722893,385.176,1430.75
+3,gemm spmv_ellpack stencil3d,0.5,naive (own NCF),V3001 V4414 V4470,0.2259,1.46744,568.401,1430.75
+3,gemm spmv_ellpack stencil3d,0.5,naive (own area),V3001 V4414 V4470,0.2259,1.46744,568.401,1430.75
+3,gemm spmv_ellpack stencil3d,0.5,min_ncf,V2108 V3738 V4470,0.2259,1.40341,385.176,1430.75
+3,gemm spmv_ellpack stencil3d,0.8,naive (own NCF),V3001 V4414 V4470,0.2259,2.10955,568.401,1430.75
+3,gemm spmv_ellpack stencil3d,0.8,naive (own area),V3001 V4414 V4470,0.2259,2.10955,568.401,1430.75
+3,gemm spmv_ellpack stencil3d,0.8,min_ncf,V2108 V3738 V4470,0.2259,2.08393,385.176,1430.75
+3,gemm spmv_ellpack viterbi,0.2,naive (own NCF),V1018 V4414 V1015,0.3333,0.872615,1158.11,4232.73
+3,gemm spmv_ellpack viterbi,0.2,naive (own area),V3001 V4414 V4470,0.2704,0.910589,1812.07,4232.73
+3,gemm spmv_ellpack viterbi,0.2,min_ncf,V1013 V3726 V1015,0.3333,0.855174,1065.83,4232.73
+3,gemm spmv_ellpack viterbi,0.5,naive (own NCF),V3001 V4414 V4470,0.2704,1.63431,1812.07,4232.73
+3,gemm spmv_ellpack viterbi,0.5,naive (own area),V3001 V4414 V4470,0.2704,1.63431,1812.07,4232.73
+3,gemm spmv_ellpack viterbi,0.5,min_ncf,V2108 V3738 V4470,0.2704,1.61252,1627.65,4232.73
+3,gemm spmv_ellpack viterbi,0.8,naive (own NCF),V3001 V4414 V4470,0.2704,2.35803,1812.07,4232.73
+3,gemm spmv_ellpack viterbi,0.8,naive (own area),V3001 V4414 V4470,0.2704,2.35803,1812.07,4232.73
+3,gemm spmv_ellpack viterbi,0.8,min_ncf,V2108 V3738 V4470,0.2704,2.34931,1627.65,4232.73
 3,gemm stencil2d stencil3d,0.2,naive (own NCF),V1018 V3010 V1110,0.237,0.757597,447.405,1523.32
 3,gemm stencil2d stencil3d,0.2,naive (own area),V3001 V295 V4470,0.2259,0.838322,629.891,1523.32
 3,gemm stencil2d stencil3d,0.2,min_ncf,V2108 V3010 V4470,0.2259,0.743594,449.515,1523.32
@@ -845,24 +845,24 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,gemm stencil3d viterbi,0.8,naive (own NCF),V3001 V4470 V4470,0.2704,2.35995,1919.43,4384.93
 3,gemm stencil3d viterbi,0.8,naive (own area),V3001 V4470 V4470,0.2704,2.35995,1919.43,4384.93
 3,gemm stencil3d viterbi,0.8,min_ncf,V2108 V1110 V4470,0.2704,2.35138,1731.47,4384.93
-3,gemm_blocked knn nw,0.2,naive (own NCF),V1004 V0 V4600,0.234,0.696554,373.939,1680.58
-3,gemm_blocked knn nw,0.2,naive (own area),V3201 V231 V4602,0.2334,0.781678,554.477,1680.58
-3,gemm_blocked knn nw,0.2,min_ncf,V255 V231 V4401,0.2334,0.649409,276.616,1680.58
-3,gemm_blocked knn nw,0.5,naive (own NCF),V4473 V231 V4602,0.2334,1.45866,552.333,1680.58
-3,gemm_blocked knn nw,0.5,naive (own area),V3201 V231 V4602,0.2334,1.4593,554.477,1680.58
-3,gemm_blocked knn nw,0.5,min_ncf,V255 V231 V4401,0.2334,1.37663,276.616,1680.58
-3,gemm_blocked knn nw,0.8,naive (own NCF),V4473 V231 V4602,0.2334,2.13666,552.333,1680.58
-3,gemm_blocked knn nw,0.8,naive (own area),V3201 V231 V4602,0.2334,2.13692,554.477,1680.58
-3,gemm_blocked knn nw,0.8,min_ncf,V255 V231 V4401,0.2334,2.10385,276.616,1680.58
-3,gemm_blocked knn spmv_ellpack,0.2,naive (own NCF),V1004 V0 V4414,0.234,0.686907,308.042,1463.75
-3,gemm_blocked knn spmv_ellpack,0.2,naive (own area),V3201 V231 V4414,0.2334,0.784431,487.974,1463.75
-3,gemm_blocked knn spmv_ellpack,0.2,min_ncf,V255 V231 V3738,0.2334,0.634494,213.638,1463.75
-3,gemm_blocked knn spmv_ellpack,0.5,naive (own NCF),V4473 V231 V4414,0.2334,1.46029,485.83,1463.75
-3,gemm_blocked knn spmv_ellpack,0.5,naive (own area),V3201 V231 V4414,0.2334,1.46102,487.974,1463.75
-3,gemm_blocked knn spmv_ellpack,0.5,min_ncf,V255 V231 V3738,0.2334,1.36731,213.638,1463.75
-3,gemm_blocked knn spmv_ellpack,0.8,naive (own NCF),V4473 V231 V4414,0.2334,2.13731,485.83,1463.75
-3,gemm_blocked knn spmv_ellpack,0.8,naive (own area),V3201 V231 V4414,0.2334,2.1376,487.974,1463.75
-3,gemm_blocked knn spmv_ellpack,0.8,min_ncf,V255 V231 V3738,0.2334,2.10012,213.638,1463.75
+3,gemm_blocked knn nw,0.2,naive (own NCF),V1004 V0 V4600,0.234,0.696567,373.949,1680.5
+3,gemm_blocked knn nw,0.2,naive (own area),V3201 V231 V4602,0.2334,0.781695,554.487,1680.5
+3,gemm_blocked knn nw,0.2,min_ncf,V255 V231 V4401,0.2334,0.64942,276.626,1680.5
+3,gemm_blocked knn nw,0.5,naive (own NCF),V4473 V231 V4602,0.2334,1.45867,552.342,1680.5
+3,gemm_blocked knn nw,0.5,naive (own area),V3201 V231 V4602,0.2334,1.45931,554.487,1680.5
+3,gemm_blocked knn nw,0.5,min_ncf,V255 V231 V4401,0.2334,1.37664,276.626,1680.5
+3,gemm_blocked knn nw,0.8,naive (own NCF),V4473 V231 V4602,0.2334,2.13667,552.342,1680.5
+3,gemm_blocked knn nw,0.8,naive (own area),V3201 V231 V4602,0.2334,2.13692,554.487,1680.5
+3,gemm_blocked knn nw,0.8,min_ncf,V255 V231 V4401,0.2334,2.10385,276.626,1680.5
+3,gemm_blocked knn spmv_ellpack,0.2,naive (own NCF),V1004 V0 V4414,0.234,0.686913,308.039,1463.68
+3,gemm_blocked knn spmv_ellpack,0.2,naive (own area),V3201 V231 V4414,0.2334,0.784441,487.971,1463.68
+3,gemm_blocked knn spmv_ellpack,0.2,min_ncf,V255 V231 V3738,0.2334,0.634498,213.635,1463.68
+3,gemm_blocked knn spmv_ellpack,0.5,naive (own NCF),V4473 V231 V4414,0.2334,1.46029,485.827,1463.68
+3,gemm_blocked knn spmv_ellpack,0.5,naive (own area),V3201 V231 V4414,0.2334,1.46102,487.971,1463.68
+3,gemm_blocked knn spmv_ellpack,0.5,min_ncf,V255 V231 V3738,0.2334,1.36731,213.635,1463.68
+3,gemm_blocked knn spmv_ellpack,0.8,naive (own NCF),V4473 V231 V4414,0.2334,2.13731,485.827,1463.68
+3,gemm_blocked knn spmv_ellpack,0.8,naive (own area),V3201 V231 V4414,0.2334,2.13761,487.971,1463.68
+3,gemm_blocked knn spmv_ellpack,0.8,min_ncf,V255 V231 V3738,0.2334,2.10012,213.635,1463.68
 3,gemm_blocked knn stencil2d,0.2,naive (own NCF),V1004 V0 V3010,0.234,0.708477,369.468,1556.25
 3,gemm_blocked knn stencil2d,0.2,naive (own area),V3201 V231 V295,0.2334,0.800206,549.499,1556.25
 3,gemm_blocked knn stencil2d,0.2,min_ncf,V255 V231 V3010,0.2334,0.660647,278.014,1556.25
@@ -890,69 +890,69 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,gemm_blocked knn viterbi,0.8,naive (own NCF),V4473 V231 V4470,0.2704,2.35553,1836.13,4417.87
 3,gemm_blocked knn viterbi,0.8,naive (own area),V3201 V231 V4470,0.2704,2.35563,1838.28,4417.87
 3,gemm_blocked knn viterbi,0.8,min_ncf,V255 V266 V4470,0.2704,2.34321,1563.93,4417.87
-3,gemm_blocked nw spmv_ellpack,0.2,naive (own NCF),V1004 V4600 V4414,0.1843,0.630615,345.879,1539.61
-3,gemm_blocked nw spmv_ellpack,0.2,naive (own area),V3201 V4602 V4414,0.1832,0.722077,524.779,1539.61
-3,gemm_blocked nw spmv_ellpack,0.2,min_ncf,V255 V4401 V3738,0.2074,0.610526,246.698,1539.61
-3,gemm_blocked nw spmv_ellpack,0.5,naive (own NCF),V4473 V4602 V4414,0.1832,1.29322,522.635,1539.61
-3,gemm_blocked nw spmv_ellpack,0.5,naive (own area),V3201 V4602 V4414,0.1832,1.29391,524.779,1539.61
-3,gemm_blocked nw spmv_ellpack,0.5,min_ncf,V1004 V4602 V3738,0.1832,1.23504,343.506,1539.61
-3,gemm_blocked nw spmv_ellpack,0.8,naive (own NCF),V4473 V4602 V4414,0.1832,1.86547,522.635,1539.61
-3,gemm_blocked nw spmv_ellpack,0.8,naive (own area),V3201 V4602 V4414,0.1832,1.86575,524.779,1539.61
-3,gemm_blocked nw spmv_ellpack,0.8,min_ncf,V1004 V4602 V3738,0.1832,1.8422,343.506,1539.61
-3,gemm_blocked nw stencil2d,0.2,naive (own NCF),V1004 V4600 V3010,0.225,0.70677,408.989,1632.1
-3,gemm_blocked nw stencil2d,0.2,naive (own area),V3201 V4602 V295,0.225,0.795076,589.145,1632.1
-3,gemm_blocked nw stencil2d,0.2,min_ncf,V255 V4401 V3010,0.225,0.658995,311.523,1632.1
-3,gemm_blocked nw stencil2d,0.5,naive (own NCF),V4473 V4602 V3010,0.225,1.44554,586.899,1632.1
-3,gemm_blocked nw stencil2d,0.5,naive (own area),V3201 V4602 V295,0.225,1.44623,589.145,1632.1
-3,gemm_blocked nw stencil2d,0.5,min_ncf,V255 V4401 V3010,0.225,1.36118,311.523,1632.1
-3,gemm_blocked nw stencil2d,0.8,naive (own NCF),V4473 V4602 V3010,0.225,2.09711,586.899,1632.1
-3,gemm_blocked nw stencil2d,0.8,naive (own area),V3201 V4602 V295,0.225,2.09738,589.145,1632.1
-3,gemm_blocked nw stencil2d,0.8,min_ncf,V255 V4401 V3010,0.225,2.06336,311.523,1632.1
-3,gemm_blocked nw stencil3d,0.2,naive (own NCF),V1004 V4600 V1110,0.237,0.734818,448.701,1691.74
-3,gemm_blocked nw stencil3d,0.2,naive (own area),V3201 V4602 V4470,0.2259,0.807666,634.705,1691.74
-3,gemm_blocked nw stencil3d,0.2,min_ncf,V255 V4401 V4470,0.2259,0.676413,357.148,1691.74
-3,gemm_blocked nw stencil3d,0.5,naive (own NCF),V4473 V4602 V4470,0.2259,1.45576,632.561,1691.74
-3,gemm_blocked nw stencil3d,0.5,naive (own area),V3201 V4602 V4470,0.2259,1.4564,634.705,1691.74
-3,gemm_blocked nw stencil3d,0.5,min_ncf,V255 V4401 V4470,0.2259,1.37436,357.148,1691.74
-3,gemm_blocked nw stencil3d,0.8,naive (own NCF),V4473 V4602 V4470,0.2259,2.10487,632.561,1691.74
-3,gemm_blocked nw stencil3d,0.8,naive (own area),V3201 V4602 V4470,0.2259,2.10513,634.705,1691.74
-3,gemm_blocked nw stencil3d,0.8,min_ncf,V255 V4401 V4470,0.2259,2.07231,357.148,1691.74
-3,gemm_blocked nw viterbi,0.2,naive (own NCF),V1004 V4600 V1015,0.3333,0.871231,1221.75,4493.72
-3,gemm_blocked nw viterbi,0.2,naive (own area),V3201 V4602 V4470,0.2704,0.902576,1878.79,4493.72
-3,gemm_blocked nw viterbi,0.2,min_ncf,V255 V4401 V1017,0.2884,0.83595,1366.9,4493.72
-3,gemm_blocked nw viterbi,0.5,naive (own NCF),V4473 V4602 V4470,0.2704,1.62906,1876.65,4493.72
-3,gemm_blocked nw viterbi,0.5,naive (own area),V3201 V4602 V4470,0.2704,1.6293,1878.79,4493.72
-3,gemm_blocked nw viterbi,0.5,min_ncf,V255 V4401 V4470,0.2704,1.59822,1599.43,4493.72
-3,gemm_blocked nw viterbi,0.8,naive (own NCF),V4473 V4602 V4470,0.2704,2.35593,1876.65,4493.72
-3,gemm_blocked nw viterbi,0.8,naive (own area),V3201 V4602 V4470,0.2704,2.35602,1878.79,4493.72
-3,gemm_blocked nw viterbi,0.8,min_ncf,V255 V4401 V4470,0.2704,2.34359,1599.43,4493.72
-3,gemm_blocked spmv_ellpack stencil2d,0.2,naive (own NCF),V1004 V4414 V3010,0.225,0.70028,343.173,1415.27
-3,gemm_blocked spmv_ellpack stencil2d,0.2,naive (own area),V3201 V4414 V295,0.225,0.80177,522.718,1415.27
-3,gemm_blocked spmv_ellpack stencil2d,0.2,min_ncf,V255 V3738 V3010,0.225,0.646832,248.618,1415.27
-3,gemm_blocked spmv_ellpack stencil2d,0.5,naive (own NCF),V4473 V4414 V3010,0.225,1.44962,520.472,1415.27
-3,gemm_blocked spmv_ellpack stencil2d,0.5,naive (own area),V3201 V4414 V295,0.225,1.45041,522.718,1415.27
-3,gemm_blocked spmv_ellpack stencil2d,0.5,min_ncf,V255 V3738 V3010,0.225,1.35358,248.618,1415.27
-3,gemm_blocked spmv_ellpack stencil2d,0.8,naive (own NCF),V4473 V4414 V3010,0.225,2.09874,520.472,1415.27
-3,gemm_blocked spmv_ellpack stencil2d,0.8,naive (own area),V3201 V4414 V295,0.225,2.09906,522.718,1415.27
-3,gemm_blocked spmv_ellpack stencil2d,0.8,min_ncf,V255 V3738 V3010,0.225,2.06032,248.618,1415.27
-3,gemm_blocked spmv_ellpack stencil3d,0.2,naive (own NCF),V1004 V4414 V1110,0.237,0.730254,382.777,1474.91
-3,gemm_blocked spmv_ellpack stencil3d,0.2,naive (own area),V3201 V4414 V4470,0.2259,0.815756,568.27,1474.91
-3,gemm_blocked spmv_ellpack stencil3d,0.2,min_ncf,V255 V3738 V4470,0.2259,0.667118,294.235,1474.91
-3,gemm_blocked spmv_ellpack stencil3d,0.5,naive (own NCF),V4473 V4414 V4470,0.2259,1.46073,566.126,1474.91
-3,gemm_blocked spmv_ellpack stencil3d,0.5,naive (own area),V3201 V4414 V4470,0.2259,1.46145,568.27,1474.91
-3,gemm_blocked spmv_ellpack stencil3d,0.5,min_ncf,V255 V3738 V4470,0.2259,1.36855,294.235,1474.91
-3,gemm_blocked spmv_ellpack stencil3d,0.8,naive (own NCF),V4473 V4414 V4470,0.2259,2.10686,566.126,1474.91
-3,gemm_blocked spmv_ellpack stencil3d,0.8,naive (own area),V3201 V4414 V4470,0.2259,2.10715,568.27,1474.91
-3,gemm_blocked spmv_ellpack stencil3d,0.8,min_ncf,V255 V3738 V4470,0.2259,2.06999,294.235,1474.91
-3,gemm_blocked spmv_ellpack viterbi,0.2,naive (own NCF),V1004 V4414 V1015,0.3333,0.869766,1154.96,4276.89
-3,gemm_blocked spmv_ellpack viterbi,0.2,naive (own area),V3201 V4414 V4470,0.2704,0.907031,1811.96,4276.89
-3,gemm_blocked spmv_ellpack viterbi,0.2,min_ncf,V255 V3726 V1017,0.2884,0.836366,1303.17,4276.89
-3,gemm_blocked spmv_ellpack viterbi,0.5,naive (own NCF),V4473 V4414 V4470,0.2704,1.63183,1809.81,4276.89
-3,gemm_blocked spmv_ellpack viterbi,0.5,naive (own area),V3201 V4414 V4470,0.2704,1.63208,1811.96,4276.89
-3,gemm_blocked spmv_ellpack viterbi,0.5,min_ncf,V255 V3738 V4470,0.2704,1.59984,1536.13,4276.89
-3,gemm_blocked spmv_ellpack viterbi,0.8,naive (own NCF),V4473 V4414 V4470,0.2704,2.35704,1809.81,4276.89
-3,gemm_blocked spmv_ellpack viterbi,0.8,naive (own area),V3201 V4414 V4470,0.2704,2.35714,1811.96,4276.89
-3,gemm_blocked spmv_ellpack viterbi,0.8,min_ncf,V255 V3738 V4470,0.2704,2.34424,1536.13,4276.89
+3,gemm_blocked nw spmv_ellpack,0.2,naive (own NCF),V1004 V4600 V4414,0.1843,0.630635,345.885,1539.46
+3,gemm_blocked nw spmv_ellpack,0.2,naive (own area),V3201 V4602 V4414,0.1832,0.722106,524.786,1539.46
+3,gemm_blocked nw spmv_ellpack,0.2,min_ncf,V255 V4401 V3738,0.2074,0.610541,246.704,1539.46
+3,gemm_blocked nw spmv_ellpack,0.5,naive (own NCF),V4473 V4602 V4414,0.1832,1.29323,522.641,1539.46
+3,gemm_blocked nw spmv_ellpack,0.5,naive (own area),V3201 V4602 V4414,0.1832,1.29393,524.786,1539.46
+3,gemm_blocked nw spmv_ellpack,0.5,min_ncf,V1004 V4602 V3738,0.1832,1.23505,343.513,1539.46
+3,gemm_blocked nw spmv_ellpack,0.8,naive (own NCF),V4473 V4602 V4414,0.1832,1.86548,522.641,1539.46
+3,gemm_blocked nw spmv_ellpack,0.8,naive (own area),V3201 V4602 V4414,0.1832,1.86575,524.786,1539.46
+3,gemm_blocked nw spmv_ellpack,0.8,min_ncf,V1004 V4602 V3738,0.1832,1.8422,343.513,1539.46
+3,gemm_blocked nw stencil2d,0.2,naive (own NCF),V1004 V4600 V3010,0.225,0.706784,408.999,1632.03
+3,gemm_blocked nw stencil2d,0.2,naive (own area),V3201 V4602 V295,0.225,0.795094,589.155,1632.03
+3,gemm_blocked nw stencil2d,0.2,min_ncf,V255 V4401 V3010,0.225,0.659007,311.533,1632.03
+3,gemm_blocked nw stencil2d,0.5,naive (own NCF),V4473 V4602 V3010,0.225,1.44555,586.909,1632.03
+3,gemm_blocked nw stencil2d,0.5,naive (own area),V3201 V4602 V295,0.225,1.44624,589.155,1632.03
+3,gemm_blocked nw stencil2d,0.5,min_ncf,V255 V4401 V3010,0.225,1.36119,311.533,1632.03
+3,gemm_blocked nw stencil2d,0.8,naive (own NCF),V4473 V4602 V3010,0.225,2.09711,586.909,1632.03
+3,gemm_blocked nw stencil2d,0.8,naive (own area),V3201 V4602 V295,0.225,2.09739,589.155,1632.03
+3,gemm_blocked nw stencil2d,0.8,min_ncf,V255 V4401 V3010,0.225,2.06337,311.533,1632.03
+3,gemm_blocked nw stencil3d,0.2,naive (own NCF),V1004 V4600 V1110,0.237,0.734832,448.71,1691.66
+3,gemm_blocked nw stencil3d,0.2,naive (own area),V3201 V4602 V4470,0.2259,0.807684,634.715,1691.66
+3,gemm_blocked nw stencil3d,0.2,min_ncf,V255 V4401 V4470,0.2259,0.676425,357.158,1691.66
+3,gemm_blocked nw stencil3d,0.5,naive (own NCF),V4473 V4602 V4470,0.2259,1.45577,632.57,1691.66
+3,gemm_blocked nw stencil3d,0.5,naive (own area),V3201 V4602 V4470,0.2259,1.45641,634.715,1691.66
+3,gemm_blocked nw stencil3d,0.5,min_ncf,V255 V4401 V4470,0.2259,1.37437,357.158,1691.66
+3,gemm_blocked nw stencil3d,0.8,naive (own NCF),V4473 V4602 V4470,0.2259,2.10488,632.57,1691.66
+3,gemm_blocked nw stencil3d,0.8,naive (own area),V3201 V4602 V4470,0.2259,2.10513,634.715,1691.66
+3,gemm_blocked nw stencil3d,0.8,min_ncf,V255 V4401 V4470,0.2259,2.07232,357.158,1691.66
+3,gemm_blocked nw viterbi,0.2,naive (own NCF),V1004 V4600 V1015,0.3333,0.871237,1221.76,4493.64
+3,gemm_blocked nw viterbi,0.2,naive (own area),V3201 V4602 V4470,0.2704,0.902583,1878.8,4493.64
+3,gemm_blocked nw viterbi,0.2,min_ncf,V255 V4401 V1017,0.2884,0.835956,1366.91,4493.64
+3,gemm_blocked nw viterbi,0.5,naive (own NCF),V4473 V4602 V4470,0.2704,1.62907,1876.66,4493.64
+3,gemm_blocked nw viterbi,0.5,naive (own area),V3201 V4602 V4470,0.2704,1.6293,1878.8,4493.64
+3,gemm_blocked nw viterbi,0.5,min_ncf,V255 V4401 V4470,0.2704,1.59822,1599.44,4493.64
+3,gemm_blocked nw viterbi,0.8,naive (own NCF),V4473 V4602 V4470,0.2704,2.35593,1876.66,4493.64
+3,gemm_blocked nw viterbi,0.8,naive (own area),V3201 V4602 V4470,0.2704,2.35603,1878.8,4493.64
+3,gemm_blocked nw viterbi,0.8,min_ncf,V255 V4401 V4470,0.2704,2.34359,1599.44,4493.64
+3,gemm_blocked spmv_ellpack stencil2d,0.2,naive (own NCF),V1004 V4414 V3010,0.225,0.700287,343.17,1415.21
+3,gemm_blocked spmv_ellpack stencil2d,0.2,naive (own area),V3201 V4414 V295,0.225,0.801782,522.715,1415.21
+3,gemm_blocked spmv_ellpack stencil2d,0.2,min_ncf,V255 V3738 V3010,0.225,0.646836,248.615,1415.21
+3,gemm_blocked spmv_ellpack stencil2d,0.5,naive (own NCF),V4473 V4414 V3010,0.225,1.44963,520.469,1415.21
+3,gemm_blocked spmv_ellpack stencil2d,0.5,naive (own area),V3201 V4414 V295,0.225,1.45042,522.715,1415.21
+3,gemm_blocked spmv_ellpack stencil2d,0.5,min_ncf,V255 V3738 V3010,0.225,1.35358,248.615,1415.21
+3,gemm_blocked spmv_ellpack stencil2d,0.8,naive (own NCF),V4473 V4414 V3010,0.225,2.09874,520.469,1415.21
+3,gemm_blocked spmv_ellpack stencil2d,0.8,naive (own area),V3201 V4414 V295,0.225,2.09906,522.715,1415.21
+3,gemm_blocked spmv_ellpack stencil2d,0.8,min_ncf,V255 V3738 V3010,0.225,2.06032,248.615,1415.21
+3,gemm_blocked spmv_ellpack stencil3d,0.2,naive (own NCF),V1004 V4414 V1110,0.237,0.730261,382.774,1474.84
+3,gemm_blocked spmv_ellpack stencil3d,0.2,naive (own area),V3201 V4414 V4470,0.2259,0.815768,568.267,1474.84
+3,gemm_blocked spmv_ellpack stencil3d,0.2,min_ncf,V255 V3738 V4470,0.2259,0.667123,294.232,1474.84
+3,gemm_blocked spmv_ellpack stencil3d,0.5,naive (own NCF),V4473 V4414 V4470,0.2259,1.46073,566.123,1474.84
+3,gemm_blocked spmv_ellpack stencil3d,0.5,naive (own area),V3201 V4414 V4470,0.2259,1.46146,568.267,1474.84
+3,gemm_blocked spmv_ellpack stencil3d,0.5,min_ncf,V255 V3738 V4470,0.2259,1.36856,294.232,1474.84
+3,gemm_blocked spmv_ellpack stencil3d,0.8,naive (own NCF),V4473 V4414 V4470,0.2259,2.10686,566.123,1474.84
+3,gemm_blocked spmv_ellpack stencil3d,0.8,naive (own area),V3201 V4414 V4470,0.2259,2.10715,568.267,1474.84
+3,gemm_blocked spmv_ellpack stencil3d,0.8,min_ncf,V255 V3738 V4470,0.2259,2.06999,294.232,1474.84
+3,gemm_blocked spmv_ellpack viterbi,0.2,naive (own NCF),V1004 V4414 V1015,0.3333,0.869769,1154.96,4276.82
+3,gemm_blocked spmv_ellpack viterbi,0.2,naive (own area),V3201 V4414 V4470,0.2704,0.907036,1811.95,4276.82
+3,gemm_blocked spmv_ellpack viterbi,0.2,min_ncf,V255 V3726 V1017,0.2884,0.83637,1303.17,4276.82
+3,gemm_blocked spmv_ellpack viterbi,0.5,naive (own NCF),V4473 V4414 V4470,0.2704,1.63184,1809.81,4276.82
+3,gemm_blocked spmv_ellpack viterbi,0.5,naive (own area),V3201 V4414 V4470,0.2704,1.63209,1811.95,4276.82
+3,gemm_blocked spmv_ellpack viterbi,0.5,min_ncf,V255 V3738 V4470,0.2704,1.59984,1536.13,4276.82
+3,gemm_blocked spmv_ellpack viterbi,0.8,naive (own NCF),V4473 V4414 V4470,0.2704,2.35704,1809.81,4276.82
+3,gemm_blocked spmv_ellpack viterbi,0.8,naive (own area),V3201 V4414 V4470,0.2704,2.35714,1811.95,4276.82
+3,gemm_blocked spmv_ellpack viterbi,0.8,min_ncf,V255 V3738 V4470,0.2704,2.34424,1536.13,4276.82
 3,gemm_blocked stencil2d stencil3d,0.2,naive (own NCF),V1004 V3010 V1110,0.237,0.74936,444.217,1567.41
 3,gemm_blocked stencil2d stencil3d,0.2,naive (own area),V3201 V295 V4470,0.2259,0.828948,629.757,1567.41
 3,gemm_blocked stencil2d stencil3d,0.2,min_ncf,V255 V3010 V4470,0.2259,0.690536,358.571,1567.41
@@ -980,69 +980,69 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,gemm_blocked stencil3d viterbi,0.8,naive (own NCF),V4473 V4470 V4470,0.2704,2.35898,1917.17,4429.03
 3,gemm_blocked stencil3d viterbi,0.8,naive (own area),V3201 V4470 V4470,0.2704,2.35908,1919.31,4429.03
 3,gemm_blocked stencil3d viterbi,0.8,min_ncf,V255 V1110 V4470,0.2704,2.34646,1639.94,4429.03
-3,knn nw spmv_ellpack,0.2,naive (own NCF),V0 V4600 V4414,0.234,0.766914,152.606,491.555
-3,knn nw spmv_ellpack,0.2,naive (own area),V231 V4602 V4414,0.2334,0.767543,153.494,491.555
-3,knn nw spmv_ellpack,0.2,min_ncf,V231 V4401 V3738,0.2334,0.752194,144.063,491.555
-3,knn nw spmv_ellpack,0.5,naive (own NCF),V231 V4602 V4414,0.2334,1.45046,153.494,491.555
-3,knn nw spmv_ellpack,0.5,naive (own area),V231 V4602 V4414,0.2334,1.45046,153.494,491.555
-3,knn nw spmv_ellpack,0.5,min_ncf,V231 V4401 V3738,0.2334,1.44087,144.063,491.555
-3,knn nw spmv_ellpack,0.8,naive (own NCF),V231 V4602 V4414,0.2334,2.13338,153.494,491.555
-3,knn nw spmv_ellpack,0.8,naive (own area),V231 V4602 V4414,0.2334,2.13338,153.494,491.555
-3,knn nw spmv_ellpack,0.8,min_ncf,V231 V4401 V3738,0.2334,2.12955,144.063,491.555
-3,knn nw stencil2d,0.2,naive (own NCF),V0 V4600 V3010,0.234,0.811717,214.032,584.054
-3,knn nw stencil2d,0.2,naive (own area),V231 V4602 V295,0.2334,0.812252,215.019,584.054
-3,knn nw stencil2d,0.2,min_ncf,V231 V4401 V3010,0.2334,0.80324,208.439,584.054
-3,knn nw stencil2d,0.5,naive (own NCF),V231 V4602 V3010,0.2334,1.47832,214.917,584.054
-3,knn nw stencil2d,0.5,naive (own area),V231 V4602 V295,0.2334,1.47841,215.019,584.054
-3,knn nw stencil2d,0.5,min_ncf,V231 V4401 V3010,0.2334,1.47277,208.439,584.054
-3,knn nw stencil2d,0.8,naive (own NCF),V231 V4602 V3010,0.2334,2.14453,214.917,584.054
-3,knn nw stencil2d,0.8,naive (own area),V231 V4602 V295,0.2334,2.14456,215.019,584.054
-3,knn nw stencil2d,0.8,min_ncf,V231 V4401 V3010,0.2334,2.14231,208.439,584.054
-3,knn nw stencil3d,0.2,naive (own NCF),V0 V4600 V1110,0.237,0.837371,253.242,643.69
-3,knn nw stencil3d,0.2,naive (own area),V231 V4602 V4470,0.2334,0.841538,260.538,643.69
-3,knn nw stencil3d,0.2,min_ncf,V0 V4401 V1110,0.237,0.830076,247.373,643.69
-3,knn nw stencil3d,0.5,naive (own NCF),V231 V4602 V4470,0.2334,1.49671,260.538,643.69
-3,knn nw stencil3d,0.5,naive (own area),V231 V4602 V4470,0.2334,1.49671,260.538,643.69
-3,knn nw stencil3d,0.5,min_ncf,V231 V4401 V4470,0.2334,1.49168,254.061,643.69
-3,knn nw stencil3d,0.8,naive (own NCF),V231 V4602 V4470,0.2334,2.15188,260.538,643.69
-3,knn nw stencil3d,0.8,naive (own area),V231 V4602 V4470,0.2334,2.15188,260.538,643.69
-3,knn nw stencil3d,0.8,min_ncf,V231 V4401 V4470,0.2334,2.14987,254.061,643.69
-3,knn nw viterbi,0.2,naive (own NCF),V0 V4600 V1015,0.3333,0.891456,1023.91,3445.67
-3,knn nw viterbi,0.2,naive (own area),V231 V4602 V4470,0.2704,0.916865,1502.15,3445.67
-3,knn nw viterbi,0.2,min_ncf,V266 V4401 V1017,0.2884,0.885478,1261.43,3445.67
-3,knn nw viterbi,0.5,naive (own NCF),V231 V4602 V4470,0.2704,1.63823,1502.15,3445.67
-3,knn nw viterbi,0.5,naive (own area),V231 V4602 V4470,0.2704,1.63823,1502.15,3445.67
-3,knn nw viterbi,0.5,min_ncf,V266 V4401 V4470,0.2704,1.63707,1494.16,3445.67
-3,knn nw viterbi,0.8,naive (own NCF),V231 V4602 V4470,0.2704,2.3596,1502.15,3445.67
-3,knn nw viterbi,0.8,naive (own area),V231 V4602 V4470,0.2704,2.3596,1502.15,3445.67
-3,knn nw viterbi,0.8,min_ncf,V266 V4401 V4470,0.2704,2.35913,1494.16,3445.67
-3,knn spmv_ellpack stencil2d,0.2,naive (own NCF),V0 V4414 V3010,0.234,0.841262,148.135,367.224
-3,knn spmv_ellpack stencil2d,0.2,naive (own area),V231 V4414 V295,0.2334,0.841276,148.516,367.224
-3,knn spmv_ellpack stencil2d,0.2,min_ncf,V231 V3738 V3010,0.2334,0.83462,145.461,367.224
-3,knn spmv_ellpack stencil2d,0.5,naive (own NCF),V231 V4414 V3010,0.2334,1.49641,148.414,367.224
-3,knn spmv_ellpack stencil2d,0.5,naive (own area),V231 V4414 V295,0.2334,1.49655,148.516,367.224
-3,knn spmv_ellpack stencil2d,0.5,min_ncf,V231 V3738 V3010,0.2334,1.49239,145.461,367.224
-3,knn spmv_ellpack stencil2d,0.8,naive (own NCF),V231 V4414 V3010,0.2334,2.15176,148.414,367.224
-3,knn spmv_ellpack stencil2d,0.8,naive (own area),V231 V4414 V295,0.2334,2.15182,148.516,367.224
-3,knn spmv_ellpack stencil2d,0.8,min_ncf,V231 V3738 V3010,0.2334,2.15015,145.461,367.224
-3,knn spmv_ellpack stencil3d,0.2,naive (own NCF),V0 V4414 V1110,0.237,0.873695,187.318,426.86
-3,knn spmv_ellpack stencil3d,0.2,naive (own area),V231 V4414 V4470,0.2334,0.881384,194.035,426.86
-3,knn spmv_ellpack stencil3d,0.2,min_ncf,V0 V3738 V1110,0.237,0.868157,184.363,426.86
-3,knn spmv_ellpack stencil3d,0.5,naive (own NCF),V231 V4414 V4470,0.2334,1.52161,194.035,426.86
-3,knn spmv_ellpack stencil3d,0.5,naive (own area),V231 V4414 V4470,0.2334,1.52161,194.035,426.86
-3,knn spmv_ellpack stencil3d,0.5,min_ncf,V231 V3738 V4470,0.2334,1.51815,191.082,426.86
-3,knn spmv_ellpack stencil3d,0.8,naive (own NCF),V231 V4414 V4470,0.2334,2.16184,194.035,426.86
-3,knn spmv_ellpack stencil3d,0.8,naive (own area),V231 V4414 V4470,0.2334,2.16184,194.035,426.86
-3,knn spmv_ellpack stencil3d,0.8,min_ncf,V231 V3738 V4470,0.2334,2.16046,191.082,426.86
-3,knn spmv_ellpack viterbi,0.2,naive (own NCF),V0 V4414 V1015,0.3333,0.890872,957.124,3228.84
-3,knn spmv_ellpack viterbi,0.2,naive (own area),V231 V4414 V4470,0.2704,0.923726,1435.32,3228.84
-3,knn spmv_ellpack viterbi,0.2,min_ncf,V266 V3726 V1017,0.2884,0.889355,1197.7,3228.84
-3,knn spmv_ellpack viterbi,0.5,naive (own NCF),V231 V4414 V4470,0.2704,1.64252,1435.32,3228.84
-3,knn spmv_ellpack viterbi,0.5,naive (own area),V231 V4414 V4470,0.2704,1.64252,1435.32,3228.84
-3,knn spmv_ellpack viterbi,0.5,min_ncf,V266 V3738 V4470,0.2704,1.64183,1430.86,3228.84
-3,knn spmv_ellpack viterbi,0.8,naive (own NCF),V231 V4414 V4470,0.2704,2.36131,1435.32,3228.84
-3,knn spmv_ellpack viterbi,0.8,naive (own area),V231 V4414 V4470,0.2704,2.36131,1435.32,3228.84
-3,knn spmv_ellpack viterbi,0.8,min_ncf,V266 V3738 V4470,0.2704,2.36104,1430.86,3228.84
+3,knn nw spmv_ellpack,0.2,naive (own NCF),V0 V4600 V4414,0.234,0.766998,152.613,491.41
+3,knn nw spmv_ellpack,0.2,naive (own area),V231 V4602 V4414,0.2334,0.767627,153.501,491.41
+3,knn nw spmv_ellpack,0.2,min_ncf,V231 V4401 V3738,0.2334,0.752274,144.07,491.41
+3,knn nw spmv_ellpack,0.5,naive (own NCF),V231 V4602 V4414,0.2334,1.45052,153.501,491.41
+3,knn nw spmv_ellpack,0.5,naive (own area),V231 V4602 V4414,0.2334,1.45052,153.501,491.41
+3,knn nw spmv_ellpack,0.5,min_ncf,V231 V4401 V3738,0.2334,1.44092,144.07,491.41
+3,knn nw spmv_ellpack,0.8,naive (own NCF),V231 V4602 V4414,0.2334,2.1334,153.501,491.41
+3,knn nw spmv_ellpack,0.8,naive (own area),V231 V4602 V4414,0.2334,2.1334,153.501,491.41
+3,knn nw spmv_ellpack,0.8,min_ncf,V231 V4401 V3738,0.2334,2.12957,144.07,491.41
+3,knn nw stencil2d,0.2,naive (own NCF),V0 V4600 V3010,0.234,0.811769,214.041,583.976
+3,knn nw stencil2d,0.2,naive (own area),V231 V4602 V295,0.2334,0.812304,215.028,583.976
+3,knn nw stencil2d,0.2,min_ncf,V231 V4401 V3010,0.2334,0.803291,208.449,583.976
+3,knn nw stencil2d,0.5,naive (own NCF),V231 V4602 V3010,0.2334,1.47835,214.926,583.976
+3,knn nw stencil2d,0.5,naive (own area),V231 V4602 V295,0.2334,1.47844,215.028,583.976
+3,knn nw stencil2d,0.5,min_ncf,V231 V4401 V3010,0.2334,1.47281,208.449,583.976
+3,knn nw stencil2d,0.8,naive (own NCF),V231 V4602 V3010,0.2334,2.14454,214.926,583.976
+3,knn nw stencil2d,0.8,naive (own area),V231 V4602 V295,0.2334,2.14457,215.028,583.976
+3,knn nw stencil2d,0.8,min_ncf,V231 V4401 V3010,0.2334,2.14232,208.449,583.976
+3,knn nw stencil3d,0.2,naive (own NCF),V0 V4600 V1110,0.237,0.837421,253.251,643.612
+3,knn nw stencil3d,0.2,naive (own area),V231 V4602 V4470,0.2334,0.841589,260.548,643.612
+3,knn nw stencil3d,0.2,min_ncf,V0 V4401 V1110,0.237,0.830126,247.382,643.612
+3,knn nw stencil3d,0.5,naive (own NCF),V231 V4602 V4470,0.2334,1.49674,260.548,643.612
+3,knn nw stencil3d,0.5,naive (own area),V231 V4602 V4470,0.2334,1.49674,260.548,643.612
+3,knn nw stencil3d,0.5,min_ncf,V231 V4401 V4470,0.2334,1.49171,254.07,643.612
+3,knn nw stencil3d,0.8,naive (own NCF),V231 V4602 V4470,0.2334,2.15189,260.548,643.612
+3,knn nw stencil3d,0.8,naive (own area),V231 V4602 V4470,0.2334,2.15189,260.548,643.612
+3,knn nw stencil3d,0.8,min_ncf,V231 V4401 V4470,0.2334,2.14988,254.07,643.612
+3,knn nw viterbi,0.2,naive (own NCF),V0 V4600 V1015,0.3333,0.891463,1023.92,3445.59
+3,knn nw viterbi,0.2,naive (own area),V231 V4602 V4470,0.2704,0.916875,1502.16,3445.59
+3,knn nw viterbi,0.2,min_ncf,V266 V4401 V1017,0.2884,0.885486,1261.44,3445.59
+3,knn nw viterbi,0.5,naive (own NCF),V231 V4602 V4470,0.2704,1.63824,1502.16,3445.59
+3,knn nw viterbi,0.5,naive (own area),V231 V4602 V4470,0.2704,1.63824,1502.16,3445.59
+3,knn nw viterbi,0.5,min_ncf,V266 V4401 V4470,0.2704,1.63708,1494.17,3445.59
+3,knn nw viterbi,0.8,naive (own NCF),V231 V4602 V4470,0.2704,2.3596,1502.16,3445.59
+3,knn nw viterbi,0.8,naive (own area),V231 V4602 V4470,0.2704,2.3596,1502.16,3445.59
+3,knn nw viterbi,0.8,min_ncf,V266 V4401 V4470,0.2704,2.35914,1494.17,3445.59
+3,knn spmv_ellpack stencil2d,0.2,naive (own NCF),V0 V4414 V3010,0.234,0.841314,148.132,367.156
+3,knn spmv_ellpack stencil2d,0.2,naive (own area),V231 V4414 V295,0.2334,0.841328,148.513,367.156
+3,knn spmv_ellpack stencil2d,0.2,min_ncf,V231 V3738 V3010,0.2334,0.834671,145.458,367.156
+3,knn spmv_ellpack stencil2d,0.5,naive (own NCF),V231 V4414 V3010,0.2334,1.49644,148.411,367.156
+3,knn spmv_ellpack stencil2d,0.5,naive (own area),V231 V4414 V295,0.2334,1.49658,148.513,367.156
+3,knn spmv_ellpack stencil2d,0.5,min_ncf,V231 V3738 V3010,0.2334,1.49242,145.458,367.156
+3,knn spmv_ellpack stencil2d,0.8,naive (own NCF),V231 V4414 V3010,0.2334,2.15177,148.411,367.156
+3,knn spmv_ellpack stencil2d,0.8,naive (own area),V231 V4414 V295,0.2334,2.15183,148.513,367.156
+3,knn spmv_ellpack stencil2d,0.8,min_ncf,V231 V3738 V3010,0.2334,2.15016,145.458,367.156
+3,knn spmv_ellpack stencil3d,0.2,naive (own NCF),V0 V4414 V1110,0.237,0.873744,187.314,426.793
+3,knn spmv_ellpack stencil3d,0.2,naive (own area),V231 V4414 V4470,0.2334,0.881435,194.032,426.793
+3,knn spmv_ellpack stencil3d,0.2,min_ncf,V0 V3738 V1110,0.237,0.868205,184.36,426.793
+3,knn spmv_ellpack stencil3d,0.5,naive (own NCF),V231 V4414 V4470,0.2334,1.52165,194.032,426.793
+3,knn spmv_ellpack stencil3d,0.5,naive (own area),V231 V4414 V4470,0.2334,1.52165,194.032,426.793
+3,knn spmv_ellpack stencil3d,0.5,min_ncf,V231 V3738 V4470,0.2334,1.51819,191.079,426.793
+3,knn spmv_ellpack stencil3d,0.8,naive (own NCF),V231 V4414 V4470,0.2334,2.16186,194.032,426.793
+3,knn spmv_ellpack stencil3d,0.8,naive (own area),V231 V4414 V4470,0.2334,2.16186,194.032,426.793
+3,knn spmv_ellpack stencil3d,0.8,min_ncf,V231 V3738 V4470,0.2334,2.16047,191.079,426.793
+3,knn spmv_ellpack viterbi,0.2,naive (own NCF),V0 V4414 V1015,0.3333,0.890877,957.121,3228.77
+3,knn spmv_ellpack viterbi,0.2,naive (own area),V231 V4414 V4470,0.2704,0.923732,1435.31,3228.77
+3,knn spmv_ellpack viterbi,0.2,min_ncf,V266 V3726 V1017,0.2884,0.88936,1197.69,3228.77
+3,knn spmv_ellpack viterbi,0.5,naive (own NCF),V231 V4414 V4470,0.2704,1.64252,1435.31,3228.77
+3,knn spmv_ellpack viterbi,0.5,naive (own area),V231 V4414 V4470,0.2704,1.64252,1435.31,3228.77
+3,knn spmv_ellpack viterbi,0.5,min_ncf,V266 V3738 V4470,0.2704,1.64183,1430.86,3228.77
+3,knn spmv_ellpack viterbi,0.8,naive (own NCF),V231 V4414 V4470,0.2704,2.36131,1435.31,3228.77
+3,knn spmv_ellpack viterbi,0.8,naive (own area),V231 V4414 V4470,0.2704,2.36131,1435.31,3228.77
+3,knn spmv_ellpack viterbi,0.8,min_ncf,V266 V3738 V4470,0.2704,2.36104,1430.86,3228.77
 3,knn stencil2d stencil3d,0.2,naive (own NCF),V0 V3010 V1110,0.237,0.905811,248.758,519.359
 3,knn stencil2d stencil3d,0.2,naive (own area),V231 V295 V4470,0.2334,0.911387,255.56,519.359
 3,knn stencil2d stencil3d,0.2,min_ncf,V0 V3016 V1110,0.237,0.905272,248.409,519.359
@@ -1070,87 +1070,87 @@ k,subset,alpha,policy,variants,s_set,NCF,E_soc_e2e_per_round_uJ,E_cpu_e2e_per_ro
 3,knn stencil3d viterbi,0.8,naive (own NCF),V231 V4470 V4470,0.2704,2.36366,1542.68,3380.98
 3,knn stencil3d viterbi,0.8,naive (own area),V231 V4470 V4470,0.2704,2.36366,1542.68,3380.98
 3,knn stencil3d viterbi,0.8,min_ncf,V266 V1110 V4470,0.2704,2.36319,1534.67,3380.98
-3,nw spmv_ellpack stencil2d,0.2,naive (own NCF),V4600 V4414 V3010,0.225,0.845559,187.899,443.078
-3,nw spmv_ellpack stencil2d,0.2,naive (own area),V4602 V4414 V295,0.225,0.846845,188.611,443.078
-3,nw spmv_ellpack stencil2d,0.2,min_ncf,V4401 V3738 V3010,0.225,0.82965,179.088,443.078
-3,nw spmv_ellpack stencil2d,0.5,naive (own NCF),V4602 V4414 V3010,0.225,1.47847,188.509,443.078
-3,nw spmv_ellpack stencil2d,0.5,naive (own area),V4602 V4414 V295,0.225,1.47859,188.611,443.078
-3,nw spmv_ellpack stencil2d,0.5,min_ncf,V4401 V3738 V3010,0.225,1.46784,179.088,443.078
-3,nw spmv_ellpack stencil2d,0.8,naive (own NCF),V4602 V4414 V3010,0.225,2.11028,188.509,443.078
-3,nw spmv_ellpack stencil2d,0.8,naive (own area),V4602 V4414 V295,0.225,2.11033,188.611,443.078
-3,nw spmv_ellpack stencil2d,0.8,min_ncf,V4401 V3738 V3010,0.225,2.10603,179.088,443.078
-3,nw spmv_ellpack stencil3d,0.2,naive (own NCF),V4600 V4414 V1110,0.237,0.884328,227.286,502.714
-3,nw spmv_ellpack stencil3d,0.2,naive (own area),V4602 V4414 V4470,0.2259,0.880097,234.123,502.714
-3,nw spmv_ellpack stencil3d,0.2,min_ncf,V4401 V3738 V4470,0.2259,0.865102,224.7,502.714
-3,nw spmv_ellpack stencil3d,0.5,naive (own NCF),V4602 V4414 V4470,0.2259,1.50167,234.123,502.714
-3,nw spmv_ellpack stencil3d,0.5,naive (own area),V4602 V4414 V4470,0.2259,1.50167,234.123,502.714
-3,nw spmv_ellpack stencil3d,0.5,min_ncf,V4401 V3738 V4470,0.2259,1.49229,224.7,502.714
-3,nw spmv_ellpack stencil3d,0.8,naive (own NCF),V4602 V4414 V4470,0.2259,2.12323,234.123,502.714
-3,nw spmv_ellpack stencil3d,0.8,naive (own area),V4602 V4414 V4470,0.2259,2.12323,234.123,502.714
-3,nw spmv_ellpack stencil3d,0.8,min_ncf,V4401 V3738 V4470,0.2259,2.11949,224.7,502.714
-3,nw spmv_ellpack viterbi,0.2,naive (own NCF),V4600 V4414 V1015,0.3333,0.895259,997.732,3304.7
-3,nw spmv_ellpack viterbi,0.2,naive (own area),V4602 V4414 V4470,0.2704,0.925371,1475.83,3304.7
-3,nw spmv_ellpack viterbi,0.2,min_ncf,V4401 V3726 V1017,0.2884,0.891164,1233.31,3304.7
-3,nw spmv_ellpack viterbi,0.5,naive (own NCF),V4602 V4414 V4470,0.2704,1.64355,1475.83,3304.7
-3,nw spmv_ellpack viterbi,0.5,naive (own area),V4602 V4414 V4470,0.2704,1.64355,1475.83,3304.7
-3,nw spmv_ellpack viterbi,0.5,min_ncf,V4401 V3738 V4470,0.2704,1.64211,1466.36,3304.7
-3,nw spmv_ellpack viterbi,0.8,naive (own NCF),V4602 V4414 V4470,0.2704,2.36172,1475.83,3304.7
-3,nw spmv_ellpack viterbi,0.8,naive (own area),V4602 V4414 V4470,0.2704,2.36172,1475.83,3304.7
-3,nw spmv_ellpack viterbi,0.8,min_ncf,V4401 V3738 V4470,0.2704,2.36115,1466.36,3304.7
-3,nw stencil2d stencil3d,0.2,naive (own NCF),V4600 V3010 V1110,0.237,0.910699,288.727,595.213
-3,nw stencil2d stencil3d,0.2,naive (own area),V4602 V295 V4470,0.2259,0.904839,295.61,595.213
-3,nw stencil2d stencil3d,0.2,min_ncf,V4401 V3010 V4470,0.2259,0.896003,289.036,595.213
-3,nw stencil2d stencil3d,0.5,naive (own NCF),V4602 V3010 V4470,0.2259,1.51704,295.508,595.213
-3,nw stencil2d stencil3d,0.5,naive (own area),V4602 V295 V4470,0.2259,1.51713,295.61,595.213
-3,nw stencil2d stencil3d,0.5,min_ncf,V4401 V3010 V4470,0.2259,1.51161,289.036,595.213
-3,nw stencil2d stencil3d,0.8,naive (own NCF),V4602 V3010 V4470,0.2259,2.12939,295.508,595.213
-3,nw stencil2d stencil3d,0.8,naive (own area),V4602 V295 V4470,0.2259,2.12942,295.61,595.213
-3,nw stencil2d stencil3d,0.8,min_ncf,V4401 V3010 V4470,0.2259,2.12721,289.036,595.213
-3,nw stencil2d viterbi,0.2,naive (own NCF),V4600 V3010 V1015,0.3333,0.903265,1059.66,3397.19
-3,nw stencil2d viterbi,0.2,naive (own area),V4602 V295 V4470,0.2704,0.930175,1537.54,3397.19
-3,nw stencil2d viterbi,0.2,min_ncf,V4401 V3016 V1017,0.2884,0.898247,1297.9,3397.19
-3,nw stencil2d viterbi,0.5,naive (own NCF),V4602 V3010 V4470,0.2704,1.64653,1537.44,3397.19
-3,nw stencil2d viterbi,0.5,naive (own area),V4602 V295 V4470,0.2704,1.64655,1537.54,3397.19
-3,nw stencil2d viterbi,0.5,min_ncf,V4401 V3016 V4470,0.2704,1.64553,1530.59,3397.19
-3,nw stencil2d viterbi,0.8,naive (own NCF),V4602 V3010 V4470,0.2704,2.36292,1537.44,3397.19
-3,nw stencil2d viterbi,0.8,naive (own area),V4602 V295 V4470,0.2704,2.36292,1537.54,3397.19
-3,nw stencil2d viterbi,0.8,min_ncf,V4401 V3016 V4470,0.2704,2.36251,1530.59,3397.19
-3,nw stencil3d viterbi,0.2,naive (own NCF),V4600 V1110 V1015,0.3333,0.90808,1099.06,3456.83
-3,nw stencil3d viterbi,0.2,naive (own area),V4602 V4470 V4470,0.2704,0.934493,1583.19,3456.83
-3,nw stencil3d viterbi,0.2,min_ncf,V4401 V1110 V1017,0.2884,0.902146,1337.54,3456.83
-3,nw stencil3d viterbi,0.5,naive (own NCF),V4602 V4470 V4470,0.2704,1.64925,1583.19,3456.83
-3,nw stencil3d viterbi,0.5,naive (own area),V4602 V4470 V4470,0.2704,1.64925,1583.19,3456.83
-3,nw stencil3d viterbi,0.5,min_ncf,V4401 V1110 V4470,0.2704,1.64737,1570.17,3456.83
-3,nw stencil3d viterbi,0.8,naive (own NCF),V4602 V4470 V4470,0.2704,2.364,1583.19,3456.83
-3,nw stencil3d viterbi,0.8,naive (own area),V4602 V4470 V4470,0.2704,2.364,1583.19,3456.83
-3,nw stencil3d viterbi,0.8,min_ncf,V4401 V1110 V4470,0.2704,2.36325,1570.17,3456.83
-3,spmv_ellpack stencil2d stencil3d,0.2,naive (own NCF),V4414 V3010 V1110,0.237,0.993697,222.803,378.383
-3,spmv_ellpack stencil2d stencil3d,0.2,naive (own area),V4414 V295 V4470,0.2259,0.992058,229.175,378.383
-3,spmv_ellpack stencil2d stencil3d,0.2,min_ncf,V3738 V3010 V4470,0.2259,0.985604,226.123,378.383
-3,spmv_ellpack stencil2d stencil3d,0.5,naive (own NCF),V4414 V3010 V4470,0.2259,1.57151,229.073,378.383
-3,spmv_ellpack stencil2d stencil3d,0.5,naive (own area),V4414 V295 V4470,0.2259,1.57164,229.175,378.383
-3,spmv_ellpack stencil2d stencil3d,0.5,min_ncf,V3738 V3010 V4470,0.2259,1.56761,226.123,378.383
-3,spmv_ellpack stencil2d stencil3d,0.8,naive (own NCF),V4414 V3010 V4470,0.2259,2.15117,229.073,378.383
-3,spmv_ellpack stencil2d stencil3d,0.8,naive (own area),V4414 V295 V4470,0.2259,2.15122,229.175,378.383
-3,spmv_ellpack stencil2d stencil3d,0.8,min_ncf,V3738 V3010 V4470,0.2259,2.14961,226.123,378.383
-3,spmv_ellpack stencil2d viterbi,0.2,naive (own NCF),V4414 V3010 V1015,0.3333,0.903478,992.869,3180.36
-3,spmv_ellpack stencil2d viterbi,0.2,naive (own area),V4414 V295 V4470,0.2704,0.938048,1470.71,3180.36
-3,spmv_ellpack stencil2d viterbi,0.2,min_ncf,V3726 V3016 V1015,0.3333,0.902568,989.25,3180.36
-3,spmv_ellpack stencil2d viterbi,0.5,naive (own NCF),V4414 V3010 V4470,0.2704,1.65145,1470.6,3180.36
-3,spmv_ellpack stencil2d viterbi,0.5,naive (own area),V4414 V295 V4470,0.2704,1.65147,1470.71,3180.36
-3,spmv_ellpack stencil2d viterbi,0.5,min_ncf,V3738 V3016 V4470,0.2704,1.65093,1467.29,3180.36
-3,spmv_ellpack stencil2d viterbi,0.8,naive (own NCF),V4414 V3010 V4470,0.2704,2.36489,1470.6,3180.36
-3,spmv_ellpack stencil2d viterbi,0.8,naive (own area),V4414 V295 V4470,0.2704,2.36489,1470.71,3180.36
-3,spmv_ellpack stencil2d viterbi,0.8,min_ncf,V3738 V3016 V4470,0.2704,2.36468,1467.29,3180.36
-3,spmv_ellpack stencil3d viterbi,0.2,naive (own NCF),V4414 V1110 V1015,0.3333,0.908611,1032.27,3240
-3,spmv_ellpack stencil3d viterbi,0.2,naive (own area),V4414 V4470 V4470,0.2704,0.94251,1516.35,3240
-3,spmv_ellpack stencil3d viterbi,0.2,min_ncf,V3726 V1110 V1017,0.2884,0.907125,1273.81,3240
-3,spmv_ellpack stencil3d viterbi,0.5,naive (own NCF),V4414 V4470 V4470,0.2704,1.65426,1516.35,3240
-3,spmv_ellpack stencil3d viterbi,0.5,naive (own area),V4414 V4470 V4470,0.2704,1.65426,1516.35,3240
-3,spmv_ellpack stencil3d viterbi,0.5,min_ncf,V3738 V1110 V4470,0.2704,1.6528,1506.87,3240
-3,spmv_ellpack stencil3d viterbi,0.8,naive (own NCF),V4414 V4470 V4470,0.2704,2.36601,1516.35,3240
-3,spmv_ellpack stencil3d viterbi,0.8,naive (own area),V4414 V4470 V4470,0.2704,2.36601,1516.35,3240
-3,spmv_ellpack stencil3d viterbi,0.8,min_ncf,V3738 V1110 V4470,0.2704,2.36542,1506.87,3240
+3,nw spmv_ellpack stencil2d,0.2,naive (own NCF),V4600 V4414 V3010,0.225,0.845682,187.905,442.933
+3,nw spmv_ellpack stencil2d,0.2,naive (own area),V4602 V4414 V295,0.225,0.846968,188.618,442.933
+3,nw spmv_ellpack stencil2d,0.2,min_ncf,V4401 V3738 V3010,0.225,0.829767,179.094,442.933
+3,nw spmv_ellpack stencil2d,0.5,naive (own NCF),V4602 V4414 V3010,0.225,1.47855,188.516,442.933
+3,nw spmv_ellpack stencil2d,0.5,naive (own area),V4602 V4414 V295,0.225,1.47866,188.618,442.933
+3,nw spmv_ellpack stencil2d,0.5,min_ncf,V4401 V3738 V3010,0.225,1.46791,179.094,442.933
+3,nw spmv_ellpack stencil2d,0.8,naive (own NCF),V4602 V4414 V3010,0.225,2.11031,188.516,442.933
+3,nw spmv_ellpack stencil2d,0.8,naive (own area),V4602 V4414 V295,0.225,2.11036,188.618,442.933
+3,nw spmv_ellpack stencil2d,0.8,min_ncf,V4401 V3738 V3010,0.225,2.10606,179.094,442.933
+3,nw spmv_ellpack stencil3d,0.2,naive (own NCF),V4600 V4414 V1110,0.237,0.884443,227.293,502.569
+3,nw spmv_ellpack stencil3d,0.2,naive (own area),V4602 V4414 V4470,0.2259,0.880215,234.129,502.569
+3,nw spmv_ellpack stencil3d,0.2,min_ncf,V4401 V3738 V4470,0.2259,0.865215,224.707,502.569
+3,nw spmv_ellpack stencil3d,0.5,naive (own NCF),V4602 V4414 V4470,0.2259,1.50174,234.129,502.569
+3,nw spmv_ellpack stencil3d,0.5,naive (own area),V4602 V4414 V4470,0.2259,1.50174,234.129,502.569
+3,nw spmv_ellpack stencil3d,0.5,min_ncf,V4401 V3738 V4470,0.2259,1.49236,224.707,502.569
+3,nw spmv_ellpack stencil3d,0.8,naive (own NCF),V4602 V4414 V4470,0.2259,2.12326,234.129,502.569
+3,nw spmv_ellpack stencil3d,0.8,naive (own area),V4602 V4414 V4470,0.2259,2.12326,234.129,502.569
+3,nw spmv_ellpack stencil3d,0.8,min_ncf,V4401 V3738 V4470,0.2259,2.11951,224.707,502.569
+3,nw spmv_ellpack viterbi,0.2,naive (own NCF),V4600 V4414 V1015,0.3333,0.895272,997.739,3304.55
+3,nw spmv_ellpack viterbi,0.2,naive (own area),V4602 V4414 V4470,0.2704,0.925388,1475.84,3304.55
+3,nw spmv_ellpack viterbi,0.2,min_ncf,V4401 V3726 V1017,0.2884,0.891179,1233.31,3304.55
+3,nw spmv_ellpack viterbi,0.5,naive (own NCF),V4602 V4414 V4470,0.2704,1.64356,1475.84,3304.55
+3,nw spmv_ellpack viterbi,0.5,naive (own area),V4602 V4414 V4470,0.2704,1.64356,1475.84,3304.55
+3,nw spmv_ellpack viterbi,0.5,min_ncf,V4401 V3738 V4470,0.2704,1.64212,1466.37,3304.55
+3,nw spmv_ellpack viterbi,0.8,naive (own NCF),V4602 V4414 V4470,0.2704,2.36173,1475.84,3304.55
+3,nw spmv_ellpack viterbi,0.8,naive (own area),V4602 V4414 V4470,0.2704,2.36173,1475.84,3304.55
+3,nw spmv_ellpack viterbi,0.8,min_ncf,V4401 V3738 V4470,0.2704,2.36115,1466.37,3304.55
+3,nw stencil2d stencil3d,0.2,naive (own NCF),V4600 V3010 V1110,0.237,0.910763,288.737,595.135
+3,nw stencil2d stencil3d,0.2,naive (own area),V4602 V295 V4470,0.2259,0.904904,295.62,595.135
+3,nw stencil2d stencil3d,0.2,min_ncf,V4401 V3010 V4470,0.2259,0.896067,289.045,595.135
+3,nw stencil2d stencil3d,0.5,naive (own NCF),V4602 V3010 V4470,0.2259,1.51708,295.518,595.135
+3,nw stencil2d stencil3d,0.5,naive (own area),V4602 V295 V4470,0.2259,1.51717,295.62,595.135
+3,nw stencil2d stencil3d,0.5,min_ncf,V4401 V3010 V4470,0.2259,1.51165,289.045,595.135
+3,nw stencil2d stencil3d,0.8,naive (own NCF),V4602 V3010 V4470,0.2259,2.1294,295.518,595.135
+3,nw stencil2d stencil3d,0.8,naive (own area),V4602 V295 V4470,0.2259,2.12944,295.62,595.135
+3,nw stencil2d stencil3d,0.8,min_ncf,V4401 V3010 V4470,0.2259,2.12723,289.045,595.135
+3,nw stencil2d viterbi,0.2,naive (own NCF),V4600 V3010 V1015,0.3333,0.903273,1059.66,3397.12
+3,nw stencil2d viterbi,0.2,naive (own area),V4602 V295 V4470,0.2704,0.930186,1537.55,3397.12
+3,nw stencil2d viterbi,0.2,min_ncf,V4401 V3016 V1017,0.2884,0.898256,1297.91,3397.12
+3,nw stencil2d viterbi,0.5,naive (own NCF),V4602 V3010 V4470,0.2704,1.64654,1537.45,3397.12
+3,nw stencil2d viterbi,0.5,naive (own area),V4602 V295 V4470,0.2704,1.64656,1537.55,3397.12
+3,nw stencil2d viterbi,0.5,min_ncf,V4401 V3016 V4470,0.2704,1.64553,1530.6,3397.12
+3,nw stencil2d viterbi,0.8,naive (own NCF),V4602 V3010 V4470,0.2704,2.36292,1537.45,3397.12
+3,nw stencil2d viterbi,0.8,naive (own area),V4602 V295 V4470,0.2704,2.36293,1537.55,3397.12
+3,nw stencil2d viterbi,0.8,min_ncf,V4401 V3016 V4470,0.2704,2.36252,1530.6,3397.12
+3,nw stencil3d viterbi,0.2,naive (own NCF),V4600 V1110 V1015,0.3333,0.908088,1099.07,3456.75
+3,nw stencil3d viterbi,0.2,naive (own area),V4602 V4470 V4470,0.2704,0.934503,1583.2,3456.75
+3,nw stencil3d viterbi,0.2,min_ncf,V4401 V1110 V1017,0.2884,0.902155,1337.55,3456.75
+3,nw stencil3d viterbi,0.5,naive (own NCF),V4602 V4470 V4470,0.2704,1.64925,1583.2,3456.75
+3,nw stencil3d viterbi,0.5,naive (own area),V4602 V4470 V4470,0.2704,1.64925,1583.2,3456.75
+3,nw stencil3d viterbi,0.5,min_ncf,V4401 V1110 V4470,0.2704,1.64737,1570.18,3456.75
+3,nw stencil3d viterbi,0.8,naive (own NCF),V4602 V4470 V4470,0.2704,2.36401,1583.2,3456.75
+3,nw stencil3d viterbi,0.8,naive (own area),V4602 V4470 V4470,0.2704,2.36401,1583.2,3456.75
+3,nw stencil3d viterbi,0.8,min_ncf,V4401 V1110 V4470,0.2704,2.36325,1570.18,3456.75
+3,spmv_ellpack stencil2d stencil3d,0.2,naive (own NCF),V4414 V3010 V1110,0.237,0.993774,222.8,378.316
+3,spmv_ellpack stencil2d stencil3d,0.2,naive (own area),V4414 V295 V4470,0.2259,0.992137,229.172,378.316
+3,spmv_ellpack stencil2d stencil3d,0.2,min_ncf,V3738 V3010 V4470,0.2259,0.985682,226.119,378.316
+3,spmv_ellpack stencil2d stencil3d,0.5,naive (own NCF),V4414 V3010 V4470,0.2259,1.57156,229.07,378.316
+3,spmv_ellpack stencil2d stencil3d,0.5,naive (own area),V4414 V295 V4470,0.2259,1.57169,229.172,378.316
+3,spmv_ellpack stencil2d stencil3d,0.5,min_ncf,V3738 V3010 V4470,0.2259,1.56766,226.119,378.316
+3,spmv_ellpack stencil2d stencil3d,0.8,naive (own NCF),V4414 V3010 V4470,0.2259,2.15119,229.07,378.316
+3,spmv_ellpack stencil2d stencil3d,0.8,naive (own area),V4414 V295 V4470,0.2259,2.15124,229.172,378.316
+3,spmv_ellpack stencil2d stencil3d,0.8,min_ncf,V3738 V3010 V4470,0.2259,2.14963,226.119,378.316
+3,spmv_ellpack stencil2d viterbi,0.2,naive (own NCF),V4414 V3010 V1015,0.3333,0.903483,992.865,3180.3
+3,spmv_ellpack stencil2d viterbi,0.2,naive (own area),V4414 V295 V4470,0.2704,0.938055,1470.7,3180.3
+3,spmv_ellpack stencil2d viterbi,0.2,min_ncf,V3726 V3016 V1015,0.3333,0.902572,989.246,3180.3
+3,spmv_ellpack stencil2d viterbi,0.5,naive (own NCF),V4414 V3010 V4470,0.2704,1.65146,1470.6,3180.3
+3,spmv_ellpack stencil2d viterbi,0.5,naive (own area),V4414 V295 V4470,0.2704,1.65147,1470.7,3180.3
+3,spmv_ellpack stencil2d viterbi,0.5,min_ncf,V3738 V3016 V4470,0.2704,1.65094,1467.28,3180.3
+3,spmv_ellpack stencil2d viterbi,0.8,naive (own NCF),V4414 V3010 V4470,0.2704,2.36489,1470.6,3180.3
+3,spmv_ellpack stencil2d viterbi,0.8,naive (own area),V4414 V295 V4470,0.2704,2.36489,1470.7,3180.3
+3,spmv_ellpack stencil2d viterbi,0.8,min_ncf,V3738 V3016 V4470,0.2704,2.36468,1467.28,3180.3
+3,spmv_ellpack stencil3d viterbi,0.2,naive (own NCF),V4414 V1110 V1015,0.3333,0.908616,1032.27,3239.93
+3,spmv_ellpack stencil3d viterbi,0.2,naive (own area),V4414 V4470 V4470,0.2704,0.942517,1516.35,3239.93
+3,spmv_ellpack stencil3d viterbi,0.2,min_ncf,V3726 V1110 V1017,0.2884,0.907131,1273.8,3239.93
+3,spmv_ellpack stencil3d viterbi,0.5,naive (own NCF),V4414 V4470 V4470,0.2704,1.65426,1516.35,3239.93
+3,spmv_ellpack stencil3d viterbi,0.5,naive (own area),V4414 V4470 V4470,0.2704,1.65426,1516.35,3239.93
+3,spmv_ellpack stencil3d viterbi,0.5,min_ncf,V3738 V1110 V4470,0.2704,1.6528,1506.87,3239.93
+3,spmv_ellpack stencil3d viterbi,0.8,naive (own NCF),V4414 V4470 V4470,0.2704,2.36601,1516.35,3239.93
+3,spmv_ellpack stencil3d viterbi,0.8,naive (own area),V4414 V4470 V4470,0.2704,2.36601,1516.35,3239.93
+3,spmv_ellpack stencil3d viterbi,0.8,min_ncf,V3738 V1110 V4470,0.2704,2.36542,1506.87,3239.93
 3,stencil2d stencil3d viterbi,0.2,naive (own NCF),V3010 V1110 V1015,0.3333,0.916402,1094.2,3332.5
 3,stencil2d stencil3d viterbi,0.2,naive (own area),V295 V4470 V4470,0.2704,0.946932,1578.06,3332.5
 3,stencil2d stencil3d viterbi,0.2,min_ncf,V3016 V1110 V1017,0.2884,0.913902,1338.4,3332.5

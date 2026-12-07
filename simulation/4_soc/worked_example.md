@@ -177,20 +177,20 @@ rates, method §8.2).
 - FPGA energy over 672.253 µs: dynamic **94.846 µJ** (row `dut`, column `E_accel_dyn_uJ`) + static share **9.753 µJ**
   (column `E_efpga_static_uJ`; [calculation] 0.1778 × 0.0816 W × 672.253 µs = 9.753 µJ).
 - Memory energy (dynamic, column `E_L2_DRAM_dyn_uJ`) = (512 reads + 256 writes) × 4.096 nJ = **3.146 µJ** (gemm, method §9).
-- [calculation] SoC (dynamic + static) = 94.846 + 9.753 + 3.146 = **107.745 µJ** (column `E_soc_total_uJ`), against **1180.035 µJ** for the
-  CPU alone (kernel, cold caches). End to end, the CPU reading the result is added on both sides: SoC + 16.401 µJ
-  (CPU reading from DRAM) = 124.146 µJ against 1189.573 µJ.
+- [calculation] SoC (dynamic + static) = 94.846 + 9.753 + 3.146 = **107.745 µJ** (column `E_soc_total_uJ`), against **1179.988 µJ** for the
+  CPU alone (kernel, cold caches). End to end, the CPU reading the result is added on both sides: SoC + 16.406 µJ
+  (CPU reading from DRAM) = 124.151 µJ against 1189.516 µJ.
 - The NCF is end to end (2026-11-30): the SoC energy adds the eFPGA leakage while the CPU reads the result,
-  [calculation] 0.1778 × 0.0816 W × (685.240 − 672.253) µs = 0.188 µJ, so 124.146 + 0.188 = **124.334 µJ**
-  against **1189.573 µJ**.
+  [calculation] 0.1778 × 0.0816 W × (685.240 − 672.253) µs = 0.188 µJ, so 124.151 + 0.188 = **124.339 µJ**
+  against **1189.516 µJ**.
 - The two SoC accounting modes (`../5_sustainability/accounting_modes.md`) add the static energy while the FPGA runs:
   [calculation] DRAM 0.5 W × 672.253 µs = 336.127 µJ (modes A and B) and, in A only, the CPU without DRAM
-  0.3597 W × 672.253 µs = 241.809 µJ: E_soc **B** = 124.334 + 336.127 = **460.461 µJ**, **A** = 460.461 + 241.809 =
-  **702.270 µJ** (columns `E_soc_e2e_B_uJ` / `E_soc_e2e_A_uJ` of `../5_sustainability/data/single_design_ncf.csv`),
-  against **1189.573 µJ** for the CPU alone (its DRAM and its own static power are on for its whole run).
+  0.359709 W × 672.253 µs = 241.816 µJ: E_soc **B** = 124.339 + 336.127 = **460.466 µJ**, **A** = 460.466 + 241.816 =
+  **702.282 µJ** (columns `E_soc_e2e_B_uJ` / `E_soc_e2e_A_uJ` of `../5_sustainability/data/single_design_ncf.csv`),
+  against **1189.516 µJ** for the CPU alone (its DRAM and its own static power are on for its whole run).
 - NCF (`../5_sustainability/data/single_design_ncf.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =
-  8.52 mm²; [calculation] at α = 0.5: B 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 460.461 / 1189.573 = 1.105 + 0.194 =
-  **1.299**, A 1.105 + 0.5 × 702.270 / 1189.573 = 1.105 + 0.295 = **1.400** (> 1: at this weight of the chip area the
+  8.52 mm²; [calculation] at α = 0.5: B 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 460.466 / 1189.516 = 1.105 + 0.194 =
+  **1.299**, A 1.105 + 0.5 × 702.282 / 1189.516 = 1.105 + 0.295 = **1.400** (> 1: at this weight of the chip area the
   extra FPGA area costs more than the energy it saves).
 
 ## 8. Another benchmark or another design: what changes

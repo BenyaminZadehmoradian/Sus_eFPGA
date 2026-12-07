@@ -154,8 +154,8 @@ At α = 0.2, between the lowest and the highest f_c of every benchmark:
 | gemm | 25.1 % | 67.3 % | 36.5 % | 73.9 % |
 | gemm_blocked | 22.7 % | 85.0 % | 32.2 % | 91.7 % |
 | knn | 53.0 % | 99.5 % | 61.2 % | 99.9 % |
-| nw | 46.5 % | 74.6 % | 64.9 % | 96.1 % |
-| spmv_ellpack | 38.4 % | 96.3 % | 61.0 % | 99.2 % |
+| nw | 46.5 % | 74.6 % | 64.9 % | 96.2 % |
+| spmv_ellpack | 38.4 % | 96.4 % | 61.2 % | 99.4 % |
 | stencil2d | 94.6 % | 99.2 % | never | never |
 | stencil3d | never | never | never | never |
 | viterbi | 79.0 % | 98.2 % | never | never |
