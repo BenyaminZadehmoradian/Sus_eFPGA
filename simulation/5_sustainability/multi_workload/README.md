@@ -1,5 +1,11 @@
 # Several benchmarks on one FPGA: three scenarios
 
+> **2026-12-07:** 115 more designs (rounds k109b to k123 of the eFPGA-CPU repository, same flow): 328 designs with power,
+> 279 faster than the CPU. New best single designs in nw, stencil3d, spmv_ellpack, viterbi and gemm_blocked (`../CHANGES.md`).
+> The exact search was run again over all designs: the largest sustainable set did not change for any α or mode; the
+> optimum of many sets became slightly lower (largest change: reprogramming k = 5, −5 % to −6 %). Every number below and in
+> files 01 to 04 is of these tables.
+
 > **2026-12-06: only the two SoC accounting modes A and B.** In both, the DRAM's static power (0.5 W) is counted while
 > the FPGA runs, as it is on the CPU-alone side; **A** also counts the CPU's static power (without DRAM, CPU on and idle),
 > **B** does not (CPU power-gated) ([`../accounting_modes.md`](../accounting_modes.md)). The earlier third accounting
@@ -137,30 +143,30 @@ Columns of `../../3_fpga/implementation/data/implementation_results.csv` and `..
 (aes V3301):
 
 ```
-E_soc_e2e_total_uJ (kernel + CPU reads the result from DRAM)   0.1920
+E_soc_e2e_total_uJ (kernel + CPU reads the result from DRAM)   0.1940
 + eFPGA leak while the CPU reads:
   s × P_fpga_static_W × (T_soc_e2e_us − T_soc_us)
   = 0.0767 × 0.0806 × (2.538 − 2.393)                         0.0009
 + DRAM static while the FPGA runs (A and B):
   0.5 W × T_soc_us = 0.5 × 2.393                               1.1965
-= E_soc, mode B   (column E_soc_e2e_B_uJ)                      1.3894
+= E_soc, mode B   (column E_soc_e2e_B_uJ)                      1.3914
 + CPU static without DRAM while the FPGA runs (A only):
   0.3597 W × 2.393                                             0.8608
-= E_soc, mode A   (column E_soc_e2e_A_uJ)                      2.2502
+= E_soc, mode A   (column E_soc_e2e_A_uJ)                      2.2522
 ```
 
 On the CPU-alone side the DRAM and the CPU are on for the whole run, so `E_cpu` (column `E_cpu_e2e_total_uJ`,
-6.8876 µJ) has both static powers in it already.
+6.8838 µJ) has both static powers in it already.
 
 ### Fixed work (fw)
 
 <img src="figures/formulas/op_fw.png" width="219" alt="op fw">
 
 ```
-operational B = 0.5 × 1.3894 / 6.8876 = 0.1009
-NCF_fw_B      = 0.7610 + 0.1009       = 0.8619
-operational A = 0.5 × 2.2502 / 6.8876 = 0.1634
-NCF_fw_A      = 0.7610 + 0.1634       = 0.9244
+operational B = 0.5 × 1.3914 / 6.8838 = 0.1011
+NCF_fw_B      = 0.7610 + 0.1011       = 0.8621
+operational A = 0.5 × 2.2522 / 6.8838 = 0.1636
+NCF_fw_A      = 0.7610 + 0.1636       = 0.9246
 ```
 
 The same numbers are in columns `NCF_fw_B` and `NCF_fw_A` of
@@ -173,11 +179,11 @@ The same numbers are in columns `NCF_fw_B` and `NCF_fw_A` of
 Times from columns `T_soc_e2e_us` = 2.538 and `T_cpu_e2e_us` = 5.15:
 
 ```
-P_cpu   = 6.8876 / 5.15  = 1.3374 W
-P_soc B = 1.3894 / 2.538 = 0.5474 W
-NCF_ft_B = 0.7610 + 0.5 × 0.5474 / 1.3374 = 0.9657
-P_soc A = 2.2502 / 2.538 = 0.8866 W
-NCF_ft_A = 0.7610 + 0.5 × 0.8866 / 1.3374 = 1.0925
+P_cpu   = 6.8838 / 5.15  = 1.3367 W
+P_soc B = 1.3914 / 2.538 = 0.5482 W
+NCF_ft_B = 0.7610 + 0.5 × 0.5482 / 1.3367 = 0.9661
+P_soc A = 2.2522 / 2.538 = 0.8874 W
+NCF_ft_A = 0.7610 + 0.5 × 0.8874 / 1.3367 = 1.0929
 ```
 
 (Microjoules per microsecond are watts.) Columns `NCF_ft_B`, `NCF_ft_A`.
@@ -203,10 +209,10 @@ Here `op = E_soc / E_cpu` (without the factor).
 Example (aes V3301, α = 0.5):
 
 ```
-B: op = 1.3894 / 6.8876 = 0.2017
-   s < 0.5 × (1 − 0.2017) / (6.807 × 0.5) = 0.1173   (11.7 %)
-A: op = 2.2502 / 6.8876 = 0.3267
-   s < 0.5 × (1 − 0.3267) / (6.807 × 0.5) = 0.0989   (9.9 %)
+B: op = 1.3914 / 6.8838 = 0.2021
+   s < 0.5 × (1 − 0.2021) / (6.807 × 0.5) = 0.1172   (11.7 %)
+A: op = 2.2522 / 6.8838 = 0.3272
+   s < 0.5 × (1 − 0.3272) / (6.807 × 0.5) = 0.0988   (9.9 %)
 ```
 
 So aes V3301 with s = 7.67 % is below the ceiling in both modes.
@@ -222,7 +228,7 @@ The ceiling with op = 0 (the embodied part alone) is an upper limit that no desi
 | 0.5 | 14.7 % |
 | 0.8 | 3.7 % |
 
-Our smallest s is 7.67 % (aes V3301).
+Our smallest s is 7.59 % (aes V4472).
 So at α = 0.8 no design is sustainable,
 whatever the scenario and the mode.
 
@@ -280,9 +286,9 @@ Its output is the same every time.
    this project has only one interface, so one design works at a time
    and the interface is counted once.
    The best design of each benchmark on its own is not the best for the set:
-   with the full search (511 sets × 3 α) it is within 1 % of the optimum in only 4 % of the cases
-   (B 65, A 66 of 1533), and it is up to 32 % worse.
-   At α = 0.2, B: 74 sets are sustainable with the joint choice against 41 one by one;
+   with the full search (511 sets × 3 α) it is within 1 % of the optimum in only 5 % to 6 % of the cases
+   (B 89, A 77 of 1533), and it is up to 28 % worse.
+   At α = 0.2, B: 76 sets are sustainable with the joint choice against 52 one by one;
    A: 39 against 25. The largest sustainable set has 4 benchmarks in both modes.
    At α = 0.5 no set of two or more benchmarks is sustainable.
 2. **The tables `../data/multi_design_ncf_A.csv` and `_B.csv`** are this full search
@@ -290,19 +296,19 @@ Its output is the same every time.
 3. **One at a time, with reprogramming** ([02_reprogram.md](02_reprogram.md)):
    the cost of reprogramming (time, power and energy) is taken as zero.
    The FPGA is only as large as the largest design.
-   At α = 0.2, 507 (B) and 426 (A) of the 511 sets are sustainable, up to all 9 benchmarks.
+   At α = 0.2, 507 (B) and 433 (A) of the 511 sets are sustainable, up to all 9 benchmarks.
    At α = 0.5, 5 sets in B (the largest: aes, gemm, gemm_blocked, NCF 0.998) and only aes alone in A.
-   The designs should be chosen together; choosing each one alone is at most 3.6 % (B) / 3.0 % (A) worse at α = 0.2
-   and 7.3 % / 11.9 % at α = 0.5.
+   The designs should be chosen together; choosing each one alone is at most 9.5 % (B) / 3.0 % (A) worse at α = 0.2
+   and 7.3 % / 11.8 % at α = 0.5.
 4. **FPGA part of the time** ([03_intermittent.md](03_intermittent.md)):
-   at α = 0.2, 128 (B) / 103 (A) of the 191 designs can pay off; the lowest required share is aes V3301,
-   16.3 % (B) / 19.4 % (A) of the runs. At α = 0.5 only 12 (B) / 8 (A) designs, aes and gemm_blocked (B) or aes (A).
+   at α = 0.2, 199 (B) / 160 (A) of the 279 designs can pay off; the lowest required share is aes V3301,
+   16.4 % (B) / 19.4 % (A) of the runs. At α = 0.5 only 28 (B) / 17 (A) designs, aes and gemm_blocked (B) or aes (A).
    The choice of pragmas moves the required share by up to 3.7 times (B) and 2.8 times (A).
 5. **Full search** ([04_full_search.md](04_full_search.md)):
-   one DSE rule for all is near the optimum in only about 5 % of the cases (all on the FPGA).
-   Of the 74 (B) / 39 (A) sustainable sets at α = 0.2 (all on the FPGA), 35 / 22 have a member that alone is not sustainable.
+   one DSE rule for all is near the optimum in only about 3 % of the cases (all on the FPGA).
+   Of the 76 (B) / 39 (A) sustainable sets at α = 0.2 (all on the FPGA), 36 / 21 have a member that alone is not sustainable.
 6. **Formulas** (section 6 of [04_full_search.md](04_full_search.md)):
-   area still decides at α ≥ 0.5, but the energy term is large (mean op ≈ 0.37 in B, 0.52 in A).
+   area still decides at α ≥ 0.5, but the energy term is large (mean op ≈ 0.37 in B, 0.51 in A).
    From the resource table, without a search, a ceiling on the number of benchmarks is found
    (α = 0.2: 8, α = 0.5: 3; search: 4 and 1 in both modes).
    Reprogramming (at zero cost) is more sustainable than or equal to "all on the FPGA" in every case.

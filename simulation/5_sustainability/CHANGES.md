@@ -3,6 +3,24 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-07: 115 more designs (328 with power, 279 faster than the CPU; 445 implementation rows).** Every design
+> implemented since 2026-12-05 with the same flow (fixed interface, generic names, memory case R-U__W-full-U-dw, CPU
+> control path, default Vivado settings): rounds k109b, k111, k112b, k113b, k114b (neighbours and combinations of the best
+> designs, storage-port and clock-uncertainty variants) and k123 (picks of the variant selection strategy). 101 passed every
+> step, 14 missed 100 MHz or did not fit. The same rebuild also applies the corrected CPU dynamic energy (McPAT's own energy,
+> not power x core time; eFPGA-CPU report 14.6): old rows change by at most 0.07 % in NCF. New lowest NCF_fw per benchmark
+> (B, α = 0.5): nw V4602 1.288 (was V3102 1.360), stencil3d V4470 1.592 (V184 1.614), spmv_ellpack V4414 1.147 (V3710
+> 1.152), viterbi V4470 1.648 (V1018 1.655), gemm_blocked V4472 0.969 (V3201 0.970); B, α = 0.2: gemm_blocked V1004 0.557
+> (V255 0.579), nw V4600 0.713 (V3726 0.730), viterbi V1015 0.891 (V1013 0.900). The number of benchmarks below 1 is
+> unchanged in every mode and α (B: 8 / 2 / 0, A: 6 / 1 / 0 at α = 0.2 / 0.5 / 0.8). Designs with NCF_fw < 1 among the
+> 279 faster than the CPU: α = 0.2 B 199 / A 160, α = 0.5 B 28 / A 17, α = 0.8 none. Sets (exact search, every design):
+> the largest set below 1 is unchanged everywhere (reprogram α = 0.2 all 9: B 0.833 (was 0.838) / A 0.936 (0.941);
+> co-resident α = 0.2 4 benchmarks: B 0.797 (0.798) / A 0.892 (0.920)); the largest change is reprogram k = 5 (−5 % to −6 %).
+> The search tables of `../3_fpga/design_space/` do not contain these DSE rounds yet.
+> Texts of `multi_workload/` updated to these tables: the worked co-resident pair is now aes V4409 + nw V4401 (the optimum;
+> the single bests aes V3301 + nw V4600 are 11.0 % (B) / 10.2 % (A) worse), the reprogram example uses spmv_ellpack V4414;
+> one by one vs the optimum (reprogram, B, α = 0.2): median gap 2.64 % (was 0.39 %), largest 9.5 % (3.6 %).
+
 > **2026-12-06: column `fits`.** New column `fits` (`yes` when s_set ≤ 1, the set fits on one XC7K70T) in
 > `data/multi_design_ncf_A/B.csv` and `multi_workload/data/sets_full_A/B.csv`. The optimum still counts every assignment:
 > a set with s_set > 1 sizes a larger FPGA (43 (A) / 40 (B) co-resident optimum rows). All other values unchanged.

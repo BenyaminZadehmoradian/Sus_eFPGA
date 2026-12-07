@@ -1,6 +1,6 @@
 # Sustainability: normalised carbon footprint (NCF) of CPU + FPGA
 
-Latest update 2026-12-05: 227 designs with power, 191 faster than the CPU. Every earlier update, with what changed
+Latest update 2026-12-07: 328 designs with power, 279 faster than the CPU. Every earlier update, with what changed
 and by how much: [CHANGES.md](CHANGES.md).
 
 Content, all for the FPGA **xc7k70tfbg676-1** (AMD Kintex-7, 28 nm) at 100 MHz, in the memory case "everything

@@ -140,21 +140,22 @@ write("coresident_policy_summary.csv", summ)
 
 # figure 2b: the worked example aes + nw: each accelerator without its interface, plus the one shared interface
 fig, axs = plt.subplots(1, 2, figsize=(6.2, 3.2), sharey=True)
-nw = next(c for c in cands["nw"] if c["v"] == "V3726")   # nw V3703 missed 100 MHz in the 2026-12-03 run; V3726 = the lowest NCF of nw now
-for ax, av in zip(axs, ("V3301", "V3809")):
+# 2026-12-07: own choice (best of each alone at alpha 0.2, B) vs the optimum of the pair (sets_full_B.csv)
+for ax, (av, nv) in zip(axs, (("V3301", "V4600"), ("V4409", "V4401"))):
     a_ = next(c for c in cands["aes"] if c["v"] == av)
+    nw = next(c for c in cands["nw"] if c["v"] == nv)
     x = range(len(RES))
     b1 = [100 * (nw["u"][k] - nw["i"][k]) for k in RES]
     b2 = [100 * (a_["u"][k] - a_["i"][k]) for k in RES]
     b3 = [100 * max(nw["i"][k], a_["i"][k]) for k in RES]
-    ax.bar(x, b1, color="tab:gray", label="nw V3726 (no interface)")
+    ax.bar(x, b1, color="tab:gray", label="nw %s (no interface)" % nv)
     ax.bar(x, b2, bottom=b1, color="tab:blue", label="aes %s (no interface)" % av)
     ax.bar(x, b3, bottom=[p + q for p, q in zip(b1, b2)], color="white", edgecolor="black", hatch="//",
            label="one shared interface")
     s_ = co([nw, a_])["s"]
     ax.axhline(100 * s_, color="tab:red", ls="--", lw=1)
     ax.set_xticks(list(x)); ax.set_xticklabels(RES)
-    ax.set_title("aes %s: s_set = %.1f %%" % (av, 100 * s_), fontsize=10)
+    ax.set_title("aes %s + nw %s: s_set = %.1f %%" % (av, nv, 100 * s_), fontsize=9)
     ax.legend(fontsize=6.5, loc="upper left"); ax.grid(axis="y", alpha=.3)
 axs[0].set_ylabel("share of the device [%]"); axs[0].set_ylim(0, 32)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/example_aes_nw.png")); plt.close(fig)

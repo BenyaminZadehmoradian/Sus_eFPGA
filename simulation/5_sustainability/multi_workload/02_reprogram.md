@@ -2,8 +2,8 @@
 
 Name of this scenario: `reprogrammed`
 
-> **Data:** the tables of this repository (2026-12-05: every design with the generic wrapper names, fixed-point knn):
-> memory case "input in DRAM, output written straight to DRAM" (R-U__W-full-U-dw) and the CPU command path.
+> **Data:** the tables of this repository (2026-12-07: 328 designs with power, 279 of them faster than the CPU; generic wrapper
+> names, fixed-point knn): memory case "input in DRAM, output written straight to DRAM" (R-U__W-full-U-dw) and the CPU command path.
 > Every result is given in the two SoC accounting modes (2026-12-06): **B** = DRAM static counted while the FPGA runs
 > (CPU power-gated), **A** = also the CPU's static power without DRAM. The worked example uses B and gives A next to it.
 > The common model and the symbols are in the [guide file](README.md).
@@ -20,7 +20,7 @@ Name of this scenario: `reprogrammed`
   and is counted.
 
 Example under every formula of this file:
-the three designs **aes V3301**, **gemm V1018** and **spmv_ellpack V3710** (the best of each on its own at α = 0.2 in B),
+the three designs **aes V3301**, **gemm V1018** and **spmv_ellpack V4414** (the best of each on its own at α = 0.2 in B),
 with **α = 0.2**, mode **B** (A in brackets).
 The full example of section 5 uses the same three designs and the same α.
 The numbers come from `../../3_fpga/implementation/data/implementation_results.csv`.
@@ -37,15 +37,15 @@ So the FPGA must be as large as the largest design:
 Example, from column `u_max_pct`:
 
 ```
-s_set = max(7.67, 16.25, 12.61)
+s_set = max(7.67, 16.25, 12.42)
       = 16.25 %   (gemm, DSP)
 ```
 
 If all were on the FPGA together, we would have to add them up:
 
 ```
-BRAM = 7.41 + 9.63 + 11.85
-     = 28.89 %
+BRAM = 7.41 + 9.63 + 7.41
+     = 24.45 %
 ```
 
 ### Ceiling, with the embodied term alone
@@ -71,18 +71,18 @@ A dashed line is the smallest s_set among all sets of k members
 (column `s_set` in the `reprogram` and `min_fabric` rows of `data/sets_full_B.csv`; the same in `_A`).
 The dot is the largest α at which that set is still below the ceiling.*
 
-Example for k = 2: the best pair is aes V3301 and gemm_blocked V3201.
+Example for k = 2: the best pair is aes V4471 and gemm_blocked V4473.
 The numbers come from column `u_max_pct`:
 
 ```
-s_set = max(7.67, 8.89)
+s_set = max(8.70, 8.89)
       = 8.89 %
 α     = 1 / (1 + 6.807 × 0.0889)
       = 0.62
 ```
 
 - Because the resources do not add up, s rises slowly.
-  Even all 9 benchmarks (s 27.4 %) are below the ceiling up to α = 0.35.
+  Even all 9 benchmarks (s 27.0 %) are below the ceiling up to α = 0.35.
   In scenario 1 (all on the FPGA) 9 benchmarks do not fit at all.
 - This figure is optimistic, because the operational term is not in it.
 
@@ -104,19 +104,19 @@ The leakage power of the chip comes from column `P_fpga_static_W`.
 Example (every line: work energy + leakage):
 
 ```
-aes:  1.3737 + 0.0332
-gemm: 238.0229 + 4.6854
-spmv: 19.6055 + 0.3548
-e1 = 264.076 µJ   (A 398.074)
+aes:  1.3757 + 0.0332
+gemm: 238.0282 + 4.6854
+spmv: 19.7429 + 0.3547
+e1 = 264.220 µJ   (A 398.215)
 ```
 
 The CPU side from column `E_cpu_e2e_total_uJ` of `../data/single_design_ncf.csv`
 (the CPU runs the kernel and then reads the result from its own cache):
 
 ```
-ec1 = 6.8876 + 1189.5732
+ec1 = 6.8838 + 1189.5164
     + 44.5830
-    = 1241.044 µJ
+    = 1240.983 µJ
 ```
 
 (The CPU-alone energy is the same in both modes: its DRAM and its own static power are on during its whole run.)
@@ -133,9 +133,9 @@ A_fpga = 0.1625 × 57.983
 
 NCF = 0.2 × (8.5187 + 9.422)
       / 8.5187
-    + 0.8 × 264.076 / 1241.044
-    = 0.4212 + 0.1702
-    = 0.5914   (A 0.4212 + 0.2566 = 0.6778)
+    + 0.8 × 264.220 / 1240.983
+    = 0.4212 + 0.1703
+    = 0.5915   (A 0.4212 + 0.2567 = 0.6779)
 ```
 
 Because reprogramming costs nothing,
@@ -167,42 +167,50 @@ The reason:
   because for a design on its own a larger size has a cost.
 
 Example for all 9 benchmarks, with α = 0.2, mode B.
-One by one, the largest design is viterbi V1013 (33.3 %).
-The optimum makes two kinds of moves: it takes a smaller viterbi design (V1018, 27.4 %, more energy) so the whole
-FPGA becomes smaller, and it fills the room under 27.4 % with larger, lower-energy designs of other benchmarks.
+One by one, the largest design is viterbi V1015 (33.3 %).
+The optimum makes two kinds of moves: it takes a smaller viterbi design (V1017, 28.8 %, more energy) so the whole
+FPGA becomes smaller, and it fills the room under 28.8 % with larger, lower-energy designs of other benchmarks.
 The numbers are from the column `u_max_pct` and the work energy (mode B):
 
 | Benchmark | One by one | Optimum |
 |---|---|---|
-| viterbi | V1013 | V1018 |
-| size | 33.3 % | 27.4 % |
-| work energy | 892.1 µJ | 1288.0 µJ |
-| aes | V3301 | V3809 |
-| size | 7.7 % | 9.7 % |
+| viterbi | V1015 | V1017 |
+| size | 33.3 % | 28.8 % |
+| work energy | 858.3 µJ | 1099.9 µJ |
+| aes | V3301 | V4476 |
+| size | 7.7 % | 8.9 % |
 | work energy | 1.4 µJ | 1.4 µJ |
 | gemm | V1018 | V2108 |
 | size | 16.2 % | 16.7 % |
 | work energy | 238.0 µJ | 234.2 µJ |
+| gemm_blocked | V1004 | V255 |
+| size | 14.8 % | 20.7 % |
+| work energy | 234.8 µJ | 146.2 µJ |
 | knn | V0 | V266 |
 | size | 23.4 % | 26.2 % |
-| work energy | 45.2 µJ | 44.0 µJ |
-| spmv | V3710 | V3738 |
-| size | 12.6 % | 16.5 % |
-| work energy | 19.6 µJ | 16.9 µJ |
-| stencil2d | V295 | V3016 |
+| work energy | 45.1 µJ | 44.0 µJ |
+| nw | V4600 | V4401 |
+| size | 18.4 % | 20.7 % |
+| work energy | 83.5 µJ | 77.8 µJ |
+| spmv | V4414 | V3726 |
+| size | 12.4 % | 27.7 % |
+| work energy | 19.7 µJ | 16.6 µJ |
+| stencil2d | V3010 | V3016 |
 | size | 22.5 % | 23.7 % |
-| work energy | 80.1 µJ | 79.6 µJ |
+| work energy | 80.0 µJ | 79.6 µJ |
+
+stencil3d keeps V1110 (23.7 %) in both.
 
 From the 9-member rows of this scenario in `data/sets_full_B.csv`:
 
 ```
-own:     s 33.3 %  NCF 0.8683
-optimum: s 27.4 %  NCF 0.8380
-gap = 100 × (0.8683/0.8380 − 1)
-    = 3.6 %
+own:     s 33.3 %  NCF 0.8766
+optimum: s 28.8 %  NCF 0.8326
+gap = 100 × (0.8766/0.8326 − 1)
+    = 5.3 %
 ```
 
-In A the optimum keeps viterbi V1013 (s 33.3 %) and only fills the room: own 0.9600, optimum 0.9407, gap 2.0 %.
+In A the optimum keeps viterbi V1015 (s 33.3 %) and only fills the room: own 0.9566, optimum 0.9363, gap 2.2 %.
 
 ![own vs optimum](figures/reprogram/ncf_vs_k_B.png)
 
@@ -213,22 +221,24 @@ The red line is where NCF equals 1.*
 
 **Over all 511 sets:**
 
-- At α = 0.2 the one-by-one choice is the optimum in only 23 (B) / 43 (A) of the 511 sets.
-- Most swaps take a larger design with a lower work energy (B 1078 swaps, A 955, over all sets at α = 0.2);
-  some take a smaller design so the whole FPGA shrinks (B 198, A 62).
-  Swaps happen in aes, gemm, knn, spmv_ellpack and stencil2d, and in B also in viterbi (and twice gemm_blocked).
-- The gap stays small:
+- At α = 0.2 the one-by-one choice is the optimum in only 12 (B) / 22 (A) of the 511 sets.
+- Most swaps take a larger design with a lower work energy (B 1511 swaps, A 1147, over all sets at α = 0.2);
+  some take a smaller design so the whole FPGA shrinks (B 462, A 228).
+  Swaps happen in all 9 benchmarks; in A only rarely in viterbi (12) and gemm_blocked (4).
+- The gap stays below 12 %:
 
 | α | median gap, B | largest gap, B | median gap, A | largest gap, A |
 |---|---|---|---|---|
-| 0.2 | 0.39 % | 3.61 % | 0.10 % | 2.97 % |
-| 0.5 | 1.93 % | 7.32 % | 3.03 % | 11.86 % |
-| 0.8 | 0.53 % | 1.92 % | 0.85 % | 3.17 % |
+| 0.2 | 2.64 % | 9.51 % | 0.58 % | 2.99 % |
+| 0.5 | 1.93 % | 7.27 % | 3.04 % | 11.81 % |
+| 0.8 | 0.53 % | 1.91 % | 0.86 % | 3.15 % |
 
-The gap is below 1 % in 325 (B) / 383 (A) of the 511 sets at α = 0.2, and in 139 / 139 at α = 0.5.
+The gap is below 1 % in 143 (B) / 307 (A) of the 511 sets at α = 0.2, and in 139 / 135 at α = 0.5.
+In B the gap at α = 0.2 grew with the new designs (median 0.39 % before 2026-12-07): there are more designs
+of every size now, so the room under the largest design can be filled better.
 
 A common rule is much worse:
-at α = 0.2 only 52 (B) / 44 (A) of 255 sets are within 1 % of the optimum,
+at α = 0.2 only 36 (B) / 29 (A) of 255 sets are within 1 % of the optimum,
 and the largest gap is 71.7 % (B) / 76.2 % (A).
 A common rule means the best of the rules R01 to R25,
 one rule for all benchmarks.
@@ -245,7 +255,7 @@ Full search, all 511 sets (1 to 9 benchmarks):
 
 | α | sustainable (of 511): B / A | largest: B / A |
 |---|---|---|
-| 0.2 | 507 / 426 | 9 / 9 benchmarks |
+| 0.2 | 507 / 433 | 9 / 9 benchmarks |
 | 0.5 | 5 / 1 | 3 / 1 benchmarks |
 | 0.8 | 0 / 0 | — |
 
@@ -253,8 +263,8 @@ The numbers are for the optimum of the set (`data/sets_full_B.csv`, `_A.csv`;
 [`../accounting_modes.md`](../accounting_modes.md)).
 The best set of every size is in figure 2.
 
-- At α = 0.5 mode A keeps only aes (V3301, NCF 0.924);
-  the largest sustainable set of mode B is aes, gemm and gemm_blocked (V3301, V3001, V3201; NCF 0.998).
+- At α = 0.5 mode A keeps only aes (V3301, NCF 0.925);
+  the largest sustainable set of mode B is aes, gemm and gemm_blocked (V4476, V3001, V4473; NCF 0.998).
 - The static energy of the mode grows with the time of the design, so a faster, larger design is worth more;
   that is why the one-by-one choice is further from the optimum at α = 0.5 than at α = 0.2.
 
@@ -262,18 +272,18 @@ The best set of every size is in figure 2.
 
 The three benchmarks aes, gemm and spmv_ellpack, with α = 0.2, mode B (A in brackets).
 The design of every benchmark is its own best at α = 0.2.
-Here one by one is almost the optimum: the optimum (aes V3809, gemm V1018, spmv V3001) is only 0.002 % lower.
+Here one by one is almost the optimum: the optimum (aes V4476, gemm V1018, spmv V4471) is only 0.02 % lower.
 
 ```
 aes  V3301  s 7.67 %   T 2.538 µs
 gemm V1018  s 16.25 %  T 357.730 µs
-spmv V3710  s 12.61 %  T 27.091 µs
+spmv V4414  s 12.42 %  T 27.082 µs
 ```
 
 **Size and the embodied term:**
 
 ```
-s_set = max(7.67, 16.25, 12.61)
+s_set = max(7.67, 16.25, 12.42)
       = 16.25 %
 A_fpga = 0.1625 × 57.983
        = 9.422 mm²
@@ -285,12 +295,12 @@ emb = 0.2 × (8.5187 + 9.422)
 **One run of each:**
 
 ```
-e1  = (1.3737 + 0.0332)
-    + (238.0229 + 4.6854)
-    + (19.6055 + 0.3548)
-    = 264.076 µJ   (A 398.074)
-ec1 = 6.8876 + 1189.5732 + 44.5830
-    = 1241.044 µJ
+e1  = (1.3757 + 0.0332)
+    + (238.0282 + 4.6854)
+    + (19.7429 + 0.3547)
+    = 264.220 µJ   (A 398.215)
+ec1 = 6.8838 + 1189.5164 + 44.5830
+    = 1240.983 µJ
 ```
 
 In every bracket: the work energy (with reading the result and the static energy of the mode), plus the leakage of
@@ -299,18 +309,18 @@ s_set during the end-to-end time of that design. The times are end to end (`T_so
 **The operational term and NCF:**
 
 ```
-op  = 264.076 / 1241.044
-    = 0.21279      (A 0.32076)
-NCF = 0.4212 + 0.8 × 0.21279
-    = 0.4212 + 0.1702
-    = 0.5914       (A 0.6778)
+op  = 264.220 / 1240.983
+    = 0.21291      (A 0.32089)
+NCF = 0.4212 + 0.8 × 0.21291
+    = 0.4212 + 0.1703
+    = 0.5915       (A 0.6779)
 ```
 
 So this set is sustainable at α = 0.2 in both modes, because NCF is below 1.
 The same numbers are in `data/reprogram_k1to3_all_designs_B.csv` and `_A.csv`.
 
-For comparison, at α = 0.5 the best designs for this set are aes V3809, gemm V3001 and spmv V3710, and NCF becomes
-1.1051 (B) / 1.2066 (A): not sustainable.
+For comparison, at α = 0.5 the best designs for this set are aes V4476, gemm V4415 and spmv V4414, and NCF becomes
+1.0986 (B) / 1.2001 (A): not sustainable.
 
 ## 6. Files
 
