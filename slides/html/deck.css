@@ -1,0 +1,219 @@
+/* Template of Methodology_slides_with_animations.html (owner 2026-12-06): two blue bands, white logos, section dots +
+   label, odometer page number (v11); every section on a white page (owner 12:33). */
+:root {
+  --blue: #1E64C8;
+  --paper: #F7F9FC;
+  --ink: #14213D;
+  --muted: #4A5A70;
+  --dot: #A9C4F5;
+}
+body { font-family: 'Fira Sans', Arial, sans-serif; color: #14213D; }
+section { background: #FFFFFF; padding: 0; }
+
+/* bands */
+.top { position: absolute; left: 0; top: 0; width: 1920px; height: 120px; background: #1E64C8; }
+.lf { position: absolute; left: 128px; top: 18px; width: 546px; height: 84px; object-fit: contain; }
+.lu { position: absolute; left: 1479px; top: 18px; width: 313px; height: 84px; object-fit: contain; }
+.bot { position: absolute; left: 0; top: 960px; width: 1920px; height: 120px; background: #1E64C8; box-sizing: border-box; padding: 0 128px; display: flex; align-items: center; }
+.host { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+/* section dots and label (HTML .big-dots, .x-drow, .nb14, .dotring) */
+.nav { display: flex; align-items: center; gap: 22px; }
+.rest { display: flex; align-items: center; gap: 22px; }
+.cell { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.lit { position: relative; }
+.dt { width: 26px; height: 26px; border-radius: 13px; background: #A9C4F5; }
+.dt.on { width: 40px; height: 40px; border-radius: 20px; border: 4px solid #F7F9FC; box-sizing: border-box; }
+.lab { display: flex; align-items: center; gap: 18px; }
+.num { font-size: 112px; font-weight: 700; line-height: 0.9; white-space: nowrap;
+  text-shadow: 3px 0 0 #F7F9FC, -3px 0 0 #F7F9FC, 0 3px 0 #F7F9FC, 0 -3px 0 #F7F9FC, 2px 2px 0 #F7F9FC, -2px -2px 0 #F7F9FC, 2px -2px 0 #F7F9FC, -2px 2px 0 #F7F9FC; }
+.bar { width: 5px; height: 88px; border-radius: 3px; background: #F7F9FC; }
+.word { font-size: 80px; font-weight: 700; line-height: 1; color: #F7F9FC; white-space: nowrap; }
+.dt.k1 { background: #2E7D32; box-shadow: 0 0 14px 2px #43A04788; }
+.dt.k2 { background: #7B3FB5; box-shadow: 0 0 14px 2px #A779D988; }
+.dt.k3 { background: #E8743B; box-shadow: 0 0 14px 2px #E8743B88; }
+.dt.k4 { background: #C62828; box-shadow: 0 0 14px 2px #EF535088; }
+.num.k1 { color: #2E7D32; }
+.num.k2 { color: #7B3FB5; }
+.num.k3 { color: #E8743B; }
+.num.k4 { color: #C62828; }
+.date { font-size: 56px; font-weight: 700; line-height: 1; color: #F7F9FC; white-space: nowrap; }
+
+/* page number: 65 px digit cells ending at x 1668, '/ TT' at x 1682 (HTML pv11 layout) */
+.pgn { position: absolute; right: 252px; top: 4px; height: 116px; display: flex; }
+.dg { position: relative; width: 65px; height: 116px; overflow: hidden; }
+.d { width: 65px; text-align: center; font-size: 116px; font-weight: 700; line-height: 1; color: #F7F9FC; font-variant-numeric: tabular-nums; }
+.tot { position: absolute; left: 1682px; top: 50px; width: 110px; font-size: 60px; line-height: 1; color: #E0E9FA; white-space: nowrap; }
+
+/* section divider */
+.dv { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120px 128px; }
+.sdn { font-size: 220px; font-weight: 700; line-height: 1; }
+.sdt { font-size: 120px; font-weight: 700; line-height: 1.1; color: #14213D; margin-top: 8px; }
+.sdb { width: 180px; height: 12px; border-radius: 6px; margin-top: 40px; background: #1E64C8; }
+.sdq { font-size: 48px; line-height: 1.2; color: #4A5A70; margin-top: 48px; }
+.sdn.k1 { color: #2E7D32; }
+.sdn.k2 { color: #7B3FB5; }
+.sdn.k3 { color: #E8743B; }
+.sdn.k4 { color: #C62828; }
+.sdb.k1 { background: #2E7D32; }
+.sdb.k2 { background: #7B3FB5; }
+.sdb.k3 { background: #E8743B; }
+.sdb.k4 { background: #C62828; }
+
+/* ---------- motion (same keyframes, durations and delays as the HTML) ---------- */
+/* content rises by rows on the first page of a numbered slide */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.rz { animation: rise 600ms cubic-bezier(.2,.7,.2,1) 100ms both; }
+.rz1 { animation-delay: 240ms; }
+.rz2 { animation-delay: 380ms; }
+.rz3 { animation-delay: 520ms; }
+.rz4 { animation-delay: 660ms; }
+.rz5 { animation-delay: 800ms; }
+
+/* page number (pv11): only the changed digit rolls, the old one down and out, the new one down into its cell */
+@keyframes odoin { from { opacity: 1; transform: translateY(-116px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes odoout { from { opacity: 1; transform: translateY(0); } to { opacity: 1; transform: translateY(116px); } }
+.nw { animation: odoin 550ms ease-in-out 300ms both; }
+.old { position: absolute; left: 0; top: 0; opacity: 0; animation: odoout 550ms ease-in-out 300ms both; }
+
+/* moving dots: the animation sits on each painted dot, not on the unpainted .rest row, so Slides keeps it */
+/* first page of a section (HTML anw): dot ignites, two waves and a white halo, label skews in, later dots pushed */
+@keyframes ig1 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } 45% { transform: scale(1.7); background-color: #2E7D32; box-shadow: 0 0 28px 10px #43A047AA; } 70% { transform: scale(.9); background-color: #2E7D32; box-shadow: 0 0 18px 4px #43A04799; } 100% { transform: scale(1); background-color: #2E7D32; box-shadow: 0 0 14px 2px #43A04788; } }
+@keyframes ig2 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #A779D900; } 45% { transform: scale(1.7); background-color: #7B3FB5; box-shadow: 0 0 28px 10px #A779D9AA; } 70% { transform: scale(.9); background-color: #7B3FB5; box-shadow: 0 0 18px 4px #A779D999; } 100% { transform: scale(1); background-color: #7B3FB5; box-shadow: 0 0 14px 2px #A779D988; } }
+@keyframes ig3 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } 45% { transform: scale(1.7); background-color: #E8743B; box-shadow: 0 0 28px 10px #E8743BAA; } 70% { transform: scale(.9); background-color: #E8743B; box-shadow: 0 0 18px 4px #E8743B99; } 100% { transform: scale(1); background-color: #E8743B; box-shadow: 0 0 14px 2px #E8743B88; } }
+@keyframes ig4 { 0% { transform: scale(.65); background-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } 45% { transform: scale(1.7); background-color: #C62828; box-shadow: 0 0 28px 10px #EF5350AA; } 70% { transform: scale(.9); background-color: #C62828; box-shadow: 0 0 18px 4px #EF535099; } 100% { transform: scale(1); background-color: #C62828; box-shadow: 0 0 14px 2px #EF535088; } }
+@keyframes wave { 0% { opacity: .8; transform: scale(.8); } 100% { opacity: 0; transform: scale(9); } }
+@keyframes halo { 0% { opacity: 0; transform: scale(.5); } 30% { opacity: .9; transform: scale(2.6); } 100% { opacity: 0; transform: scale(5); } }
+.rp { position: absolute; left: 0; top: 0; width: 40px; height: 40px; box-sizing: border-box; border: 3px solid #E8743B; border-radius: 20px; opacity: 0; }
+.rp.k1 { border-color: #43A047; }
+.rp.k2 { border-color: #A779D9; }
+.rp.k3 { border-color: #E8743B; }
+.rp.k4 { border-color: #EF5350; }
+.rp.r1 { animation: wave 1600ms ease-out 400ms both; }
+.rp.r2 { animation: wave 1600ms ease-out 800ms both; }
+.rp.r3 { border-color: #F7F9FC; animation: halo 700ms ease-out 520ms both; }
+@keyframes skin { from { opacity: 0; transform: translateX(-80px) skewX(-25deg); } to { opacity: 1; transform: translateX(0) skewX(0deg); } }
+.num.sk { animation: skin 700ms cubic-bezier(.2,.8,.2,1) 780ms both; }
+.bar.sk { animation: skin 700ms cubic-bezier(.2,.8,.2,1) 900ms both; }
+.word.sk { animation: skin 700ms cubic-bezier(.2,.8,.2,1) 1000ms both; }
+@keyframes pu1 { 0% { transform: translateX(-633px); } 70% { transform: translateX(24px); } 85% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
+@keyframes pu2 { 0% { transform: translateX(-713px); } 70% { transform: translateX(24px); } 85% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
+@keyframes pu3 { 0% { transform: translateX(-667px); } 70% { transform: translateX(24px); } 85% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
+.dt.pu1 { animation: pu1 1000ms ease-out 720ms both; }
+.dt.pu2 { animation: pu2 1000ms ease-out 720ms both; }
+.dt.pu3 { animation: pu3 1000ms ease-out 720ms both; }
+
+/* divider after a section (HTML exit01): label drawn into its dot, rings implode, dot goes out, later dots close up */
+@keyframes suck { 0% { opacity: 1; transform: translateX(0) scale(1) skewX(0deg); filter: blur(0px); } 100% { opacity: 0; transform: translateX(-240px) scale(.1) skewX(25deg); filter: blur(10px); } }
+@keyframes sucks { 0% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0px); } 100% { opacity: 0; transform: translateX(-90px) scale(.1); filter: blur(8px); } }
+@keyframes implode { 0% { opacity: .02; transform: scale(5); } 40% { opacity: .9; transform: scale(4.1); } 100% { opacity: 0; transform: scale(.5); } }
+.word.xl { opacity: 0; animation: suck 520ms cubic-bezier(.55,0,.8,.4) 100ms both; }
+.bar.xl { opacity: 0; animation: sucks 380ms cubic-bezier(.55,0,.8,.4) 300ms both; }
+.num.xl { opacity: 0; animation: sucks 420ms cubic-bezier(.55,0,.8,.4) 400ms both; }
+.rp.xr { opacity: 0; transform: scale(.5); animation: implode 600ms ease-in 560ms both; }
+.rp.xr2 { border-color: #F7F9FC; opacity: 0; transform: scale(.5); animation: implode 600ms ease-in 700ms both; }
+@keyframes xd1 { 0% { transform: scale(1); background-color: #2E7D32; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #43A04788; } 45% { transform: scale(1.55); background-color: #43A047; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #43A047CC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #43A04700; } }
+@keyframes xd3 { 0% { transform: scale(1); background-color: #E8743B; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #E8743B88; } 45% { transform: scale(1.55); background-color: #F09A6B; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #E8743BCC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #E8743B00; } }
+@keyframes xd4 { 0% { transform: scale(1); background-color: #C62828; border-color: #F7F9FC; box-shadow: 0 0 14px 2px #EF535088; } 45% { transform: scale(1.55); background-color: #EF5350; border-color: #F7F9FC; box-shadow: 0 0 40px 16px #EF5350CC; } 75% { transform: scale(.45); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } 100% { transform: scale(.65); background-color: #A9C4F5; border-color: #A9C4F5; box-shadow: 0 0 0 0 #EF535000; } }
+@keyframes xs1 { 0% { transform: translateX(0); } 70% { transform: translateX(-657px); } 85% { transform: translateX(-625px); } 100% { transform: translateX(-633px); } }
+@keyframes xs3 { 0% { transform: translateX(0); } 70% { transform: translateX(-691px); } 85% { transform: translateX(-659px); } 100% { transform: translateX(-667px); } }
+.dt.xs1 { transform: translateX(-633px); animation: xs1 900ms ease-out 900ms both; }
+.dt.xs3 { transform: translateX(-667px); animation: xs3 900ms ease-out 900ms both; }
+@keyframes sdin { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.sdn.in { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 0ms both; }
+.sdt.in { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 150ms both; }
+.sdb.in { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 300ms both; }
+.sdq.in { animation: sdin 700ms cubic-bezier(.2,.7,.2,1) 450ms both; }
+.sdn.in.ex { animation-delay: 1300ms; }
+.sdt.in.ex { animation-delay: 1450ms; }
+.sdb.in.ex { animation-delay: 1600ms; }
+.sdq.in.ex { animation-delay: 1750ms; }
+
+/* Claude Slides plays only transform/opacity reliably on the section dot (owner 12:47: rings moved, dot did not):
+   the dot's colour change and glow are split into layers that each animate opacity and transform only.
+   .dt = the coloured dot (scale), .dc = the grey dot under it (the coloured dot fades in over it, same size), .gl = glow layers (fade). */
+.gl, .dc { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 20px; box-sizing: border-box; }
+.dc { background: #A9C4F5; }
+.dt.on.ig { box-shadow: none; animation: igs 900ms ease-out 300ms both; }
+@keyframes igs { 0% { opacity: 0; transform: scale(.65); } 45% { opacity: 1; transform: scale(1.7); } 70% { opacity: 1; transform: scale(.9); } 100% { opacity: 1; transform: scale(1); } }
+.dc.ig { border: 4px solid #F7F9FC; opacity: 0; animation: igc 900ms ease-out 300ms both; }
+@keyframes igc { 0% { opacity: 1; transform: scale(.65); } 45% { opacity: 1; transform: scale(1.7); } 70% { opacity: 0; transform: scale(.9); } 100% { opacity: 0; transform: scale(1); } }
+.gl.igf { opacity: 0; animation: igf 900ms ease-out 300ms both; }
+@keyframes igf { 0% { opacity: 0; transform: scale(.65); } 45% { opacity: 1; transform: scale(1.7); } 70% { opacity: .35; transform: scale(.9); } 100% { opacity: 0; transform: scale(1); } }
+.gl.igs { animation: igg 900ms ease-out 300ms both; }
+@keyframes igg { 0% { opacity: 0; transform: scale(.65); } 45% { opacity: .5; transform: scale(1.7); } 70% { opacity: 1; transform: scale(.9); } 100% { opacity: 1; transform: scale(1); } }
+.dt.on.xd { transform: scale(.65); box-shadow: none; animation: xds 900ms ease-in-out 600ms both; }
+@keyframes xds { 0% { transform: scale(1); } 45% { transform: scale(1.55); } 75% { transform: scale(.45); } 100% { transform: scale(.65); } }
+.dc.xd { transform: scale(.65); animation: xdc 900ms ease-in-out 600ms both; }
+@keyframes xdc { 0% { opacity: 0; transform: scale(1); } 45% { opacity: 0; transform: scale(1.55); } 75% { opacity: 1; transform: scale(.45); } 100% { opacity: 1; transform: scale(.65); } }
+.gl.xdg { opacity: 0; animation: xdg 900ms ease-in-out 600ms both; }
+@keyframes xdg { 0% { opacity: .35; transform: scale(1); } 45% { opacity: 1; transform: scale(1.55); } 75% { opacity: 0; transform: scale(.45); } 100% { opacity: 0; transform: scale(.65); } }
+.gl.igf.k1 { box-shadow: 0 0 28px 10px #43A047AA; }
+.gl.igs.k1 { box-shadow: 0 0 14px 2px #43A04788; }
+.gl.xdg.k1 { box-shadow: 0 0 40px 16px #43A047CC; }
+.gl.igf.k2 { box-shadow: 0 0 28px 10px #A779D9AA; }
+.gl.igs.k2 { box-shadow: 0 0 14px 2px #A779D988; }
+.gl.xdg.k2 { box-shadow: 0 0 40px 16px #A779D9CC; }
+.gl.igf.k3 { box-shadow: 0 0 28px 10px #E8743BAA; }
+.gl.igs.k3 { box-shadow: 0 0 14px 2px #E8743B88; }
+.gl.xdg.k3 { box-shadow: 0 0 40px 16px #E8743BCC; }
+.gl.igf.k4 { box-shadow: 0 0 28px 10px #EF5350AA; }
+.gl.igs.k4 { box-shadow: 0 0 14px 2px #EF535088; }
+.gl.xdg.k4 { box-shadow: 0 0 40px 16px #EF5350CC; }
+
+/* p45 (owner 12-06 14:53): bars grow from the axis, top to bottom */
+@keyframes g45_0 { from { transform: translateX(-285.29px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_0 { animation: g45_0 700ms cubic-bezier(.2,.7,.2,1) 400ms both; }
+.v45_0 { animation: rise 400ms ease-out 950ms both; }
+@keyframes g45_1 { from { transform: translateX(-236.60px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_1 { animation: g45_1 700ms cubic-bezier(.2,.7,.2,1) 520ms both; }
+.v45_1 { animation: rise 400ms ease-out 1070ms both; }
+@keyframes g45_2 { from { transform: translateX(-175.80px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_2 { animation: g45_2 700ms cubic-bezier(.2,.7,.2,1) 640ms both; }
+.v45_2 { animation: rise 400ms ease-out 1190ms both; }
+@keyframes g45_3 { from { transform: translateX(-161.68px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_3 { animation: g45_3 700ms cubic-bezier(.2,.7,.2,1) 760ms both; }
+.v45_3 { animation: rise 400ms ease-out 1310ms both; }
+@keyframes g45_4 { from { transform: translateX(-86.59px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_4 { animation: g45_4 700ms cubic-bezier(.2,.7,.2,1) 880ms both; }
+.v45_4 { animation: rise 400ms ease-out 1430ms both; }
+@keyframes g45_5 { from { transform: translateX(-67.28px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_5 { animation: g45_5 700ms cubic-bezier(.2,.7,.2,1) 1000ms both; }
+.v45_5 { animation: rise 400ms ease-out 1550ms both; }
+@keyframes g45_6 { from { transform: translateX(-56.68px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_6 { animation: g45_6 700ms cubic-bezier(.2,.7,.2,1) 1120ms both; }
+.v45_6 { animation: rise 400ms ease-out 1670ms both; }
+@keyframes g45_7 { from { transform: translateX(-28.45px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_7 { animation: g45_7 700ms cubic-bezier(.2,.7,.2,1) 1240ms both; }
+.v45_7 { animation: rise 400ms ease-out 1790ms both; }
+@keyframes g45_8 { from { transform: translateX(-27.51px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_8 { animation: g45_8 700ms cubic-bezier(.2,.7,.2,1) 1360ms both; }
+.v45_8 { animation: rise 400ms ease-out 1910ms both; }
+@keyframes g45_9 { from { transform: translateX(94.49px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_9 { animation: g45_9 700ms cubic-bezier(.2,.7,.2,1) 1480ms both; }
+.v45_9 { animation: rise 400ms ease-out 2030ms both; }
+@keyframes g45_10 { from { transform: translateX(101.85px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_10 { animation: g45_10 700ms cubic-bezier(.2,.7,.2,1) 1600ms both; }
+.v45_10 { animation: rise 400ms ease-out 2150ms both; }
+@keyframes g45_11 { from { transform: translateX(113.36px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_11 { animation: g45_11 700ms cubic-bezier(.2,.7,.2,1) 1720ms both; }
+.v45_11 { animation: rise 400ms ease-out 2270ms both; }
+@keyframes g45_12 { from { transform: translateX(117.91px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_12 { animation: g45_12 700ms cubic-bezier(.2,.7,.2,1) 1840ms both; }
+.v45_12 { animation: rise 400ms ease-out 2390ms both; }
+@keyframes g45_13 { from { transform: translateX(129.00px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_13 { animation: g45_13 700ms cubic-bezier(.2,.7,.2,1) 1960ms both; }
+.v45_13 { animation: rise 400ms ease-out 2510ms both; }
+@keyframes g45_14 { from { transform: translateX(132.65px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_14 { animation: g45_14 700ms cubic-bezier(.2,.7,.2,1) 2080ms both; }
+.v45_14 { animation: rise 400ms ease-out 2630ms both; }
+@keyframes g45_15 { from { transform: translateX(152.69px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_15 { animation: g45_15 700ms cubic-bezier(.2,.7,.2,1) 2200ms both; }
+.v45_15 { animation: rise 400ms ease-out 2750ms both; }
+@keyframes g45_16 { from { transform: translateX(318.82px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+.g45_16 { animation: g45_16 700ms cubic-bezier(.2,.7,.2,1) 2320ms both; }
+.v45_16 { animation: rise 400ms ease-out 2870ms both; }
+/* backup page numbers (owner 2026-12-07): B at a fixed place, digits start right of it */
+.pgn.bk { right: auto; left: 1452px; }
+.pgn.bk .dg:first-child, .pgn.bk .dg:first-child .d { width: 86px; }
+.pgn.bk .dg:nth-child(2) { margin-left: 12px; }
