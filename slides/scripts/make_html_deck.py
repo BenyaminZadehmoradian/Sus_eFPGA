@@ -77,7 +77,10 @@ open(os.path.join(out, 'deck.css'), 'w').write(css)
 title = d.get('title', 'Slides')
 html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#111111">
 <title>{title}</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -85,7 +88,7 @@ html = f"""<!doctype html>
 * {{ margin: 0 }}
 html, body {{ height: 100%; background: #111; overflow: hidden }}
 body {{ font: 32px/1.2 sans-serif }}
-#stage {{ position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0 }}
+#stage {{ position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0 }}
 #stage > section {{ position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden;
   box-sizing: border-box; isolation: isolate }}
 #stage > section:not(.on) {{ display: none }}
@@ -97,6 +100,18 @@ x-shape, x-icon, x-embed {{ display: block }}
 #hint {{ position: fixed; right: 12px; bottom: 8px; font: 13px Arial, sans-serif; color: #888; opacity: 0; animation: hint 6s ease both }}
 @keyframes hint {{ 0%, 70% {{ opacity: .85 }} 100% {{ opacity: 0 }} }}
 body.present #hint {{ display: none }}
+/* phones and tablets (owner 2026-12-07): swipe, on-screen buttons, turn-sideways tip in portrait */
+#bar {{ position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: none; gap: 10px; align-items: center; z-index: 9; font: 15px Arial, sans-serif; color: #ddd }}
+#bar button {{ width: 46px; height: 46px; border: 0; border-radius: 23px; background: rgba(255,255,255,.14); color: #fff;
+  font: 24px/46px Arial, sans-serif; padding: 0; -webkit-tap-highlight-color: transparent }}
+#bar span {{ min-width: 64px; text-align: center }}
+#tip {{ position: fixed; left: 0; right: 0; top: calc(12px + env(safe-area-inset-top)); display: none; text-align: center;
+  font: 15px Arial, sans-serif; color: #bbb; padding: 0 16px }}
+@media (pointer: coarse) {{ #bar {{ display: flex }} #hint {{ display: none }} }}
+@media (pointer: coarse) and (orientation: portrait) {{ #tip {{ display: block }} }}
+#bar {{ transition: opacity .4s }}
+body.idle #bar, body.idle #tip {{ opacity: 0; pointer-events: none }}
 @media print {{
   html, body {{ overflow: visible; background: #fff }}
   #stage {{ position: static; transform: none !important }}
@@ -111,15 +126,20 @@ body.present #hint {{ display: none }}
 <div id="stage">
 {chr(10).join(secs)}
 </div>
+<div id="tip">Turn your phone sideways for a bigger slide · pinch to zoom</div>
+<div id="bar"><button id="bprev" aria-label="Previous slide">‹</button><span id="bpos"></span><button id="bnext" aria-label="Next slide">›</button><button id="bfull" aria-label="Full screen">⛶</button></div>
 <div id="hint">← → or click: next / back &nbsp;·&nbsp; F: full screen &nbsp;·&nbsp; Home / End &nbsp;·&nbsp; <span id="pos"></span></div>
 <script>
 (function () {{
   var st = document.getElementById('stage');
   var S = Array.prototype.slice.call(st.children);
   var pos = document.getElementById('pos');
+  var bpos = document.getElementById('bpos');
   var i = 0;
   function fit() {{
-    var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    // the layout box (clientWidth), not innerWidth: a phone browser widens innerWidth to the 1920 px stage
+    var W = document.documentElement.clientWidth || window.innerWidth, H = document.documentElement.clientHeight || window.innerHeight;
+    var k = Math.min(W / 1920, H / 1080);
     st.style.transform = 'scale(' + k + ') translate(-50%, -50%)';
   }}
   function show(n, push) {{
@@ -130,6 +150,7 @@ body.present #hint {{ display: none }}
     void s.offsetWidth;            // restart every CSS animation of the slide
     s.classList.add('on');
     pos.textContent = (i + 1) + ' / ' + S.length;
+    bpos.textContent = (i + 1) + ' / ' + S.length;
     if (push !== false) history.replaceState(null, '', '#' + (i + 1));
   }}
   function go(dn) {{ show(i + dn); }}
@@ -141,11 +162,35 @@ body.present #hint {{ display: none }}
     else if (k === 'Home') show(0);
     else if (k === 'End') show(S.length - 1);
     else if (k === 'f' || k === 'F') {{
-      if (document.fullscreenElement) document.exitFullscreen();
-      else document.documentElement.requestFullscreen();
+      full();
     }}
   }});
-  document.addEventListener('click', function (e) {{ go(e.clientX < window.innerWidth / 4 ? -1 : 1); }});
+  function full() {{
+    var el = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  }}
+  function btn(id, f) {{ document.getElementById(id).addEventListener('click', function (e) {{ e.stopPropagation(); f(); }}); }}
+  btn('bprev', function () {{ go(-1); }}); btn('bnext', function () {{ go(1); }}); btn('bfull', full);
+  // swipe left / right = next / back; a tap does what a click does; a pinch (two fingers) never turns the page
+  var t0 = null, multi = false, idleT = 0;
+  function wake() {{ document.body.classList.remove('idle'); clearTimeout(idleT);
+    idleT = setTimeout(function () {{ document.body.classList.add('idle'); }}, 3500); }}
+  wake();
+  document.addEventListener('touchstart', function (e) {{
+    wake(); multi = e.touches.length > 1; t0 = multi ? null : {{ x: e.touches[0].clientX, y: e.touches[0].clientY }};
+  }}, {{ passive: true }});
+  document.addEventListener('touchend', function (e) {{
+    if (!t0 || multi || (window.visualViewport && window.visualViewport.scale > 1.05)) {{ t0 = null; return; }}
+    var dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {{ go(dx < 0 ? 1 : -1); e.preventDefault(); }}
+    t0 = null;
+  }});
+  document.addEventListener('click', function (e) {{
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return;   // zoomed in: a tap does not turn the page
+    go(e.clientX < window.innerWidth / 4 ? -1 : 1);
+  }});
   document.addEventListener('fullscreenchange', function () {{
     document.body.classList.toggle('present', !!document.fullscreenElement);
   }});
