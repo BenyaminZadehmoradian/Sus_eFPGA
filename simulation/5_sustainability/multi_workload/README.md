@@ -1,5 +1,9 @@
 # Several benchmarks on one FPGA: three scenarios
 
+> **2026-12-08:** 22 more designs (344 with power, 295 faster than the CPU; `../CHANGES.md`). The exact search was run
+> again: the optimum of many sets with gemm_blocked (and some with gemm) is lower, most at alpha 0.2 (B: up to -10.9 %). The numbers written in the
+> texts below are of 2026-12-07; the tables in `data/` and the figures are of 2026-12-08.
+>
 > **2026-12-07:** 115 more designs (rounds k109b to k123 of the eFPGA-CPU repository, same flow): 328 designs with power,
 > 279 faster than the CPU. New best single designs in nw, stencil3d, spmv_ellpack, viterbi and gemm_blocked (`../CHANGES.md`).
 > The exact search was run again over all designs: the largest sustainable set did not change for any α or mode; the

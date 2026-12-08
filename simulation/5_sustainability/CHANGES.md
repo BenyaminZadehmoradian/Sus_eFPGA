@@ -3,6 +3,19 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-08: 22 more designs (344 with power, 295 faster than the CPU; 467 implementation rows).** Same flow as before.
+> Round k117b: the fastest designs of the search (rejected in the search only by the copy-loop check; output correct):
+> gemm V1701 V1702 V4202, gemm_blocked V1700 V1701, viterbi V145 V230 (end to end 4 to 10 times faster than the CPU, but
+> 77 to 93 % of the FPGA, so a high NCF), plus four that are **invalid**: viterbi V233 / V299 (Vivado needs more than 100 %
+> of the LUT-as-memory resource) and stencil2d V1500 / V233 (routing did not finish); they have no power number. Round k130:
+> the designs of the new search rounds k127 / k129 that no earlier design beats in both size and speed: gemm_blocked V5400
+> V5401 V5402 V5403 V5607 V5611 V5616, gemm V5601 V5602 (all passed), nw V5671 V5689 (100 MHz not met, WNS about -6 ns).
+> Old rows are unchanged. At alpha 0.5 no best design changes; at alpha 0.2 the best gemm_blocked design is now V5401
+> (NCF_fw_B 0.512, was V1004 0.557, -8.0 %; mode A 0.574, was V255 0.621). The exact set search was run again
+> (`multi_workload/data/`): the lowest-NCF assignment changes in 382 / 274 / 277 of the 1022 sets at alpha 0.2 / 0.5 / 0.8
+> (mode B; A: 483 / 287 / 277), almost all through the new gemm_blocked designs and, in some reprogrammed sets with gemm,
+> gemm V5601; largest drop of the optimum NCF_fw: B -10.9 / -5.9 / -1.7 %, A -12.4 / -6.8 / -2.8 %.
+
 > **2026-12-07 (later): CPU energy of nw and spmv_ellpack.** The rebuild of the morning took the CPU energy of these two
 > benchmarks (they have no coverage-set CPU run) from the older result folder, before the correction of the CPU dynamic
 > energy. Now corrected everywhere: CPU alone end to end nw 261.413 -> 261.335 µJ, spmv_ellpack 44.583 -> 44.516 µJ, and
