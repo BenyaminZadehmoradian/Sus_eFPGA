@@ -138,7 +138,7 @@ Counted from `data/dse/<benchmark>/all_columns.csv` (2026-12-06, with round `ext
   until no rule picks a design that was not implemented (two passes, 42 designs). None of them has a lower NCF than the
   best design found before, except two ties: stencil2d V3803 (NCF 1.2483 against V3202 1.2487) and nw V3703 (1.2335,
   the same as V3102); these NCF values are of the accounting of that time, without the DRAM static power while the FPGA
-  runs (removed 2026-12-06; the NCF now is given in modes A and B, `../../5_sustainability/accounting_modes.md`). Column `selected` and `data/selected_variants.csv` still list the picks of the first selection.
+  runs (removed 2026-12-06; the NCF now is given in modes A and B, `../../5_sustainability/README.md`). Column `selected` and `data/selected_variants.csv` still list the picks of the first selection.
 - **Round `extra_int32_k82`** (added 2026-11-25, nw, spmv_ellpack, knn, viterbi): one-step neighbours of the designs with
   the lowest NCF, a few hand variants (nw: storage of `ptr` and `M`, unroll of `trace`; viterbi: loop `L_backtrack` not
   pipelined), and for viterbi the reference V0 and 29 earlier designs run again in the same round, so in this round the

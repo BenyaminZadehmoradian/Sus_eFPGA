@@ -183,7 +183,7 @@ rates, method §8.2).
 - The NCF is end to end (2026-11-30): the SoC energy adds the eFPGA leakage while the CPU reads the result,
   [calculation] 0.1778 × 0.0816 W × (685.240 − 672.253) µs = 0.188 µJ, so 124.151 + 0.188 = **124.339 µJ**
   against **1189.516 µJ**.
-- The two SoC accounting modes (`../5_sustainability/accounting_modes.md`) add the static energy while the FPGA runs:
+- The two SoC accounting modes (`../5_sustainability/README.md`, section "The model") add the static energy while the FPGA runs:
   [calculation] DRAM 0.5 W × 672.253 µs = 336.127 µJ (modes A and B) and, in A only, the CPU without DRAM
   0.359709 W × 672.253 µs = 241.816 µJ: E_soc **B** = 124.339 + 336.127 = **460.466 µJ**, **A** = 460.466 + 241.816 =
   **702.282 µJ** (columns `E_soc_e2e_B_uJ` / `E_soc_e2e_A_uJ` of `../5_sustainability/data/single_design_ncf.csv`),

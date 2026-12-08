@@ -467,7 +467,7 @@ Full search, all 511 sets:
   for 1 to 4 benchmarks: B 8, 24, 31, 13; A 6, 17, 14, 2.
 - The static energy of the mode does not depend on the FPGA size, so it is part of the work energy of every design
   (`data/sets_full_B.csv`, `data/sets_full_A.csv`, `../data/multi_design_ncf_B.csv`, `../data/multi_design_ncf_A.csv`;
-  [`../accounting_modes.md`](../accounting_modes.md)).
+  [`../README.md`](../README.md), section "The model").
 
 ## 5. Full example: the pair aes and nw
 

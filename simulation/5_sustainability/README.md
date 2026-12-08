@@ -20,12 +20,15 @@ The column guide is `csv_columns.md`.
 
 NCF compares the carbon footprint of the SoC (CPU + FPGA) with that of the CPU alone. It has an embodied part (chip
 area) and an operational part (energy or power), weighted by α (FOCAL-style first-order model [1]).
-Every SoC number is given in two accounting modes, and only in these two (`accounting_modes.md`):
+Every SoC number is given in two accounting modes, and only in these two:
 
 - **SoC A**: DRAM dynamic and static counted on both sides; while the FPGA runs, the static power of the DRAM AND of the
   CPU (without DRAM, the CPU on and idle) is counted on the SoC side. Columns `E_soc_e2e_A_uJ`, `NCF_fw_A`, ...
 - **SoC B**: the same, but the CPU is power-gated while the FPGA runs: only the DRAM's static power is counted then.
   Columns `E_soc_e2e_B_uJ`, `NCF_fw_B`, ...
+- Powers: DRAM static 0.5 W (the DRAM model of the CPU-side Sniper run); CPU static without DRAM from the same cold -O3
+  run (McPAT). What each mode adds per benchmark: columns `E_dram_static_fpga_run_uJ` and `E_cpu_static_fpga_run_uJ` of
+  `data/single_design_ncf.csv`; the slides show it as backup B28, and the sustainable sets of each mode as backup B27.
 
 ```
 NCF_fw = α · (A_cpu + A_fpga) / A_cpu  +  (1 − α) · E_soc / E_cpu          fixed work: the same job, compare energy

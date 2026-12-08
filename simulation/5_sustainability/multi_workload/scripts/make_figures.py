@@ -4,7 +4,7 @@
   ACCT=A python3 scripts/make_figures.py   (then ACCT=B; after make_multi_workload.py and make_sets_full.py with the same
       ACCT; reads sets_full_<ACCT>.csv, intermittent_fc_<ACCT>.csv, ../../3_fpga/design_space/data/selected_variants.csv)
 
-ACCT = the SoC accounting mode (A or B, ../accounting_modes.md); every figure that depends on it ends in _<ACCT>.png;
+ACCT = the SoC accounting mode (A or B, ../README.md "The model"); every figure that depends on it ends in _<ACCT>.png;
 embodied_limit.png (area only) is the same in both modes and has no suffix.
 
 Style: one panel per alpha, red line at NCF = 1, colours

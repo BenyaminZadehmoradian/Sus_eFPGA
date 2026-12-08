@@ -2,7 +2,7 @@
 
 `all_slides.pdf` is the presentation (113 pages, version of 2026-12-07), one page per slide at the end of its animation.
 The numbers on the slides come from the tables of this repository with the two SoC accounting modes A and B
-(`simulation/5_sustainability/accounting_modes.md`).
+(`simulation/5_sustainability/README.md`, section "The model").
 
 ## The deck with its animations: `html/`
 
@@ -42,4 +42,6 @@ from the tables are redrawn with `scripts/make_result_charts.py <Sus root> <out 
 On 2026-12-08 slides 46-47 and 72-75 were updated this way (new charts; co-resident, mode B, α = 0.2: 5 benchmarks, was 4);
 their pages in `all_slides.pdf` are pictures of the HTML deck. Backup slides B27 (sustainable sets out of 511) and B28 (what
 the DRAM and CPU static power add, all nine benchmarks) were added the same day, built from the same CSVs and checked by
-the same script (pages 112-113, also pictures). Still to update: slide 45 (fastest design per benchmark).
+the same script (pages 112-113, also pictures).
+Slide 45 (fastest design per benchmark) was updated too: gemm_ncubed 9.48× (V4202), viterbi 6.95× (V145); page 45 of the PDF
+is a picture as well. On 2026-12-08 every checkable number matches (192 numbers).

@@ -1,7 +1,7 @@
 slide,deck_id,what,shown,query,args,source
-45,p45,"fastest design speed-up, gemm_ncubed",3.89,fastest_speedup,gemm,simulation/5_sustainability/data/single_design_ncf.csv
-45,p45,"fastest design speed-up, md_knn",7.30,fastest_speedup,knn,simulation/5_sustainability/data/single_design_ncf.csv
-45,p45,"fastest design speed-up, viterbi",4.38,fastest_speedup,viterbi,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, gemm_ncubed",9.48,fastest_speedup,gemm,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, md_knn",4.38,fastest_speedup,knn,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, viterbi",6.95,fastest_speedup,viterbi,simulation/5_sustainability/data/single_design_ncf.csv
 45,p45,"fastest design speed-up, gemm_blocked",11.0,fastest_speedup,gemm_blocked,simulation/5_sustainability/data/single_design_ncf.csv
 45,p45,"fastest design speed-up, aes",2.07,fastest_speedup,aes,simulation/5_sustainability/data/single_design_ncf.csv
 45,p45,"fastest design speed-up, spmv_ellpack",1.76,fastest_speedup,spmv_ellpack,simulation/5_sustainability/data/single_design_ncf.csv

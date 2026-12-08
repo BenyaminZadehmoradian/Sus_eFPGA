@@ -23,7 +23,7 @@ larger FPGA). Idle co-resident designs: leakage counted (s_set x P), no dynamic 
                  so sets with viterbi have no row for it)
 Per-kernel test (extra columns): each member judged on the SHARED fabric, with its own energy and the whole fabric area:
   NCF_b = a (A_cpu + A_set)/A_cpu + (1-a) E_b / E_cpu,b; worst_kernel_NCF = max over the members.
-ACCT=A|B (required; the two SoC accounting modes, ../accounting_modes.md; owner 2026-12-06: only these two): the energy of every
+ACCT=A|B (required; the two SoC accounting modes, ../README.md "The model"; owner 2026-12-06: only these two): the energy of every
 design is E_soc_e2e_A_uJ / E_soc_e2e_B_uJ of ../data/single_design_ncf.csv, i.e. with the static energy that mode counts while
 the FPGA runs (B: DRAM static; A: + the CPU's static without DRAM); it does not depend on the fabric, so it joins E_work.
 Column NCF_fw of the outputs is the NCF of that mode.

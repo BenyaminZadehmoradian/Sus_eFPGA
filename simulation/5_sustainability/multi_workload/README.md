@@ -12,7 +12,7 @@
 
 > **2026-12-06: only the two SoC accounting modes A and B.** In both, the DRAM's static power (0.5 W) is counted while
 > the FPGA runs, as it is on the CPU-alone side; **A** also counts the CPU's static power (without DRAM, CPU on and idle),
-> **B** does not (CPU power-gated) ([`../accounting_modes.md`](../accounting_modes.md)). The earlier third accounting
+> **B** does not (CPU power-gated) ([`../README.md`](../README.md), section "The model"). The earlier third accounting
 > (no static power of the DRAM or the CPU while the FPGA runs) is removed from every table, figure and text here. Every
 > data file and every figure that depends on the energy now comes in two versions, `_A` and `_B`.
 > The notes below this one are the history; their numbers are of the removed accounting.
@@ -46,7 +46,7 @@
 > (R-U__W-full-U-dw, no L2 access), and the CPU command path (register writes and the end notice) is counted too.
 > 22 designs are no longer faster than the CPU (140 of 162 remain). The best NCF of every benchmark hardly changed.
 > Two more ways of counting the energy (A and B, with the static power of the DRAM and the CPU while the FPGA runs)
-> were added next to the earlier one: `../accounting_modes.md` and the A/B sections in files 01, 02 and 04.
+> were added next to the earlier one: the A/B description in `../README.md` (until 2026-12-08 also `../accounting_modes.md`) and the A/B sections in files 01, 02 and 04.
 >
 > **Data status (2026-11-29):**
 > every number in this folder comes from the current tables of this repository:
@@ -276,7 +276,6 @@ multi_workload/
   - tables and figures of files 1 to 3: `make_multi_workload.py`
   - full search: `make_sets_full.py` → `data/sets_full_<mode>.csv`
   - figures: `make_figures.py`
-  - `../accounting_modes.md`: `make_accounting_modes.py`
 
 Rebuild, from inside this folder:
 
@@ -286,7 +285,6 @@ for m in A B; do
   ACCT=$m python3 scripts/make_sets_full.py
   ACCT=$m python3 scripts/make_figures.py
 done
-python3 scripts/make_accounting_modes.py
 ```
 
 The first script checks that its single-design NCF

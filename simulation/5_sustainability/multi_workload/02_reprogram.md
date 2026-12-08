@@ -260,7 +260,7 @@ Full search, all 511 sets (1 to 9 benchmarks):
 | 0.8 | 0 / 0 | — |
 
 The numbers are for the optimum of the set (`data/sets_full_B.csv`, `_A.csv`;
-[`../accounting_modes.md`](../accounting_modes.md)).
+[`../README.md`](../README.md), section "The model").
 The best set of every size is in `data/sets_full_B.csv` (`_A.csv`).
 
 - At α = 0.5 mode A keeps only aes (V3301, NCF 0.925);

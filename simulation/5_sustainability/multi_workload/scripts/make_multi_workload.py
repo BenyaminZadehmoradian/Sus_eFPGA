@@ -4,7 +4,7 @@
   ACCT=A python3 scripts/make_multi_workload.py     (from the multi_workload folder; then the same with ACCT=B; reads
       ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv)
 
-ACCT = the SoC accounting mode (required; owner 2026-12-06: only the two modes A and B, ../accounting_modes.md): the energy
+ACCT = the SoC accounting mode (required; owner 2026-12-06: only the two modes A and B, ../README.md "The model"): the energy
 of a design is E_soc_e2e_A_uJ or E_soc_e2e_B_uJ (DRAM static while the FPGA runs, A also the CPU's static without DRAM).
 Writes data/*_<ACCT>.csv and figures/ (mode figures end in _<ACCT>). Every number comes from the two csv files above.
 Deterministic: the same inputs give the same files.

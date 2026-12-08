@@ -3,6 +3,11 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-08 (afternoon): `accounting_modes.md` removed** (owner) with its script `multi_workload/scripts/make_accounting_modes.py`.
+> Everything it held is elsewhere: the definition of modes A and B in `README.md` ("The model"), every number in
+> `data/single_design_ncf.csv` and `multi_workload/data/sets_full_A/B.csv`, and in the slides (result slides 45-47, 72-75
+> updated, backup B27 and B28 added; `slides/slide_numbers.csv` ties every slide number to its CSV).
+
 > **2026-12-08 (afternoon, later): formula pictures removed** (owner): `multi_workload/figures/formulas/` (29 png) and
 > `scripts/make_formula_images.py` are gone; every formula is now written in the text itself as GitHub math (```math blocks),
 > same formulas, nothing else changed.
@@ -63,7 +68,7 @@ Moved here from `README.md` on 2026-12-05 so that the README starts with the con
 > CPU while the FPGA runs: columns `E_soc_e2e_total_uJ`, `NCF_fw`, `NCF_ft`, `fc_ideal`, `fc_leaky`, `fc_ideal_ft`,
 > `intermittent` of `data/single_design_ncf.csv`, file `data/multi_design_ncf.csv`) is removed everywhere. Every SoC
 > number now counts the DRAM's static power (0.5 W) while the FPGA runs, as the CPU-alone side does; mode A also counts the
-> CPU's static power without DRAM (`accounting_modes.md`). New columns `NCF_ft_A/B`, `fc_ideal_A/B`, `fc_leaky_A/B`,
+> CPU's static power without DRAM (then in `accounting_modes.md`, removed 2026-12-08; now `README.md`, section "The model"). New columns `NCF_ft_A/B`, `fc_ideal_A/B`, `fc_leaky_A/B`,
 > `fc_ideal_ft_A/B`, `intermittent_A/B`; `NCF_fw_A/B` and `E_soc_e2e_A/B_uJ` unchanged (last-digit rounding of 60 energy
 > cells, no NCF changed). Figures `figures/ncf_for_<b>_A.png` / `_B.png`, every multi-workload table and figure per mode
 > (`multi_workload/`). Designs with NCF_fw < 1 among the 191 faster than the CPU: α = 0.2 B 128 / A 103, α = 0.5 B 12 / A 8,
@@ -125,7 +130,7 @@ Moved here from `README.md` on 2026-12-05 so that the README starts with the con
 > +3 % / +0.3 %, knn +2 % / +0.2 %, the others below 1 % / 0.3 %. 22 designs are no longer faster than the CPU end to end,
 > all by a few percent or less, among them spmv_ellpack V3801 (36.952 vs 36.867 us) and stencil2d V3803 (93.212 vs 93.129 us);
 > the lowest-NCF design faster than the CPU is now V3001 (spmv_ellpack) and V295 (stencil2d). (2) Two accounting modes,
-> side by side, in new columns of data/single_design_ncf.csv and in [accounting_modes.md](accounting_modes.md): DRAM dynamic and
+> side by side, in new columns of data/single_design_ncf.csv and in `accounting_modes.md` (removed 2026-12-08): DRAM dynamic and
 > static counted in both (DRAM static 0.5 W also while the FPGA runs); mode A also counts the CPU's static power without
 > DRAM while the FPGA runs (CPU on and idle), mode B does not (CPU off). NCF_fw keeps the earlier accounting.
 >

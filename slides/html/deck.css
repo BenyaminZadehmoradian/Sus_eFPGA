@@ -165,13 +165,13 @@ section { background: #FFFFFF; padding: 0; }
 @keyframes g45_0 { from { transform: translateX(-285.29px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
 .g45_0 { animation: g45_0 700ms cubic-bezier(.2,.7,.2,1) 400ms both; }
 .v45_0 { animation: rise 400ms ease-out 950ms both; }
-@keyframes g45_1 { from { transform: translateX(-236.60px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+@keyframes g45_1 { from { transform: translateX(-267.70px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
 .g45_1 { animation: g45_1 700ms cubic-bezier(.2,.7,.2,1) 520ms both; }
 .v45_1 { animation: rise 400ms ease-out 1070ms both; }
-@keyframes g45_2 { from { transform: translateX(-175.80px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+@keyframes g45_2 { from { transform: translateX(-230.75px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
 .g45_2 { animation: g45_2 700ms cubic-bezier(.2,.7,.2,1) 640ms both; }
 .v45_2 { animation: rise 400ms ease-out 1190ms both; }
-@keyframes g45_3 { from { transform: translateX(-161.68px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
+@keyframes g45_3 { from { transform: translateX(-175.80px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }
 .g45_3 { animation: g45_3 700ms cubic-bezier(.2,.7,.2,1) 760ms both; }
 .v45_3 { animation: rise 400ms ease-out 1310ms both; }
 @keyframes g45_4 { from { transform: translateX(-86.59px) scaleX(0); } to { transform: translateX(0px) scaleX(1); } }

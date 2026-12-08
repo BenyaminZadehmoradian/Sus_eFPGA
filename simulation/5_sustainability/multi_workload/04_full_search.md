@@ -3,7 +3,7 @@
 > **Data:** the tables of this repository (2026-12-07, 328 designs with power (279 of them faster than the CPU), all run
 > again with the generic wrapper names; knn = fixed-point version): memory case "input in DRAM, output written straight
 > to DRAM" (R-U__W-full-U-dw) and the CPU command path.
-> Every result is given in the two SoC accounting modes (2026-12-06, `../accounting_modes.md`): **B** = DRAM static counted
+> Every result is given in the two SoC accounting modes (2026-12-06, `../README.md`, section "The model"): **B** = DRAM static counted
 > while the FPGA runs (CPU power-gated), **A** = also the CPU's static power without DRAM. Examples use B, A in brackets.
 > Common model and symbols: [README.md](README.md).
 
