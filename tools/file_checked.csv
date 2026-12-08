@@ -1,0 +1,6 @@
+path,commit,note
+simulation/3_fpga/design_space/data/dse/[^/]+/(overview|directives|checks|timing|resources)\.csv,465ca0e18acb,split.py re-run on every all_columns.csv 2026-12-08 09:3x: unchanged files are byte-identical
+simulation/5_sustainability/figures/ncf_for_[^/]+\.png,465ca0e18acb,sus_ncf_plots.py --acct A and B re-run 2026-12-08 09:3x on the committed single_design_ncf.csv: byte-identical
+simulation/5_sustainability/multi_workload/figures/[^/]+/[^/]+\.png,8cc914cceedb,make_figures.py ACCT=A and B re-run 2026-12-08 10:2x on the committed data/: unchanged files are byte-identical
+simulation/5_sustainability/multi_workload/figures/formulas/[^/]+,8cc914cceedb,make_formula_images.py re-run 2026-12-08 10:5x: byte-identical
+slides/html/.*,f0d6f0c,make_html_deck.py re-run for the deck of 2026-12-07 23:15 (index.html rebuilt in that commit; images and fonts are copied unchanged)
