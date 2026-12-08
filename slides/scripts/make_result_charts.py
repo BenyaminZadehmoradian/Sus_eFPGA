@@ -1,5 +1,5 @@
 """Charts of the result slides that come straight from the Sus tables (2026-12-08): ncf_one_benchmark.png (deck slides p46,
-p47) and coresident_new.png (p71-p74). Same drawing as the deck's earlier make_ab_slides.py (slide06, slide_sets).
+p47), coresident_new.png (p71-p74) and energy_ratio_limit.png (p50, slide 33). Same drawing as the deck's earlier make_ab_slides.py (slide06, slide_sets).
     python3 slides/scripts/make_result_charts.py <Sus root> <out dir>
 Then upload the png to the Claude Slides deck, point the slides to it, and copy it to slides/html/img/<asset id>.png.
 slides/scripts/check_slide_numbers.py says when they must be redrawn."""
@@ -62,3 +62,27 @@ for ax in axs:
     ax.set_ylim(0, top * 1.1); ax.set_xlim(0.6, 9.4); ax.axhspan(0, 1, color='#eaf6ec', zorder=0); ax.axhspan(1, top * 1.1, color='#fbedec', zorder=0)
 axs[0].set_ylabel('NCF of the set', fontsize=11.1); axs[0].legend(fontsize=8.2, loc='upper left')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'coresident_new.png')); plt.close(fig)
+
+# slide 33 (deck p50): the largest E_SoC / E_CPU with NCF < 1, E_n < 1 - alpha / (1 - alpha) * A_n, A_n = s A_die / A_cpu;
+# band = A_n of the best design (lowest NCF_fw at alpha 0.5, the same in A and B) of every benchmark, smallest .. largest
+def an(r): return float(r['s']) * float(r['A_die_mm2']) / float(r['A_cpu_mm2'])
+B5 = {}
+for r in R:
+    if abs(float(r['alpha']) - 0.5) < 1e-9 and (r['benchmark'] not in B5 or float(r['NCF_fw_B']) < float(B5[r['benchmark']]['NCF_fw_B'])):
+        B5[r['benchmark']] = r
+lo = min(B5.values(), key=an); hi = max(B5.values(), key=an)
+print('energy_ratio_limit band', lo['benchmark'], lo['variant'], round(an(lo), 2), hi['benchmark'], hi['variant'], round(an(hi), 2))
+al = np.linspace(0.05, 0.95, 400)
+lim = lambda x: 1 - al / (1 - al) * x
+fig, ax = plt.subplots(figsize=(9.6, 4.3))
+ax.fill_between(al, np.clip(lim(an(hi)), 0, None), np.clip(lim(an(lo)), 0, None), color='#f4e3e3', alpha=.8, lw=0,
+                label='our designs:\n%.2f (%s) ... %.2f (%s)' % (an(lo), lo['benchmark'], an(hi), hi['benchmark']))
+cm = plt.get_cmap('viridis')
+for i, x in enumerate((0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2)):
+    y = lim(x); k = y >= 0
+    ax.plot(al[k], y[k], color=cm(i / 7), lw=2.2, label='%g' % x)
+ax.set_xlim(0.05, 0.95); ax.set_ylim(0, 1.05); ax.grid(alpha=.3)
+ax.set_xlabel('α (weight of the embodied part)'); ax.set_ylabel('$E_{SoC} / E_{CPU}$', fontsize=13)
+h, l = ax.get_legend_handles_labels()
+ax.legend(h[1:] + h[:1], l[1:] + l[:1], title='s · A_FPGA / A_cpu', frameon=False, loc='center left', bbox_to_anchor=(1.01, 0.5))
+fig.tight_layout(); fig.savefig(os.path.join(OUT, 'energy_ratio_limit.png')); plt.close(fig)

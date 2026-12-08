@@ -325,3 +325,10 @@ slide,deck_id,what,shown,query,args,source
 118,u07,"common rule: sets within 1 %, mode A, alpha 0.2",29,gap_stat,reprogram A 0.2 best_rule below1,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
 118,u07,"common rule: largest gap %, mode A, alpha 0.2",76.2,gap_stat,reprogram A 0.2 best_rule max,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
 118,u07,"common rule: number of sets, mode A",255,gap_stat,reprogram A 0.2 best_rule n,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+50,p50,"band of our designs: smallest A_n (best design per benchmark, alpha 0.5)",0.52,best_an,B 0.5 min,simulation/5_sustainability/data/single_design_ncf.csv
+50,p50,band: benchmark with the smallest A_n,aes,best_an_bench,B 0.5 min,simulation/5_sustainability/data/single_design_ncf.csv
+50,p50,band of our designs: largest A_n,1.84,best_an,B 0.5 max,simulation/5_sustainability/data/single_design_ncf.csv
+50,p50,band: benchmark with the largest A_n,viterbi,best_an_bench,B 0.5 max,simulation/5_sustainability/data/single_design_ncf.csv
+50,p50,the same band in mode A (smallest),0.52,best_an,A 0.5 min,simulation/5_sustainability/data/single_design_ncf.csv
+50,p50,the same band in mode A (largest),1.84,best_an,A 0.5 max,simulation/5_sustainability/data/single_design_ncf.csv
+50,p50,chart energy_ratio_limit.png,-,none,,"simulation/5_sustainability/data/single_design_ncf.csv (redraw with slides/scripts/make_result_charts.py; curves are the formula, the band is checked by the rows above)"

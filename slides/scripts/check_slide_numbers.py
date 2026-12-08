@@ -163,6 +163,19 @@ def q_design_pct(bench, variant, col='s'):          # % of one design (share of 
     return 100 * float(design(bench, variant)[col])
 
 
+def best_an(mode, a, which):                        # smallest / largest A_n = s A_die / A_cpu among the best designs
+    v = [(float(r['s']) * float(r['A_die_mm2']) / float(r['A_cpu_mm2']), r) for r in best_per_bench(mode, a).values()]
+    return (min if which == 'min' else max)(v, key=lambda t: t[0])
+
+
+def q_best_an(mode, a, which):
+    return best_an(mode, a, which)[0]
+
+
+def q_best_an_bench(mode, a, which):
+    return best_an(mode, a, which)[1]['benchmark']
+
+
 QUERIES = {k[2:]: v for k, v in globals().items() if k.startswith('q_')}
 
 

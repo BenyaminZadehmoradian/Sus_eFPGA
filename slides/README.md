@@ -48,4 +48,6 @@ the same script (pages 112-113, also pictures). Backups B29 (co-resident example
 gemm + spmv_ellpack, all 9 benchmarks one by one against chosen together, gap over all 511 sets and assumptions) were added
 when `multi_workload/02_reprogram.md` was removed (pages 116-118, pictures).
 Slide 45 (fastest design per benchmark) was updated too: gemm_ncubed 9.48× (V4202), viterbi 6.95× (V145); page 45 of the PDF
-is a picture as well. On 2026-12-08 every checkable number matches (304 numbers).
+is a picture as well. On 2026-12-08 every checkable number matches (310 numbers). Slide 33 (deck p50, the largest E_SoC / E_CPU against α) is redrawn by
+`scripts/make_result_charts.py` too (`energy_ratio_limit.png`); its band "0.52 (aes) ... 1.84 (viterbi)" = A_n of the
+best design of each benchmark at α = 0.5 is checked by `slide_numbers.csv`.
