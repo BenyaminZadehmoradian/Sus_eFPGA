@@ -3,6 +3,9 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-08 (later): NCF figures per benchmark removed** (owner): `figures/ncf_for_<benchmark>_A.png` / `_B.png`
+> (16 files) are no longer in the repository; the numbers are in `data/single_design_ncf.csv`.
+
 > **2026-12-08: 22 more designs (344 with power, 295 faster than the CPU; 467 implementation rows).** Same flow as before.
 > Round k117b: the fastest designs of the search (rejected in the search only by the copy-loop check; output correct):
 > gemm V1701 V1702 V4202, gemm_blocked V1700 V1701, viterbi V145 V230 (end to end 4 to 10 times faster than the CPU, but
