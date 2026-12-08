@@ -16,6 +16,11 @@ every image and font is inside `html/`, nothing is loaded from the internet.
   screen to show them again), ⛶ = full screen. Turn the phone sideways for the largest slide; pinch to zoom (while zoomed
   in, a tap does not turn the page).
 - Every slide plays its animations again each time it is shown.
+- Presenter view: press **S** in the deck. A second window opens with the current slide, the next slide, the speaker notes
+  and a timer; keep it on your own screen and put the deck window on the projector (F = full screen). Keys and the
+  back / next buttons work in both windows and the two follow each other. The notes are in `html/notes.md`, one section per
+  slide (`## <n>`, n = the number in the address `#n`); edit that file on GitHub, no rebuild needed. The presenter window
+  reads `notes.md` from the web address, so open the deck from GitHub Pages or a local web server, not as a file.
 - With GitHub Pages switched on for this repository (Settings → Pages → branch `main`, folder `/`), the deck opens at
   `https://<user>.github.io/Sus_eFPGA/slides/html/`.
 - Fonts: Inter, JetBrains Mono, Lato, Fira Sans and Arimo (for Arial, used only when Arial is not installed), all SIL Open

@@ -19,9 +19,16 @@ d = json.load(open(os.path.join(P, 'deck.json')))
 order = d['order']
 bmap = json.load(open(blobmap))
 
+# presenter.js and notes.md (presenter view, owner 2026-12-08) are kept across rebuilds
+KEEP = {}
+for _k in ('presenter.js', 'notes.md'):
+    if os.path.isfile(os.path.join(out, _k)):
+        KEEP[_k] = open(os.path.join(out, _k), 'rb').read()
 if os.path.isdir(out):
     shutil.rmtree(out)
 os.makedirs(os.path.join(out, 'img'))
+for _k, _v in KEEP.items():
+    open(os.path.join(out, _k), 'wb').write(_v)
 os.makedirs(os.path.join(out, 'fonts'))
 
 # ---- fonts: weights 400/700, normal + italic, every subset (unicode-range kept)
@@ -200,6 +207,7 @@ body.idle #bar, body.idle #tip {{ opacity: 0; pointer-events: none }}
   fit();
 }})();
 </script>
+<script src="presenter.js"></script>
 </body></html>
 """
 open(os.path.join(out, 'index.html'), 'w').write(html)
