@@ -131,3 +131,82 @@ slide,deck_id,what,shown,query,args,source
 95,q05,"chart, CPU with warm code",-,none,,not from a Sus table (study result or chart); check by hand
 96,q06,"chart, co-resident set sizes",-,none,,not from a Sus table (study result or chart); check by hand
 110,r14,par_exec first measurement,-,none,,not from a Sus table (study result or chart); check by hand
+112,u01,"sustainable sets of 511, coresident, mode A, alpha 0.2",50,n_sust_sets,coresident A 0.2,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+112,u01,"sustainable sets of 511, coresident, mode A, alpha 0.5",1,n_sust_sets,coresident A 0.5,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+112,u01,"sustainable sets of 511, coresident, mode A, alpha 0.8",0,n_sust_sets,coresident A 0.8,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+112,u01,"largest sustainable set, coresident, mode A, alpha 0.2",4,largest_set,coresident A 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+112,u01,"sustainable sets of 511, coresident, mode B, alpha 0.2",81,n_sust_sets,coresident B 0.2,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+112,u01,"sustainable sets of 511, coresident, mode B, alpha 0.5",2,n_sust_sets,coresident B 0.5,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+112,u01,"sustainable sets of 511, coresident, mode B, alpha 0.8",0,n_sust_sets,coresident B 0.8,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+112,u01,"largest sustainable set, coresident, mode B, alpha 0.2",5,largest_set,coresident B 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+112,u01,"sustainable sets of 511, reprogram, mode A, alpha 0.2",433,n_sust_sets,reprogram A 0.2,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+112,u01,"sustainable sets of 511, reprogram, mode A, alpha 0.5",1,n_sust_sets,reprogram A 0.5,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+112,u01,"sustainable sets of 511, reprogram, mode A, alpha 0.8",0,n_sust_sets,reprogram A 0.8,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+112,u01,"largest sustainable set, reprogram, mode A, alpha 0.2",9,largest_set,reprogram A 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+112,u01,"sustainable sets of 511, reprogram, mode B, alpha 0.2",507,n_sust_sets,reprogram B 0.2,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+112,u01,"sustainable sets of 511, reprogram, mode B, alpha 0.5",5,n_sust_sets,reprogram B 0.5,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+112,u01,"sustainable sets of 511, reprogram, mode B, alpha 0.8",0,n_sust_sets,reprogram B 0.8,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+112,u01,"largest sustainable set, reprogram, mode B, alpha 0.2",9,largest_set,reprogram B 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+113,u02,"best design (B, alpha 0.5), aes",V3301,best_variant,aes,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"SoC without DRAM and CPU static (uJ), aes",0.19,best_diff,aes E_soc_e2e_B_uJ E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ DRAM static (uJ), aes",1.20,best_col,aes E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC B (uJ), aes",1.39,best_col,aes E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ CPU static (uJ), aes",0.86,best_col,aes E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC A (uJ), aes",2.25,best_col,aes E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"CPU alone (uJ), aes",6.88,best_col,aes E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"best design (B, alpha 0.5), gemm_ncubed",V3001,best_variant,gemm,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"SoC without DRAM and CPU static (uJ), gemm_ncubed",77.6,best_diff,gemm E_soc_e2e_B_uJ E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ DRAM static (uJ), gemm_ncubed",336.2,best_col,gemm E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC B (uJ), gemm_ncubed",413.8,best_col,gemm E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ CPU static (uJ), gemm_ncubed",241.9,best_col,gemm E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC A (uJ), gemm_ncubed",655.7,best_col,gemm E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"CPU alone (uJ), gemm_ncubed",1189.5,best_col,gemm E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"best design (B, alpha 0.5), gemm_blocked",V4472,best_variant,gemm_blocked,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"SoC without DRAM and CPU static (uJ), gemm_blocked",72.6,best_diff,gemm_blocked E_soc_e2e_B_uJ E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ DRAM static (uJ), gemm_blocked",338.4,best_col,gemm_blocked E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC B (uJ), gemm_blocked",411.1,best_col,gemm_blocked E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ CPU static (uJ), gemm_blocked",243.5,best_col,gemm_blocked E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC A (uJ), gemm_blocked",654.5,best_col,gemm_blocked E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"CPU alone (uJ), gemm_blocked",1233.6,best_col,gemm_blocked E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"best design (B, alpha 0.5), md_knn",V231,best_variant,knn,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"SoC without DRAM and CPU static (uJ), md_knn",20.7,best_diff,knn E_soc_e2e_B_uJ E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ DRAM static (uJ), md_knn",25.8,best_col,knn E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC B (uJ), md_knn",46.5,best_col,knn E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ CPU static (uJ), md_knn",18.6,best_col,knn E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC A (uJ), md_knn",65.1,best_col,knn E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"CPU alone (uJ), md_knn",185.6,best_col,knn E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"best design (B, alpha 0.5), nw",V4602,best_variant,nw,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"SoC without DRAM and CPU static (uJ), nw",17.0,best_diff,nw E_soc_e2e_B_uJ E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ DRAM static (uJ), nw",69.2,best_col,nw E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC B (uJ), nw",86.2,best_col,nw E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ CPU static (uJ), nw",49.8,best_col,nw E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC A (uJ), nw",136.0,best_col,nw E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"CPU alone (uJ), nw",261.3,best_col,nw E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"best design (B, alpha 0.5), spmv_ellpack",V4414,best_variant,spmv_ellpack,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"SoC without DRAM and CPU static (uJ), spmv_ellpack",7.32,best_diff,spmv_ellpack E_soc_e2e_B_uJ E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ DRAM static (uJ), spmv_ellpack",12.7,best_col,spmv_ellpack E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC B (uJ), spmv_ellpack",20.0,best_col,spmv_ellpack E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ CPU static (uJ), spmv_ellpack",9.13,best_col,spmv_ellpack E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC A (uJ), spmv_ellpack",29.1,best_col,spmv_ellpack E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"CPU alone (uJ), spmv_ellpack",44.5,best_col,spmv_ellpack E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"best design (B, alpha 0.5), stencil2d",V3010,best_variant,stencil2d,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"SoC without DRAM and CPU static (uJ), stencil2d",50.4,best_diff,stencil2d E_soc_e2e_B_uJ E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ DRAM static (uJ), stencil2d",31.2,best_col,stencil2d E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC B (uJ), stencil2d",81.6,best_col,stencil2d E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ CPU static (uJ), stencil2d",22.4,best_col,stencil2d E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC A (uJ), stencil2d",104.0,best_col,stencil2d E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"CPU alone (uJ), stencil2d",137.1,best_col,stencil2d E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"best design (B, alpha 0.5), stencil3d",V4470,best_variant,stencil3d,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"SoC without DRAM and CPU static (uJ), stencil3d",87.6,best_diff,stencil3d E_soc_e2e_B_uJ E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ DRAM static (uJ), stencil3d",39.6,best_col,stencil3d E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC B (uJ), stencil3d",127.2,best_col,stencil3d E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ CPU static (uJ), stencil3d",28.5,best_col,stencil3d E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC A (uJ), stencil3d",155.7,best_col,stencil3d E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"CPU alone (uJ), stencil3d",196.7,best_col,stencil3d E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"best design (B, alpha 0.5), viterbi",V4470,best_variant,viterbi,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"SoC without DRAM and CPU static (uJ), viterbi",440.9,best_diff,viterbi E_soc_e2e_B_uJ E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ DRAM static (uJ), viterbi",927.4,best_col,viterbi E_dram_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC B (uJ), viterbi",1368.3,best_col,viterbi E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"+ CPU static (uJ), viterbi",667.2,best_col,viterbi E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"= SoC A (uJ), viterbi",2035.5,best_col,viterbi E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+113,u02,"CPU alone (uJ), viterbi",2998.7,best_col,viterbi E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv

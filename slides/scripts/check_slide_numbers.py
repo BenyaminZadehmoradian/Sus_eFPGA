@@ -97,6 +97,11 @@ def q_best_col(bench, col, mode='B', a=0.5):        # a column of that design
     return float(best_per_bench(mode, a)[bench][col])
 
 
+def q_best_diff(bench, col, minus, mode='B', a=0.5):     # col - minus of that design
+    r = best_per_bench(mode, a)[bench]
+    return float(r[col]) - float(r[minus])
+
+
 def q_best_speedup(bench, mode='B', a=0.5):
     r = best_per_bench(mode, a)[bench]
     return float(r['T_cpu_e2e_us']) / float(r['T_soc_e2e_us'])
