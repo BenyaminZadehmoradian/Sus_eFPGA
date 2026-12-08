@@ -210,3 +210,34 @@ slide,deck_id,what,shown,query,args,source
 113,u02,"+ CPU static (uJ), viterbi",667.2,best_col,viterbi E_cpu_static_fpga_run_uJ,simulation/5_sustainability/data/single_design_ncf.csv
 113,u02,"= SoC A (uJ), viterbi",2035.5,best_col,viterbi E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
 113,u02,"CPU alone (uJ), viterbi",2998.7,best_col,viterbi E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+114,u03,"s_set %, single bests V3301+V4600",25.19,set_col,coresident B 0.2 own aes+nw s_set 100,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"T_set us, single bests V3301+V4600",140.77,set_col,coresident B 0.2 own aes+nw T_soc_e2e_us,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"E_SoC uJ mode B, single bests V3301+V4600",87.8,set_col,coresident B 0.2 own aes+nw E_soc_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"E_SoC uJ mode A, single bests V3301+V4600",138.1,set_col,coresident A 0.2 own aes+nw E_soc_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+114,u03,"E_CPU uJ, single bests V3301+V4600",268.2,set_col,coresident B 0.2 own aes+nw E_cpu_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"NCF mode B, single bests V3301+V4600",0.805,set_col,coresident B 0.2 own aes+nw NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"NCF mode A, single bests V3301+V4600",0.955,set_col,coresident A 0.2 own aes+nw NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+114,u03,"s_set %, best for the set V4409+V4401",20.74,set_col,coresident B 0.2 min_ncf aes+nw s_set 100,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"T_set us, best for the set V4409+V4401",132.81,set_col,coresident B 0.2 min_ncf aes+nw T_soc_e2e_us,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"E_SoC uJ mode B, best for the set V4409+V4401",81.4,set_col,coresident B 0.2 min_ncf aes+nw E_soc_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"E_SoC uJ mode A, best for the set V4409+V4401",128.9,set_col,coresident A 0.2 min_ncf aes+nw E_soc_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+114,u03,"E_CPU uJ, best for the set V4409+V4401",268.2,set_col,coresident B 0.2 min_ncf aes+nw E_cpu_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"NCF mode B, best for the set V4409+V4401",0.725,set_col,coresident B 0.2 min_ncf aes+nw NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"NCF mode A, best for the set V4409+V4401",0.867,set_col,coresident A 0.2 min_ncf aes+nw NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+114,u03,"single bests worse than the set optimum %, mode B, alpha 0.2",11.0,set_col,coresident B 0.2 own aes+nw gap_pct,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"single bests worse than the set optimum %, mode A, alpha 0.2",10.2,set_col,coresident A 0.2 own aes+nw gap_pct,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+114,u03,"single bests worse than the set optimum %, mode B, alpha 0.5",12.1,set_col,coresident B 0.5 own aes+nw gap_pct,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+114,u03,"single bests worse than the set optimum %, mode A, alpha 0.5",11.8,set_col,coresident A 0.5 own aes+nw gap_pct,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+114,u03,nw design of the single bests at alpha 0.5,V4602,none,,"sets_full_B.csv: coresident 0.5 own aes nw, column variants (text)"
+115,u04,A_die / A_cpu,6.807,die_cpu,coresident B 0.2 min_ncf aes+nw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+115,u04,"ceiling on s_set % (aes+nw), mode B, alpha 0.2",40.9,set_ceiling,coresident B 0.2 min_ncf aes+nw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+115,u04,"ceiling on s_set % (aes+nw), mode A, alpha 0.2",30.5,set_ceiling,coresident A 0.2 min_ncf aes+nw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+115,u04,"ceiling on s_set % (aes+nw), mode B, alpha 0.5",10.2,set_ceiling,coresident B 0.5 min_ncf aes+nw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+115,u04,"ceiling on s_set % (aes+nw), mode A, alpha 0.5",7.6,set_ceiling,coresident A 0.5 min_ncf aes+nw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+115,u04,"op = E_SoC/E_CPU (aes+nw), mode B, alpha 0.2",0.304,set_op,coresident B 0.2 min_ncf aes+nw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+115,u04,"op = E_SoC/E_CPU (aes+nw), mode A, alpha 0.2",0.481,set_op,coresident A 0.2 min_ncf aes+nw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+115,u04,"NCF aes+nw, mode B, alpha 0.5",1.358,set_col,coresident B 0.5 min_ncf aes+nw NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+115,u04,"NCF aes+nw, mode A, alpha 0.5",1.446,set_col,coresident A 0.5 min_ncf aes+nw NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+115,u04,s_set % aes+nw,20.74,set_col,coresident B 0.2 min_ncf aes+nw s_set 100,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+115,u04,"interface range 1372-1565 LUT, 2252-2672 FF",-,none,,"min / max of columns LUT, FF in simulation/5_sustainability/multi_workload/data/interface_measured.csv; check by hand"
+115,u04,"leakage aes+nw: shared 2.220 uJ, separate 2.197 uJ, area 20.74 vs 30.42 %",-,none,,"s x max P_fpga_static_W x T_soc_e2e_us from simulation/3_fpga/implementation/data/implementation_results.csv (V4409, V4401); check by hand"

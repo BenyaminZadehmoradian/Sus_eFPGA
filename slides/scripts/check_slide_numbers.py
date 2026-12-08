@@ -121,6 +121,33 @@ def q_design_ratio(bench, variant, num, den, a=0.5):
     return float(r[num]) / float(r[den])
 
 
+def set_row(scen, mode, a, policy, subset):     # one row of sets_full_<mode>.csv; subset with '+' for spaces
+    sub = subset.replace('+', ' ')
+    for r in sets(mode):
+        if r['scenario'] == scen and r['policy'] == policy and r['subset'] == sub and abs(float(r['alpha']) - float(a)) < 1e-9:
+            return r
+    raise KeyError('%s %s %s %s %s not in %s' % (scen, mode, a, policy, subset, SETS % mode))
+
+
+def q_set_col(scen, mode, a, policy, subset, col, scale=1):   # a column of that set (x scale)
+    return float(set_row(scen, mode, a, policy, subset)[col]) * float(scale)
+
+
+def q_set_op(scen, mode, a, policy, subset):        # E_SoC / E_CPU of that set
+    r = set_row(scen, mode, a, policy, subset)
+    return float(r['E_soc_e2e_total_uJ']) / float(r['E_cpu_e2e_total_uJ'])
+
+
+def q_die_cpu(scen, mode, a, policy, subset):       # A_die / A_cpu, from embodied = a (1 + s_set A_die / A_cpu)
+    r = set_row(scen, mode, a, policy, subset)
+    return (float(r['embodied']) / float(a) - 1) / float(r['s_set'])
+
+
+def q_set_ceiling(scen, mode, a, policy, subset):   # % : NCF < 1 <=> s_set < (1-a)(1-op) / (a A_die/A_cpu)
+    a_ = float(a)
+    return 100 * (1 - a_) * (1 - q_set_op(scen, mode, a, policy, subset)) / (a_ * q_die_cpu(scen, mode, a, policy, subset))
+
+
 QUERIES = {k[2:]: v for k, v in globals().items() if k.startswith('q_')}
 
 

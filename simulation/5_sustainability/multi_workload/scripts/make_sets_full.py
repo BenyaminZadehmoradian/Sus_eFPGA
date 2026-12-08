@@ -5,7 +5,7 @@
       ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv,
       ../../3_fpga/design_space/data/selected_variants.csv; writes data/sets_full_<ACCT>.csv and ../data/multi_design_ncf_<ACCT>.csv)
 
-Scenarios (formulas in 01_coresident.md and 02_reprogram.md):
+Scenarios (formulas in ../README.md "Several benchmarks on one FPGA" and 02_reprogram.md):
   coresident          all resident, ONE active at a time (one data interface to the processor), one run each:
                       T = sum T_b; the m_axi + control interface is built once and shared:
                       s_set = max_r ( sum_b (u_b(r) - i_b(r)) + max_b i_b(r) )

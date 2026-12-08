@@ -86,7 +86,7 @@ Full run: about an hour per mode (2026-12-07, 279 designs), 10728 rows in `data/
 
 All accelerators are on the FPGA and **only one works at a time**,
 because this project has only one interface to the processor
-(formulas and example: [01_coresident.md](01_coresident.md)).
+(formulas: [`../README.md`](../README.md), section "Several benchmarks on one FPGA"; example: slide backup B29).
 
 - Every run is end to end (2026-11-30): after the accelerator, the CPU reads the result once from DRAM.
 - `E_work` = column `E_accel_dyn_uJ` plus
@@ -381,7 +381,7 @@ The ratio of the shared FPGA to the sum of several separate FPGAs:
 \eta = \dfrac{s_\mathrm{set}}{\sum_b s_b} \approx 0.65 \quad (0.51 \ldots 1.00)
 ```
 
-Example: aes V4409 + nw V4401, the optimum pair of [scenario 1](01_coresident.md) (column `u_max_pct`):
+Example: aes V4409 + nw V4401, the optimum co-resident pair (slide backup B29) (column `u_max_pct`):
 
 ```
 η = 20.74 / (9.68 + 20.74)

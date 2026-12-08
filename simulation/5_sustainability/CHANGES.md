@@ -3,6 +3,14 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-08 (evening): `multi_workload/01_coresident.md` removed** (owner) with its figure
+> `multi_workload/figures/coresident/embodied_limit.png` (the same chart is slide 75). The co-resident model is in
+> `README.md` ("Several benchmarks on one FPGA"); its worked example aes V4409 + nw V4401 against the single bests V3301 +
+> V4600 is slide backup B29, the size ceiling with the energy term and the model's assumptions (idle designs only leak,
+> clock gated, not measured; the shared interface's multiplexer and arbiter not counted) are backup B30. Every number on
+> both is tied to `multi_workload/data/sets_full_A/B.csv` in `slides/slide_numbers.csv`. The file's own counts were old
+> (co-resident sustainable sets at α = 0.2: 76 / 39, now 81 (B) / 50 (A)); `multi_workload/README.md` summary updated.
+
 > **2026-12-08 (afternoon): `accounting_modes.md` removed** (owner) with its script `multi_workload/scripts/make_accounting_modes.py`.
 > Everything it held is elsewhere: the definition of modes A and B in `README.md` ("The model"), every number in
 > `data/single_design_ncf.csv` and `multi_workload/data/sets_full_A/B.csv`, and in the slides (result slides 45-47, 72-75

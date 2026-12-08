@@ -52,7 +52,7 @@ BRAM = 7.41 + 9.63 + 7.41
 
 ### Ceiling, with the embodied term alone
 
-It is the same ceiling as in [scenario 1](01_coresident.md),
+It is the same ceiling as for the co-resident sets (slide 75 and backup B30),
 this time with s equal to the largest design:
 
 ```

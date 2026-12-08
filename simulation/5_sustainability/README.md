@@ -29,6 +29,9 @@ Every SoC number is given in two accounting modes, and only in these two:
 - Powers: DRAM static 0.5 W (the DRAM model of the CPU-side Sniper run); CPU static without DRAM from the same cold -O3
   run (McPAT). What each mode adds per benchmark: columns `E_dram_static_fpga_run_uJ` and `E_cpu_static_fpga_run_uJ` of
   `data/single_design_ncf.csv`; the slides show it as backup B28, and the sustainable sets of each mode as backup B27.
+- Co-resident sets: worked example aes + nw (the single bests against the best pair) in backup B29; the size ceiling
+  with the energy term and the assumptions of the co-resident model (idle designs only leak, the shared interface's
+  multiplexer is not counted) in backup B30.
 
 ```
 NCF_fw = α · (A_cpu + A_fpga) / A_cpu  +  (1 − α) · E_soc / E_cpu          fixed work: the same job, compare energy

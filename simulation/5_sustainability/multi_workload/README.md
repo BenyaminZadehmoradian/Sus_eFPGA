@@ -81,7 +81,7 @@ Every result is given for the two SoC accounting modes, A and B.
 
 | Scenario | File |
 |---|---|
-| All on the FPGA, one used at a time (one shared interface) | [01_coresident.md](01_coresident.md) |
+| All on the FPGA, one used at a time (one shared interface) | [`../README.md`](../README.md), section "Several benchmarks on one FPGA"; the slides, backups B29 (worked example aes + nw) and B30 (size ceiling and assumptions) |
 | One at a time, with reprogramming | [02_reprogram.md](02_reprogram.md) |
 | FPGA only part of the time | [03_intermittent.md](03_intermittent.md) |
 | Full search over all 511 sets | [04_full_search.md](04_full_search.md) |
@@ -254,13 +254,11 @@ whatever the scenario and the mode.
 ```
 multi_workload/
   README.md            this page
-  01_coresident.md     all resident, one used
   02_reprogram.md      one at a time
   03_intermittent.md   part of the time
   04_full_search.md    all 511 sets
   data/                every table (csv), _A and _B
   figures/
-    coresident/
     reprogram/
   scripts/             makes data/, figures/
 ```
@@ -293,14 +291,14 @@ Its output is the same every time.
 
 ## Summary of the results
 
-1. **All on the FPGA, one used at a time** ([01_coresident.md](01_coresident.md)):
+1. **All on the FPGA, one used at a time** (model: `../README.md`; example and assumptions: slide backups B29, B30):
    this project has only one interface, so one design works at a time
    and the interface is counted once.
    The best design of each benchmark on its own is not the best for the set:
    with the full search (511 sets × 3 α) it is within 1 % of the optimum in only 5 % to 6 % of the cases
-   (B 89, A 77 of 1533), and it is up to 28 % worse.
-   At α = 0.2, B: 76 sets are sustainable with the joint choice against 52 one by one;
-   A: 39 against 25. The largest sustainable set has 4 benchmarks in both modes.
+   (B 87, A 75 of 1533), and it is up to 30 % worse.
+   At α = 0.2, B: 81 sets are sustainable with the joint choice against 58 one by one;
+   A: 50 against 30. The largest sustainable set has 5 benchmarks (B) / 4 (A).
    At α = 0.5 no set of two or more benchmarks is sustainable.
 2. **The tables `../data/multi_design_ncf_A.csv` and `_B.csv`** are this full search
    (all designs, one shared interface, one used at a time; and reprogramming).

@@ -305,7 +305,6 @@ NOTE = {}
 for sc in SCN:
     c = [v for (s_, X, a), v in cell.items() if s_ == sc]
     NOTE[sc] = {p: 100 * sum(1 for x in c if p in x and x[p]["gap_pct"] <= 1) / sum(1 for x in c if p in x) for p in POL}
-embodied_limit("coresident", "coresident/embodied_limit.png")
 embodied_limit("reprogram", "reprogram/embodied_limit.png")
 for sc in SCN:
     print(sc, {p: round(v, 1) for p, v in NOTE[sc].items()})
