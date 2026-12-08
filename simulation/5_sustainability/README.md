@@ -83,8 +83,8 @@ A_fpga = s · A_die
   CPU time + the CPU reading the result from its cache. A design that is slower than the CPU is not an accelerator; its
   NCF is listed for completeness only.
 - **Intermittent use** (`fc_*_A`, `fc_*_B`): if the FPGA design is used for only a fraction f of the runs (the CPU runs
-  the rest), NCF < 1 only when f > f_c. `fc_ideal_*` ignores the idle FPGA's leakage, `fc_leaky_*` counts it,
-  `fc_ideal_ft_*` is the fixed-time version. Empty = NCF > 1 even at f = 1 (column `intermittent_*` = `never`).
+  the rest), NCF < 1 only when f > f_c. `fc_ideal_*` ignores the idle FPGA's leakage, `fc_leaky_*` counts it
+  (f = share of the runs; the share-of-the-time version was removed on 2026-12-08). Empty = NCF > 1 even at f = 1 (column `intermittent_*` = `never`).
 
 ## Several benchmarks on one FPGA
 

@@ -9,7 +9,7 @@ of a design is E_soc_e2e_A_uJ or E_soc_e2e_B_uJ (DRAM static while the FPGA runs
 Writes data/*_<ACCT>.csv and figures/ (mode figures end in _<ACCT>). Every number comes from the two csv files above.
 Deterministic: the same inputs give the same files.
 """
-# owner 2026-12-08 14:39: example_aes_nw, fc_range and energy_vs_power_basis are drawn but no longer saved
+# owner 2026-12-08 14:39: example_aes_nw and fc_range are drawn but no longer saved (energy_vs_power_basis removed 2026-12-08 20:29)
 import csv, itertools, math, os, statistics, sys
 import matplotlib
 matplotlib.use("Agg")
@@ -194,10 +194,8 @@ for r in single:
     if r["faster_than_cpu_e2e"] != "yes":
         continue
     A_n = float(r["A_fpga_mm2"]) / A_CPU; E_n = float(r["E_soc_e2e_%s_uJ" % ACCT]) / float(r["E_cpu_e2e_total_uJ"])
-    P_n = E_n * float(r["T_cpu_e2e_us"]) / float(r["T_soc_e2e_us"])
     rows_in.append(dict(benchmark=r["benchmark"], variant=r["variant"], alpha=float(r["alpha"]), A_n=A_n, E_n=E_n,
-                        P_n=P_n, fc_energy_ideal=num(r["fc_ideal_" + ACCT]), fc_energy_leaky=num(r["fc_leaky_" + ACCT]),
-                        fc_power_ideal=num(r["fc_ideal_ft_" + ACCT])))
+                        fc_energy_ideal=num(r["fc_ideal_" + ACCT]), fc_energy_leaky=num(r["fc_leaky_" + ACCT])))
 write("intermittent_fc.csv", [{k: ("never" if v is None else v) for k, v in r.items()} for r in rows_in])
 summ = []
 for a in ALPHAS:
@@ -205,11 +203,9 @@ for a in ALPHAS:
         rr = [r for r in rows_in if r["benchmark"] == b and r["alpha"] == a]
         fe = [r["fc_energy_ideal"] for r in rr if r["fc_energy_ideal"] is not None]
         fl = [r["fc_energy_leaky"] for r in rr if r["fc_energy_leaky"] is not None]
-        fp = [r["fc_power_ideal"] for r in rr if r["fc_power_ideal"] is not None]
         summ.append(dict(alpha=a, benchmark=b, designs=len(rr), energy_ideal_min=min(fe) if fe else "never",
                          energy_ideal_max=max(fe) if fe else "never", energy_never=len(rr) - len(fe),
-                         leaky_min=min(fl) if fl else "never", power_ideal_min=min(fp) if fp else "never",
-                         power_never=len(rr) - len(fp)))
+                         leaky_min=min(fl) if fl else "never"))
 write("intermittent_fc_summary.csv", summ)
 
 # figure 5: range of f_c over the designs of each benchmark, alpha 0.2 (energy basis, ideal)
@@ -227,16 +223,4 @@ ax.set_title("Intermittent, SoC %s: least and most use needed (all designs)" % A
 ax.grid(axis="x", alpha=.3, which="both")
 fig.tight_layout(); plt.close(fig)
 
-# figure 6: energy basis vs power basis, alpha 0.2
-fig, ax = plt.subplots(figsize=(5, 4))
-pts = [(100 * r["fc_energy_ideal"], 100 * r["fc_power_ideal"]) for r in rows_in
-       if r["alpha"] == 0.2 and r["fc_energy_ideal"] is not None and r["fc_power_ideal"] is not None]
-ax.scatter(*zip(*pts), s=10)
-lim = [min(min(p) for p in pts) * 0.8, 100]
-ax.plot(lim, lim, "k--", lw=.8)
-ax.set_xscale("log"); ax.set_yscale("log")
-ax.set_xlabel("f_c, energy basis [%]"); ax.set_ylabel("f_c, power basis [%]")
-ax.set_title("SoC %s: same designs, two bases (alpha 0.2)" % ACCT)
-ax.grid(alpha=.3, which="both")
-fig.tight_layout(); plt.close(fig)
 print("SoC %s: designs %d, benchmarks %d" % (ACCT, sum(len(v) for v in cands.values()), len(B)))

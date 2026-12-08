@@ -3,6 +3,12 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-08 20:29: f_c on the time basis removed** (owner): columns `fc_ideal_ft_A` / `fc_ideal_ft_B` of
+> `data/single_design_ncf.csv`, `P_n` / `fc_power_ideal` of `multi_workload/data/intermittent_fc_A/B.csv` and `power_ideal_min` /
+> `power_never` of `intermittent_fc_summary_A/B.csv` (made by `efpga-cpu flow/analysis/sus_acct_columns.py` and
+> `multi_workload/scripts/make_multi_workload.py`, both changed). f_c is now only the share of the runs (ideal and leaky). Every
+> other cell of these five tables is unchanged (checked cell by cell); `NCF_ft_A/B` (fixed-time NCF, not intermittent) stays.
+
 > **2026-12-08 (evening, last): `multi_workload/03_intermittent.md` removed** (owner). Its model (ideal and leaky f_c, energy
 > basis = share of the runs) and worked example aes V3301 are slide backup B34; the smallest / largest f_c per benchmark, the
 > designs that can pay off at each α and the benchmarks whose smallest-f_c design is not the smallest-NCF design are B35; every

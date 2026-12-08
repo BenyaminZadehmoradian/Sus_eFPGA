@@ -29,7 +29,6 @@ Memory case of every number: everything in DRAM (`R-U__W-full-U-dw`, with the CP
 | `NCF_ft_A`, `NCF_ft_B` | fixed time: same with average power `E/T` instead of energy (end-to-end energies and times) |
 | `fc_ideal_A`, `fc_ideal_B` | smallest fraction of runs that must use the FPGA for NCF_fw < 1, idle FPGA leakage ignored; empty = never |
 | `fc_leaky_A`, `fc_leaky_B` | the same, counting the static energy the idle FPGA design leaks while the CPU runs instead |
-| `fc_ideal_ft_A`, `fc_ideal_ft_B` | `fc_ideal` on the fixed-time (power) basis |
 | `intermittent_A`, `intermittent_B` | `never` when no fraction of use gives NCF_fw < 1 in that mode |
 
 ## `../3_fpga/implementation/data/implementation_results.csv`
