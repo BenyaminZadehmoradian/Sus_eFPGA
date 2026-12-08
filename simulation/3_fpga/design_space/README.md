@@ -41,7 +41,11 @@ or rewritten by other tools (Merlin, AutoDSE) are not in these tables.
 > 10 REJECT, stencil2d 43 / 1, stencil3d 79 / 0, viterbi 0 / 74. Every viterbi design of that round has a correct output
 > (C/RTL cosimulation passes, output read from the AXI write channel = golden), but the reference design V0 of the round
 > hit the HLS time limit (3 h), so the interface and transfer checks had nothing to compare with and every row says REJECT;
-> the `dse_check_why` text says so. The remaining NOT_RUN rows are older directive files that were never run. The slower kernels got the
+> the `dse_check_why` text says so. Round `extra_int32_k132` (evening of 2026-12-08, 1007 designs) brought knn (fixed
+> point, round `extra_q_k132`, 191: 172 OK / 19 REJECT), md_grid (288 OK), sort_radix (284 OK) and fft_strided (214 OK / 30
+> REJECT) to 500 rows. knn: no new design is both smaller and faster than the ones already in the table. md_grid, sort_radix
+> and fft_strided stay slower than the CPU: the fastest cosimulation is 544.17 µs (md_grid V6210) against 264.16 µs, 1130.35 µs
+> (sort_radix V6202) against 500.61 µs and 184.80 µs (fft_strided, unchanged) against 62.82 µs. The remaining NOT_RUN rows are older directive files that were never run. The slower kernels got the
 > results of their extra rounds (k116, k118, k128: copy loops of the wrapper, PERFORMANCE pragma, pipelined outer loops);
 > none of them becomes faster than the CPU. Column `vivado_rejected` names why Vivado rejected a design; four designs are
 > marked **invalid**: viterbi V233 / V299 (Vivado needs more than 100 % of the LUT-as-memory resource, the placer did not
