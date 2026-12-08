@@ -299,23 +299,12 @@ def embodied_limit(sc, name):
     save(fig, name)
 
 
-ncf_vs_k("coresident", "coresident/ncf_vs_k.png", pols=("own", "min_fabric", "min_ncf"))
-# fabric_vs_k: removed from 01_coresident.md (owner 2026-11-29 19:10), not drawn any more
-subset_spread("coresident", "coresident/subset_spread.png")
+# owner 2026-12-08 14:39: ncf_vs_k, subset_spread, policy_gap_all_sets, ways_compare, fc_by_rule and fc_models are no longer
+# drawn (removed from the repository); NOTE is still computed for the printout below.
 NOTE = {}
 for sc in SCN:
     c = [v for (s_, X, a), v in cell.items() if s_ == sc]
     NOTE[sc] = {p: 100 * sum(1 for x in c if p in x and x[p]["gap_pct"] <= 1) / sum(1 for x in c if p in x) for p in POL}
-policy_gap("coresident", "coresident/policy_gap_all_sets.png",
-           "CONCLUSION. Judging each benchmark alone is within 1 %% of the set's optimum in only %.0f %% of cells; "
-           "the smallest shared fabric is within 1 %% in %.0f %%. What pays is looking at the shared fabric, "
-           "not the rule: the best single rule is within 1 %% in %.0f %%."
-           % (NOTE["coresident"]["own"], NOTE["coresident"]["min_fabric"], NOTE["coresident"]["best_rule"]))
-ncf_vs_k("reprogram", "reprogram/ncf_vs_k.png", pols=("own", "min_ncf"), gap=True,
-         title="Own best vs the optimum of the set")
-scenarios_compare("coresident/ways_compare.png")
-fc_by_rule("intermittent/fc_by_rule.png")
-fc_models("intermittent/fc_models.png")
 embodied_limit("coresident", "coresident/embodied_limit.png")
 embodied_limit("reprogram", "reprogram/embodied_limit.png")
 for sc in SCN:

@@ -212,13 +212,6 @@ gap = 100 × (0.8766/0.8326 − 1)
 
 In A the optimum keeps viterbi V1015 (s 33.3 %) and only fills the room: own 0.9566, optimum 0.9363, gap 2.2 %.
 
-![own vs optimum](figures/reprogram/ncf_vs_k_B.png)
-
-*Figure 2 (mode B; mode A: `figures/reprogram/ncf_vs_k_A.png`): the best set of every size, with two methods and three values of α.
-Orange is the one-by-one choice and green the optimum of the set.
-The number above every dot is the gap from orange to green.
-The red line is where NCF equals 1.*
-
 **Over all 511 sets:**
 
 - At α = 0.2 the one-by-one choice is the optimum in only 12 (B) / 22 (A) of the 511 sets.
@@ -261,7 +254,7 @@ Full search, all 511 sets (1 to 9 benchmarks):
 
 The numbers are for the optimum of the set (`data/sets_full_B.csv`, `_A.csv`;
 [`../accounting_modes.md`](../accounting_modes.md)).
-The best set of every size is in figure 2.
+The best set of every size is in `data/sets_full_B.csv` (`_A.csv`).
 
 - At α = 0.5 mode A keeps only aes (V3301, NCF 0.925);
   the largest sustainable set of mode B is aes, gemm and gemm_blocked (V4476, V3001, V4473; NCF 0.998).

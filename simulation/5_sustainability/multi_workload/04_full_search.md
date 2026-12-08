@@ -95,10 +95,6 @@ because this project has only one interface to the processor
 
 ### 2.1 Result: all on the FPGA against reprogramming
 
-![ways](figures/coresident/ways_compare_B.png)
-
-*Figure 1 (mode B; A: `ways_compare_A.png`): NCF of the best set of every size, in the two scenarios.*
-
 | α | scenario | sustainable (of 511): B / A | largest: B / A |
 |---|---|---|---|
 | 0.2 | all on the FPGA | 76 / 39 | 4 / 4 benchmarks |
@@ -128,10 +124,6 @@ A: gap = 100 × (1.61647/1.44616 − 1)
 (from `data/sets_full_B.csv` / `_A.csv`: column `NCF_fw` of the rows
 `own` and `min_ncf` of this set)
 
-![policy gap](figures/coresident/policy_gap_all_sets_B.png)
-
-*Figure 2 (mode B; A: `policy_gap_all_sets_A.png`): every dot is a set × α. Zero = optimum.*
-
 | All on the FPGA, every k and α | within 1 %, B | largest, B | within 1 %, A | largest, A |
 |---|---|---|---|---|
 | best one by one | 89 of 1533 (6 %) | 28.3 % | 77 of 1533 (5 %) | 28.0 % |
@@ -157,12 +149,7 @@ At α = 0.2, all on the FPGA:
 So **24 (B) / 14 (A) sets** are sustainable only
 when the designs are chosen together.
 
-![subset spread](figures/coresident/subset_spread_B.png)
-
-*Figure 3 (mode B; A: `subset_spread_A.png`): the optimal NCF of all 511 sets. Green = below 1.*
-
-The figures "NCF by number" and "area by number"
-are in section 4 of [01_coresident.md](01_coresident.md).
+The best set of every size is in `data/sets_full_B.csv` (`_A.csv`).
 
 ### 3.3 The Sus tables
 

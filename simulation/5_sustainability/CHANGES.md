@@ -3,6 +3,11 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-08 (afternoon): 19 multi-workload figures removed** (owner): in `multi_workload/figures/` the files
+> coresident/{policy_gap_all_sets, subset_spread, ways_compare, ncf_vs_k}_{A,B}.png, coresident/example_aes_nw.png,
+> reprogram/ncf_vs_k_{A,B}.png and intermittent/{energy_vs_power_basis, fc_by_rule, fc_models, fc_range}_{A,B}.png. The texts no
+> longer show them and the scripts no longer write them; the numbers stay in `multi_workload/data/`.
+
 > **2026-12-08 (later): NCF figures per benchmark removed** (owner): `figures/ncf_for_<benchmark>_A.png` / `_B.png`
 > (16 files) are no longer in the repository; the numbers are in `data/single_design_ncf.csv`.
 

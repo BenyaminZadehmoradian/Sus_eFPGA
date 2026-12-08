@@ -9,6 +9,7 @@ of a design is E_soc_e2e_A_uJ or E_soc_e2e_B_uJ (DRAM static while the FPGA runs
 Writes data/*_<ACCT>.csv and figures/ (mode figures end in _<ACCT>). Every number comes from the two csv files above.
 Deterministic: the same inputs give the same files.
 """
+# owner 2026-12-08 14:39: example_aes_nw, fc_range and energy_vs_power_basis are drawn but no longer saved
 import csv, itertools, math, os, statistics, sys
 import matplotlib
 matplotlib.use("Agg")
@@ -158,7 +159,7 @@ for ax, (av, nv) in zip(axs, (("V3301", "V4600"), ("V4409", "V4401"))):
     ax.set_title("aes %s + nw %s: s_set = %.1f %%" % (av, nv, 100 * s_), fontsize=9)
     ax.legend(fontsize=6.5, loc="upper left"); ax.grid(axis="y", alpha=.3)
 axs[0].set_ylabel("share of the device [%]"); axs[0].set_ylim(0, 32)
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "coresident/example_aes_nw.png")); plt.close(fig)
+fig.tight_layout(); plt.close(fig)
 
 # ---------------------------------------------------------------- 2. reprogrammed
 # owner 2026-11-29: reprogramming costs nothing (time, power and energy 0: no board to measure it);
@@ -224,7 +225,7 @@ ax.set_xlabel("f_c [% of the runs on the FPGA], alpha 0.2"); ax.set_xscale("log"
 ax.set_xticks([10, 20, 30, 50, 100]); ax.set_xticklabels(["10", "20", "30", "50", "100"]); ax.minorticks_off()
 ax.set_title("Intermittent, SoC %s: least and most use needed (all designs)" % ACCT)
 ax.grid(axis="x", alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "intermittent/fc_range_%s.png" % ACCT)); plt.close(fig)
+fig.tight_layout(); plt.close(fig)
 
 # figure 6: energy basis vs power basis, alpha 0.2
 fig, ax = plt.subplots(figsize=(5, 4))
@@ -237,5 +238,5 @@ ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("f_c, energy basis [%]"); ax.set_ylabel("f_c, power basis [%]")
 ax.set_title("SoC %s: same designs, two bases (alpha 0.2)" % ACCT)
 ax.grid(alpha=.3, which="both")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "intermittent/energy_vs_power_basis_%s.png" % ACCT)); plt.close(fig)
+fig.tight_layout(); plt.close(fig)
 print("SoC %s: designs %d, benchmarks %d" % (ACCT, sum(len(v) for v in cands.values()), len(B)))

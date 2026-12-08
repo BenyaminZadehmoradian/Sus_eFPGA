@@ -449,13 +449,6 @@ Full search, all 511 sets:
   (`data/sets_full_B.csv`, `data/sets_full_A.csv`, `../data/multi_design_ncf_B.csv`, `../data/multi_design_ncf_A.csv`;
   [`../accounting_modes.md`](../accounting_modes.md)).
 
-![ncf vs k](figures/coresident/ncf_vs_k_B.png)
-
-*Figure 2 (mode B; mode A: `figures/coresident/ncf_vs_k_A.png`): the best set of every size, for three values of α.
-Green is the optimum, blue the combination that needs the smallest FPGA (close to the optimum, not always equal),
-orange the best of each benchmark on its own.
-The red line is where NCF equals 1.*
-
 ## 5. Full example: the pair aes and nw
 
 In this section α = 0.2, mode B (A in brackets).
@@ -509,11 +502,6 @@ s_set = 20.74 %
 ```
 
 The bottleneck is still BRAM, but smaller.
-
-![aes + nw](figures/coresident/example_aes_nw.png)
-
-*Figure 3: sum of the resources. The hatching is the shared interface (counted once).
-The red line is s_set.*
 
 The NCF of the optimum, step by step:
 

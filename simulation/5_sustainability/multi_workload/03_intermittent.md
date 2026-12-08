@@ -123,15 +123,6 @@ because one run on the FPGA is shorter than on the CPU (T_soc < T_cpu):
 - "share of the runs" → energy basis (`fc_energy_ideal`, `fc_energy_leaky` in `data/intermittent_fc_B.csv` and `_A.csv`)
 - "share of the time" → power basis (`fc_ideal_ft`)
 
-![two bases](figures/intermittent/energy_vs_power_basis_B.png)
-
-*Figure 6 (mode B; A: `energy_vs_power_basis_A.png`): the f_c of every design with the two bases (α = 0.2). Dashed = equal.*
-
-![fc models](figures/intermittent/fc_models_B.png)
-
-*Figure 6b (mode B; A: `fc_models_A.png`): the lowest f_c of every benchmark with three ways of counting (α = 0.2);
-hatched to 100 % = never.*
-
 The two bases differ: the power basis needs a larger share and says "never" more often:
 at α = 0.2, 119 designs against 80 (B) and 178 against 119 (A), of 279.
 
@@ -164,17 +155,6 @@ Largest ratio: gemm_blocked 3.7 times (B), 2.8 times (A).
 Data: `data/intermittent_fc_summary_B.csv`, `_A.csv`.
 
 The f_c of the design each rule R1..R25 picks:
-
-![fc by rule](figures/intermittent/fc_by_rule_B.png)
-
-*Figure 7b (mode B; A: `fc_by_rule_A.png`): f_c for the design of every rule. Red hatching = no share is enough.
-viterbi has no design in any rule; α = 0.8 is "never" for all.
-In aes the R25 design (V156) is no longer faster than the CPU with the command path.*
-
-![fc range](figures/intermittent/fc_range_B.png)
-
-*Figure 7 (mode B; A: `fc_range_A.png`): the range of f_c of all designs of every benchmark
-(α = 0.2, energy basis, ideal model). Dot = the best design.*
 
 ### 3.4 Leakage of an idle FPGA
 

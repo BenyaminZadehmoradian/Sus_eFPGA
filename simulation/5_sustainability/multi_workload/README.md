@@ -249,7 +249,6 @@ multi_workload/
   figures/
     coresident/
     reprogram/
-    intermittent/
     formulas/          formula pictures
   scripts/             makes data/, figures/
 ```
