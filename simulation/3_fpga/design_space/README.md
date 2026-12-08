@@ -34,6 +34,15 @@ or rewritten by other tools (Merlin, AutoDSE) are not in these tables.
 
 ## Status per benchmark (xc7k70tfbg676-1, CPU times -O3, fixed interface, updated 2026-11-09)
 
+> **2026-12-08: 500 designs per benchmark, later rounds added.** aes, gemm, gemm_blocked and nw have 500 designs each with a
+> result or a NOT_RUN row: one-step neighbours of the lowest-NCF designs faster than the CPU, plus the owner's list of extra
+> points (rounds `extra_int32_k127`, `extra_int32_k129`). stencil2d, stencil3d, viterbi and spmv_ellpack have 500 rows too;
+> their new neighbours (round `extra_int32_k131`) are still running and are NOT_RUN for now. The slower kernels got the
+> results of their extra rounds (k116, k118, k128: copy loops of the wrapper, PERFORMANCE pragma, pipelined outer loops);
+> none of them becomes faster than the CPU. Column `vivado_rejected` names why Vivado rejected a design; four designs are
+> marked **invalid**: viterbi V233 / V299 (Vivado needs more than 100 % of the LUT-as-memory resource, the placer did not
+> run) and stencil2d V1500 / V233 (routing did not finish: wires too congested). They have HLS numbers only.
+
 > **2026-12-03: generic names, knn in fixed point.** Every implemented design was run again with the wrapper of
 > `../interface/` (the same names in every benchmark: `accel_top`, `read_port`, `write_port`, `in1` ..,
 > `result`) and the case `R-U__W-full-U-dw` with the CPU's control path. The selection of the eight integer benchmarks

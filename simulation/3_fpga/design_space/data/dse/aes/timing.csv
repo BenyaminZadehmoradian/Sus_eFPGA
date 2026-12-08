@@ -448,6 +448,54 @@ V4900,,,,,,,,,
 V4901,,,,,,,,,
 V4902,,,,,,,,,
 V4903,,,,,,,,,
-V5100,,,,,,,,,
-V5101,,,,,,,,,
-V5102,,,,,,,,,
+V5100,446,17,3,479,2.39,ecb1:II=1 ecb2:II=8 cpkey:II=1 ecb3:II=24,5.89,5.15,no
+V5101,257,17,3,290,4.16,ecb1:II=1 ecb2:II=5 cpkey:II=1 ecb3:II=12,4.00,5.15,yes
+V5102,118,17,3,151,9.05,cpkey:II=1 ecb1:II=1 ecb2:II=2 ecb3:II=2,2.61,5.15,yes
+V5400,851,17,3,884,1.25,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,9.94,5.15,no
+V5401,851,17,3,884,1.25,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,9.94,5.15,no
+V5402,851,17,3,884,1.25,ecb1:II=1 ecb2:II=32 cpkey:II=1 ecb3:II=41,9.94,5.15,no
+V5600,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5601,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5602,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5603,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5604,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5605,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5606,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5607,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5608,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5609,101,17,3,134,10.57,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5610,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5611,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5612,102,21,3,139,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5613,132,11,3,159,8.09,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5614,106,17,3,139,10.08,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5615,102,16,3,134,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5616,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5617,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5618,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5619,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5620,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5621,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5622,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5623,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5624,116,17,3,149,9.21,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.59,5.15,yes
+V5625,101,17,3,134,10.57,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.44,5.15,yes
+V5626,102,21,3,139,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5627,102,11,3,129,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5628,106,17,3,139,10.08,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.49,5.15,yes
+V5629,102,16,3,134,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5630,106,17,17,153,10.08,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5631,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,,5.15,
+V5632,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5633,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5634,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5635,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5636,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5637,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5638,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5639,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5640,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5641,102,17,3,135,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes
+V5642,116,17,3,149,9.21,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=3,2.59,5.15,yes
+V5643,101,17,3,134,10.57,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.44,5.15,yes
+V5644,102,21,3,139,10.47,ecb1:II=1 ecb2:II=2 cpkey:II=1 ecb3:II=2,2.45,5.15,yes

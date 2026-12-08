@@ -200,9 +200,9 @@ V296,79130,1795,2046,82984,1.09,merge_label1:II=2 merge_label2:II=2 merge_label3
 V297,106774,1795,2046,110628,0.81,merge_label1:II=1 merge_label2:II=1 merge_label3:II=3,,162.34,no
 V298,65820,1795,2046,69674,1.31,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
 V299,102697,1795,2046,106551,0.84,merge_label3:II=2,,162.34,no
-V4900,,,,,,,,,
-V4901,,,,,,,,,
-V5000,,,,,,,,,
-V5001,,,,,,,,,
-V5100,,,,,,,,,
-V5101,,,,,,,,,
+V4900,,,,,,,,162.34,
+V4901,,,,,,,,162.34,
+V5000,52001,1795,2046,55855,1.66,merge_label1:II=2 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V5001,47907,1795,2046,51761,1.8,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V5100,51479,1795,2046,55333,1.68,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
+V5101,50327,1795,2046,54181,1.71,merge_label1:II=1 merge_label2:II=1 merge_label3:II=1,,162.34,no
