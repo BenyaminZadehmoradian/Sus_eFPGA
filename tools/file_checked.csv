@@ -10,3 +10,4 @@ simulation/5_sustainability/multi_workload/(data|figures)/.+,ee2a10e1c013,only c
 simulation/5_sustainability/data/multi_design_ncf_[AB]\.csv,c907f4c0847c,"written by make_sets_full.py, whose only change on 2026-12-08 is a link in a comment: content unchanged"
 simulation/5_sustainability/multi_workload/data/sets_full_[AB]\.csv|simulation/5_sustainability/data/multi_design_ncf_[AB]\.csv,edd705947437,"make_sets_full.py changed on 2026-12-08 evening only in its docstring (formulas now pointed to ../README.md, 01_coresident.md removed): content unchanged"
 simulation/5_sustainability/multi_workload/data/sets_full_[AB]\.csv|simulation/5_sustainability/data/multi_design_ncf_[AB]\.csv,2046e7bfa569,"make_sets_full.py changed again on 2026-12-08 only in its docstring (02_reprogram.md removed): content unchanged"
+slides/html/.*,7ac13e3bfdf3,make_html_deck.py re-run 2026-12-08 21:0x after adding autoplay.js: every other file byte-identical (git shows no change)
