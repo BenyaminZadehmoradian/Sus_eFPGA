@@ -48,6 +48,13 @@ nw and spmv_ellpack.
 | implemented designs | 330 runs in `simulation/3_fpga/implementation/data/implementation_results.csv`: 227 met 100 MHz and have power, 191 of them faster than the CPU alone; every design re-run with the generic wrapper names; knn = the fixed-point version |
 | sustainability | done for every implemented design of the nine benchmarks (`simulation/5_sustainability/`) |
 
+## Short and detailed tables
+
+Every wide table has two files with the same rows: `<name>_detail.csv` has every column (the scripts read and write it), and
+`<name>.csv` keeps only the columns behind the numbers of the paper and the slides, copied from the `_detail.csv` by
+`tools/short_csv.py` (`python3 tools/short_csv.py --check` confirms they match). The search tables of each benchmark follow the
+same rule: `simulation/3_fpga/design_space/data/dse/<benchmark>/overview.csv` (short) and `overview_detail.csv` (every column).
+
 ## Benchmarks tested but not included
 
 These MachSuite kernels were also tested in the same way (integer version, the same data on both sides, design-space

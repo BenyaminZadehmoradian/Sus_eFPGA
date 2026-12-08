@@ -159,7 +159,7 @@ A design is kept when SoC end to end < CPU alone end to end. This is used twice:
   through the whole path, measured in stage 2 and the same for every design of a benchmark (aes: 65 cycles for the
   designs that copy the bytes in parallel, 129 for the others). Among the designs predicted
   faster, 24 selection rules and rule R25 (the design with the smallest share of the FPGA) pick the ones that go on (`../3_fpga/design_space/how_variants_are_selected.md`,
-  `../3_fpga/design_space/data/selected_variants.csv`);
+  `../3_fpga/design_space/data/selected_variants_detail.csv`);
 - **to check each chosen design** after its own stage-2 simulation, with its simulated `T_soc_compute`.
 
 Stage 2 only adds cycles to stage 1, so a design that is not faster already after stage 1 is not simulated in stage 2.
@@ -344,9 +344,9 @@ are kept.
 | CPU reading the result | Sniper simulation (`cpu_reads_result.md`) |
 
 The SoC results of every selected design that has run through timing and power are in
-`../3_fpga/implementation/data/implementation_results.csv` (time, power, energy, timing, SAIF coverage per design; their
+`../3_fpga/implementation/data/implementation_results_detail.csv` (time, power, energy, timing, SAIF coverage per design; their
 normalised carbon footprint in `../5_sustainability/`); designs still running are marked
-in `../3_fpga/design_space/data/selected_variants.csv` (status in `../3_fpga/design_space/README.md`).
+in `../3_fpga/design_space/data/selected_variants_detail.csv` (status in `../3_fpga/design_space/README.md`).
 
 ## References
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Paper versions of the result charts of slides 31, 35, 37 and 41 (same data, same content, sized for a two-column
-page with large fonts). Reads only simulation/5_sustainability/data/{single_design_ncf,multi_design_ncf_A,_B}.csv.
+page with large fonts). Reads only simulation/5_sustainability/data/{single_design_ncf,multi_design_ncf_A,_B}_detail.csv.
   python3 paper/figures/make_paper_figs.py -> paper/figures/fig_{single_ncf,fc,reprogram,coresident}.pdf"""
 import csv, os
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -11,7 +11,7 @@ plt.rcParams.update({"font.size": 10, "axes.titlesize": 11, "axes.labelsize": 10
 AL = [0.2, 0.5, 0.8]; COL = {0.2: "#9cc3ee", 0.5: "#4a8fe0", 0.8: "#1f4ea8"}
 MT = {"A": "A: CPU on while the eFPGA runs", "B": "B: CPU power-gated"}
 SH = {"gemm_blocked": "gemm_bl.", "spmv_ellpack": "spmv_ell.", "stencil2d": "stencil2d", "stencil3d": "stencil3d"}
-R = [r for r in csv.DictReader(open(os.path.join(D, "single_design_ncf.csv"))) if r["faster_than_cpu_e2e"] == "yes"]
+R = [r for r in csv.DictReader(open(os.path.join(D, "single_design_ncf_detail.csv"))) if r["faster_than_cpu_e2e"] == "yes"]
 B = sorted({r["benchmark"] for r in R})
 def best(b, a, m):
     c = [r for r in R if r["benchmark"] == b and abs(float(r["alpha"]) - a) < 1e-6]
@@ -55,7 +55,7 @@ AB = {"crd": "aes", "gemm": "gemm", "gemm_blocked": "gemmB", "spmv_ellpack": "sp
 for scen, out in (("reprogram", "fig_reprogram.pdf"), ("coresident", "fig_coresident.pdf")):
     fig, axs = panels(3.0); w = 0.27; top = 0
     for ax, m in zip(axs, "AB"):
-        M = [r for r in csv.DictReader(open(os.path.join(D, "multi_design_ncf_%s.csv" % m)))
+        M = [r for r in csv.DictReader(open(os.path.join(D, "multi_design_ncf_%s_detail.csv" % m)))
              if r["scenario"] == scen and r["policy"] == "min_ncf"]
         lab = {}
         for j, a in enumerate(AL):

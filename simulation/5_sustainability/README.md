@@ -8,9 +8,10 @@ in DRAM":
 
 | file | one row per | content |
 |---|---|---|
-| `data/single_design_ncf.csv` | design × α | normalised carbon footprint (NCF) of CPU + FPGA against the CPU alone when ONE design is on the FPGA |
-| `../3_fpga/implementation/data/implementation_results.csv` | design | every design that reached the FPGA flow: status of each step, timing, resources of the routed design, power and energy of every part |
-| `data/multi_design_ncf_A.csv`, `data/multi_design_ncf_B.csv` | set × scenario × α × policy | NCF when SEVERAL benchmarks use the FPGA (all resident and one used at a time, or one loaded at a time), exact search over every design; one file per SoC accounting mode (A, B) |
+| `data/single_design_ncf_detail.csv` | design × α | normalised carbon footprint (NCF) of CPU + FPGA against the CPU alone when ONE design is on the FPGA |
+| `../3_fpga/implementation/data/implementation_results_detail.csv` | design | every design that reached the FPGA flow: status of each step, timing, resources of the routed design, power and energy of every part |
+| `data/multi_design_ncf_A_detail.csv`, `data/multi_design_ncf_B_detail.csv` | set × scenario × α × policy | NCF when SEVERAL benchmarks use the FPGA (all resident and one used at a time, or one loaded at a time), exact search over every design; one file per SoC accounting mode (A, B) |
+| short `<name>.csv` next to every `<name>_detail.csv` | same rows | only the columns behind the paper and slide numbers, copied from the `_detail.csv` (`tools/short_csv.py`; `--check` confirms they match); the `_detail.csv` has every column and is what the scripts read |
 | `multi_workload/` | scenario | three multi-workload scenarios built from scratch on the designs here (all designs resident, one at a time with reprogramming, FPGA used part of the time): formulas with a numeric example under each, an exact search over all 511 benchmark sets (04_full_search.md: all accelerators resident but one used at a time, since only one AXI interface is built, which is shared and counted once; per-benchmark test, one rule for all), figures. Built from the current tables |
 | `figures/s_max_limit_embodied.png` | benchmark | largest s_max with the embodied part alone: α (A_cpu + s_max · A_die) / A_cpu < 1 ⇔ s_max < (1 − α)/α · A_cpu / A_die, α 0.1–0.9 (black curve, the same for every design); dashed = s_max of each selected design, dot = the largest α at which it stays below the limit |
 
@@ -28,7 +29,7 @@ Every SoC number is given in two accounting modes, and only in these two:
   Columns `E_soc_e2e_B_uJ`, `NCF_fw_B`, ...
 - Powers: DRAM static 0.5 W (the DRAM model of the CPU-side Sniper run); CPU static without DRAM from the same cold -O3
   run (McPAT). What each mode adds per benchmark: columns `E_dram_static_fpga_run_uJ` and `E_cpu_static_fpga_run_uJ` of
-  `data/single_design_ncf.csv`; the slides show it as backup B28, and the sustainable sets of each mode as backup B27.
+  `data/single_design_ncf_detail.csv`; the slides show it as backup B28, and the sustainable sets of each mode as backup B27.
 - Co-resident sets: worked example aes + nw (the single bests against the best pair) in backup B29; the size ceiling
   with the energy term and the assumptions of the co-resident model (idle designs only leak, the shared interface's
   multiplexer is not counted) in backup B30.
@@ -58,10 +59,10 @@ A_fpga = s · A_die
   (`../2_cpu_alone/`).
   McPAT has no 28 nm data: this area is its linear interpolation between the 32 nm and 22 nm tables (weights 0.6 and
   0.4), see `../2_cpu_alone/cpu_model_and_technology.md`, section "How McPAT estimates 28 nm and 1.0 V".
-- **E_soc** (`E_soc_e2e_A_uJ` / `E_soc_e2e_B_uJ` in `data/single_design_ncf.csv`) = SoC energy end to end, dynamic +
+- **E_soc** (`E_soc_e2e_A_uJ` / `E_soc_e2e_B_uJ` in `data/single_design_ncf_detail.csv`) = SoC energy end to end, dynamic +
   static: the static energy of the mode while the FPGA runs (`E_dram_static_fpga_run_uJ` = 0.5 W × `T_soc_us`, in A also
   `E_cpu_static_fpga_run_uJ` = `P_cpu_static_noDRAM_W` × `T_soc_us`) + the kernel
-  (`E_soc_total_uJ` in `../3_fpga/implementation/data/implementation_results.csv`) + the whole CPU system reading the result from DRAM
+  (`E_soc_total_uJ` in `../3_fpga/implementation/data/implementation_results_detail.csv`) + the whole CPU system reading the result from DRAM
   (`../4_soc/cpu_reads_result.md`) + the eFPGA's leakage during that read (s × `P_fpga_static_W` × (`T_soc_e2e_us` − `T_soc_us`)).
   The kernel part is:
   dynamic energy of the accelerator (`E_accel_dyn_uJ`, from Vivado `report_power` with the switching activity
@@ -88,7 +89,7 @@ A_fpga = s · A_die
 
 ## Several benchmarks on one FPGA
 
-`data/multi_design_ncf_A.csv` and `data/multi_design_ncf_B.csv` use the same model (mode A / B) for a SET of benchmarks that share the FPGA, with only designs that are
+`data/multi_design_ncf_A_detail.csv` and `data/multi_design_ncf_B_detail.csv` use the same model (mode A / B) for a SET of benchmarks that share the FPGA, with only designs that are
 faster than the CPU. Every set of the 9 benchmarks (511 sets) is searched exactly over every design
 (`multi_workload/scripts/make_sets_full.py`). The CPU alone runs the same benchmarks one after another (energy and time
 summed), and the CPU area is counted once. Formulas with a worked example: `multi_workload/`.

@@ -11,7 +11,7 @@ is in `../4_soc/`.)
 | file | content |
 |---|---|
 | `data/cpu_dram_case.csv` | the results, one row per benchmark x measurement x compiler level (main columns, explained in `csv_columns.md`; power before energy) |
-| `data/cpu_dram_case_all_columns.csv` | the same rows with every column of the simulation output (energy of every McPAT component [1], provenance) |
+| `data/cpu_dram_case_detail.csv` | the same rows with every column of the simulation output (energy of every McPAT component [1], provenance) |
 | `data/cpu_dram_case_end_to_end.csv` | per benchmark (-O3): time, power and energy of the kernel, of reading the result, and of both together (the CPU-alone total; end-to-end power = end-to-end energy / end-to-end time) |
 | `scripts/config/cortex-a510-FSC.cfg` | the Sniper configuration of the CPU [2] (sha256 `02b5948c...`, the same file in every run) |
 | `scripts/harness/` | the C++ program that runs each benchmark in the simulator (`cpu_harness.cpp` + one `spec_<benchmark>.h` per benchmark) |
@@ -25,7 +25,7 @@ have no coverage sets; `../1_benchmarks/README.md`), `../1_benchmarks/<benchmark
 `check.data` (no value repeated inside the set, `±LIM` included; `../1_benchmarks/coverage_sets.md`). Every row of the CSV
 files names them in `data_files` (`variants/int32_cover/set_0/...` or, for nw and spmv_ellpack, `variants/int32_full/...` in
 the project repository) and gives their sha1 in
-`data/cpu_dram_case_all_columns.csv` (`data_sha1`), which equals the files of `../1_benchmarks/`.
+`data/cpu_dram_case_detail.csv` (`data_sha1`), which equals the files of `../1_benchmarks/`.
 
 ## The two measurements
 

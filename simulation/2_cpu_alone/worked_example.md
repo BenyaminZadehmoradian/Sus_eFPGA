@@ -15,7 +15,7 @@ x86-64 Linux host, and `setarch` (util-linux).
 | MachSuite data reader | `../1_benchmarks/common/support.c` |
 | test program (reads the data, marks the measured region, checks the result) | `scripts/harness/cpu_harness.cpp`, `scripts/harness/spec_common.h` |
 | what is gemm-specific in the test program (arrays, data sections, kernel call, check) | `scripts/harness/spec_gemm_ncubed.h` |
-| data the run used | `../1_benchmarks/gemm/input.data`, `../1_benchmarks/gemm/check.data` (sha1 in `data/cpu_dram_case_all_columns.csv`, column `data_sha1`) |
+| data the run used | `../1_benchmarks/gemm/input.data`, `../1_benchmarks/gemm/check.data` (sha1 in `data/cpu_dram_case_detail.csv`, column `data_sha1`) |
 | CPU model | `scripts/config/cortex-a510-FSC.cfg` (never edited) |
 
 ## 2. Build (in an empty folder)
@@ -102,7 +102,7 @@ the core time.
 
 Inside these totals, DRAM (the simulator's own model, `time_power_energy_method.md`): dynamic 775 reads × 4.096 nJ ≈
 3.17 µJ (`E_dram_dyn_uJ`), static 0.5 W × 811.579 µs = 405.79 µJ (`E_dram_static_uJ`). The energy of every
-component is in `data/cpu_dram_case_all_columns.csv`.
+component is in `data/cpu_dram_case_detail.csv`.
 
 ## 7. The second measurement: reading the result (`consume_cached`)
 

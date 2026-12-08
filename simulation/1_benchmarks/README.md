@@ -90,7 +90,7 @@ upstream matrix structure (`cols`) and draws `nzval` and `vec` in `[-LIM, LIM]` 
 
 Status (2026-11-09): every result in this repository uses the data of this folder (`input.data` / `check.data` = the
 main coverage set): the CPU results (`../2_cpu_alone/`, `../4_soc/cpu_reads_result.md`) and every FPGA design that has timing,
-power and energy (`../3_fpga/design_space/data/selected_variants.csv` "done", `../5_sustainability/`). Designs not yet run with
+power and energy (`../3_fpga/design_space/data/selected_variants_detail.csv` "done", `../5_sustainability/`). Designs not yet run with
 it are marked **in progress** there. The one exception is the design-space search table (`../3_fpga/design_space/data/`):
 its cycle counts and correctness checks come from runs with an earlier data set of the same range; a design's cycle
 count does not depend on the input values (checked: the 15 designs run with both sets have identical cycle counts).

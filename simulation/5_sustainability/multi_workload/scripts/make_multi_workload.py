@@ -2,7 +2,7 @@
 """Review of the three multi-workload scenarios (co-resident, reprogrammed, intermittent) on the designs of this repository.
 
   ACCT=A python3 scripts/make_multi_workload.py     (from the multi_workload folder; then the same with ACCT=B; reads
-      ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv)
+      ../data/single_design_ncf_detail.csv, ../../3_fpga/implementation/data/implementation_results_detail.csv)
 
 ACCT = the SoC accounting mode (required; owner 2026-12-06: only the two modes A and B, ../README.md "The model"): the energy
 of a design is E_soc_e2e_A_uJ or E_soc_e2e_B_uJ (DRAM static while the FPGA runs, A also the CPU's static without DRAM).
@@ -11,6 +11,8 @@ Deterministic: the same inputs give the same files.
 """
 # owner 2026-12-08 14:39: example_aes_nw and fc_range are drawn but no longer saved (energy_vs_power_basis removed 2026-12-08 20:29)
 import csv, itertools, math, os, statistics, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "tools"))
+import short_csv   # owner 2026-12-08 20:45: <name>_detail.csv = every column, <name>.csv = short
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -38,8 +40,8 @@ def num(x):
 
 
 # ---------------------------------------------------------------- designs
-single = list(csv.DictReader(open(os.path.join(UP, "data", "single_design_ncf.csv"))))
-impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "implementation", "data", "implementation_results.csv")))}
+single = list(csv.DictReader(open(os.path.join(UP, "data", "single_design_ncf_detail.csv"))))
+impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "implementation", "data", "implementation_results_detail.csv")))}
 A_CPU = float(single[0]["A_cpu_mm2"]); A_DIE = float(single[0]["A_die_mm2"])
 cands = {}
 for r in single:
@@ -87,11 +89,15 @@ own_area = {b: min(cands[b], key=lambda c: (c["s"], c["v"])) for b in B}
 
 
 def write(name, rows):
-    with open(os.path.join(DATA, name.replace(".csv", "_%s.csv" % ACCT)), "w", newline="") as f:
+    wide = name.replace(".csv", "") + "_%s" % ACCT + "_detail" in [os.path.basename(s) + "_detail" for s in short_csv.SHORT]
+    p = os.path.join(DATA, name.replace(".csv", "_%s%s.csv" % (ACCT, "_detail" if wide else "")))
+    with open(p, "w", newline="") as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
         w.writeheader()
         for r in rows:
             w.writerow({k: ("%.6g" % v if isinstance(v, float) else v) for k, v in r.items()})
+    if wide:
+        short_csv.write_short(p)
 
 
 # ---------------------------------------------------------------- 1. co-resident

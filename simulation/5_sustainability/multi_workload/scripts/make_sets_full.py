@@ -2,8 +2,9 @@
 """Sets of benchmarks on one FPGA, EXACT search over ALL designs (every subset of the 9 benchmarks, k = 1..9).
 
   ACCT=A python3 scripts/make_sets_full.py   (from the multi_workload folder; then the same with ACCT=B; reads
-      ../data/single_design_ncf.csv, ../../3_fpga/implementation/data/implementation_results.csv,
-      ../../3_fpga/design_space/data/selected_variants.csv; writes data/sets_full_<ACCT>.csv and ../data/multi_design_ncf_<ACCT>.csv)
+      ../data/single_design_ncf_detail.csv, ../../3_fpga/implementation/data/implementation_results_detail.csv,
+      ../../3_fpga/design_space/data/selected_variants_detail.csv; writes data/sets_full_<ACCT>_detail.csv and
+      ../data/multi_design_ncf_<ACCT>_detail.csv, and the short versions without _detail via tools/short_csv.py)
 
 Scenarios (formulas in ../README.md "Several benchmarks on one FPGA"):
   coresident          all resident, ONE active at a time (one data interface to the processor), one run each:
@@ -30,6 +31,8 @@ Column NCF_fw of the outputs is the NCF of that mode.
 Deterministic.
 """
 import csv, itertools, os, re, statistics, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "tools"))
+import short_csv   # owner 2026-12-08 20:45: <name>_detail.csv = every column, <name>.csv = short
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the multi_workload folder
 DATA = os.path.join(HERE, "data")
@@ -40,8 +43,8 @@ ACCT = os.environ.get("ACCT", "")
 if ACCT not in ("A", "B"):
     sys.exit("set ACCT=A or ACCT=B (the two SoC accounting modes)")
 SFX = "_" + ACCT
-single = list(csv.DictReader(open(os.path.join(UP, "data", "single_design_ncf.csv"))))
-impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "implementation", "data", "implementation_results.csv")))}
+single = list(csv.DictReader(open(os.path.join(UP, "data", "single_design_ncf_detail.csv"))))
+impl = {(r["benchmark"], r["variant"]): r for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "implementation", "data", "implementation_results_detail.csv")))}
 A_CPU = float(single[0]["A_cpu_mm2"]); A_DIE = float(single[0]["A_die_mm2"]); C = A_DIE / A_CPU
 cands = {}
 for r in single:
@@ -69,7 +72,7 @@ B = sorted(cands)
 for b in B:
     cands[b].sort(key=lambda c: (c["s"], c["v"]))
 rules = {}
-for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "design_space", "data", "selected_variants.csv"))):
+for r in csv.DictReader(open(os.path.join(UP, "..", "3_fpga", "design_space", "data", "selected_variants_detail.csv"))):
     for m in re.finditer(r"\b(R\d+)\b", r["rules"]):
         if int(m.group(1)[1:]) <= 25:
             rules.setdefault(m.group(1), {})[r["benchmark"]] = r["variant"]
@@ -299,7 +302,7 @@ for k in range(1, len(B) + 1):
                                      E_cpu_e2e_total_uJ=Ec, T_cpu_e2e_us=Tc))
     print("k=%d done" % k, file=sys.stderr)
 
-with open(os.path.join(DATA, "sets_full%s.csv" % SFX), "w", newline="") as f:
+with open(os.path.join(DATA, "sets_full%s_detail.csv" % SFX), "w", newline="") as f:
     w = csv.DictWriter(f, list(rows[0]), lineterminator="\n"); w.writeheader()
     for r in rows:
         w.writerow({k_: ("%.6g" % v if isinstance(v, float) else v) for k_, v in r.items()})
@@ -311,8 +314,10 @@ MD = ("scenario", "k", "subset", "alpha", "policy", "rule", "variants", "s_set",
       "E_soc_e2e_total_uJ", "T_soc_e2e_us", "E_cpu_e2e_total_uJ", "T_cpu_e2e_us", "embodied", "operational", "NCF_fw", "NCF_ft", "gap_pct",
       "worst_kernel_NCF", "part")
 PART = single[0]["part"]
-with open(os.path.join(UP, "data", "multi_design_ncf%s.csv" % SFX), "w", newline="") as f:
+with open(os.path.join(UP, "data", "multi_design_ncf%s_detail.csv" % SFX), "w", newline="") as f:
     w = csv.DictWriter(f, MD, lineterminator="\n"); w.writeheader()
     for r in rows:
         d = dict(r, A_cpu_mm2=A_CPU, A_die_mm2=A_DIE, part=PART)
         w.writerow({k_: ("%.6g" % d[k_] if isinstance(d[k_], float) else d[k_]) for k_ in MD})
+for _p in (os.path.join(DATA, "sets_full%s_detail.csv" % SFX), os.path.join(UP, "data", "multi_design_ncf%s_detail.csv" % SFX)):
+    short_csv.write_short(_p)

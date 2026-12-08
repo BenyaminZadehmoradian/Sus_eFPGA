@@ -6,8 +6,8 @@ each, in the order of the work:
 | folder | what | main file |
 |---|---|---|
 | `interface/` | the top code that connects each kernel to memory (wrapper `accel_top` + test bench), the same interface for every benchmark | `interface/<benchmark>/src/accel_top.cpp` |
-| `design_space/` | every design tried (HLS directives, correctness checks, cycles, resources) and the designs selected from them | `design_space/data/dse/<benchmark>/`, `design_space/data/selected_variants.csv` |
-| `implementation/` | the designs placed and routed on the FPGA: timing, resources, power, energy, output checks | `implementation/data/implementation_results.csv` |
+| `design_space/` | every design tried (HLS directives, correctness checks, cycles, resources) and the designs selected from them | `design_space/data/dse/<benchmark>/`, `design_space/data/selected_variants_detail.csv` |
+| `implementation/` | the designs placed and routed on the FPGA: timing, resources, power, energy, output checks | `implementation/data/implementation_results_detail.csv` |
 
 ```
 3_fpga/

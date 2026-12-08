@@ -30,7 +30,7 @@ simulation/
 | which kernels, which data? | `1_benchmarks/README.md`, `1_benchmarks/input_range_LIM.md`, `1_benchmarks/coverage_sets.md` |
 | how fast and how much energy on the CPU alone? | `2_cpu_alone/README.md`, `2_cpu_alone/data/cpu_dram_case_end_to_end.csv` |
 | which FPGA designs were tried, which were selected? | `3_fpga/design_space/README.md`, `3_fpga/design_space/data/` |
-| timing, resources, power and energy of each routed design? | `3_fpga/implementation/data/implementation_results.csv` |
+| timing, resources, power and energy of each routed design? | `3_fpga/implementation/data/implementation_results.csv` (short), `..._detail.csv` (every column) |
 | how is a SoC number estimated, step by step? | `4_soc/estimation_method_dram_case.md`, `4_soc/worked_example.md` |
-| is CPU + FPGA greener than the CPU alone? | `5_sustainability/README.md`, `5_sustainability/data/single_design_ncf.csv` |
+| is CPU + FPGA greener than the CPU alone? | `5_sustainability/README.md`, `5_sustainability/data/single_design_ncf.csv` (short), `..._detail.csv` (every column) |
 | several benchmarks sharing one FPGA? | `5_sustainability/multi_workload/README.md` |

@@ -10,7 +10,7 @@ kernel), the first column is always `variant`, so rows of different files belong
 | `checks.csv` | variant, every correctness check, `eligible`, `vivado_rejected` | why a design was rejected |
 | `timing.csv` | variant, cycles, `speedup_compute_vs_V0`, `compute_loops_II`, predicted SoC time vs CPU | how fast a design is |
 | `resources.csv` | variant, LUT / FF / BRAM / DSP / URAM (number and %), `est_slack_ns` | how large a design is |
-| `all_columns.csv` | all of the above in one table, plus `benchmark` and `part` | scripts |
+| `overview_detail.csv` | all of the above in one table, plus `benchmark` and `part` (was `all_columns.csv` until 2026-12-08) | scripts |
 
  Every design was run through
 C simulation, HLS synthesis and C/RTL co-simulation, and its AXI ports were recorded in the co-simulation waveform.
@@ -79,7 +79,7 @@ The column "example" is the row of gemm, design V1000.
 | `soc_end_to_end_us_predicted` | (eligible designs only) predicted SoC time in the everything-in-DRAM memory case = (`T_compute` + IO) x 10 ns + the CPU reading the result from DRAM. IO = the cycles of moving all data through the whole path to the processor; measured once per benchmark and the same for every design of it (gemm 1596 cycles; `how_variants_are_selected.md`) | `111.24` |
 | `cpu_alone_end_to_end_us` | CPU alone, -O3: the kernel with cold caches + reading the result from its own cache (`../../2_cpu_alone/data/cpu_dram_case_end_to_end.csv`) | `817.79` |
 | `faster_than_cpu` | `yes` when the predicted SoC time is shorter than the CPU alone, `no` when it is not, empty when there is no prediction (design rejected by the checks, or not run); "(Vivado rejected)" is added when the design cannot be used. For the eight kernels with no selected design (`sort_radix`, `sort_merge`, `kmp`, `bfs_bulk`, `bfs_queue`, `spmv_crs`, `md_grid`, `fft_strided`) no IO path was measured: there `faster_than_cpu` compares the FPGA run of the HLS testbench (`cosim_total` x 10 ns, computation + data transfer) with the CPU alone, and `soc_end_to_end_us_predicted` is empty | `yes` |
-| `selected` | `yes` = at least one of the selection rules (R01–R24, or R25 = smallest s) picks it; then it is also in `data/selected_variants.csv` | `yes` |
+| `selected` | `yes` = at least one of the selection rules (R01–R24, or R25 = smallest s) picks it; then it is also in `data/selected_variants_detail.csv` | `yes` |
 
 ## Example calculation (gemm V1000)
 

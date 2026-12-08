@@ -50,7 +50,7 @@
 >
 > **Data status (2026-11-29):**
 > every number in this folder comes from the current tables of this repository:
-> the two files `../data/single_design_ncf.csv` and `../../3_fpga/implementation/data/implementation_results.csv`
+> the two files `../data/single_design_ncf_detail.csv` and `../../3_fpga/implementation/data/implementation_results_detail.csv`
 > (162 designs, 9 benchmarks).
 > The power of every design was measured again
 > (SAIF net names corrected; `../README.md`).
@@ -62,7 +62,7 @@
 > on the SoC from DRAM, plus the leakage of the eFPGA during that time;
 > on the CPU alone from its own cache.
 > Columns: `E_soc_e2e_total_uJ`, `E_cpu_e2e_total_uJ`, `T_soc_e2e_us`, `T_cpu_e2e_us`
-> in `../data/single_design_ncf.csv`.
+> in `../data/single_design_ncf_detail.csv`.
 > The NCF of the designs rose by 0 to 40 % (median 4.4 % at α = 0.2);
 > the largest change is in stencil2d and stencil3d, which have large outputs.
 > The best design of every benchmark did not change.
@@ -107,13 +107,13 @@ Only a summary is given here, so that each file can be read on its own.
 
 Where from:
 
-- 8.519: column `A_cpu_mm2` in `../data/single_design_ncf.csv`
+- 8.519: column `A_cpu_mm2` in `../data/single_design_ncf_detail.csv`
   (8.51866, the Processor area in McPAT).
 - 57.983: column `A_die_mm2` of the same file.
 
 ### Example for s
 
-Row aes V3301 in `../../3_fpga/implementation/data/implementation_results.csv`:
+Row aes V3301 in `../../3_fpga/implementation/data/implementation_results_detail.csv`:
 
 ```
 LUT_pct 7.67   FF_pct 4.53
@@ -146,7 +146,7 @@ embodied
 
 ### The SoC energy in modes A and B
 
-Columns of `../../3_fpga/implementation/data/implementation_results.csv` and `../data/single_design_ncf.csv`
+Columns of `../../3_fpga/implementation/data/implementation_results_detail.csv` and `../data/single_design_ncf_detail.csv`
 (aes V3301):
 
 ```
@@ -179,7 +179,7 @@ NCF_fw_A      = 0.7610 + 0.1636       = 0.9246
 ```
 
 The same numbers are in columns `NCF_fw_B` and `NCF_fw_A` of
-`../data/single_design_ncf.csv` (row aes V3301, α = 0.5).
+`../data/single_design_ncf_detail.csv` (row aes V3301, α = 0.5).
 
 ### Fixed time (ft), with `P = E / T`
 
@@ -263,12 +263,12 @@ multi_workload/
   - scenario 1: `coresident_*_A.csv`, `coresident_*_B.csv` (sets of 1 to 3 members)
   - scenario 2: `reprogram_*_A.csv`, `reprogram_*_B.csv`
   - scenario 3: `intermittent_*_A.csv`, `intermittent_*_B.csv`
-  - full search, all 511 sets: `sets_full_A.csv`, `sets_full_B.csv`
-    (the same rows as `../data/multi_design_ncf_A.csv`, `../data/multi_design_ncf_B.csv`)
+  - full search, all 511 sets: `sets_full_A_detail.csv`, `sets_full_B_detail.csv`
+    (the same rows as `../data/multi_design_ncf_A_detail.csv`, `../data/multi_design_ncf_B_detail.csv`)
   - `interface_measured.csv`: the measured interface of every design (no mode)
 - Folder `scripts/` (each with `ACCT=A` or `ACCT=B`):
   - tables of the scenarios (sets of 1 to 3 members, intermittent): `make_multi_workload.py`
-  - full search: `make_sets_full.py` → `data/sets_full_<mode>.csv`
+  - full search: `make_sets_full.py` → `data/sets_full_<mode>_detail.csv` (+ short `sets_full_<mode>.csv`)
 
 Rebuild, from inside this folder:
 
@@ -280,7 +280,7 @@ done
 ```
 
 The first script checks that its single-design NCF
-equals `../data/single_design_ncf.csv` (`NCF_fw_A` / `NCF_fw_B`, difference < 1e-4: the table keeps 4 decimals).
+equals `../data/single_design_ncf_detail.csv` (`NCF_fw_A` / `NCF_fw_B`, difference < 1e-4: the table keeps 4 decimals).
 Its output is the same every time.
 
 ## Summary of the results
@@ -294,7 +294,7 @@ Its output is the same every time.
    At α = 0.2, B: 81 sets are sustainable with the joint choice against 58 one by one;
    A: 50 against 30. The largest sustainable set has 5 benchmarks (B) / 4 (A).
    At α = 0.5 no set of two or more benchmarks is sustainable.
-2. **The tables `../data/multi_design_ncf_A.csv` and `_B.csv`** are this full search
+2. **The tables `../data/multi_design_ncf_A_detail.csv` and `_B_detail.csv`** are this full search
    (all designs, one shared interface, one used at a time; and reprogramming).
 3. **One at a time, with reprogramming** (model: `../README.md`; examples, gaps and assumptions: slide backups B31-B33):
    the cost of reprogramming (time, power and energy) is taken as zero.

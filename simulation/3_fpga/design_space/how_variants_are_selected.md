@@ -42,10 +42,10 @@ The 24 rules care about speed and about each resource separately. The carbon foo
 because the design is charged that share of the FPGA's area. So R25 adds the design with the smallest s, again ONLY
 among the designs of step 2: the FPGA is an accelerator, so a design slower than the CPU is never taken, however small.
 Ties are broken by the faster `T_compute`. s here is the HLS estimate; the s of the routed design is in
-`../implementation/data/implementation_results.csv` (it can differ: Vivado decides). In `rules` it appears as
+`../implementation/data/implementation_results_detail.csv` (it can differ: Vivado decides). In `rules` it appears as
 `R25 (min s = max(LUT%, FF%, BRAM%, DSP%) = 16 %, rank 1)`.
 
-## Columns of `data/selected_variants.csv`
+## Columns of `data/selected_variants_detail.csv`
 
 One row per selected design. The column "example" is the row of gemm, design V1000.
 

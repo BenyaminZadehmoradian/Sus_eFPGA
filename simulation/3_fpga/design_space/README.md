@@ -18,9 +18,10 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 | file | content |
 |---|---|
 | `data/dse/<benchmark>/` | every design of the search of one benchmark, split into six small files (`overview.csv` first; `dse_csv_columns.md`): its directives, the correctness checks, cycles, HLS resource estimate, and whether it is predicted faster than the CPU and selected. Since 2026-12-06 also every design without an answer: rejected by the checks or by Vivado, not faster than the CPU (`faster_than_cpu` = `no`), and made but not run (`dse_check_verdict` = `NOT_RUN`) |
-| `data/selected_variants.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
+| `data/selected_variants_detail.csv` | the selected designs of all benchmarks (one row per design): why selected, predicted and simulated time, timing result, resources, directives |
 | `dse_csv_columns.md` | what every column of `data/dse/<benchmark>/` means |
-| `how_variants_are_selected.md` | the selection rule step by step, and the columns of `data/selected_variants.csv` |
+| `data/selected_variants.csv` | the same rows, only the 15 columns behind the paper and slide numbers (copied by `tools/short_csv.py`) |
+| `how_variants_are_selected.md` | the selection rule step by step, and the columns of `data/selected_variants_detail.csv` |
 | `where_the_time_goes_stencil3d.md` | where the time of stencil3d goes (computation or data movement) |
 
 ## Benchmarks with no design faster than the CPU (2026-12-06)
@@ -28,7 +29,7 @@ are faster than the CPU are chosen and simulated with the whole path to the proc
 `data/dse/sort_radix/`, `sort_merge`, `kmp`, `bfs_bulk`, `bfs_queue`, `spmv_crs`, `md_grid` and `fft_strided`: eight more
 MachSuite kernels searched in the same way on xc7k70tfbg676-1 (about 200 designs each; fft_strided 253 in five rounds). None is faster than the CPU alone even
 without the path to the processor (`faster_than_cpu` = `no` in every row with a result), so none was implemented and they
-have no folder in `../../1_benchmarks/` and no row in `data/selected_variants.csv`. Their directives name the kernel's own
+have no folder in `../../1_benchmarks/` and no row in `data/selected_variants_detail.csv`. Their directives name the kernel's own
 wrapper (for example `kmp_top`), not the common `accel_top`. Designs made in another number format (fixed point / double)
 or rewritten by other tools (Merlin, AutoDSE) are not in these tables.
 
@@ -57,7 +58,7 @@ or rewritten by other tools (Merlin, AutoDSE) are not in these tables.
 > did not change (the rules do not depend on names; `IO` is 1 cycle smaller with the new case and no design changes from
 > faster to slower or back). Cycles, BRAM and DSP of every design are the same as before; LUT and FF differ a little
 > (placement). Three designs that met 100 MHz before missed it by a few tens of picoseconds now: gemm_blocked V275
-> (WNS -0.132 ns; it is a selected design, so its row in `data/selected_variants.csv` says so), stencil3d V291 (-0.030 ns) and
+> (WNS -0.132 ns; it is a selected design, so its row in `data/selected_variants_detail.csv` says so), stencil3d V291 (-0.030 ns) and
 > nw V3703 (-0.259 ns); like every rejected design they have no power number. knn is now the fixed-point kernel
 > (`../../1_benchmarks/README.md`): its own search (210 designs, round `space_q_full`) and its own selection with the same
 > rules; two of its selected designs (V128, V143) missed 100 MHz (run on 2026-12-05); the next design of their rules is
@@ -67,12 +68,12 @@ Every time, power and energy here uses the data of `../../1_benchmarks/` (main c
 CPU times (`../../2_cpu_alone/`) and every selected design marked "done" (FPGA side run with both, 2026-11-09). With the
 fixed interface the data moves faster (no crossbar), so `IO` is smaller and the selection was redone
 (`how_variants_are_selected.md`): designs that are now selected and still running are marked "in progress (fixed
-interface, main data set)" in `data/selected_variants.csv`. A design that Vivado rejected (100 MHz timing not met, or the design does not fit) is replaced by the next design of
+interface, main data set)" in `data/selected_variants_detail.csv`. A design that Vivado rejected (100 MHz timing not met, or the design does not fit) is replaced by the next design of
 the same rule, as the selection method says.
 
 Vivado settings are fixed and default for every design: `synth_design -mode out_of_context`, then `opt_design`,
 `place_design` and `route_design` with no directive or option. Every time, resource, power and energy number in this
-repository comes from that default run (column `pt_effort` = `effort default` in `../implementation/data/implementation_results.csv`).
+repository comes from that default run (column `pt_effort` = `effort default` in `../implementation/data/implementation_results_detail.csv`).
 Some designs that missed 100 MHz with the default settings were tried once more with documented high-effort directives;
 none of them met timing in that try either, so they stay rejected and no reported number depends on it (their `pt_effort`
 says `effort high`, and their slack is the one of that second try).
@@ -89,7 +90,7 @@ says `effort high`, and their slack is the one of that second try).
 | nw | 344 | 62 | 340 | 32 | 117 | 2 | 2 |
 | spmv_ellpack | 358 | 93 | 288 | 5 | 139 | 6 | 6 |
 
-Counted from `data/dse/<benchmark>/all_columns.csv` (2026-12-06, with round `extra_int32_k109`): "made, not run" = `dse_check_verdict` `NOT_RUN`; "selected" = column `selected` (the first selection, see below).
+Counted from `data/dse/<benchmark>/overview_detail.csv` (2026-12-06, with round `extra_int32_k109`): "made, not run" = `dse_check_verdict` `NOT_RUN`; "selected" = column `selected` (the first selection, see below).
 
 - **stencil3d is now faster than the CPU** (it was not with the crossbar): [calculation] V801, 1953 cycles:
   (1953 + 4158) x 10 ns + 51.632 µs = 112.74 µs < CPU 144.07 µs (1.28 times faster; simulated with the whole path:
@@ -123,7 +124,7 @@ Counted from `data/dse/<benchmark>/all_columns.csv` (2026-12-06, with round `ext
   in `dse_check_why`). The selection rules therefore pick nothing. Four designs with a correct output
   that fit the FPGA and are faster than the CPU in their co-simulation, V1011, V1013, V1016 and V1018, were chosen by
   hand and run with the fixed interface: all four meet 100 MHz and are faster than the CPU alone (V1011: 967.03 µs
-  against 2041.59 µs). Their timing, power and energy are in `../implementation/data/implementation_results.csv`.
+  against 2041.59 µs). Their timing, power and energy are in `../implementation/data/implementation_results_detail.csv`.
 - **nw and spmv_ellpack** (added 2026-11-23): their searches have the round `space_int32` (MachSuite's pragmas + our own,
   201 designs) and one more round each, `extra_int32_tim` (nw: the timing-safe variants of the fastest structure) and
   `extra_int32_nbr` (spmv_ellpack: one-step neighbours of the designs with the smallest FPGA share). Their data are the
@@ -142,7 +143,7 @@ Counted from `data/dse/<benchmark>/all_columns.csv` (2026-12-06, with round `ext
   until no rule picks a design that was not implemented (two passes, 42 designs). None of them has a lower NCF than the
   best design found before, except two ties: stencil2d V3803 (NCF 1.2483 against V3202 1.2487) and nw V3703 (1.2335,
   the same as V3102); these NCF values are of the accounting of that time, without the DRAM static power while the FPGA
-  runs (removed 2026-12-06; the NCF now is given in modes A and B, `../../5_sustainability/README.md`). Column `selected` and `data/selected_variants.csv` still list the picks of the first selection.
+  runs (removed 2026-12-06; the NCF now is given in modes A and B, `../../5_sustainability/README.md`). Column `selected` and `data/selected_variants_detail.csv` still list the picks of the first selection.
 - **Round `extra_int32_k82`** (added 2026-11-25, nw, spmv_ellpack, knn, viterbi): one-step neighbours of the designs with
   the lowest NCF, a few hand variants (nw: storage of `ptr` and `M`, unroll of `trace`; viterbi: loop `L_backtrack` not
   pipelined), and for viterbi the reference V0 and 29 earlier designs run again in the same round, so in this round the

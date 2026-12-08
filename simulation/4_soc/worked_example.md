@@ -22,7 +22,7 @@ belong to the eFPGA-CPU project; the commands they run are written out below.
 | accelerator wrapper `accel_top`: two AXI master ports (`read_port` reads, `write_port` writes), read all → kernel → write all | `../3_fpga/interface/gemm/src/accel_top.cpp`, `accel_top.h` |
 | test bench (same data as the CPU, checks the result) | `../3_fpga/interface/gemm/tb/tb_accel.cpp` |
 | data | `../1_benchmarks/gemm/input.data`, `check.data` |
-| the design's speed pragmas (V144) | `../3_fpga/design_space/data/selected_variants.csv`, column `pragmas` (6 lines, below) |
+| the design's speed pragmas (V144) | `../3_fpga/design_space/data/selected_variants_detail.csv`, column `pragmas` (6 lines, below) |
 | memory latencies of this case (section 3 of the method) | `data/stall_R-U__W-full-U-dw.json` (read 6, write 6 cycles, all else 0) |
 
 The interface pragmas are in the wrapper and are the same for every design. They give 64-byte bursts (2 × 256 bits);
@@ -60,7 +60,7 @@ create_clock -period 10 -name default
 config_interface -m_axi_addr64=false
 config_interface -m_axi_buffer_impl lutram
 config_interface -m_axi_conservative_mode=false
-# design V144 (../3_fpga/design_space/data/selected_variants.csv, column pragmas)
+# design V144 (../3_fpga/design_space/data/selected_variants_detail.csv, column pragmas)
 set_directive_pipeline -II 4 gemm/inner
 set_directive_unroll -factor 16 gemm/inner
 set_directive_array_partition -type cyclic -dim 1 -factor 8 accel_top a
@@ -90,12 +90,12 @@ The RTL from step 2 is simulated together with these blocks:
   three buffer addresses, the interrupt enables and the start bit into the `control` port, and the interrupt that tells
   the CPU the run has ended (method §5).
 
-| quantity | value | column of `../3_fpga/design_space/data/selected_variants.csv` |
+| quantity | value | column of `../3_fpga/design_space/data/selected_variants_detail.csv` |
 |---|---:|---|
 | extra cycles of moving the data through the path (`IO`, measured once per benchmark) | 1,596 | `io_cycles` |
 | predicted SoC time (65,557 + 1,596) × 10 ns | 671.53 µs | `soc_compute_us_predicted` |
 | simulated SoC time (chain1 of this design, accelerator start to done) | **671.53 µs** | `soc_compute_us_simulated` |
-| the same run from the CPU's first register write to the CPU knowing the end | **672.253 µs** | `T_soc_us` of `../3_fpga/implementation/data/implementation_results.csv` |
+| the same run from the CPU's first register write to the CPU knowing the end | **672.253 µs** | `T_soc_us` of `../3_fpga/implementation/data/implementation_results_detail.csv` |
 
 The chain0 run (no path) must give the stage-1 cycle count exactly. The output written through the path must equal
 `check.data`. Every protocol error counter of the memory model must be 0.
@@ -137,7 +137,7 @@ if WNS ≥ 0 and WHS ≥ 0.
 V144: **WNS = +1.488 ns**, WHS = +0.032 ns at 100 MHz (column `WNS_100MHz_ns`). The HLS estimate of its resources is
 BRAM 64 (23 %), DSP 12 (5 %), LUT 6,304 (15 %), FF 4,530 (5 %) (columns `BRAM` … `FF_pct`); the routed design uses
 LUT 2,660 (6.49 %), FF 4,406 (5.37 %), BRAM 24 tiles (17.78 %), DSP 12 (5.00 %)
-(`../3_fpga/implementation/data/implementation_results.csv`), so s = 17.78 % (BRAM).
+(`../3_fpga/implementation/data/implementation_results_detail.csv`), so s = 17.78 % (BRAM).
 
 The clock converter and the adapter are implemented the same way, alone, with only their clocks (100 MHz and 2 GHz).
 They do not meet 2 GHz, so they count for time only (method §7).
@@ -168,7 +168,7 @@ They do not meet 2 GHz, so they count for time only (method §7).
 5. FPGA dynamic power = row `dut` of the report (no crossbar). FPGA static power = the FPGA chip static power (`P_fpga_static_W`) × the
    largest utilization of the routed design.
 
-V144 (`../3_fpga/implementation/data/implementation_results.csv`): FPGA chip static power 0.0816 W; [calculation] eFPGA static
+V144 (`../3_fpga/implementation/data/implementation_results_detail.csv`): FPGA chip static power 0.0816 W; [calculation] eFPGA static
 0.0816 W × 17.78 % = 14.5 mW. 99.858 % of the design's nets are annotated from the SAIF (the rest get Vivado's default
 rates, method §8.2).
 
@@ -186,9 +186,9 @@ rates, method §8.2).
 - The two SoC accounting modes (`../5_sustainability/README.md`, section "The model") add the static energy while the FPGA runs:
   [calculation] DRAM 0.5 W × 672.253 µs = 336.127 µJ (modes A and B) and, in A only, the CPU without DRAM
   0.359709 W × 672.253 µs = 241.816 µJ: E_soc **B** = 124.339 + 336.127 = **460.466 µJ**, **A** = 460.466 + 241.816 =
-  **702.282 µJ** (columns `E_soc_e2e_B_uJ` / `E_soc_e2e_A_uJ` of `../5_sustainability/data/single_design_ncf.csv`),
+  **702.282 µJ** (columns `E_soc_e2e_B_uJ` / `E_soc_e2e_A_uJ` of `../5_sustainability/data/single_design_ncf_detail.csv`),
   against **1189.516 µJ** for the CPU alone (its DRAM and its own static power are on for its whole run).
-- NCF (`../5_sustainability/data/single_design_ncf.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =
+- NCF (`../5_sustainability/data/single_design_ncf_detail.csv`, energy basis): A_fpga = 17.78 % × 57.98 mm² = 10.31 mm², A_cpu =
   8.52 mm²; [calculation] at α = 0.5: B 0.5 × (8.52 + 10.31) / 8.52 + 0.5 × 460.466 / 1189.516 = 1.105 + 0.194 =
   **1.299**, A 1.105 + 0.5 × 702.282 / 1189.516 = 1.105 + 0.295 = **1.400** (> 1: at this weight of the chip area the
   extra FPGA area costs more than the energy it saves).
@@ -196,7 +196,7 @@ rates, method §8.2).
 ## 8. Another benchmark or another design: what changes
 
 **Another design of gemm:** only the six `set_directive_*` lines of step 2. They are in column `pragmas` of
-`../3_fpga/design_space/data/selected_variants.csv`, and every design of the search is in `../3_fpga/design_space/data/dse/gemm/`. Everything
+`../3_fpga/design_space/data/selected_variants_detail.csv`, and every design of the search is in `../3_fpga/design_space/data/dse/gemm/`. Everything
 else stays the same.
 
 **Another benchmark:** change these, and keep everything else (part, clock, `config_interface`, latencies, IP settings,
@@ -216,7 +216,7 @@ Vivado and power commands):
 
 Also per benchmark:
 - the `-I` folders: `../1_benchmarks/<folder>` and `../3_fpga/interface/<folder>/src`;
-- the pragma lines of the chosen design: `../3_fpga/design_space/data/selected_variants.csv`;
+- the pragma lines of the chosen design: `../3_fpga/design_space/data/selected_variants_detail.csv`;
 - in stage 2, the memory image and the number of buffers: they come from the benchmark's own test bench (its inputs
   first, the output last);
 - in step 7, the number of read and write lines (method §9).

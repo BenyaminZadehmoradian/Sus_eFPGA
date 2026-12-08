@@ -2,11 +2,11 @@
 
 ## `data/cpu_dram_case.csv`
 
+The short table (since 2026-12-08; every column is in `data/cpu_dram_case_detail.csv`, see below):
 `benchmark`, `case` (`cold` or `consume_cached`, see `README.md`), `what_is_measured`, `opt` (always -O3), `used_in_comparison`, `check` (result vs
-`check.data`), `instructions`, `core_cycles`, `time_us`, `IPC` (instructions per cycle), `L1D_loads` /
-`L1D_load_misses` / `L1D_stores` / `L1D_store_misses`, `L2_loads` / `L2_load_misses` / `L2_stores` / `L2_store_misses`,
-`DRAM_reads` / `DRAM_writes` (64-byte lines), then the power and energy columns below, then `technology_nm`, `vdd_V`,
-`frequency_GHz`, `data_files`.
+`check.data`), `instructions`, `core_cycles`, `time_us`, `DRAM_reads` / `DRAM_writes` (64-byte lines), then the power and
+energy columns below. The cache counts (`IPC`, `L1D_*`, `L2_*`), `technology_nm`, `vdd_V`, `frequency_GHz` and the data
+files are in the detailed table under their simulator names.
 
 Every power / energy column says whether it is dynamic (`dyn`), static (`static`, leakage) or both (`total` = dyn + static)
 and which part it belongs to. `cpu` = the whole CPU system: core, L1 instruction and data caches, L2, on-chip network and
@@ -31,9 +31,10 @@ Power = energy / `time_us`.
 `read_result_time_us`, `read_result_P_cpu_total_W`, `read_result_E_cpu_total_uJ` (case `consume_cached`);
 `end_to_end_time_us`, `end_to_end_P_cpu_total_W`, `end_to_end_E_cpu_total_uJ` (the sum of the two; power = energy / time).
 
-## `data/cpu_dram_case_all_columns.csv`
+## `data/cpu_dram_case_detail.csv`
 
-The same rows with every column of the simulation output. Beyond the columns above:
+The same rows with every column of the simulation output (simulator names: `core_roi_time_us` = `time_us`,
+`power_*_W`, `dynamic_total_uJ`, `static_total_uJ`, `total_uJ`, `dyn_dram_uJ`, `static_dram_uJ`; `IPC`, `L1D_*`, `L2_*` as in the short table before 2026-12-08). Beyond the columns above:
 - provenance: `number_format`, `cache_state_at_roi_start`, `harness`, `data_sha1` (sha1 of the data
   files), `program_output` (the harness check line), `core_model`, `inst_mode_init`, `measured` (which region was used);
 - time: `core_roi_time_us` (= `time_us`), `simout_time_us` (Sniper's global time, not used) [1], `cpiUnknown_us` and

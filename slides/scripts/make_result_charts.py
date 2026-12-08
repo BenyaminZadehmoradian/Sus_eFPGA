@@ -13,7 +13,7 @@ MODES = ('A', 'B'); ALPHAS = (0.2, 0.5, 0.8)
 MODE_SHORT = {'A': 'A: CPU on while the FPGA runs', 'B': 'B: CPU power-gated while the FPGA runs'}
 LONG = {'gemm': 'gemm_ncubed', 'knn': 'md_knn'}
 def short(n): return n.replace('_', '_\n') if len(n) > 9 else n
-R = [r for r in csv.DictReader(open(os.path.join(D5, 'data/single_design_ncf.csv'))) if r['faster_than_cpu_e2e'] == 'yes']
+R = [r for r in csv.DictReader(open(os.path.join(D5, 'data/single_design_ncf_detail.csv'))) if r['faster_than_cpu_e2e'] == 'yes']
 ncf = {}
 for r in R:
     ncf.setdefault((r['benchmark'], r['variant']), {'s': float(r['s']), 'v': {}})['v'].update(
@@ -46,7 +46,7 @@ fig.tight_layout(); fig.savefig(os.path.join(OUT, 'ncf_one_benchmark.png')); plt
 # co-resident sets
 fig, axs = plt.subplots(1, 2, figsize=(10, 4.0), sharey=True); top = 0
 for ax, m in zip(axs, MODES):
-    S = [r for r in csv.DictReader(open(os.path.join(D5, 'multi_workload/data/sets_full_%s.csv' % m))) if r['scenario'] == 'coresident']
+    S = [r for r in csv.DictReader(open(os.path.join(D5, 'multi_workload/data/sets_full_%s_detail.csv' % m))) if r['scenario'] == 'coresident']
     K = range(1, 10)
     for a, c in ((0.2, '#7fb0f0'), (0.5, '#1c4e9c')):
         g = lambda pol, k: min(float(r['NCF_fw']) for r in S if r['policy'] == pol and abs(float(r['alpha']) - a) < 1e-9 and int(r['k']) == k)

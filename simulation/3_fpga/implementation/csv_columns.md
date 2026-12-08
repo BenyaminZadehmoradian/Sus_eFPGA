@@ -1,4 +1,4 @@
-# Columns of `data/implementation_results.csv` (one row per design)
+# Columns of `data/implementation_results_detail.csv` (one row per design)
 
 Units: time in µs (or ns where the name says so), energy in µJ, power in W, slack in ns.
 Memory case of every number: everything in DRAM (`R-U__W-full-U-dw`, with the CPU's control path, `../../4_soc/estimation_method_dram_case.md`).

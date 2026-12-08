@@ -15,7 +15,7 @@ This file covers six new pieces of work:
 2. the "all on the FPGA" model and the comparison with reprogramming
 3. a test of every benchmark separately on the shared FPGA
 4. one DSE rule for all benchmarks
-5. the tables `../data/multi_design_ncf_A.csv` and `_B.csv` are this search
+5. the tables `../data/multi_design_ncf_A_detail.csv` and `_B.csv` are this search
 6. five new formulas that came out of these results (section 6)
 
 The reprogramming time is **zero** in the whole file
@@ -38,7 +38,7 @@ all nine:
 ```
 
 These numbers are the number of rows with `faster_than_cpu_e2e = yes`
-in `../data/single_design_ncf.csv` (with α = 0.2).
+in `../data/single_design_ncf_detail.csv` (with α = 0.2).
 Counting all 8.5 × 10^12 combinations is not possible.
 
 ### Method (exact, not approximate)
@@ -80,7 +80,7 @@ the answer of this method equalled counting all combinations (this check was don
 has not changed).
 The smallest FPGA was the same in all of them too.
 
-Full run: about an hour per mode (2026-12-07, 279 designs), 10728 rows in `data/sets_full_A.csv` and in `data/sets_full_B.csv`.
+Full run: about an hour per mode (2026-12-07, 279 designs), 10728 rows in `data/sets_full_A_detail.csv` and in `data/sets_full_B_detail.csv`.
 
 ## 2. The "all on the FPGA" model
 
@@ -90,12 +90,12 @@ because this project has only one interface to the processor
 
 - Every run is end to end (2026-11-30): after the accelerator, the CPU reads the result once from DRAM.
 - `E_work` = column `E_accel_dyn_uJ` plus
-  `E_L2_DRAM_dyn_uJ` in `../../3_fpga/implementation/data/implementation_results.csv`,
+  `E_L2_DRAM_dyn_uJ` in `../../3_fpga/implementation/data/implementation_results_detail.csv`,
   plus the energy of that read (`E_soc_e2e_total_uJ` − `E_soc_total_uJ`),
   plus the static energy of the mode while the FPGA runs (`E_dram_static_fpga_run_uJ`, in A also
-  `E_cpu_static_fpga_run_uJ`, `../data/single_design_ncf.csv`).
+  `E_cpu_static_fpga_run_uJ`, `../data/single_design_ncf_detail.csv`).
 - `T` = column `T_soc_e2e_us` of the same file.
-- CPU side: columns `E_cpu_e2e_total_uJ` and `T_cpu_e2e_us` in `../data/single_design_ncf.csv`.
+- CPU side: columns `E_cpu_e2e_total_uJ` and `T_cpu_e2e_us` in `../data/single_design_ncf_detail.csv`.
 - `P_max` = the largest `P_fpga_static_W` of the members (against the FPGA; until 2026-11-30 it was the mean, effect
   below 0.06 %).
 
@@ -110,7 +110,7 @@ because this project has only one interface to the processor
 | 0.8 | both | 0 / 0 | — |
 
 The search was run with `ACCT=B` and `ACCT=A`:
-`data/sets_full_B.csv`, `data/sets_full_A.csv`, `../data/multi_design_ncf_B.csv`, `../data/multi_design_ncf_A.csv`.
+`data/sets_full_B_detail.csv`, `data/sets_full_A_detail.csv`, `../data/multi_design_ncf_B_detail.csv`, `../data/multi_design_ncf_A_detail.csv`.
 
 ## 3. What the full search changed
 
@@ -129,7 +129,7 @@ A: gap = 100 × (1.61647/1.44616 − 1)
        = 11.78 %
 ```
 
-(from `data/sets_full_B.csv` / `_A.csv`: column `NCF_fw` of the rows
+(from `data/sets_full_B_detail.csv` / `_A.csv`: column `NCF_fw` of the rows
 `own` and `min_ncf` of this set)
 
 | All on the FPGA, every k and α | within 1 %, B | largest, B | within 1 %, A | largest, A |
@@ -145,7 +145,7 @@ A: gap = 100 × (1.61647/1.44616 − 1)
   optimum 2.0609, i.e. **21.7 %** worse (B); A 2.7712 against 2.1857, 26.8 %.
   Eight designs changed (B): aes V3301 → V4409, gemm_blocked V1004 → V3005, knn V0 → V266, nw V4600 → V4401,
   spmv V4414 → V3712, stencil2d V3010 → V4414, stencil3d V1110 → V4470, viterbi V1015 → V1017.
-  (`data/sets_full_B.csv`, column `variants` of the rows `own` and `min_ncf`.)
+  (`data/sets_full_B_detail.csv`, column `variants` of the rows `own` and `min_ncf`.)
 
 ### 3.2 Sets that are sustainable only with the joint choice
 
@@ -157,12 +157,12 @@ At α = 0.2, all on the FPGA:
 So **24 (B) / 14 (A) sets** are sustainable only
 when the designs are chosen together.
 
-The best set of every size is in `data/sets_full_B.csv` (`_A.csv`).
+The best set of every size is in `data/sets_full_B_detail.csv` (`_A.csv`).
 
 ### 3.3 The Sus tables
 
-The tables `../data/multi_design_ncf_B.csv` and `_A.csv` are built from this search
-(all designs, this model, the same rows as `data/sets_full_B.csv` / `_A.csv`).
+The tables `../data/multi_design_ncf_B_detail.csv` and `_A.csv` are built from this search
+(all designs, this model, the same rows as `data/sets_full_B_detail.csv` / `_A.csv`).
 An early version had only a few designs per benchmark and an older model
 (concurrent, a separate interface for every design);
 that is why it showed a gap from one by one to the optimum of at most 1.3 %,
@@ -183,7 +183,7 @@ E_b = E_{\mathrm{work},b} + s_\mathrm{set}\, P_\mathrm{st,max}\, T_b
 (In reprogramming P_st,b replaces P_max.)
 
 Example (mode B): gemm + stencil3d, α = 0.2, optimum:
-designs V3018 and V4470 (from `data/sets_full_B.csv`).
+designs V3018 and V4470 (from `data/sets_full_B_detail.csv`).
 
 ```
 DSP  = 16.67 + 12.50
@@ -210,7 +210,7 @@ stencil3d V4470:
 ```
 
 - The DSP, BRAM and LUT of every design: columns `DSP_pct`, `BRAM_pct` and `LUT_pct`
-  in `../../3_fpga/implementation/data/implementation_results.csv`.
+  in `../../3_fpga/implementation/data/implementation_results_detail.csv`.
 - The interface of gemm V3018 is 3.53 % LUT and that of stencil3d V4470 3.38 % (1446 and 1386 LUT, `data/interface_measured.csv`).
 - 124.8038: the work energy of stencil3d V4470 in B, end to end
   (accelerator, DRAM, the DRAM static power during its FPGA run and the CPU reading the result from DRAM; the result
@@ -229,7 +229,7 @@ the other member is paying its cost.
 In reprogramming many sets have such a member: on the fabric of the largest design, a member that saves little energy
 (op_b near 1, see 6.3) is above 1 even when the set as a whole is below.
 
-Column `worst_kernel_NCF` in `data/sets_full_B.csv` / `_A.csv` is this number.
+Column `worst_kernel_NCF` in `data/sets_full_B_detail.csv` / `_A.csv` is this number.
 If every job must be justified separately,
 only the sets with `worst_kernel_NCF < 1` are acceptable.
 
@@ -238,7 +238,7 @@ only the sets with `worst_kernel_NCF < 1` are acceptable.
 Question: if one design-selection rule is used for all benchmarks,
 how far are we from the optimum?
 We tested the 25 rules R01 to R25 of this repository
-(`../../3_fpga/design_space/data/selected_variants.csv`, column `rules`).
+(`../../3_fpga/design_space/data/selected_variants_detail.csv`, column `rules`).
 For every set we took the best of the 25 rules.
 viterbi has no design in any rule,
 so only the 255 sets without viterbi were computed.
@@ -291,7 +291,7 @@ s^* = \dfrac{(1-\alpha)(1-\mathrm{op})}{6.807\,\alpha}
 ```
 
 Example: aes + gemm + spmv_ellpack, α = 0.5, optimum, B
-(`data/sets_full_B.csv`, row `coresident`, `min_ncf`):
+(`data/sets_full_B_detail.csv`, row `coresident`, `min_ncf`):
 
 ```
 s_set = 22.50 %  > 9.3 %
@@ -403,7 +403,7 @@ So we only put the two NCF side by side
 (formulas: [`../README.md`](../README.md), section "Several benchmarks on one FPGA"; example: slide backup B31).
 
 Example: aes, gemm and spmv_ellpack with α = 0.5,
-the `min_ncf` rows of `data/sets_full_B.csv` (A in brackets):
+the `min_ncf` rows of `data/sets_full_B_detail.csv` (A in brackets):
 
 ```
 NCF_co = 1.3730   (A 1.4270; s 22.50 %)
@@ -426,9 +426,9 @@ by about a third (B) to a half (A). So both the area and the energy of a design 
 ## 7. Files
 
 - search script: `scripts/make_sets_full.py` (`ACCT=A` / `ACCT=B`)
-- `data/sets_full_A.csv`, `data/sets_full_B.csv`: every scenario × set × α × choice
+- `data/sets_full_A_detail.csv`, `data/sets_full_B_detail.csv`: every scenario × set × α × choice
 
-Columns of `data/sets_full_A.csv` and `data/sets_full_B.csv` (energies and NCF in the file's mode):
+Columns of `data/sets_full_A_detail.csv` and `data/sets_full_B_detail.csv` (energies and NCF in the file's mode):
 
 - `scenario`: `coresident` (all on the FPGA), `reprogram`
 - `policy`: `own` (one by one), `min_fabric`, `min_ncf` (optimum), `best_rule`

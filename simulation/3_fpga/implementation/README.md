@@ -6,7 +6,8 @@ DRAM" (inputs only in DRAM, result written straight to DRAM).
 
 | file | content |
 |---|---|
-| `data/implementation_results.csv` | one row per design (467 rows): status of every flow step, timing (worst setup / hold slack at 100 MHz), resources of the routed design (LUT, FF, BRAM, DSP and their share of the chip), power and energy of every part, SoC time, the HLS-versus-routed resource check |
+| `data/implementation_results_detail.csv` | one row per design (467 rows): status of every flow step, timing (worst setup / hold slack at 100 MHz), resources of the routed design (LUT, FF, BRAM, DSP and their share of the chip), power and energy of every part, SoC time, the HLS-versus-routed resource check |
+| `data/implementation_results.csv` | the same rows, only the 18 columns behind the paper and slide numbers (copied by `tools/short_csv.py`) |
 | `csv_columns.md` | what every column means, with units |
 
 Of the 467 rows, 344 designs passed every step and have power and energy; 123 were stopped by a check (100 MHz not met,

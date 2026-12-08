@@ -34,7 +34,7 @@ several line reads in flight.
 | spmv_ellpack | 494 words | 1.709 | 33 | 1.236 | 0.64 / 1.47 / 2.11 |
 
 The data are those of `../1_benchmarks/<benchmark>/` (main coverage set; nw and spmv_ellpack: full-range set; the same as `../2_cpu_alone/`); every row
-names them in `data_files` and gives their sha1 in `data/cpu_reads_result_all_columns.csv` (`data_sha1`).
+names them in `data_files` and gives their sha1 in `data/cpu_reads_result_detail.csv` (`data_sha1`).
 
 ## References
 
