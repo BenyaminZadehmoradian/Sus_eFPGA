@@ -3,6 +3,14 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-08 (evening, later): `multi_workload/02_reprogram.md` removed** (owner) with its figure
+> `multi_workload/figures/reprogram/embodied_limit.png` (the same chart is slide 64) and `multi_workload/scripts/make_figures.py`,
+> which drew nothing else any more. The reprogrammed model is in `README.md` ("Several benchmarks on one FPGA"); its worked
+> example (aes V3301 + gemm V1018 + spmv_ellpack V4414) is slide backup B31, the 9-benchmark set one by one against chosen
+> together is B32, the gap over all 511 sets and the assumptions are B33, every number tied to `multi_workload/data/sets_full_A/B.csv`
+> in `slides/slide_numbers.csv`. The file's own numbers were old: 9-benchmark set one by one NCF 0.8766 (B), now 0.8705 with
+> gemm_blocked V5401; gap at α = 0.2 median / largest 2.64 / 9.51 % (B), 0.58 / 2.99 % (A), now 2.50 / 6.01 % and 1.83 / 7.56 %.
+
 > **2026-12-08 (evening): `multi_workload/01_coresident.md` removed** (owner) with its figure
 > `multi_workload/figures/coresident/embodied_limit.png` (the same chart is slide 75). The co-resident model is in
 > `README.md` ("Several benchmarks on one FPGA"); its worked example aes V4409 + nw V4401 against the single bests V3301 +

@@ -2,7 +2,7 @@
 
 > **2026-12-08:** 22 more designs (344 with power, 295 faster than the CPU; `../CHANGES.md`). The exact search was run
 > again: the optimum of many sets with gemm_blocked (and some with gemm) is lower, most at alpha 0.2 (B: up to -10.9 %). The numbers written in the
-> texts below are of 2026-12-07; the tables in `data/` and the figures are of 2026-12-08.
+> texts below are of 2026-12-07; the tables in `data/` are of 2026-12-08 (the slides, B27-B33, are tied to them).
 >
 > **2026-12-07:** 115 more designs (rounds k109b to k123 of the eFPGA-CPU repository, same flow): 328 designs with power,
 > 279 faster than the CPU. New best single designs in nw, stencil3d, spmv_ellpack, viterbi and gemm_blocked (`../CHANGES.md`).
@@ -82,7 +82,7 @@ Every result is given for the two SoC accounting modes, A and B.
 | Scenario | File |
 |---|---|
 | All on the FPGA, one used at a time (one shared interface) | [`../README.md`](../README.md), section "Several benchmarks on one FPGA"; the slides, backups B29 (worked example aes + nw) and B30 (size ceiling and assumptions) |
-| One at a time, with reprogramming | [02_reprogram.md](02_reprogram.md) |
+| One at a time, with reprogramming | [`../README.md`](../README.md), section "Several benchmarks on one FPGA"; the slides, backups B31 (worked example aes + gemm + spmv_ellpack), B32 (all 9 benchmarks: one by one vs together) and B33 (gap over all 511 sets, assumptions) |
 | FPGA only part of the time | [03_intermittent.md](03_intermittent.md) |
 | Full search over all 511 sets | [04_full_search.md](04_full_search.md) |
 
@@ -254,13 +254,10 @@ whatever the scenario and the mode.
 ```
 multi_workload/
   README.md            this page
-  02_reprogram.md      one at a time
   03_intermittent.md   part of the time
   04_full_search.md    all 511 sets
   data/                every table (csv), _A and _B
-  figures/
-    reprogram/
-  scripts/             makes data/, figures/
+  scripts/             makes data/
 ```
 
 - Folder `data/` (every file once per mode, `_A` and `_B`):
@@ -270,10 +267,9 @@ multi_workload/
   - full search, all 511 sets: `sets_full_A.csv`, `sets_full_B.csv`
     (the same rows as `../data/multi_design_ncf_A.csv`, `../data/multi_design_ncf_B.csv`)
   - `interface_measured.csv`: the measured interface of every design (no mode)
-- Folder `scripts/` (each with `ACCT=A` or `ACCT=B`, except the last two):
-  - tables and figures of files 1 to 3: `make_multi_workload.py`
+- Folder `scripts/` (each with `ACCT=A` or `ACCT=B`):
+  - tables of the scenarios (sets of 1 to 3 members, intermittent): `make_multi_workload.py`
   - full search: `make_sets_full.py` → `data/sets_full_<mode>.csv`
-  - figures: `make_figures.py`
 
 Rebuild, from inside this folder:
 
@@ -281,7 +277,6 @@ Rebuild, from inside this folder:
 for m in A B; do
   ACCT=$m python3 scripts/make_multi_workload.py
   ACCT=$m python3 scripts/make_sets_full.py
-  ACCT=$m python3 scripts/make_figures.py
 done
 ```
 
@@ -302,7 +297,7 @@ Its output is the same every time.
    At α = 0.5 no set of two or more benchmarks is sustainable.
 2. **The tables `../data/multi_design_ncf_A.csv` and `_B.csv`** are this full search
    (all designs, one shared interface, one used at a time; and reprogramming).
-3. **One at a time, with reprogramming** ([02_reprogram.md](02_reprogram.md)):
+3. **One at a time, with reprogramming** (model: `../README.md`; examples, gaps and assumptions: slide backups B31-B33):
    the cost of reprogramming (time, power and energy) is taken as zero.
    The FPGA is only as large as the largest design.
    At α = 0.2, 507 (B) and 433 (A) of the 511 sets are sustainable, up to all 9 benchmarks.

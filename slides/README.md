@@ -1,6 +1,6 @@
 # Slides
 
-`all_slides.pdf` is the presentation (115 pages, version of 2026-12-08), one page per slide at the end of its animation.
+`all_slides.pdf` is the presentation (118 pages, version of 2026-12-08), one page per slide at the end of its animation.
 The numbers on the slides come from the tables of this repository with the two SoC accounting modes A and B
 (`simulation/5_sustainability/README.md`, section "The model").
 
@@ -44,6 +44,8 @@ their pages in `all_slides.pdf` are pictures of the HTML deck. Backup slides B27
 the DRAM and CPU static power add, all nine benchmarks) were added the same day, built from the same CSVs and checked by
 the same script (pages 112-113, also pictures). Backups B29 (co-resident example aes + nw: single bests against the best pair) and B30
 (co-resident size ceiling with the energy term, and the assumptions of the model) were added later that day the same way
-(pages 114-115, pictures), when `multi_workload/01_coresident.md` was removed.
+(pages 114-115, pictures), when `multi_workload/01_coresident.md` was removed. Backups B31-B33 (reprogrammed: example aes +
+gemm + spmv_ellpack, all 9 benchmarks one by one against chosen together, gap over all 511 sets and assumptions) were added
+when `multi_workload/02_reprogram.md` was removed (pages 116-118, pictures).
 Slide 45 (fastest design per benchmark) was updated too: gemm_ncubed 9.48× (V4202), viterbi 6.95× (V145); page 45 of the PDF
-is a picture as well. On 2026-12-08 every checkable number matches (220 numbers).
+is a picture as well. On 2026-12-08 every checkable number matches (304 numbers).

@@ -241,3 +241,87 @@ slide,deck_id,what,shown,query,args,source
 115,u04,s_set % aes+nw,20.74,set_col,coresident B 0.2 min_ncf aes+nw s_set 100,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
 115,u04,"interface range 1372-1565 LUT, 2252-2672 FF",-,none,,"min / max of columns LUT, FF in simulation/5_sustainability/multi_workload/data/interface_measured.csv; check by hand"
 115,u04,"leakage aes+nw: shared 2.220 uJ, separate 2.197 uJ, area 20.74 vs 30.42 %",-,none,,"s x max P_fpga_static_W x T_soc_e2e_us from simulation/3_fpga/implementation/data/implementation_results.csv (V4409, V4401); check by hand"
+116,u05,"s %, aes V3301",7.67,design_pct,aes V3301,simulation/5_sustainability/data/single_design_ncf.csv
+116,u05,"T end to end us, aes V3301",2.538,design_col,aes V3301 T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+116,u05,"s %, gemm V1018",16.25,design_pct,gemm V1018,simulation/5_sustainability/data/single_design_ncf.csv
+116,u05,"T end to end us, gemm V1018",357.730,design_col,gemm V1018 T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+116,u05,"s %, spmv_ellpack V4414",12.42,design_pct,spmv_ellpack V4414,simulation/5_sustainability/data/single_design_ncf.csv
+116,u05,"T end to end us, spmv_ellpack V4414",27.082,design_col,spmv_ellpack V4414 T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+116,u05,"designs, mode B, one by one",V3301+V1018+V4414,set_text,reprogram B 0.2 own aes+gemm+spmv_ellpack variants,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"s_set %, mode B, one by one",16.25,set_col,reprogram B 0.2 own aes+gemm+spmv_ellpack s_set 100,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"E_SoC uJ, mode B, one by one",264.2,set_col,reprogram B 0.2 own aes+gemm+spmv_ellpack E_soc_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"E_CPU uJ, mode B, one by one",1240.9,set_col,reprogram B 0.2 own aes+gemm+spmv_ellpack E_cpu_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"NCF, mode B, one by one",0.5916,set_col,reprogram B 0.2 own aes+gemm+spmv_ellpack NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"designs, mode B, chosen together",V4476+V1018+V4471,set_text,reprogram B 0.2 min_ncf aes+gemm+spmv_ellpack variants,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"s_set %, mode B, chosen together",16.25,set_col,reprogram B 0.2 min_ncf aes+gemm+spmv_ellpack s_set 100,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"E_SoC uJ, mode B, chosen together",264.0,set_col,reprogram B 0.2 min_ncf aes+gemm+spmv_ellpack E_soc_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"E_CPU uJ, mode B, chosen together",1240.9,set_col,reprogram B 0.2 min_ncf aes+gemm+spmv_ellpack E_cpu_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"NCF, mode B, chosen together",0.5914,set_col,reprogram B 0.2 min_ncf aes+gemm+spmv_ellpack NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"designs, mode A, one by one",V3301+V1018+V3738,set_text,reprogram A 0.2 own aes+gemm+spmv_ellpack variants,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"s_set %, mode A, one by one",16.51,set_col,reprogram A 0.2 own aes+gemm+spmv_ellpack s_set 100,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"E_SoC uJ, mode A, one by one",393.6,set_col,reprogram A 0.2 own aes+gemm+spmv_ellpack E_soc_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"E_CPU uJ, mode A, one by one",1240.9,set_col,reprogram A 0.2 own aes+gemm+spmv_ellpack E_cpu_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"NCF, mode A, one by one",0.6785,set_col,reprogram A 0.2 own aes+gemm+spmv_ellpack NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"designs, mode A, chosen together",V4476+V1018+V4471,set_text,reprogram A 0.2 min_ncf aes+gemm+spmv_ellpack variants,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"s_set %, mode A, chosen together",16.25,set_col,reprogram A 0.2 min_ncf aes+gemm+spmv_ellpack s_set 100,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"E_SoC uJ, mode A, chosen together",398.0,set_col,reprogram A 0.2 min_ncf aes+gemm+spmv_ellpack E_soc_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"E_CPU uJ, mode A, chosen together",1240.9,set_col,reprogram A 0.2 min_ncf aes+gemm+spmv_ellpack E_cpu_e2e_total_uJ,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"NCF, mode A, chosen together",0.6778,set_col,reprogram A 0.2 min_ncf aes+gemm+spmv_ellpack NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"designs at alpha 0.5, chosen together (B)",V4476+V5601+V4414,set_text,reprogram B 0.5 min_ncf aes+gemm+spmv_ellpack variants,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"designs at alpha 0.5, chosen together (A)",V4476+V5601+V4414,set_text,reprogram A 0.5 min_ncf aes+gemm+spmv_ellpack variants,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+116,u05,"NCF alpha 0.5, mode B",1.099,set_col,reprogram B 0.5 min_ncf aes+gemm+spmv_ellpack NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+116,u05,"NCF alpha 0.5, mode A",1.200,set_col,reprogram A 0.5 min_ncf aes+gemm+spmv_ellpack NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+117,u06,"designs of the 9 benchmarks, mode B, own",V3301+V1018+V5401+V0+V4600+V4414+V3010+V1110+V1015,set_text,reprogram B 0.2 own aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi variants,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+117,u06,"designs of the 9 benchmarks, mode A, own",V3301+V1018+V5401+V0+V4600+V3738+V3010+V1110+V1015,set_text,reprogram A 0.2 own aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi variants,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+117,u06,"designs of the 9 benchmarks, mode B, min_ncf",V4476+V2108+V5403+V266+V4401+V3726+V3016+V1110+V1017,set_text,reprogram B 0.2 min_ncf aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi variants,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+117,u06,"designs of the 9 benchmarks, mode A, min_ncf",V4476+V1013+V5403+V266+V4401+V3726+V3016+V1110+V1015,set_text,reprogram A 0.2 min_ncf aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi variants,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+117,u06,"s %, aes V3301",7.67,design_pct,aes V3301,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, aes V4476",8.90,design_pct,aes V4476,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, gemm V1018",16.25,design_pct,gemm V1018,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, gemm V2108",16.67,design_pct,gemm V2108,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, gemm V1013",30.00,design_pct,gemm V1013,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, gemm_blocked V5401",13.75,design_pct,gemm_blocked V5401,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, gemm_blocked V5403",20.00,design_pct,gemm_blocked V5403,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, knn V0",23.40,design_pct,knn V0,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, knn V266",26.17,design_pct,knn V266,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, nw V4600",18.43,design_pct,nw V4600,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, nw V4401",20.74,design_pct,nw V4401,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, spmv_ellpack V4414",12.42,design_pct,spmv_ellpack V4414,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, spmv_ellpack V3726",27.67,design_pct,spmv_ellpack V3726,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, stencil2d V3010",22.50,design_pct,stencil2d V3010,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, stencil2d V3016",23.70,design_pct,stencil2d V3016,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, stencil3d V1110",23.70,design_pct,stencil3d V1110,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, viterbi V1015",33.33,design_pct,viterbi V1015,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"s %, viterbi V1017",28.84,design_pct,viterbi V1017,simulation/5_sustainability/data/single_design_ncf.csv
+117,u06,"NCF of the 9-set, mode B, own",0.8705,set_col,reprogram B 0.2 own aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+117,u06,"NCF of the 9-set, mode A, own",0.9664,set_col,reprogram A 0.2 own aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+117,u06,"NCF of the 9-set, mode B, min_ncf",0.8321,set_col,reprogram B 0.2 min_ncf aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+117,u06,"NCF of the 9-set, mode A, min_ncf",0.9359,set_col,reprogram A 0.2 min_ncf aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi NCF_fw,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+117,u06,"gap one by one vs together, 9-set, mode B",4.6,set_col,reprogram B 0.2 own aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi gap_pct,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+117,u06,"gap one by one vs together, 9-set, mode A",3.3,set_col,reprogram A 0.2 own aes+gemm+gemm_blocked+knn+nw+spmv_ellpack+stencil2d+stencil3d+viterbi gap_pct,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"median gap %, mode B, alpha 0.2",2.50,gap_stat,reprogram B 0.2 own median,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"largest gap %, mode B, alpha 0.2",6.01,gap_stat,reprogram B 0.2 own max,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"sets within 1 %, mode B, alpha 0.2",147,gap_stat,reprogram B 0.2 own below1,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"median gap %, mode B, alpha 0.5",1.98,gap_stat,reprogram B 0.5 own median,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"largest gap %, mode B, alpha 0.5",7.39,gap_stat,reprogram B 0.5 own max,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"sets within 1 %, mode B, alpha 0.5",135,gap_stat,reprogram B 0.5 own below1,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"median gap %, mode B, alpha 0.8",0.54,gap_stat,reprogram B 0.8 own median,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"largest gap %, mode B, alpha 0.8",1.94,gap_stat,reprogram B 0.8 own max,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"sets within 1 %, mode B, alpha 0.8",348,gap_stat,reprogram B 0.8 own below1,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"median gap %, mode A, alpha 0.2",1.83,gap_stat,reprogram A 0.2 own median,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"largest gap %, mode A, alpha 0.2",7.56,gap_stat,reprogram A 0.2 own max,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"sets within 1 %, mode A, alpha 0.2",161,gap_stat,reprogram A 0.2 own below1,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"median gap %, mode A, alpha 0.5",3.08,gap_stat,reprogram A 0.5 own median,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"largest gap %, mode A, alpha 0.5",11.90,gap_stat,reprogram A 0.5 own max,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"sets within 1 %, mode A, alpha 0.5",133,gap_stat,reprogram A 0.5 own below1,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"median gap %, mode A, alpha 0.8",0.88,gap_stat,reprogram A 0.8 own median,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"largest gap %, mode A, alpha 0.8",3.17,gap_stat,reprogram A 0.8 own max,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"sets within 1 %, mode A, alpha 0.8",263,gap_stat,reprogram A 0.8 own below1,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"sets where one by one = optimum, mode B, alpha 0.2",12,gap_stat,reprogram B 0.2 own zero,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"sets where one by one = optimum, mode A, alpha 0.2",17,gap_stat,reprogram A 0.2 own zero,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"common rule: sets within 1 %, mode B, alpha 0.2",36,gap_stat,reprogram B 0.2 best_rule below1,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"common rule: largest gap %, mode B, alpha 0.2",71.7,gap_stat,reprogram B 0.2 best_rule max,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"common rule: number of sets, mode B",255,gap_stat,reprogram B 0.2 best_rule n,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+118,u07,"common rule: sets within 1 %, mode A, alpha 0.2",29,gap_stat,reprogram A 0.2 best_rule below1,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"common rule: largest gap %, mode A, alpha 0.2",76.2,gap_stat,reprogram A 0.2 best_rule max,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+118,u07,"common rule: number of sets, mode A",255,gap_stat,reprogram A 0.2 best_rule n,simulation/5_sustainability/multi_workload/data/sets_full_A.csv

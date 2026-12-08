@@ -148,6 +148,21 @@ def q_set_ceiling(scen, mode, a, policy, subset):   # % : NCF < 1 <=> s_set < (1
     return 100 * (1 - a_) * (1 - q_set_op(scen, mode, a, policy, subset)) / (a_ * q_die_cpu(scen, mode, a, policy, subset))
 
 
+def q_set_text(scen, mode, a, policy, subset, col):   # a text column of that set (e.g. variants, with '+' for spaces)
+    return set_row(scen, mode, a, policy, subset)[col].replace(' ', '+')
+
+
+def q_gap_stat(scen, mode, a, policy, stat):        # over all sets of the scenario: gap_pct median | max | below1 | zero | n
+    g = sorted(float(r['gap_pct']) for r in sets(mode) if r['scenario'] == scen and r['policy'] == policy
+               and abs(float(r['alpha']) - float(a)) < 1e-9 and r['gap_pct'])
+    return {'median': lambda: (g[(len(g) - 1) // 2] + g[len(g) // 2]) / 2, 'max': lambda: g[-1],
+            'below1': lambda: sum(x < 1 for x in g), 'zero': lambda: sum(x < 1e-9 for x in g), 'n': lambda: len(g)}[stat]()
+
+
+def q_design_pct(bench, variant, col='s'):          # % of one design (share of the chip), alpha-independent column
+    return 100 * float(design(bench, variant)[col])
+
+
 QUERIES = {k[2:]: v for k, v in globals().items() if k.startswith('q_')}
 
 

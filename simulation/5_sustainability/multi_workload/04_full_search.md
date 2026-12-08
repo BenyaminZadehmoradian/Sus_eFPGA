@@ -400,7 +400,7 @@ Over all sets of 2 to 9 members (α = 0.5, optimum):
 
 The cost of reprogramming is taken as zero (time, power and energy).
 So we only put the two NCF side by side
-(formulas in [scenario 2](02_reprogram.md)).
+(formulas: [`../README.md`](../README.md), section "Several benchmarks on one FPGA"; example: slide backup B31).
 
 Example: aes, gemm and spmv_ellpack with α = 0.5,
 the `min_ncf` rows of `data/sets_full_B.csv` (A in brackets):
@@ -427,7 +427,6 @@ by about a third (B) to a half (A). So both the area and the energy of a design 
 
 - search script: `scripts/make_sets_full.py` (`ACCT=A` / `ACCT=B`)
 - `data/sets_full_A.csv`, `data/sets_full_B.csv`: every scenario × set × α × choice
-- figure script: `scripts/make_figures.py`
 
 Columns of `data/sets_full_A.csv` and `data/sets_full_B.csv` (energies and NCF in the file's mode):
 

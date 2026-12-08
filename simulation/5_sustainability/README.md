@@ -32,6 +32,9 @@ Every SoC number is given in two accounting modes, and only in these two:
 - Co-resident sets: worked example aes + nw (the single bests against the best pair) in backup B29; the size ceiling
   with the energy term and the assumptions of the co-resident model (idle designs only leak, the shared interface's
   multiplexer is not counted) in backup B30.
+- Reprogrammed sets: worked example aes + gemm + spmv_ellpack in backup B31; all 9 benchmarks, one by one against
+  chosen together, in backup B32; the gap over all 511 sets and the assumptions (reprogramming free, one run of each
+  benchmark with equal weight) in backup B33.
 
 ```
 NCF_fw = α · (A_cpu + A_fpga) / A_cpu  +  (1 − α) · E_soc / E_cpu          fixed work: the same job, compare energy
