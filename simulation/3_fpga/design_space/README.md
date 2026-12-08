@@ -37,7 +37,11 @@ or rewritten by other tools (Merlin, AutoDSE) are not in these tables.
 > **2026-12-08: 500 designs per benchmark, later rounds added.** aes, gemm, gemm_blocked and nw have 500 designs each with a
 > result or a NOT_RUN row: one-step neighbours of the lowest-NCF designs faster than the CPU, plus the owner's list of extra
 > points (rounds `extra_int32_k127`, `extra_int32_k129`). stencil2d, stencil3d, viterbi and spmv_ellpack have 500 rows too;
-> their new neighbours (round `extra_int32_k131`) are still running and are NOT_RUN for now. The slower kernels got the
+> their new neighbours (round `extra_int32_k131`, 244 designs) are in since the afternoon of 2026-12-08: spmv_ellpack 37 OK /
+> 10 REJECT, stencil2d 43 / 1, stencil3d 79 / 0, viterbi 0 / 74. Every viterbi design of that round has a correct output
+> (C/RTL cosimulation passes, output read from the AXI write channel = golden), but the reference design V0 of the round
+> hit the HLS time limit (3 h), so the interface and transfer checks had nothing to compare with and every row says REJECT;
+> the `dse_check_why` text says so. The remaining NOT_RUN rows are older directive files that were never run. The slower kernels got the
 > results of their extra rounds (k116, k118, k128: copy loops of the wrapper, PERFORMANCE pragma, pipelined outer loops);
 > none of them becomes faster than the CPU. Column `vivado_rejected` names why Vivado rejected a design; four designs are
 > marked **invalid**: viterbi V233 / V299 (Vivado needs more than 100 % of the LUT-as-memory resource, the placer did not
