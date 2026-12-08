@@ -35,6 +35,9 @@ Every SoC number is given in two accounting modes, and only in these two:
 - Reprogrammed sets: worked example aes + gemm + spmv_ellpack in backup B31; all 9 benchmarks, one by one against
   chosen together, in backup B32; the gap over all 511 sets and the assumptions (reprogramming free, one run of each
   benchmark with equal weight) in backup B33.
+- Intermittent use (the FPGA does only a share f of the runs): ideal and leaky f_c with the worked example aes V3301 in
+  backup B34; the smallest and largest f_c of every benchmark, the designs that can pay off at each α and where the
+  smallest-f_c design differs from the smallest-NCF design in backup B35 (`multi_workload/data/intermittent_fc_A/B.csv`).
 
 ```
 NCF_fw = α · (A_cpu + A_fpga) / A_cpu  +  (1 − α) · E_soc / E_cpu          fixed work: the same job, compare energy

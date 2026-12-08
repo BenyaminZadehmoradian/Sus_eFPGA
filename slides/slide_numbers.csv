@@ -332,3 +332,71 @@ slide,deck_id,what,shown,query,args,source
 50,p50,the same band in mode A (smallest),0.52,best_an,A 0.5 min,simulation/5_sustainability/data/single_design_ncf.csv
 50,p50,the same band in mode A (largest),1.84,best_an,A 0.5 max,simulation/5_sustainability/data/single_design_ncf.csv
 50,p50,chart energy_ratio_limit.png,-,none,,"simulation/5_sustainability/data/single_design_ncf.csv (redraw with slides/scripts/make_result_charts.py; curves are the formula, the band is checked by the rows above)"
+119,u08,aes V3301 A_n,0.522,inter_design,B 0.2 aes V3301 A_n,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,aes V3301 E_n mode B,0.202,inter_design,B 0.2 aes V3301 E_n,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,aes V3301 E_n mode A,0.327,inter_design,A 0.2 aes V3301 E_n,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+119,u08,aes V3301 L_n,0.0046,leak_ln,aes V3301,simulation/5_sustainability/data/single_design_ncf.csv; simulation/3_fpga/implementation/data/implementation_results.csv
+119,u08,"aes V3301 f_c % ideal, mode B, alpha 0.2",16.4,inter_design,B 0.2 aes V3301 fc_energy_ideal,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"aes V3301 f_c % leaky, mode B, alpha 0.2",16.8,inter_design,B 0.2 aes V3301 fc_energy_leaky,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"aes V3301 f_c % ideal, mode A, alpha 0.2",19.4,inter_design,A 0.2 aes V3301 fc_energy_ideal,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+119,u08,"aes V3301 f_c % leaky, mode A, alpha 0.2",19.9,inter_design,A 0.2 aes V3301 fc_energy_leaky,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+119,u08,"aes V3301 f_c % ideal, mode B, alpha 0.5",65.4,inter_design,B 0.5 aes V3301 fc_energy_ideal,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"aes V3301 f_c % leaky, mode B, alpha 0.5",65.6,inter_design,B 0.5 aes V3301 fc_energy_leaky,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"aes V3301 f_c % ideal, mode A, alpha 0.5",77.6,inter_design,A 0.5 aes V3301 fc_energy_ideal,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+119,u08,"aes V3301 f_c % leaky, mode A, alpha 0.5",77.7,inter_design,A 0.5 aes V3301 fc_energy_leaky,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+119,u08,"aes V3301 f_c % ideal, mode B, alpha 0.8",never,inter_design,B 0.8 aes V3301 fc_energy_ideal,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"aes V3301 f_c % leaky, mode B, alpha 0.8",never,inter_design,B 0.8 aes V3301 fc_energy_leaky,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"aes V3301 f_c % ideal, mode A, alpha 0.8",never,inter_design,A 0.8 aes V3301 fc_energy_ideal,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+119,u08,"aes V3301 f_c % leaky, mode A, alpha 0.8",never,inter_design,A 0.8 aes V3301 fc_energy_leaky,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+119,u08,"largest leak rise of f_c (% of f_c), mode B, alpha 0.2",2.9,inter_count,B 0.2 leak_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"largest leak rise of f_c (% of f_c), mode A, alpha 0.2",2.8,inter_count,A 0.2 leak_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+119,u08,faster designs,295,inter_count,B 0.2 designs,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"E_n smallest, mode B",0.059,inter_count,B 0.2 En_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"E_n largest, mode B",0.73,inter_count,B 0.2 En_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+119,u08,"E_n smallest, mode A",0.078,inter_count,A 0.2 En_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+119,u08,"E_n largest, mode A",0.89,inter_count,A 0.2 En_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+120,u09,"aes f_c % energy_ideal_min, mode B, alpha 0.2",16.4,inter_sum,B 0.2 aes energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"aes f_c % energy_ideal_max, mode B, alpha 0.2",37.3,inter_sum,B 0.2 aes energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"aes f_c % energy_ideal_min, mode A, alpha 0.2",19.4,inter_sum,A 0.2 aes energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"aes f_c % energy_ideal_max, mode A, alpha 0.2",50.8,inter_sum,A 0.2 aes energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"gemm f_c % energy_ideal_min, mode B, alpha 0.2",25.1,inter_sum,B 0.2 gemm energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"gemm f_c % energy_ideal_max, mode B, alpha 0.2",67.3,inter_sum,B 0.2 gemm energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"gemm f_c % energy_ideal_min, mode A, alpha 0.2",36.5,inter_sum,A 0.2 gemm energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"gemm f_c % energy_ideal_max, mode A, alpha 0.2",73.9,inter_sum,A 0.2 gemm energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"gemm_blocked f_c % energy_ideal_min, mode B, alpha 0.2",22.7,inter_sum,B 0.2 gemm_blocked energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"gemm_blocked f_c % energy_ideal_max, mode B, alpha 0.2",85.0,inter_sum,B 0.2 gemm_blocked energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"gemm_blocked f_c % energy_ideal_min, mode A, alpha 0.2",30.0,inter_sum,A 0.2 gemm_blocked energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"gemm_blocked f_c % energy_ideal_max, mode A, alpha 0.2",91.7,inter_sum,A 0.2 gemm_blocked energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"knn f_c % energy_ideal_min, mode B, alpha 0.2",53.0,inter_sum,B 0.2 knn energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"knn f_c % energy_ideal_max, mode B, alpha 0.2",99.5,inter_sum,B 0.2 knn energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"knn f_c % energy_ideal_min, mode A, alpha 0.2",61.2,inter_sum,A 0.2 knn energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"knn f_c % energy_ideal_max, mode A, alpha 0.2",99.9,inter_sum,A 0.2 knn energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"nw f_c % energy_ideal_min, mode B, alpha 0.2",46.5,inter_sum,B 0.2 nw energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"nw f_c % energy_ideal_max, mode B, alpha 0.2",74.6,inter_sum,B 0.2 nw energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"nw f_c % energy_ideal_min, mode A, alpha 0.2",64.9,inter_sum,A 0.2 nw energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"nw f_c % energy_ideal_max, mode A, alpha 0.2",96.2,inter_sum,A 0.2 nw energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"spmv_ellpack f_c % energy_ideal_min, mode B, alpha 0.2",38.4,inter_sum,B 0.2 spmv_ellpack energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"spmv_ellpack f_c % energy_ideal_max, mode B, alpha 0.2",96.4,inter_sum,B 0.2 spmv_ellpack energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"spmv_ellpack f_c % energy_ideal_min, mode A, alpha 0.2",61.2,inter_sum,A 0.2 spmv_ellpack energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"spmv_ellpack f_c % energy_ideal_max, mode A, alpha 0.2",99.4,inter_sum,A 0.2 spmv_ellpack energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"stencil2d f_c % energy_ideal_min, mode B, alpha 0.2",94.6,inter_sum,B 0.2 stencil2d energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"stencil2d f_c % energy_ideal_max, mode B, alpha 0.2",99.2,inter_sum,B 0.2 stencil2d energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"stencil2d f_c % energy_ideal_min, mode A, alpha 0.2",never,inter_sum,A 0.2 stencil2d energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"stencil2d f_c % energy_ideal_max, mode A, alpha 0.2",never,inter_sum,A 0.2 stencil2d energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"stencil3d f_c % energy_ideal_min, mode B, alpha 0.2",never,inter_sum,B 0.2 stencil3d energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"stencil3d f_c % energy_ideal_max, mode B, alpha 0.2",never,inter_sum,B 0.2 stencil3d energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"stencil3d f_c % energy_ideal_min, mode A, alpha 0.2",never,inter_sum,A 0.2 stencil3d energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"stencil3d f_c % energy_ideal_max, mode A, alpha 0.2",never,inter_sum,A 0.2 stencil3d energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"viterbi f_c % energy_ideal_min, mode B, alpha 0.2",79.0,inter_sum,B 0.2 viterbi energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"viterbi f_c % energy_ideal_max, mode B, alpha 0.2",98.2,inter_sum,B 0.2 viterbi energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,"viterbi f_c % energy_ideal_min, mode A, alpha 0.2",never,inter_sum,A 0.2 viterbi energy_ideal_min,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"viterbi f_c % energy_ideal_max, mode A, alpha 0.2",never,inter_sum,A 0.2 viterbi energy_ideal_max,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_A.csv
+120,u09,"f_c largest/smallest, gemm_blocked, mode B",3.7,inter_ratio,B 0.2 gemm_blocked,simulation/5_sustainability/multi_workload/data/intermittent_fc_summary_B.csv
+120,u09,faster designs,295,inter_count,B 0.2 designs,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+120,u09,"possible designs, mode B, alpha 0.2",208,inter_count,B 0.2 possible,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+120,u09,"possible designs, mode A, alpha 0.2",169,inter_count,A 0.2 possible,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+120,u09,"possible designs, mode B, alpha 0.5",28,inter_count,B 0.5 possible,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+120,u09,"possible designs, mode A, alpha 0.5",17,inter_count,A 0.5 possible,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+120,u09,"possible designs, mode B, alpha 0.8",0,inter_count,B 0.8 possible,simulation/5_sustainability/multi_workload/data/intermittent_fc_B.csv
+120,u09,"possible designs, mode A, alpha 0.8",0,inter_count,A 0.8 possible,simulation/5_sustainability/multi_workload/data/intermittent_fc_A.csv
+120,u09,"benchmarks where the smallest-f_c design is not the smallest-NCF design (alpha 0.2), and same at 0.5",checked by hand 2026-12-08,none,,"multi_workload/data/intermittent_fc_A.csv, _B.csv vs single_design_ncf.csv NCF_fw_A/B"

@@ -176,6 +176,47 @@ def q_best_an_bench(mode, a, which):
     return best_an(mode, a, which)[1]['benchmark']
 
 
+def inter(m, summary=False):
+    k = ('isum' if summary else 'inter') + m
+    if k not in _C:
+        _C[k] = rows(os.path.join(D5, 'multi_workload/data/intermittent_fc_%s%s.csv' % ('summary_' if summary else '', m)))
+    return _C[k]
+
+
+def q_inter_sum(mode, a, bench, col):               # % (or 'never'), a column of intermittent_fc_summary_<mode>.csv
+    r = next(x for x in inter(mode, True) if x['alpha'] == a and x['benchmark'] == bench)
+    return r[col] if r[col] == 'never' else 100 * float(r[col])
+
+
+def q_inter_design(mode, a, bench, variant, col):   # % (or 'never') of f_c columns, plain value of A_n / E_n
+    r = next(x for x in inter(mode) if x['alpha'] == a and x['benchmark'] == bench and x['variant'] == variant)
+    return r[col] if r[col] == 'never' else float(r[col]) * (100 if col.startswith('fc_') else 1)
+
+
+def q_inter_count(mode, a, what):                   # designs | possible (ideal f_c <= 1) | leak_max (% of f_c) | En_min | En_max
+    rr = [x for x in inter(mode) if x['alpha'] == a]
+    ok = [x for x in rr if x['fc_energy_ideal'] != 'never' and float(x['fc_energy_ideal']) <= 1]
+    if what == 'designs':
+        return len(rr)
+    if what == 'possible':
+        return len(ok)
+    if what == 'leak_max':
+        return 100 * max((float(x['fc_energy_leaky']) - float(x['fc_energy_ideal'])) / float(x['fc_energy_ideal']) for x in ok)
+    return (min if what == 'En_min' else max)(float(x['E_n']) for x in rr)
+
+
+def q_inter_ratio(mode, a, bench):                  # largest / smallest ideal f_c of a benchmark
+    r = next(x for x in inter(mode, True) if x['alpha'] == a and x['benchmark'] == bench)
+    return float(r['energy_ideal_max']) / float(r['energy_ideal_min'])
+
+
+def q_leak_ln(bench, variant):                      # L_n = s P_static T_cpu / E_cpu (end to end)
+    s = next(x for x in single() if x['benchmark'] == bench and x['variant'] == variant)
+    i = next(x for x in rows(os.path.join(ROOT, 'simulation/3_fpga/implementation/data/implementation_results.csv'))
+             if x['benchmark'] == bench and x['variant'] == variant)
+    return float(s['s']) * float(i['P_fpga_static_W']) * float(s['T_cpu_e2e_us']) / float(s['E_cpu_e2e_total_uJ'])
+
+
 QUERIES = {k[2:]: v for k, v in globals().items() if k.startswith('q_')}
 
 

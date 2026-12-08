@@ -3,6 +3,14 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-08 (evening, last): `multi_workload/03_intermittent.md` removed** (owner). Its model (ideal and leaky f_c, energy
+> basis = share of the runs) and worked example aes V3301 are slide backup B34; the smallest / largest f_c per benchmark, the
+> designs that can pay off at each α and the benchmarks whose smallest-f_c design is not the smallest-NCF design are B35; every
+> number tied to `multi_workload/data/intermittent_fc_A/B.csv` and `intermittent_fc_summary_A/B.csv` in `slides/slide_numbers.csv`.
+> The time basis (share of the time, power ratio P_n) is not on the slides (owner: not wanted). The file's own numbers were old
+> (2026-12-07): 279 faster designs, 199 (B) / 160 (A) can pay off at α = 0.2, gemm_blocked smallest f_c (A) 32.2 %; now 295,
+> 208 / 169 and 30.0 %.
+
 > **2026-12-08 (evening, later): `multi_workload/02_reprogram.md` removed** (owner) with its figure
 > `multi_workload/figures/reprogram/embodied_limit.png` (the same chart is slide 64) and `multi_workload/scripts/make_figures.py`,
 > which drew nothing else any more. The reprogrammed model is in `README.md` ("Several benchmarks on one FPGA"); its worked

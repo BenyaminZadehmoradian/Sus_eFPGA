@@ -2,7 +2,7 @@
 
 > **2026-12-08:** 22 more designs (344 with power, 295 faster than the CPU; `../CHANGES.md`). The exact search was run
 > again: the optimum of many sets with gemm_blocked (and some with gemm) is lower, most at alpha 0.2 (B: up to -10.9 %). The numbers written in the
-> texts below are of 2026-12-07; the tables in `data/` are of 2026-12-08 (the slides, B27-B33, are tied to them).
+> texts below are of 2026-12-07; the tables in `data/` are of 2026-12-08 (the slides, B27-B35, are tied to them).
 >
 > **2026-12-07:** 115 more designs (rounds k109b to k123 of the eFPGA-CPU repository, same flow): 328 designs with power,
 > 279 faster than the CPU. New best single designs in nw, stencil3d, spmv_ellpack, viterbi and gemm_blocked (`../CHANGES.md`).
@@ -83,7 +83,7 @@ Every result is given for the two SoC accounting modes, A and B.
 |---|---|
 | All on the FPGA, one used at a time (one shared interface) | [`../README.md`](../README.md), section "Several benchmarks on one FPGA"; the slides, backups B29 (worked example aes + nw) and B30 (size ceiling and assumptions) |
 | One at a time, with reprogramming | [`../README.md`](../README.md), section "Several benchmarks on one FPGA"; the slides, backups B31 (worked example aes + gemm + spmv_ellpack), B32 (all 9 benchmarks: one by one vs together) and B33 (gap over all 511 sets, assumptions) |
-| FPGA only part of the time | [03_intermittent.md](03_intermittent.md) |
+| FPGA only part of the time | [`../README.md`](../README.md), section on intermittent use (columns `fc_*`); the slides, backups B34 (ideal and leaky f_c, example aes V3301) and B35 (f_c of every faster design) |
 | Full search over all 511 sets | [04_full_search.md](04_full_search.md) |
 
 Under every formula there is a **numerical example**,
@@ -254,7 +254,6 @@ whatever the scenario and the mode.
 ```
 multi_workload/
   README.md            this page
-  03_intermittent.md   part of the time
   04_full_search.md    all 511 sets
   data/                every table (csv), _A and _B
   scripts/             makes data/
@@ -304,10 +303,10 @@ Its output is the same every time.
    At α = 0.5, 5 sets in B (the largest: aes, gemm, gemm_blocked, NCF 0.998) and only aes alone in A.
    The designs should be chosen together; choosing each one alone is at most 9.5 % (B) / 3.0 % (A) worse at α = 0.2
    and 7.3 % / 11.8 % at α = 0.5.
-4. **FPGA part of the time** ([03_intermittent.md](03_intermittent.md)):
-   at α = 0.2, 199 (B) / 160 (A) of the 279 designs can pay off; the lowest required share is aes V3301,
+4. **FPGA part of the time** (slide backups B34, B35; data `data/intermittent_fc_A/B.csv`):
+   at α = 0.2, 208 (B) / 169 (A) of the 295 faster designs can pay off; the lowest required share is aes V3301,
    16.4 % (B) / 19.4 % (A) of the runs. At α = 0.5 only 28 (B) / 17 (A) designs, aes and gemm_blocked (B) or aes (A).
-   The choice of pragmas moves the required share by up to 3.7 times (B) and 2.8 times (A).
+   The choice of pragmas moves the required share by up to 3.7 times (gemm_blocked, B).
 5. **Full search** ([04_full_search.md](04_full_search.md)):
    one DSE rule for all is near the optimum in only about 3 % of the cases (all on the FPGA).
    Of the 76 (B) / 39 (A) sustainable sets at α = 0.2 (all on the FPGA), 36 / 21 have a member that alone is not sustainable.
