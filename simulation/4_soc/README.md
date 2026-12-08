@@ -13,11 +13,13 @@ writes the result to DRAM; the CPU then reads the result from DRAM.
 | `cpu_reads_result.md` | the CPU's part of the SoC: reading the result from DRAM (Sniper simulation [1]; method and results) | the cost after the FPGA has finished |
 | `data/cpu_reads_result.csv`, `data/cpu_reads_result_all_columns.csv` | the results of that measurement (main columns / every column) | |
 | `data/stall_R-U__W-full-U-dw.json` | the memory latencies of this case for the Vitis HLS co-simulation: read 6 cycles, write 6 cycles at 100 MHz | |
+| `rtl/` | our own Verilog: the SoC-path testbench, the memory model at the ACP port (6 / 6 clocks), the ACE5-Lite adapter and its unit test (`rtl/README.md`) | where the SoC times are simulated |
 
 ```
 4_soc/
   README.md
   estimation_method_dram_case.md   the method
+  rtl/                             our own Verilog (testbench, memory model, adapter)
   worked_example.md                one design, every step
   cpu_reads_result.md              CPU reads the result from DRAM
   data/                            its CSVs + the memory-latency file
