@@ -6,6 +6,8 @@ of the last update, which AI model and which effort made it, so that after every
   python3 tools/file_manifest.py --check    -> the same, then exit 1 if a file is stale or not committed
 
 FILES.csv, one row per tracked file (git ls-files):
+  file_type, file_kind               extension of the file (lower case, 'none' if it has none) and its group: code, hdl,
+                                    data, figure, document, report, config, font, other (KIND in this script)
   path, size_bytes, git_blob        the file as committed (first 12 characters of the git blob id = content hash)
   last_commit, last_commit_date     the newest commit that changed the file; committer date with time zone, to the second
   ai_model                          model named in that commit's Co-Authored-By trailer, + its model id from the
@@ -42,7 +44,8 @@ files = [f for f in git("ls-files", "-z").split("\0") if f and f not in OUT]
 SEP = "\x1f"
 log = git("log", "--no-renames", "--name-only", "-z",
           "--format=@@%H" + SEP + "%cI" + SEP + "%an" + SEP + "%(trailers:key=Co-Authored-By,valueonly,separator=;)" + SEP
-          + "%(trailers:key=Claude-Effort,valueonly,separator=;)" + SEP + "%(trailers:key=Claude-Session,valueonly,separator=;)"
+          + "%(trailers:key=Claude-Effort,valueonly,separator=;)" + SEP + "%(trailers:key=Claude-Model,valueonly,separator=;)"
+          + SEP + "%(trailers:key=Claude-Session,valueonly,separator=;)"
           + SEP + "%s")
 commits, last, order = [], {}, {}
 for chunk in log.split("@@")[1:]:
@@ -78,6 +81,22 @@ if os.path.exists(cp):
         if r["commit"] in order or any(k.startswith(r["commit"]) for k in order):
             h = r["commit"] if r["commit"] in order else next(k for k in order if k.startswith(r["commit"]))
             checked.append((re.compile(r["path"] + r"\Z"), h, r["note"]))
+KIND = {"code": "py sh tcl c cpp h hpp cc js mjs bash pl", "hdl": "v sv vh svh vhd vhdl xdc veo",
+        "data": "csv tsv json hex dat data txt saif xml yaml yml gz zip tgz xlsx",
+        "figure": "png svg jpg jpeg gif pdf_fig webp", "document": "md pdf html htm tex bib docx pptx",
+        "report": "rpt log out", "config": "cfg conf ini toml mk gitignore nojekyll", "font": "ttf otf woff woff2"}
+EXT2KIND = {e: k for k, v in KIND.items() for e in v.split()}
+
+
+def ftype(path):
+    """file_type = extension (no dot, lower case; 'none'), file_kind = a group of extensions (KIND above)"""
+    b = os.path.basename(path)
+    e = b.rsplit(".", 1)[1].lower() if "." in b.lstrip(".") else (b.lstrip(".").lower() if b.startswith(".") else "none")
+    if b in ("Makefile", "makefile"):
+        return e, "code"
+    return e, EXT2KIND.get(e, "other")
+
+
 rules = []
 dp = os.path.join("tools", "file_deps.csv")
 if os.path.exists(dp):
@@ -106,7 +125,8 @@ cache = {}
 rows, n_stale = [], 0
 for f in files:
     c = last.get(f, {})
-    r = dict(path=f, size_bytes=os.path.getsize(f) if os.path.exists(f) else "", git_blob=blob.get(f, "")[:12],
+    ty, kd = ftype(f)
+    r = dict(path=f, file_type=ty, file_kind=kd, size_bytes=os.path.getsize(f) if os.path.exists(f) else "", git_blob=blob.get(f, "")[:12],
              last_commit=c.get("commit", "")[:12], last_commit_date=c.get("date", ""), ai_model=c.get("ai_model", ""),
              effort=c.get("effort", ""), worktree=wt.get(f, "clean"),
              made_by="", checked="", stale="", stale_because="")
