@@ -21,6 +21,12 @@ every image and font is inside `html/`, nothing is loaded from the internet.
   back / next buttons work in both windows and the two follow each other. The notes are in `html/notes.md`, one section per
   slide (`## <n>`, n = the number in the address `#n`); edit that file on GitHub, no rebuild needed. The presenter window
   reads `notes.md` from the web address, so open the deck from GitHub Pages or a local web server, not as a file.
+- Automatic show with subtitles (owner 2026-12-08): press **A** (or the small button top left) to switch it on or off; it
+  is off by default, so the deck is presented by hand as before. While on, the slides advance by themselves and the notes of
+  `html/notes.md` appear one line or sentence at a time as subtitles, each for its reading time (150 words a minute, at
+  least 2.2 s); Space = pause, left / right arrow = previous / next subtitle. A notes line starting with `>` is a private
+  note: it shows in the presenter window only. Code: `html/autoplay.js` (kept across rebuilds by `make_html_deck.py`).
+  All 120 slides have notes (2026-12-08; slides that only add a box to the previous one have notes for the new part).
 - With GitHub Pages switched on for this repository (Settings → Pages → branch `main`, folder `/`), the deck opens at
   `https://<user>.github.io/Sus_eFPGA/slides/html/`.
 - Fonts: Inter, JetBrains Mono, Lato, Fira Sans and Arimo (for Arial, used only when Arial is not installed), all SIL Open

@@ -19,9 +19,10 @@ d = json.load(open(os.path.join(P, 'deck.json')))
 order = d['order']
 bmap = json.load(open(blobmap))
 
-# presenter.js and notes.md (presenter view, owner 2026-12-08) are kept across rebuilds
+# presenter.js and notes.md (presenter view, owner 2026-12-08) and autoplay.js (automatic show with subtitles, key A,
+# owner 2026-12-08 21:00) are kept across rebuilds
 KEEP = {}
-for _k in ('presenter.js', 'notes.md'):
+for _k in ('presenter.js', 'notes.md', 'autoplay.js'):
     if os.path.isfile(os.path.join(out, _k)):
         KEEP[_k] = open(os.path.join(out, _k), 'rb').read()
 if os.path.isdir(out):
@@ -208,6 +209,7 @@ body.idle #bar, body.idle #tip {{ opacity: 0; pointer-events: none }}
 }})();
 </script>
 <script src="presenter.js"></script>
+<script src="autoplay.js"></script>
 </body></html>
 """
 open(os.path.join(out, 'index.html'), 'w').write(html)
