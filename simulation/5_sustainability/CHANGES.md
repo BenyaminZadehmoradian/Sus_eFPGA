@@ -3,6 +3,10 @@
 Every update of `data/` and `../3_fpga/implementation/data/`, with what changed and by how much.
 Moved here from `README.md` on 2026-12-05 so that the README starts with the content.
 
+> **2026-12-08 (afternoon, later): formula pictures removed** (owner): `multi_workload/figures/formulas/` (29 png) and
+> `scripts/make_formula_images.py` are gone; every formula is now written in the text itself as GitHub math (```math blocks),
+> same formulas, nothing else changed.
+
 > **2026-12-08 (afternoon): 19 multi-workload figures removed** (owner): in `multi_workload/figures/` the files
 > coresident/{policy_gap_all_sets, subset_spread, ways_compare, ncf_vs_k}_{A,B}.png, coresident/example_aes_nw.png,
 > reprogram/ncf_vs_k_{A,B}.png and intermittent/{energy_vs_power_basis, fc_by_rule, fc_models, fc_range}_{A,B}.png. The texts no

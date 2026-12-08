@@ -21,7 +21,7 @@ UP = os.path.dirname(HERE)
 FIG = os.path.join(HERE, "figures")
 RES = ("LUT", "FF", "BRAM", "DSP")
 ALPHAS = (0.2, 0.5, 0.8)
-for _d in ("coresident", "reprogram", "intermittent", "formulas"):
+for _d in ("coresident", "reprogram"):
     os.makedirs(os.path.join(HERE, "figures", _d), exist_ok=True)
 os.makedirs(DATA, exist_ok=True)
 ACCT = os.environ.get("ACCT", "")

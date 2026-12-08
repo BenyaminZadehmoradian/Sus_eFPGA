@@ -48,7 +48,10 @@ The interface is built only once,
 so we subtract its interface from every design
 and add the largest interface once:
 
-<img src="figures/formulas/co_sset.png" width="343" alt="co sset">
+```math
+s_\mathrm{set} = \max_r \left[\, \sum_b \left( u_b(r) - i_b(r) \right) + \max_b i_b(r) \,\right]
+A_\mathrm{fpga} = s_\mathrm{set} \times A_\mathrm{die}
+```
 
 **Where does the interface come from?**
 From the `utilization_hier` report Vivado gives for the routed design.
@@ -106,7 +109,9 @@ even if the LUTs stay empty.
 **An important simplification:** one shared FPGA is never
 larger than the sum of separate FPGAs:
 
-<img src="figures/formulas/co_ineq.png" width="230" alt="co ineq">
+```math
+s_\mathrm{set} \;\leq\; \sum_b \max_r u_b(r) = \sum_b s_b
+```
 
 Example for aes and nw:
 
@@ -178,7 +183,9 @@ The full list of columns is in `../csv_columns.md`.
 **Step 1: time.**
 Only one works at a time, so the times add up:
 
-<img src="figures/formulas/co_time.png" width="106" alt="T_set">
+```math
+T_\mathrm{set} = \sum_b T_b
+```
 
 The time of every design is end to end (`T_soc_e2e_us`):
 
@@ -193,7 +200,10 @@ So the dynamic energy of the accelerator, the L2 and DRAM energy,
 the energy of the CPU reading the result (`E_read`) and the static energy of the mode while the FPGA runs
 (`E_st,run`) of every design are taken from the tables as they are:
 
-<img src="figures/formulas/co_work.png" width="518" alt="E_work">
+```math
+E_{\mathrm{work},b} = E_{\mathrm{accel,\,dyn},b} + E_{\mathrm{L2/DRAM,\,dyn},b} + E_{\mathrm{read},b} + E_{\mathrm{st,run},b}
+E_{\mathrm{st,run},b} = P_\mathrm{DRAM,st}\, T_{\mathrm{fpga},b} \;\; (\mathrm{B}), \quad (P_\mathrm{DRAM,st} + P_\mathrm{CPU,st})\, T_{\mathrm{fpga},b} \;\; (\mathrm{A})
+```
 
 ```
 B: aes: 0.0375 + 0.0123 + 0.1319 + 1.1915
@@ -212,7 +222,9 @@ We take only the leakage power of the device.
 The two Vivado reports give almost the same number (same chip);
 we take the larger one (against the FPGA; owner 2026-12-01):
 
-<img src="figures/formulas/co_pbar.png" width="215" alt="P max">
+```math
+P_\mathrm{st,max} = \max_b\; P_{\mathrm{fpga,\,static},b}
+```
 
 ```
 P_max = max(0.07961, 0.08060)
@@ -225,7 +237,9 @@ during the whole time T_set.
 The whole FPGA is on and leaking during all that time,
 even the parts that are idle at the moment:
 
-<img src="figures/formulas/co_esoc.png" width="274" alt="E_soc">
+```math
+E_\mathrm{soc} = \sum_b E_{\mathrm{work},b} + s_\mathrm{set}\, P_\mathrm{st,max}\, T_\mathrm{set}
+```
 
 ```
 leak = 0.2074 × 0.08060 × 132.812
@@ -261,7 +275,9 @@ But the area (embodied) is much smaller: 20.74 % instead of 30.42 %.
 
 ### The CPU side
 
-<img src="figures/formulas/co_cpu.png" width="283" alt="co cpu">
+```math
+E_\mathrm{cpu} = \sum_b E_{\mathrm{cpu},b}, \quad T_\mathrm{cpu} = \sum_b T_{\mathrm{cpu},b}
+```
 
 Example, from the columns `E_cpu_e2e_total_uJ` and `T_cpu_e2e_us` of `../data/single_design_ncf.csv`
 (the CPU runs the kernel and then reads the result from its own cache):
@@ -275,7 +291,9 @@ T_cpu = 5.150 + 164.217
 
 ### NCF of the set
 
-<img src="figures/formulas/co_ncf.png" width="316" alt="co ncf">
+```math
+\mathrm{NCF} = \alpha\,\dfrac{A_\mathrm{cpu} + s_\mathrm{set} A_\mathrm{die}}{A_\mathrm{cpu}} + (1-\alpha)\,\dfrac{E_\mathrm{soc}}{E_\mathrm{cpu}}
+```
 
 Example:
 
@@ -303,7 +321,9 @@ policy    min_ncf
 
 With the simplification of the [guide file](README.md):
 
-<img src="figures/formulas/co_ceiling.png" width="284" alt="co ceiling">
+```math
+\mathrm{NCF} < 1 \;\Leftrightarrow\; s_\mathrm{set} < \dfrac{(1-\alpha)(1-\mathrm{op})}{6.807\,\alpha}
+```
 
 Example:
 

@@ -26,7 +26,10 @@ This share is called `f_c`.
 
 Of N runs, n are on the FPGA and `f = n / N`:
 
-<img src="figures/formulas/in_ncf.png" width="350" alt="in ncf">
+```math
+\mathrm{NCF} = \alpha\,(1 + A_n) + (1-\alpha)\left[\, f E_n + (1-f) \,\right]
+A_n = A_\mathrm{fpga}/A_\mathrm{cpu}, \quad E_n = E_\mathrm{soc}/E_\mathrm{cpu}
+```
 
 Example (aes V3301; column `u_max_pct` in `../../3_fpga/implementation/data/implementation_results.csv`,
 columns `E_soc_e2e_B_uJ` / `E_soc_e2e_A_uJ` and `E_cpu_e2e_total_uJ` in `../data/single_design_ncf.csv`;
@@ -50,7 +53,11 @@ NCF = 0.2 × 1.5221
 
 Solving NCF < 1 for f:
 
-<img src="figures/formulas/in_fc.png" width="292" alt="in fc">
+```math
+\alpha + \alpha A_n + (1-\alpha)(1 - f + f E_n) < 1
+\alpha A_n - (1-\alpha)\, f\, (1 - E_n) < 0
+f > \dfrac{\alpha A_n}{(1-\alpha)(1 - E_n)} = f_c
+```
 
 Example (aes V3301, α = 0.2):
 
@@ -70,7 +77,10 @@ The same number is in column `fc_energy_ideal` of `data/intermittent_fc_B.csv` (
 
 While the CPU does the job, the FPGA is on and leaks:
 
-<img src="figures/formulas/in_leaky.png" width="217" alt="in leaky">
+```math
+L_n = \dfrac{s\, P_\mathrm{st}\, T_\mathrm{cpu}}{E_\mathrm{cpu}}
+f_c = \dfrac{\alpha A_n + (1-\alpha) L_n}{(1-\alpha)(1 + L_n - E_n)}
+```
 
 Example (aes V3301, α = 0.2; `P_st` = 0.0806 W
 from column `P_fpga_static_W`):
@@ -98,7 +108,10 @@ This means f = the share of the **number of runs**.
 If f is taken as the share of the **time**, the power ratio
 replaces E_n:
 
-<img src="figures/formulas/in_power.png" width="212" alt="in power">
+```math
+P_n = \dfrac{E_\mathrm{soc}/T_\mathrm{soc}}{E_\mathrm{cpu}/T_\mathrm{cpu}} = E_n\,\dfrac{T_\mathrm{cpu}}{T_\mathrm{soc}}
+f_{c,\mathrm{time}} = \dfrac{\alpha A_n}{(1-\alpha)(1 - P_n)}
+```
 
 Example (aes V3301, `T_soc_e2e_us` = 2.538, `T_cpu_e2e_us` = 5.15):
 
@@ -130,7 +143,9 @@ at α = 0.2, 119 designs against 80 (B) and 178 against 119 (A), of 279.
 
 In our designs E_n is between 0.059 and 0.73 (B) and 0.078 and 0.89 (A), so:
 
-<img src="figures/formulas/in_approx.png" width="211" alt="in approx">
+```math
+f_c \approx \dfrac{\alpha A_n}{1-\alpha}\,(1 + E_n + \dots)
+```
 
 f_c grows with A_n, i.e. with s, but with E_n this large the energy matters too: a design with E_n near 1 needs
 almost all runs on the FPGA, whatever its area.

@@ -48,7 +48,13 @@ If design x is lower than or equal to design y in all four resources (with and w
 the work energy, the time and the leakage power,
 y is never needed in the optimum.
 
-<img src="figures/formulas/fs_dominance.png" width="350" alt="fs dominance">
+$y$ is dominated by $x$ if, for every $r$:
+
+```math
+u_x(r) \leq u_y(r),\;\; i_x(r) \leq i_y(r),\;\; u_x - i_x \leq u_y - i_y
+E_{\mathrm{work},x} \leq E_{\mathrm{work},y}
+T_x \leq T_y,\;\; P_{\mathrm{st},x} \leq P_{\mathrm{st},y}
+```
 
 Example: in nw 8 of the 12 designs remain.
 All together: 8.5 × 10^12 goes down to 7.0 × 10^11 (the same in A and B).
@@ -110,7 +116,9 @@ The search was run with `ACCT=B` and `ACCT=A`:
 
 ### 3.1 Gap from "the best one by one" to the optimum
 
-<img src="figures/formulas/fs_gap.png" width="281" alt="fs gap">
+```math
+\mathrm{gap} = 100 \times \left( \dfrac{\mathrm{NCF}_\mathrm{policy}}{\mathrm{NCF}_\mathrm{optimum}} - 1 \right)\ \%
+```
 
 Example (aes + nw, α = 0.5, all on the FPGA):
 
@@ -167,7 +175,10 @@ The set can be below 1
 while one of its members alone is above 1.
 For every member, with the **whole** shared area and its own energy:
 
-<img src="figures/formulas/fs_member.png" width="334" alt="fs member">
+```math
+\mathrm{NCF}_b = \alpha\,(1 + 6.807\, s_\mathrm{set}) + (1-\alpha)\,\dfrac{E_b}{E_{\mathrm{cpu},b}}
+E_b = E_{\mathrm{work},b} + s_\mathrm{set}\, P_\mathrm{st,max}\, T_b
+```
 
 (In reprogramming P_st,b replaces P_max.)
 
@@ -272,7 +283,12 @@ The energy term `op = E_soc / E_cpu` of the optimal sets (all on the FPGA, α = 
 0.12 and 0.65 (mean 0.37) in B and between 0.17 and 0.79 (mean 0.51) in A.
 Taking it as a constant (its mean), only s_set is compared with a ceiling:
 
-<img src="figures/formulas/nf_sonly.png" width="411" alt="s only">
+```math
+\mathrm{NCF} < 1 \;\Leftrightarrow\; s_\mathrm{set} < s^*
+s^* = \dfrac{(1-\alpha)(1-\mathrm{op})}{6.807\,\alpha}
+\mathrm{B},\ \mathrm{op} \approx 0.37:\;\; s^*(0.2) = 37.0\ \%,\;\; s^*(0.5) = 9.3\ \%
+\mathrm{A},\ \mathrm{op} \approx 0.52:\;\; s^*(0.2) = 28.2\ \%,\;\; s^*(0.5) = 7.1\ \%
+```
 
 Example: aes + gemm + spmv_ellpack, α = 0.5, optimum, B
 (`data/sets_full_B.csv`, row `coresident`, `min_ncf`):
@@ -295,7 +311,13 @@ From every benchmark we take the smallest value of every resource
 (among all its designs) and add them up.
 No combination can go below this:
 
-<img src="figures/formulas/nf_bound.png" width="350" alt="bound">
+```math
+s_\mathrm{set} \;\geq\; \max_r \left[\, \sum_b \min_{d \in b} (u_d - i_d)(r) + \max_b \min_{d \in b} i_d(r) \,\right]
+```
+
+if this bound $\geq s^*$: never sustainable,
+
+whatever designs are chosen
 
 For the verdict "never" to be certain,
 `s*` is computed here with `op = 0`
@@ -328,7 +350,11 @@ Result on all sets:
 
 The condition of section 4, written as a ceiling on s_set:
 
-<img src="figures/formulas/nf_member.png" width="348" alt="member">
+every member below 1 $\;\Leftrightarrow\;$
+
+```math
+s_\mathrm{set} < \dfrac{(1-\alpha)\,(1 - \max_b \mathrm{op}_b)}{6.807\,\alpha}, \quad \mathrm{op}_b = \dfrac{E_b}{E_{\mathrm{cpu},b}}
+```
 
 So the member with the largest `op_b`
 (the smallest energy saving against the CPU) sets the ceiling.
@@ -351,7 +377,9 @@ This condition follows directly from the formula of NCF_b
 
 The ratio of the shared FPGA to the sum of several separate FPGAs:
 
-<img src="figures/formulas/nf_share.png" width="252" alt="share">
+```math
+\eta = \dfrac{s_\mathrm{set}}{\sum_b s_b} \approx 0.65 \quad (0.51 \ldots 1.00)
+```
 
 Example: aes V4409 + nw V4401, the optimum pair of [scenario 1](01_coresident.md) (column `u_max_pct`):
 
@@ -400,7 +428,6 @@ by about a third (B) to a half (A). So both the area and the energy of a design 
 - search script: `scripts/make_sets_full.py` (`ACCT=A` / `ACCT=B`)
 - `data/sets_full_A.csv`, `data/sets_full_B.csv`: every scenario × set × α × choice
 - figure script: `scripts/make_figures.py`
-- formula pictures: `scripts/make_formula_images.py` → `figures/formulas/`
 
 Columns of `data/sets_full_A.csv` and `data/sets_full_B.csv` (energies and NCF in the file's mode):
 

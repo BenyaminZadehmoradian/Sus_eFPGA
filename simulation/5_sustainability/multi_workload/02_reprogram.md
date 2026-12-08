@@ -32,7 +32,9 @@ The numbers come from `../../3_fpga/implementation/data/implementation_results.c
 There is only one design at any moment.
 So the FPGA must be as large as the largest design:
 
-<img src="figures/formulas/rp_sset.png" width="114" alt="rp sset">
+```math
+s_\mathrm{set} = \max_b s_b
+```
 
 Example, from column `u_max_pct`:
 
@@ -88,7 +90,10 @@ s_set = max(8.70, 8.89)
 
 ### Energy of one run of each benchmark
 
-<img src="figures/formulas/rp_round.png" width="245" alt="rp round">
+```math
+e_1 = \sum_b \left( E_{\mathrm{work},b} + s_\mathrm{set}\, P_{\mathrm{st},b}\, T_b \right)
+e_{c1} = \sum_b E_{\mathrm{cpu},b}
+```
 
 Every run is counted **end to end** (2026-11-30): the accelerator does the job
 and then the CPU reads the result once from DRAM.
@@ -123,7 +128,9 @@ ec1 = 6.8838 + 1189.5164
 
 ### NCF
 
-<img src="figures/formulas/rp_ncf.png" width="304" alt="rp ncf">
+```math
+\mathrm{NCF} = \alpha\,\dfrac{A_\mathrm{cpu} + s_\mathrm{set} A_\mathrm{die}}{A_\mathrm{cpu}} + (1-\alpha)\,\dfrac{e_1}{e_{c1}}
+```
 
 Example:
 

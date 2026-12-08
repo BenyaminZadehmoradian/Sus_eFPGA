@@ -129,7 +129,10 @@ The same number is in column `u_max_pct`.
 
 ### NCF formula
 
-<img src="figures/formulas/ncf_def.png" width="258" alt="ncf def">
+```math
+\mathrm{NCF} = \mathrm{embodied} + \mathrm{operational}
+\mathrm{embodied} = \alpha\,\dfrac{A_\mathrm{cpu} + A_\mathrm{fpga}}{A_\mathrm{cpu}}
+```
 
 Example (aes V3301, α = 0.5):
 
@@ -164,7 +167,9 @@ On the CPU-alone side the DRAM and the CPU are on for the whole run, so `E_cpu` 
 
 ### Fixed work (fw)
 
-<img src="figures/formulas/op_fw.png" width="219" alt="op fw">
+```math
+\mathrm{operational} = (1-\alpha)\,\dfrac{E_\mathrm{soc}}{E_\mathrm{cpu}}
+```
 
 ```
 operational B = 0.5 × 1.3914 / 6.8838 = 0.1011
@@ -178,7 +183,9 @@ The same numbers are in columns `NCF_fw_B` and `NCF_fw_A` of
 
 ### Fixed time (ft), with `P = E / T`
 
-<img src="figures/formulas/op_ft.png" width="308" alt="op ft">
+```math
+\mathrm{operational} = (1-\alpha)\,\dfrac{P_\mathrm{soc}}{P_\mathrm{cpu}}, \quad P = E/T
+```
 
 Times from columns `T_soc_e2e_us` = 2.538 and `T_cpu_e2e_us` = 5.15:
 
@@ -199,7 +206,10 @@ CPU + FPGA is more sustainable than the CPU alone.
 
 Expanding the embodied term:
 
-<img src="figures/formulas/emb_lin.png" width="206" alt="emb lin">
+```math
+\mathrm{embodied} = \alpha + \alpha\, s\, \dfrac{A_\mathrm{die}}{A_\mathrm{cpu}}
+\qquad\quad\; = \alpha + 6.807\,\alpha\, s
+```
 
 Example: `6.807 = 57.983 / 8.5187`.
 For aes V3301: `0.5 + 0.5 × 0.0767 × 6.807 = 0.7610`
@@ -207,7 +217,10 @@ For aes V3301: `0.5 + 0.5 × 0.0767 × 6.807 = 0.7610`
 
 For NCF < 1 we need:
 
-<img src="figures/formulas/s_ceiling.png" width="254" alt="s ceiling">
+```math
+\alpha\,(1 + 6.807\, s) + (1-\alpha)\,\mathrm{op} < 1
+\Leftrightarrow\; s < \dfrac{(1-\alpha)(1-\mathrm{op})}{6.807\,\alpha}
+```
 
 Here `op = E_soc / E_cpu` (without the factor).
 Example (aes V3301, α = 0.5):
@@ -249,7 +262,6 @@ multi_workload/
   figures/
     coresident/
     reprogram/
-    formulas/          formula pictures
   scripts/             makes data/, figures/
 ```
 
@@ -265,7 +277,6 @@ multi_workload/
   - full search: `make_sets_full.py` → `data/sets_full_<mode>.csv`
   - figures: `make_figures.py`
   - `../accounting_modes.md`: `make_accounting_modes.py`
-  - formula pictures: `make_formula_images.py` → `figures/formulas/`
 
 Rebuild, from inside this folder:
 
@@ -276,7 +287,6 @@ for m in A B; do
   ACCT=$m python3 scripts/make_figures.py
 done
 python3 scripts/make_accounting_modes.py
-python3 scripts/make_formula_images.py
 ```
 
 The first script checks that its single-design NCF

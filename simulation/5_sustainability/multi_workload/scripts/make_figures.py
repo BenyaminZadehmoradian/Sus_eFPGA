@@ -23,7 +23,7 @@ from matplotlib.lines import Line2D
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the multi_workload folder
 DATA = os.path.join(HERE, "data")
 FIG = os.path.join(HERE, "figures")
-for _d in ("coresident", "reprogram", "intermittent"):
+for _d in ("coresident", "reprogram"):
     os.makedirs(os.path.join(FIG, _d), exist_ok=True)
 ACCT = os.environ.get("ACCT", "")
 if ACCT not in ("A", "B"):
