@@ -26,3 +26,18 @@ every image and font is inside `html/`, nothing is loaded from the internet.
 - Fonts: Inter, JetBrains Mono, Lato, Fira Sans and Arimo (for Arial, used only when Arial is not installed), all SIL Open
   Font License or Apache 2.0, licence file next to each font in `html/fonts/`.
 - Built by `scripts/make_html_deck.py` from the deck's own files.
+
+## Which slide shows which number: `slide_numbers.csv`
+
+Every number on the result slides that comes from a table of this repository has one row in `slide_numbers.csv`: the
+slide (its position `#n` in `html/` and its id in the Claude Slides deck), the words next to it, the number as written on
+the slide, and how it is computed (`query`, `args`) from which CSV (`source`). After any change of
+`simulation/5_sustainability/data/single_design_ncf.csv` or `multi_workload/data/sets_full_*.csv` run
+
+    python3 slides/scripts/check_slide_numbers.py
+
+It lists every slide number that no longer matches the data (exit 1) or says that all match (exit 0). Rows with query
+`none` are charts or numbers from studies outside the tables: their row says where they come from. The two charts made
+from the tables are redrawn with `scripts/make_result_charts.py <Sus root> <out dir>`.
+On 2026-12-08 slides 46-47 and 72-75 were updated this way (new charts; co-resident, mode B, α = 0.2: 5 benchmarks, was 4);
+their pages in `all_slides.pdf` are pictures of the HTML deck. Still to update: slide 45 (fastest design per benchmark).

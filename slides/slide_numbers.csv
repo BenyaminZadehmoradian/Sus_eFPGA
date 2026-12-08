@@ -1,0 +1,133 @@
+slide,deck_id,what,shown,query,args,source
+45,p45,"fastest design speed-up, gemm_ncubed",3.89,fastest_speedup,gemm,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, md_knn",7.30,fastest_speedup,knn,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, viterbi",4.38,fastest_speedup,viterbi,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, gemm_blocked",11.0,fastest_speedup,gemm_blocked,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, aes",2.07,fastest_speedup,aes,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, spmv_ellpack",1.76,fastest_speedup,spmv_ellpack,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, stencil2d",1.61,fastest_speedup,stencil2d,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, stencil3d",1.27,fastest_speedup,stencil3d,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"fastest design speed-up, nw",1.26,fastest_speedup,nw,simulation/5_sustainability/data/single_design_ncf.csv
+45,p45,"slower than the CPU, md_grid",2.3,none,,eFPGA-CPU results/studies/slow_e2e/summary.csv (not in Sus)
+45,p45,"slower than the CPU, sort_radix",2.4,none,,eFPGA-CPU results/studies/slow_e2e/summary.csv (not in Sus)
+45,p45,"slower than the CPU, spmv_crs",2.6,none,,eFPGA-CPU results/studies/slow_e2e/summary.csv (not in Sus)
+45,p45,"slower than the CPU, bfs_bulk",2.7,none,,eFPGA-CPU results/studies/slow_e2e/summary.csv (not in Sus)
+45,p45,"slower than the CPU, fft_strided",2.7,none,,eFPGA-CPU results/studies/slow_e2e/summary.csv (not in Sus)
+45,p45,"slower than the CPU, bfs_queue",3.0,none,,eFPGA-CPU results/studies/slow_e2e/summary.csv (not in Sus)
+45,p45,"slower than the CPU, sort_merge",3.6,none,,eFPGA-CPU results/studies/slow_e2e/summary.csv (not in Sus)
+45,p45,"slower than the CPU, kmp",14.6,none,,eFPGA-CPU results/studies/slow_e2e/summary.csv (not in Sus)
+47,p47,"benchmarks with NCF < 1, mode A, alpha 0.2",6,n_sust_single,A 0.2,simulation/5_sustainability/data/single_design_ncf.csv
+47,p47,"benchmarks with NCF < 1, mode B, alpha 0.2",8,n_sust_single,B 0.2,simulation/5_sustainability/data/single_design_ncf.csv
+47,p47,"benchmarks with NCF < 1, mode A, alpha 0.5",1,n_sust_single,A 0.5,simulation/5_sustainability/data/single_design_ncf.csv
+47,p47,"benchmarks with NCF < 1, mode B, alpha 0.5",2,n_sust_single,B 0.5,simulation/5_sustainability/data/single_design_ncf.csv
+47,p47,"benchmarks with NCF < 1, mode A, alpha 0.8",0,n_sust_single,A 0.8,simulation/5_sustainability/data/single_design_ncf.csv
+47,p47,"benchmarks with NCF < 1, mode B, alpha 0.8",0,n_sust_single,B 0.8,simulation/5_sustainability/data/single_design_ncf.csv
+46,p46,"chart ncf_one_benchmark.png (bars = best design per benchmark, NCF at 0.2/0.5/0.8)",chart,none,,simulation/5_sustainability/data/single_design_ncf.csv (redraw with slides/scripts/make_result_charts.py the chart when any check of slide 47 or 91 differs)
+54,p53,"smallest share f_c (%), mode A, alpha 0.2, min",19,fc_min,A 0.2,simulation/5_sustainability/data/single_design_ncf.csv
+54,p53,"smallest share f_c (%), mode A, alpha 0.2, max",65,fc_max,A 0.2,simulation/5_sustainability/data/single_design_ncf.csv
+54,p53,"smallest share f_c (%), mode B, alpha 0.2, min",16,fc_min,B 0.2,simulation/5_sustainability/data/single_design_ncf.csv
+54,p53,"smallest share f_c (%), mode B, alpha 0.2, max",95,fc_max,B 0.2,simulation/5_sustainability/data/single_design_ncf.csv
+54,p53,"smallest share f_c (%), mode A, alpha 0.5, min",78,fc_min,A 0.5,simulation/5_sustainability/data/single_design_ncf.csv
+54,p53,"smallest share f_c (%), mode B, alpha 0.5, min",65,fc_min,B 0.5,simulation/5_sustainability/data/single_design_ncf.csv
+54,p53,"smallest share f_c (%), mode B, alpha 0.5, max",91,fc_max,B 0.5,simulation/5_sustainability/data/single_design_ncf.csv
+64,p63,"largest sustainable set, reprogram, mode A, alpha 0.2, own",9,largest_set,reprogram A 0.2 own,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+64,p63,"largest sustainable set, reprogram, mode A, alpha 0.2, joint",9,largest_set,reprogram A 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+64,p63,"largest sustainable set, reprogram, mode B, alpha 0.2, own",9,largest_set,reprogram B 0.2 own,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+64,p63,"largest sustainable set, reprogram, mode B, alpha 0.2, joint",9,largest_set,reprogram B 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+64,p63,"largest sustainable set, reprogram, mode A, alpha 0.5, own",1,largest_set,reprogram A 0.5 own,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+64,p63,"largest sustainable set, reprogram, mode A, alpha 0.5, joint",1,largest_set,reprogram A 0.5 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+64,p63,"largest sustainable set, reprogram, mode B, alpha 0.5, own",3,largest_set,reprogram B 0.5 own,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+64,p63,"largest sustainable set, reprogram, mode B, alpha 0.5, joint",3,largest_set,reprogram B 0.5 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+64,p63,"largest sustainable set, reprogram, mode A, alpha 0.8, own",0,largest_set,reprogram A 0.8 own,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+64,p63,"largest sustainable set, reprogram, mode A, alpha 0.8, joint",0,largest_set,reprogram A 0.8 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+64,p63,"largest sustainable set, reprogram, mode B, alpha 0.8, own",0,largest_set,reprogram B 0.8 own,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+64,p63,"largest sustainable set, reprogram, mode B, alpha 0.8, joint",0,largest_set,reprogram B 0.8 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+75,p74,"largest sustainable set, coresident, mode A, alpha 0.2, own",3,largest_set,coresident A 0.2 own,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+75,p74,"largest sustainable set, coresident, mode A, alpha 0.2, joint",4,largest_set,coresident A 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+75,p74,"largest sustainable set, coresident, mode B, alpha 0.2, own",4,largest_set,coresident B 0.2 own,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+75,p74,"largest sustainable set, coresident, mode B, alpha 0.2, joint",5,largest_set,coresident B 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+75,p74,"largest sustainable set, coresident, mode A, alpha 0.5, own",1,largest_set,coresident A 0.5 own,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+75,p74,"largest sustainable set, coresident, mode A, alpha 0.5, joint",1,largest_set,coresident A 0.5 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+75,p74,"largest sustainable set, coresident, mode B, alpha 0.5, own",1,largest_set,coresident B 0.5 own,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+75,p74,"largest sustainable set, coresident, mode B, alpha 0.5, joint",1,largest_set,coresident B 0.5 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+75,p74,"largest sustainable set, coresident, mode A, alpha 0.8, own",0,largest_set,coresident A 0.8 own,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+75,p74,"largest sustainable set, coresident, mode A, alpha 0.8, joint",0,largest_set,coresident A 0.8 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+75,p74,"largest sustainable set, coresident, mode B, alpha 0.8, own",0,largest_set,coresident B 0.8 own,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+75,p74,"largest sustainable set, coresident, mode B, alpha 0.8, joint",0,largest_set,coresident B 0.8 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+63,p62,"text: reprogrammed sets stay sustainable, mode A, alpha 0.2",9,largest_set,reprogram A 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+63,p62,"text: reprogrammed sets stay sustainable, mode B, alpha 0.2",9,largest_set,reprogram B 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+63,p62,"text: reprogrammed sets stay sustainable, mode A, alpha 0.5",1,largest_set,reprogram A 0.5 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+63,p62,"text: reprogrammed sets stay sustainable, mode B, alpha 0.5",3,largest_set,reprogram B 0.5 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+74,p73,"text: co-resident up to N benchmarks, mode A, alpha 0.2",4,largest_set,coresident A 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+74,p73,"text: co-resident up to N benchmarks, mode B, alpha 0.2",5,largest_set,coresident B 0.2 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+74,p73,"text: co-resident up to N benchmarks, mode A, alpha 0.5",1,largest_set,coresident A 0.5 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_A.csv
+74,p73,"text: co-resident up to N benchmarks, mode B, alpha 0.5",1,largest_set,coresident B 0.5 min_ncf,simulation/5_sustainability/multi_workload/data/sets_full_B.csv
+63,p62,chart reprogram_new.png,chart,none,,simulation/5_sustainability/multi_workload/data/sets_full_A.csv simulation/5_sustainability/multi_workload/data/sets_full_B.csv (redraw when a check of slide 63/64 differs)
+72,p71,chart coresident_new.png,chart,none,,simulation/5_sustainability/multi_workload/data/sets_full_A.csv simulation/5_sustainability/multi_workload/data/sets_full_B.csv (redraw with slides/scripts/make_result_charts.py when a check of slide 74/75 differs)
+73,p72,chart coresident_new.png,chart,none,,simulation/5_sustainability/multi_workload/data/sets_full_A.csv simulation/5_sustainability/multi_workload/data/sets_full_B.csv (redraw with slides/scripts/make_result_charts.py when a check of slide 74/75 differs)
+90,p89,aes V3301 CPU alone time (us),5.150,design_col,aes V3301 T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 SoC time (us),2.538,design_col,aes V3301 T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 SoC speed-up,2.03,design_ratio,aes V3301 T_cpu_e2e_us T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 CPU alone energy (uJ),6.884,design_col,aes V3301 E_cpu_e2e_total_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 SoC A energy (uJ),2.252,design_col,aes V3301 E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 SoC B energy (uJ),1.391,design_col,aes V3301 E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 energy ratio A,3.1,design_ratio,aes V3301 E_cpu_e2e_total_uJ E_soc_e2e_A_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 energy ratio B,4.9,design_ratio,aes V3301 E_cpu_e2e_total_uJ E_soc_e2e_B_uJ,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 NCF A alpha 0.2,0.566,design_col,aes V3301 NCF_fw_A 0.2,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 NCF A alpha 0.5,0.925,design_col,aes V3301 NCF_fw_A 0.5,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 NCF A alpha 0.8,1.283,design_col,aes V3301 NCF_fw_A 0.8,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 NCF B alpha 0.2,0.466,design_col,aes V3301 NCF_fw_B 0.2,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 NCF B alpha 0.5,0.862,design_col,aes V3301 NCF_fw_B 0.5,simulation/5_sustainability/data/single_design_ncf.csv
+90,p89,aes V3301 NCF B alpha 0.8,1.258,design_col,aes V3301 NCF_fw_B 0.8,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"best design (B, alpha 0.5), md_knn",V231,best_variant,knn,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"CPU time (us), md_knn",163.3,best_col,knn T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"SoC time (us), md_knn",55.2,best_col,knn T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"speed-up, md_knn",2.96,best_speedup,knn,simulation/5_sustainability/data/single_design_ncf.csv
+92,q02,"start-up margin (us), md_knn",108.1,best_margin,knn,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"best design (B, alpha 0.5), aes",V3301,best_variant,aes,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"CPU time (us), aes",5.2,best_col,aes T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"SoC time (us), aes",2.5,best_col,aes T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"speed-up, aes",2.03,best_speedup,aes,simulation/5_sustainability/data/single_design_ncf.csv
+92,q02,"start-up margin (us), aes",2.6,best_margin,aes,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"best design (B, alpha 0.5), spmv_ellpack",V4414,best_variant,spmv_ellpack,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"CPU time (us), spmv_ellpack",36.9,best_col,spmv_ellpack T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"SoC time (us), spmv_ellpack",27.1,best_col,spmv_ellpack T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"speed-up, spmv_ellpack",1.36,best_speedup,spmv_ellpack,simulation/5_sustainability/data/single_design_ncf.csv
+92,q02,"start-up margin (us), spmv_ellpack",9.8,best_margin,spmv_ellpack,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"best design (B, alpha 0.5), gemm_blocked",V4472,best_variant,gemm_blocked,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"CPU time (us), gemm_blocked",843.3,best_col,gemm_blocked T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"SoC time (us), gemm_blocked",689.9,best_col,gemm_blocked T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"speed-up, gemm_blocked",1.22,best_speedup,gemm_blocked,simulation/5_sustainability/data/single_design_ncf.csv
+92,q02,"start-up margin (us), gemm_blocked",153.4,best_margin,gemm_blocked,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"best design (B, alpha 0.5), gemm",V3001,best_variant,gemm,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"CPU time (us), gemm",817.8,best_col,gemm T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"SoC time (us), gemm",685.4,best_col,gemm T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"speed-up, gemm",1.19,best_speedup,gemm,simulation/5_sustainability/data/single_design_ncf.csv
+92,q02,"start-up margin (us), gemm",132.4,best_margin,gemm,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"best design (B, alpha 0.5), nw",V4602,best_variant,nw,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"CPU time (us), nw",164.2,best_col,nw T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"SoC time (us), nw",139.0,best_col,nw T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"speed-up, nw",1.18,best_speedup,nw,simulation/5_sustainability/data/single_design_ncf.csv
+92,q02,"start-up margin (us), nw",25.2,best_margin,nw,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"best design (B, alpha 0.5), stencil3d",V4470,best_variant,stencil3d,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"CPU time (us), stencil3d",144.1,best_col,stencil3d T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"SoC time (us), stencil3d",130.9,best_col,stencil3d T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"speed-up, stencil3d",1.10,best_speedup,stencil3d,simulation/5_sustainability/data/single_design_ncf.csv
+92,q02,"start-up margin (us), stencil3d",13.2,best_margin,stencil3d,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"best design (B, alpha 0.5), viterbi",V4470,best_variant,viterbi,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"CPU time (us), viterbi",2041.6,best_col,viterbi T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"SoC time (us), viterbi",1855.0,best_col,viterbi T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"speed-up, viterbi",1.10,best_speedup,viterbi,simulation/5_sustainability/data/single_design_ncf.csv
+92,q02,"start-up margin (us), viterbi",186.6,best_margin,viterbi,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"best design (B, alpha 0.5), stencil2d",V3010,best_variant,stencil2d,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"CPU time (us), stencil2d",93.1,best_col,stencil2d T_cpu_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"SoC time (us), stencil2d",88.1,best_col,stencil2d T_soc_e2e_us,simulation/5_sustainability/data/single_design_ncf.csv
+91,q01,"speed-up, stencil2d",1.06,best_speedup,stencil2d,simulation/5_sustainability/data/single_design_ncf.csv
+92,q02,"start-up margin (us), stencil2d",5.0,best_margin,stencil2d,simulation/5_sustainability/data/single_design_ncf.csv
+40,p40,"aes V3301 power example (FPGA dynamic power, energies by part)",-,none,,not from a Sus table (study result or chart); check by hand
+43,p43,"aes V3301 energy shares (59 %, 4.05 -> 0.92 / 0.06 uJ, 56 % / 91 %)",-,none,,not from a Sus table (study result or chart); check by hand
+93,q03,extra start-up time table,-,none,,not from a Sus table (study result or chart); check by hand
+94,q04,"chart, FPGA at 57 C",-,none,,not from a Sus table (study result or chart); check by hand
+95,q05,"chart, CPU with warm code",-,none,,not from a Sus table (study result or chart); check by hand
+96,q06,"chart, co-resident set sizes",-,none,,not from a Sus table (study result or chart); check by hand
+110,r14,par_exec first measurement,-,none,,not from a Sus table (study result or chart); check by hand
