@@ -1,0 +1,30 @@
+group,parameter,value
+Simulator,Simulator,"Sniper (fork of the official Sniper, commit 68feb6c11), one core (-n 1)"
+Core,Core model,cortex-a77-x86
+Core,Issue,in-order
+Core,Frequency,2.0 GHz
+Core,Dispatch / commit width,3 / 3 instr/cycle
+Core,ROB / scoreboard,32
+Core,Outstanding loads / stores,16 / 16
+Core,Branch predictor,"pentium_m, 1024 entries, 10-cycle misprediction penalty"
+Address translation,Page table walkers,4
+Address translation,D-TLB,"16 entries, 16-way (fully assoc.)"
+Address translation,I-TLB,"16 entries, 16-way (fully assoc.)"
+Address translation,S-TLB,"2048 entries, 8-way"
+Address translation,TLB miss penalty,30 cycles
+Caches,L1-I cache,"64 KiB, 64 B line, 4-way, tags 1 + data 2 cycles, prefetcher none"
+Caches,L1-D cache,"64 KiB, 64 B line, 4-way, tags 1 + data 2 cycles, prefetcher stride"
+Caches,L2 cache (last level),"512 KiB, 64 B line, 8-way, tags 3 + data 12 cycles, prefetcher none"
+Caches,L1-D outstanding misses (MSHRs),16
+Caches,L1-D stride prefetcher,2 lines per prefetch
+Caches,L2 write-back time,50 cycles
+Caches,Cache levels,2 (no L3)
+Caches,Coherence protocol,parametric_dram_directory_msi (mesi)
+DRAM,DRAM latency,45 ns
+DRAM,DRAM bandwidth,50 GB/s per controller
+DRAM,DRAM model / queue,"constant latency, history_list queue"
+DRAM,DRAM dynamic energy,4.096 nJ per 64 B line read or written (8 pJ/bit x 512 bit)
+DRAM,DRAM static power,0.5 W
+Power model,Power / area model,"McPAT 1.0 through the fork's tools/mcpat.py (-t total, marked region)"
+Power model,Technology node,28 nm (run override -g power/technology_node=28)
+Power model,Supply voltage,1.0 V (run override -g power/vdd=1.0)

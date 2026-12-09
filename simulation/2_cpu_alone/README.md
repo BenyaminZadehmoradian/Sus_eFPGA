@@ -10,6 +10,8 @@ is in `../4_soc/`.)
 
 | file | content |
 |---|---|
+| `data/cpu_config.csv` | the simulated CPU and memory in one table (like Table II of the ASI paper): core, TLBs, caches, DRAM, power model (made by `scripts/make_cpu_config_table.py` from the config file) |
+| `data/cpu_config_detail.csv` | the same rows with the config key and line of every value, the source of the values that are not in the config, and the ASI paper's Table II In-Order value |
 | `data/cpu_dram_case.csv` | the results, one row per benchmark x measurement x compiler level (main columns, explained in `csv_columns.md`; power before energy) |
 | `data/cpu_dram_case_detail.csv` | the same rows with every column of the simulation output (energy of every McPAT component [1], provenance) |
 | `data/cpu_dram_case_end_to_end.csv` | per benchmark (-O3): time, power and energy of the kernel, of reading the result, and of both together (the CPU-alone total; end-to-end power = end-to-end energy / end-to-end time) |
